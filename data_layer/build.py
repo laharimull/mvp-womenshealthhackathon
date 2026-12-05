@@ -18,6 +18,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import standardize as S  # noqa: E402
+from completeness import data_completeness  # noqa: E402
 
 INPUTS = HERE.parent / "inputs"
 RECORDS = HERE / "records"
@@ -46,7 +47,7 @@ TIMELINE_SOURCES = {
 SPLIT_FOLDER = {"Development": "development", "Evaluation": "held_out", "Held out": "held_out"}
 
 CONCEPTS_DIR = HERE / "concepts"
-CONDITION_A_CONCEPT_TYPES = {"hair_pattern", "symptom", "history", "life_stage", "care"}
+CONDITION_A_CONCEPT_TYPES = {"hair_pattern", "duration", "symptom", "history", "life_stage", "care"}
 
 
 # ---------- helpers ----------
@@ -291,9 +292,10 @@ def structured_concepts(rec: dict, lab_map: dict, repro_map: dict) -> list[str]:
 
 
 def with_concepts(rec: dict, concept_ids: list[str]) -> dict:
-    """Insert 'concepts' just before 'provenance' (concept IDs only)."""
+    """Insert 'concepts' (IDs only) and 'data_completeness' just before 'provenance'."""
     out = {k: v for k, v in rec.items() if k != "provenance"}
     out["concepts"] = list(dict.fromkeys(concept_ids))  # de-duplicate, keep order
+    out["data_completeness"] = data_completeness(rec)
     out["provenance"] = rec["provenance"]
     return out
 
@@ -344,8 +346,11 @@ def main() -> None:
 
     for _, r in patients.iterrows():
         rec = synthetic_record(r, timeline)
-        # case_concepts.csv, plus REPRO_ concepts by the same rule as CDC (LAB_ already listed there)
+        # case_concepts.csv, plus a DUR_ concept and REPRO_ concepts by the same rule as CDC (LAB_ already listed)
         case_ids = list(case_concepts.loc[case_concepts.case_id == r.case_id, "concept_id"])
+        # duration bucket concept, placed right after the hair-pattern concept
+        hair_at = next(i for i, c in enumerate(case_ids) if c.startswith("HAIR_"))
+        case_ids.insert(hair_at + 1, S.duration_concept(rec["patient_reported"]["duration"]))
         repro_ids = [c for c in structured_concepts(rec, lab_map, repro_map) if c in repro_map.values()]
         rec = with_concepts(rec, case_ids + repro_ids)
         folder = split_folder(rec["split"])

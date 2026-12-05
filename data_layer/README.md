@@ -9,6 +9,8 @@ python data_layer/build.py                              # rebuild records/, bund
 python -m unittest discover -s data_layer/tests -v      # run the tests
 python data_layer/score_cdc.py engine_output.csv        # score engine output on CDC records
 python data_layer/score_cdc.py engine_output.csv --split Development   # dev rows only
+python data_layer/intake/build_questionnaire.py         # regenerate intake/questionnaire.json
+python data_layer/intake/answers_to_record.py data_layer/intake/examples/SAN-005_answers.json   # answers -> record
 ```
 
 Python 3.10+ and pandas only.
@@ -20,7 +22,7 @@ Python 3.10+ and pandas only.
 | `records/development/` | 25 records the engine may be built and tuned on: 5 synthetic (SAN-001…005) + 20 CDC |
 | `records/held_out/` | 93 records kept for evaluation: 13 synthetic (EVAL-001…013) + 80 CDC. Do not tune on these. |
 | `bundles/condition_A/{development,held_out}/` | 18 synthetic cases, **patient + patient_reported only** (no labs, reproductive history or timeline), with concepts of those types only |
-| `bundles/condition_BCD/{development,held_out}/` | 18 synthetic cases, full record (same JSON as `records/`) |
+| `bundles/condition_BCD/{development,held_out}/` | 18 synthetic cases, full record (same JSON as `records/`, including `data_completeness`) |
 | `answer_key/synthetic_answer_key.csv` | Per synthetic case: the design intent, urgent flag, NHANES source people and selection criteria, moved **out** of the records. Empty `expected_considerations` and `expected_urgent_flags` columns for clinicians to fill. |
 | `answer_key/cdc_gold_standard.csv` | 470 rows, one per expected value per CDC record: `record_id, split, domain, field, expected_value, expected_unit, expected_status` |
 | `concepts/concepts.csv`, `concepts/case_concepts.csv` | Concept dictionary and the concepts of each synthetic case (see Concepts below) |
@@ -28,7 +30,9 @@ Python 3.10+ and pandas only.
 | `standardize.py` | Applies the rules (conversions, decoding, statuses) |
 | `build.py` | Builds everything above from `inputs/` |
 | `score_cdc.py` | Scores engine output against the CDC gold standard |
-| `tests/test_data_layer.py` | Tests (structure, leaks, CDC values, conversions, scorer) |
+| `completeness.py` | Builds the `data_completeness` summary (shared by `build.py` and the intake converter) |
+| `intake/` | Intake questionnaire, its generator, the answers-to-record converter and an example (see Intake below) |
+| `tests/test_data_layer.py`, `tests/test_intake.py` | Tests (structure, leaks, CDC values, conversions, scorer, concepts, intake, completeness) |
 
 ## Who uses what
 
@@ -72,7 +76,9 @@ The roles below are placeholders: add each teammate's name in the last column.
                    "status": "present", "loinc": null,
                    "reference": {"age_band", "p2.5", "median", "p97.5", "n", "source"} | null} ],
   "timeline": [ {"month", "date", "category", "measure", "value", "unit", "unit_reported", "status", "source"} ],
-  "concepts": ["STAGE_IRREGULAR", "HAIR_DIFFUSE_SHED", "SYM_FATIGUE", "...", "LAB_TSH", "REPRO_PERIOD_12MO"],
+  "concepts": ["STAGE_IRREGULAR", "HAIR_DIFFUSE_SHED", "DUR_3_TO_6MO", "SYM_FATIGUE", "...", "LAB_TSH", "REPRO_PERIOD_12MO"],
+  "data_completeness": {"iron": [{"item": "Ferritin", "status": "present", "line": null}],
+                        "thyroid": [...], "autoimmune_thyroid": [...], "reproductive": [...]},
   "provenance": {"record": "...", "patient": {...}, "patient_reported": {...},
                  "reproductive": {...}, "biological": {"TSH": {...}}, "timeline": {...}}
 }
@@ -97,20 +103,59 @@ CDC iron records list Ferritin; CDC reproductive records have no labs.
 
 ## Concepts
 
-`concepts/concepts.csv` is a dictionary of 61 concepts (hair patterns, symptoms, history, life stage, care,
-labs, reproductive fields) that gives every patient-reported term and structured field a stable ID, so the
+`concepts/concepts.csv` is a dictionary of 72 concepts (hair patterns, duration, symptoms, history, life stage,
+care, labs, reproductive fields) that gives every patient-reported term and structured field a stable ID, so the
 engine and the evidence base can refer to the same thing. `match_terms` lists the wording each concept is
-matched from; `case_concepts.csv` lists the concepts of each synthetic case. Both files are copied in unchanged.
+matched from; `case_concepts.csv` lists the concepts of each synthetic case. The original 61 rows are unchanged;
+11 rows were added for the intake questionnaire (`note` = "added for intake").
 
 * Every record has `concepts`, a list of concept IDs only. Synthetic: the case's IDs from `case_concepts.csv`,
-  plus a `REPRO_` ID per reproductive field with status `present`. CDC: a `LAB_` ID per lab with status
+  plus a `DUR_` ID for the duration (under 3 months, 3 to under 6, 6 to 12, over 12; "6 months" is 6 to 12)
+  and a `REPRO_` ID per reproductive field with status `present`. CDC: a `LAB_` ID per lab with status
   `present` and a `REPRO_` ID per reproductive field with status `present` (Free T3, Total T3, Total T4 and
   Thyroglobulin have no concept).
-* `condition_A` bundles keep only hair_pattern, symptom, history, life_stage and care concepts (no `LAB_` or
+* `condition_A` bundles keep only hair_pattern, duration, symptom, history, life_stage and care concepts (no `LAB_` or
   `REPRO_`); `condition_BCD` bundles keep all.
 * `evidence_ids` is empty for every concept: **the evidence team fills it in**.
 * `red_flag_candidate` values are **drafts that need clinician confirmation** (see `needs_clinician_review`).
   These columns, and `domain_draft`, stay in `concepts.csv` and are never copied into records or bundles.
+
+## Data completeness
+
+Every record (and every `condition_BCD` bundle) has `data_completeness`: for each domain (`iron`, `thyroid`,
+`autoimmune_thyroid`, `reproductive`), each expected item with its status (`present`, `missing`,
+`unit_unclear`, `not_applicable`, `not_collected`) and a plain-language `line` for missing or unclear items,
+e.g. "No ferritin result on file" or "Free thyroxine unit unclear; confirm with the lab report". Lines never
+state or imply a value and contain no digits (lab names are spelled out: "free thyroxine", not "Free T4").
+On CDC records, domains outside the participant's domain are `not_collected`. **`condition_A` bundles do not
+include it**, since it would reveal which lab results exist.
+
+## Intake
+
+`intake/questionnaire.json` is the patient intake questionnaire (draft v0.1), generated by
+`intake/build_questionnaire.py`: edit the generator, not the JSON. Each question has `question_id`,
+`section` (about, hair, symptoms, cycle, history, care, red_flags), `text`, `answer_type` (single_choice,
+multi_choice, yes_no, number, free_text), `options` (each with `label`, `concept_id` and the `record_text`
+written into the record) and `maps_to` (the record field it fills).
+
+* **Hair:** pattern (6 options), an optional "in your own words" box that replaces the option text in the
+  record, and duration as a number plus unit; the `DUR_` concept is derived from it.
+* **Symptoms:** a checklist of every symptom concept in `concepts.csv`, plus free text (recorded without a concept).
+* **Cycle:** life stage, then the five NHANES questions with wording copied from the RHQ_J codebook
+  (`source` names the variable). Reason and age at last period are skipped (`not_applicable`) unless the
+  answer to the period question is "No".
+* **History and care:** one question per concept group (diet, supplements, known thyroid disease, known
+  anemia, family history, recent illness, hormone therapy, hysterectomy, medication, provider visit, blood
+  tests, lab results, scalp exam, referral).
+* **Red flags: DRAFT, needs clinician confirmation.** One yes/no question per concept with
+  `red_flag_candidate = Yes`. "Yes" adds the concept ID only.
+
+`intake/answers_to_record.py` converts an answers file (`{"record_id", "answers": {question_id: answer}}`)
+into a record with the same structure as `records/`: `record_type` "intake", no labs (lab domains
+`not_collected`), concepts in the same order as built records, and `data_completeness`. Unknown questions,
+unknown options and answers to skipped questions are rejected. `intake/examples/SAN-005_answers.json`
+reproduces SAN-005: its patient, patient-reported and reproductive fields and its concepts (apart from the
+`LAB_` concepts, which intake cannot collect) match `records/development/SAN-005.json`.
 
 ## Standardization rules
 

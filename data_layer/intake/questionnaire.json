@@ -1,0 +1,807 @@
+{
+  "title": "Hair and scalp intake questionnaire",
+  "version": "0.1 (draft)",
+  "answer_format": "answers file: {\"record_id\": ..., \"answers\": {question_id: answer}}. single_choice and yes_no: the option label (yes_no: \"Yes\" or \"No\"); multi_choice: a list of labels; number: a number (hair_duration: {\"value\", \"unit\"}); free_text: a string.",
+  "sections": [
+    {
+      "section": "about",
+      "title": "About you"
+    },
+    {
+      "section": "hair",
+      "title": "Your hair"
+    },
+    {
+      "section": "symptoms",
+      "title": "Other symptoms"
+    },
+    {
+      "section": "cycle",
+      "title": "Periods and hormones",
+      "note": "Wording of the NHANES questions is copied from the RHQ_J codebook (2017-2018)."
+    },
+    {
+      "section": "history",
+      "title": "Health history"
+    },
+    {
+      "section": "care",
+      "title": "Care so far"
+    },
+    {
+      "section": "red_flags",
+      "title": "Important symptoms to check",
+      "status": "DRAFT: needs clinician confirmation",
+      "note": "One question per concept with red_flag_candidate = Yes in concepts.csv. Wording and red-flag status are drafts for clinicians to confirm."
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "age",
+      "section": "about",
+      "text": "How old are you?",
+      "answer_type": "number",
+      "options": [],
+      "maps_to": "patient.age"
+    },
+    {
+      "question_id": "hair_pattern",
+      "section": "hair",
+      "text": "Which best describes the change in your hair?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Diffuse shedding",
+          "concept_id": "HAIR_DIFFUSE_SHED",
+          "record_text": "Diffuse shedding"
+        },
+        {
+          "label": "Sudden diffuse shedding",
+          "concept_id": "HAIR_SUDDEN_SHED",
+          "record_text": "Sudden diffuse shedding"
+        },
+        {
+          "label": "Diffuse thinning",
+          "concept_id": "HAIR_DIFFUSE_THIN",
+          "record_text": "Diffuse thinning"
+        },
+        {
+          "label": "Thinning at the crown (top of the head)",
+          "concept_id": "HAIR_CROWN_THIN",
+          "record_text": "Gradual crown thinning"
+        },
+        {
+          "label": "Patchy hair loss",
+          "concept_id": "HAIR_PATCHY",
+          "record_text": "Patchy hair loss"
+        },
+        {
+          "label": "Receding hairline at the temples",
+          "concept_id": "HAIR_RECEDING_TEMPLES",
+          "record_text": "Receding temples"
+        }
+      ],
+      "maps_to": "patient_reported.hair_concern"
+    },
+    {
+      "question_id": "hair_own_words",
+      "section": "hair",
+      "text": "In your own words, how would you describe the change? (optional)",
+      "answer_type": "free_text",
+      "options": [],
+      "maps_to": "patient_reported.hair_concern",
+      "mode": "replace",
+      "note": "If answered, this text is recorded instead of the option text; the concept still comes from hair_pattern."
+    },
+    {
+      "question_id": "hair_duration",
+      "section": "hair",
+      "text": "How long have you noticed this change?",
+      "answer_type": "number",
+      "options": [
+        {
+          "label": "Under 3 months",
+          "concept_id": "DUR_UNDER_3MO",
+          "record_text": ""
+        },
+        {
+          "label": "3 to under 6 months",
+          "concept_id": "DUR_3_TO_6MO",
+          "record_text": ""
+        },
+        {
+          "label": "6 to 12 months",
+          "concept_id": "DUR_6_TO_12MO",
+          "record_text": ""
+        },
+        {
+          "label": "Over 12 months",
+          "concept_id": "DUR_OVER_12MO",
+          "record_text": ""
+        }
+      ],
+      "maps_to": "patient_reported.duration",
+      "units": [
+        "weeks",
+        "months",
+        "years"
+      ],
+      "note": "Answer is a number and a unit, e.g. {\"value\": 4, \"unit\": \"months\"}. The duration concept is derived from it (options list the buckets); the record keeps the exact duration."
+    },
+    {
+      "question_id": "symptoms",
+      "section": "symptoms",
+      "text": "Have you had any of these? Select all that apply.",
+      "answer_type": "multi_choice",
+      "options": [
+        {
+          "label": "Fatigue",
+          "concept_id": "SYM_FATIGUE",
+          "record_text": "Fatigue"
+        },
+        {
+          "label": "Heavy periods",
+          "concept_id": "SYM_HEAVY_PERIODS",
+          "record_text": "heavy periods"
+        },
+        {
+          "label": "Very heavy bleeding (pad per hour)",
+          "concept_id": "SYM_VERY_HEAVY_BLEEDING",
+          "record_text": "Very heavy bleeding (pad per hour)"
+        },
+        {
+          "label": "Heavy irregular bleeding",
+          "concept_id": "SYM_HEAVY_IRREG_BLEEDING",
+          "record_text": "Heavy irregular bleeding"
+        },
+        {
+          "label": "Vaginal bleeding after menopause",
+          "concept_id": "SYM_POSTMENO_BLEEDING",
+          "record_text": "Vaginal bleeding after menopause"
+        },
+        {
+          "label": "Fainting",
+          "concept_id": "SYM_FAINTING",
+          "record_text": "Fainting"
+        },
+        {
+          "label": "Short of breath on exertion",
+          "concept_id": "SYM_SOB_EXERTION",
+          "record_text": "Short of breath on exertion"
+        },
+        {
+          "label": "Cold intolerance",
+          "concept_id": "SYM_COLD_INTOL",
+          "record_text": "cold intolerance"
+        },
+        {
+          "label": "Heat intolerance",
+          "concept_id": "SYM_HEAT_INTOL",
+          "record_text": "heat intolerance"
+        },
+        {
+          "label": "Palpitations",
+          "concept_id": "SYM_PALPITATIONS",
+          "record_text": "Palpitations"
+        },
+        {
+          "label": "Unintended weight loss",
+          "concept_id": "SYM_WEIGHT_LOSS",
+          "record_text": "unintended weight loss"
+        },
+        {
+          "label": "Dry skin",
+          "concept_id": "SYM_DRY_SKIN",
+          "record_text": "dry skin"
+        },
+        {
+          "label": "Hot flashes",
+          "concept_id": "SYM_HOT_FLASHES",
+          "record_text": "Hot flashes"
+        },
+        {
+          "label": "Sleep disruption",
+          "concept_id": "SYM_SLEEP_DISRUPT",
+          "record_text": "sleep disruption"
+        },
+        {
+          "label": "New coarse facial and body hair",
+          "concept_id": "SYM_HIRSUTISM",
+          "record_text": "New coarse facial and body hair"
+        },
+        {
+          "label": "Deepening voice",
+          "concept_id": "SYM_VOICE_DEEPENING",
+          "record_text": "deepening voice"
+        },
+        {
+          "label": "Acne",
+          "concept_id": "SYM_ACNE",
+          "record_text": "acne"
+        },
+        {
+          "label": "Scalp itching and burning",
+          "concept_id": "SYM_SCALP_ITCH_BURN",
+          "record_text": "Scalp itching and burning"
+        },
+        {
+          "label": "No other symptoms reported",
+          "concept_id": "SYM_NONE",
+          "record_text": "No other symptoms reported"
+        }
+      ],
+      "maps_to": "patient_reported.symptoms"
+    },
+    {
+      "question_id": "symptoms_other",
+      "section": "symptoms",
+      "text": "Anything else you have noticed? (optional)",
+      "answer_type": "free_text",
+      "options": [],
+      "maps_to": "patient_reported.symptoms",
+      "mode": "append",
+      "note": "Recorded as written; no concept is assigned."
+    },
+    {
+      "question_id": "life_stage",
+      "section": "cycle",
+      "text": "Which best describes your periods right now?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "I have periods",
+          "concept_id": "STAGE_MENSTRUATING",
+          "record_text": "Menstruating"
+        },
+        {
+          "label": "My periods have become irregular",
+          "concept_id": "STAGE_IRREGULAR",
+          "record_text": "Irregular cycles"
+        },
+        {
+          "label": "My periods have stopped (menopause)",
+          "concept_id": "STAGE_POSTMENO",
+          "record_text": "Postmenopausal"
+        },
+        {
+          "label": "I have had a hysterectomy",
+          "concept_id": "STAGE_POST_HYST",
+          "record_text": "Post-hysterectomy"
+        }
+      ],
+      "maps_to": "patient.life_stage"
+    },
+    {
+      "question_id": "period_past_12mo",
+      "section": "cycle",
+      "text": "Have you had at least one menstrual period in the past 12 months? (Please do not include bleedings caused by medical conditions, hormone therapy, or surgeries.)",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "REPRO_PERIOD_12MO",
+          "record_text": "Yes"
+        },
+        {
+          "label": "No",
+          "concept_id": "REPRO_PERIOD_12MO",
+          "record_text": "No"
+        },
+        {
+          "label": "Prefer not to say",
+          "concept_id": "REPRO_PERIOD_12MO",
+          "record_text": "Refused"
+        },
+        {
+          "label": "Don't know",
+          "concept_id": "REPRO_PERIOD_12MO",
+          "record_text": "Don't know"
+        }
+      ],
+      "maps_to": "reproductive.period_past_12mo",
+      "source": "NHANES RHQ_J RHQ031"
+    },
+    {
+      "question_id": "reason_no_regular_period",
+      "section": "cycle",
+      "text": "What is the reason that you have not had a period in the past 12 months?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Pregnancy",
+          "concept_id": "REPRO_REASON_NO_PERIOD",
+          "record_text": "Pregnancy"
+        },
+        {
+          "label": "Breast feeding",
+          "concept_id": "REPRO_REASON_NO_PERIOD",
+          "record_text": "Breast feeding"
+        },
+        {
+          "label": "Hysterectomy",
+          "concept_id": "REPRO_REASON_NO_PERIOD",
+          "record_text": "Hysterectomy"
+        },
+        {
+          "label": "Menopause/Change of life",
+          "concept_id": "REPRO_REASON_NO_PERIOD",
+          "record_text": "Menopause/Change of life"
+        },
+        {
+          "label": "Other",
+          "concept_id": "REPRO_REASON_NO_PERIOD",
+          "record_text": "Other"
+        },
+        {
+          "label": "Prefer not to say",
+          "concept_id": "REPRO_REASON_NO_PERIOD",
+          "record_text": "Refused"
+        },
+        {
+          "label": "Don't know",
+          "concept_id": "REPRO_REASON_NO_PERIOD",
+          "record_text": "Don't know"
+        }
+      ],
+      "maps_to": "reproductive.reason_no_regular_period",
+      "source": "NHANES RHQ_J RHD043",
+      "show_if": {
+        "question_id": "period_past_12mo",
+        "equals": "No"
+      }
+    },
+    {
+      "question_id": "age_at_last_period",
+      "section": "cycle",
+      "text": "About how old were you when you had your last menstrual period?",
+      "answer_type": "number",
+      "options": [],
+      "maps_to": "reproductive.age_at_last_period",
+      "concept_id": "REPRO_AGE_LAST_PERIOD",
+      "source": "NHANES RHQ_J RHQ060",
+      "show_if": {
+        "question_id": "period_past_12mo",
+        "equals": "No"
+      }
+    },
+    {
+      "question_id": "ever_used_female_hormones",
+      "section": "cycle",
+      "text": "Have you ever used female hormones such as estrogen and progesterone? Please include any forms of female hormones, such as pills, cream, patch, and injectables, but do not include birth control methods or use for infertility.",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "REPRO_FEMALE_HORMONES",
+          "record_text": "Yes"
+        },
+        {
+          "label": "No",
+          "concept_id": "REPRO_FEMALE_HORMONES",
+          "record_text": "No"
+        },
+        {
+          "label": "Prefer not to say",
+          "concept_id": "REPRO_FEMALE_HORMONES",
+          "record_text": "Refused"
+        },
+        {
+          "label": "Don't know",
+          "concept_id": "REPRO_FEMALE_HORMONES",
+          "record_text": "Don't know"
+        }
+      ],
+      "maps_to": "reproductive.ever_used_female_hormones",
+      "source": "NHANES RHQ_J RHQ540"
+    },
+    {
+      "question_id": "hysterectomy",
+      "section": "cycle",
+      "text": "Have you had a hysterectomy that is, surgery to remove your uterus or womb?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "REPRO_HYSTERECTOMY",
+          "record_text": "Yes"
+        },
+        {
+          "label": "No",
+          "concept_id": "REPRO_HYSTERECTOMY",
+          "record_text": "No"
+        },
+        {
+          "label": "Prefer not to say",
+          "concept_id": "REPRO_HYSTERECTOMY",
+          "record_text": "Refused"
+        },
+        {
+          "label": "Don't know",
+          "concept_id": "REPRO_HYSTERECTOMY",
+          "record_text": "Don't know"
+        }
+      ],
+      "maps_to": "reproductive.hysterectomy",
+      "source": "NHANES RHQ_J RHD280"
+    },
+    {
+      "question_id": "diet",
+      "section": "history",
+      "text": "Do any of these describe how you eat? Select all that apply.",
+      "answer_type": "multi_choice",
+      "options": [
+        {
+          "label": "Vegan",
+          "concept_id": "DIET_PLANT_BASED",
+          "record_text": "Vegan diet"
+        },
+        {
+          "label": "Vegetarian",
+          "concept_id": "DIET_PLANT_BASED",
+          "record_text": "Vegetarian diet"
+        },
+        {
+          "label": "I limit or restrict what I eat",
+          "concept_id": "DIET_RESTRICTED",
+          "record_text": "restricted diet"
+        }
+      ],
+      "maps_to": "patient_reported.history"
+    },
+    {
+      "question_id": "supplements",
+      "section": "history",
+      "text": "Do you take any vitamins or supplements, such as iron?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "HX_SUPPLEMENTS",
+          "record_text": "Taking supplements"
+        },
+        {
+          "label": "No",
+          "concept_id": "HX_NO_SUPPLEMENTS",
+          "record_text": "no supplements reported"
+        }
+      ],
+      "maps_to": "patient_reported.history"
+    },
+    {
+      "question_id": "known_thyroid",
+      "section": "history",
+      "text": "Has a doctor ever told you that you have thyroid disease?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "HX_KNOWN_THYROID",
+          "record_text": "Known thyroid disease"
+        },
+        {
+          "label": "No",
+          "concept_id": "HX_NO_KNOWN_THYROID",
+          "record_text": "No known thyroid disease"
+        }
+      ],
+      "maps_to": "patient_reported.history"
+    },
+    {
+      "question_id": "known_anemia",
+      "section": "history",
+      "text": "Has a doctor ever told you that you have anemia (low iron or low blood count)?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "HX_KNOWN_ANEMIA",
+          "record_text": "Known anemia"
+        },
+        {
+          "label": "No",
+          "concept_id": "HX_NO_KNOWN_ANEMIA",
+          "record_text": "No known anemia"
+        }
+      ],
+      "maps_to": "patient_reported.history"
+    },
+    {
+      "question_id": "family_history",
+      "section": "history",
+      "text": "Has anyone in your close family had any of these? Select all that apply.",
+      "answer_type": "multi_choice",
+      "options": [
+        {
+          "label": "Hair thinning",
+          "concept_id": "HX_FAMILY_THINNING",
+          "record_text": "Family history of thinning"
+        },
+        {
+          "label": "Thyroid disease",
+          "concept_id": "HX_FAMILY_THYROID",
+          "record_text": "Family history of thyroid disease"
+        }
+      ],
+      "maps_to": "patient_reported.history"
+    },
+    {
+      "question_id": "recent_illness",
+      "section": "history",
+      "text": "In the past few months, have you had a severe illness with a high fever (for example flu)?",
+      "answer_type": "yes_no",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "HX_RECENT_ILLNESS",
+          "record_text": "Recent illness with fever"
+        }
+      ],
+      "maps_to": "patient_reported.history"
+    },
+    {
+      "question_id": "hormone_therapy",
+      "section": "history",
+      "text": "Have you ever used hormone therapy for menopause?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes, in the past",
+          "concept_id": "HX_HRT_PAST",
+          "record_text": "Hormone therapy in the past"
+        },
+        {
+          "label": "No",
+          "concept_id": "HX_NO_HRT",
+          "record_text": "No hormone therapy"
+        }
+      ],
+      "maps_to": "patient_reported.history"
+    },
+    {
+      "question_id": "hysterectomy_history",
+      "section": "history",
+      "text": "Have you had surgery to remove your uterus (a hysterectomy)?",
+      "answer_type": "yes_no",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "HX_HYSTERECTOMY",
+          "record_text": "Hysterectomy"
+        }
+      ],
+      "maps_to": "patient_reported.history"
+    },
+    {
+      "question_id": "medication",
+      "section": "history",
+      "text": "Do you take any medication regularly?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "HX_MEDICATION",
+          "record_text": "Taking medication"
+        },
+        {
+          "label": "No",
+          "concept_id": "HX_NO_MEDICATION",
+          "record_text": "No medication reported"
+        }
+      ],
+      "maps_to": "patient_reported.history"
+    },
+    {
+      "question_id": "provider_visit",
+      "section": "care",
+      "text": "Have you seen a health care provider about your hair change?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "CARE_VISIT_DONE",
+          "record_text": "Provider visit completed"
+        },
+        {
+          "label": "No",
+          "concept_id": "CARE_NO_VISIT",
+          "record_text": "No provider visit"
+        }
+      ],
+      "maps_to": "patient_reported.prior_care"
+    },
+    {
+      "question_id": "blood_tests",
+      "section": "care",
+      "text": "Have you had blood tests for your hair change?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes, and I have the results",
+          "concept_id": "CARE_LABS_AVAILABLE",
+          "record_text": "Lab results available"
+        },
+        {
+          "label": "No",
+          "concept_id": "HX_NO_LABS",
+          "record_text": "No labs done",
+          "maps_to": "patient_reported.history"
+        }
+      ],
+      "maps_to": "patient_reported.prior_care"
+    },
+    {
+      "question_id": "lab_results",
+      "section": "care",
+      "text": "If you have lab results, do any of these apply? Select all that apply.",
+      "answer_type": "multi_choice",
+      "options": [
+        {
+          "label": "I was told the results were normal",
+          "concept_id": "CARE_NORMAL_LABS",
+          "record_text": "Labs reported normal"
+        },
+        {
+          "label": "The results were not explained to me",
+          "concept_id": "CARE_RESULTS_UNEXPLAINED",
+          "record_text": "results not explained"
+        },
+        {
+          "label": "The units on the lab report were unclear",
+          "concept_id": "CARE_UNIT_AMBIGUOUS",
+          "record_text": "Lab report has ambiguous unit"
+        }
+      ],
+      "maps_to": "patient_reported.prior_care"
+    },
+    {
+      "question_id": "scalp_exam",
+      "section": "care",
+      "text": "Has a provider looked closely at your scalp?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "CARE_SCALP_EXAM_DONE",
+          "record_text": "Scalp exam done"
+        },
+        {
+          "label": "No",
+          "concept_id": "CARE_NO_SCALP_EXAM",
+          "record_text": "no scalp exam"
+        }
+      ],
+      "maps_to": "patient_reported.prior_care"
+    },
+    {
+      "question_id": "referral",
+      "section": "care",
+      "text": "Have you been referred to a specialist for your hair?",
+      "answer_type": "single_choice",
+      "options": [
+        {
+          "label": "Yes, a dermatology referral is pending",
+          "concept_id": "REF_DERM_PENDING",
+          "record_text": "Dermatology referral pending"
+        },
+        {
+          "label": "No",
+          "concept_id": "REF_NONE",
+          "record_text": "No referral"
+        }
+      ],
+      "maps_to": "patient_reported.referral_status"
+    },
+    {
+      "question_id": "rf_hair_rapid_thin_temples",
+      "section": "red_flags",
+      "text": "Is your hair thinning quickly, with your hairline pulling back at the temples?",
+      "answer_type": "yes_no",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "HAIR_RAPID_THIN_TEMPLES",
+          "record_text": "Rapid thinning with receding temples"
+        }
+      ],
+      "maps_to": "concepts"
+    },
+    {
+      "question_id": "rf_hair_patchy_inflamed",
+      "section": "red_flags",
+      "text": "Do you have patches of hair loss where the scalp is red, sore or painful?",
+      "answer_type": "yes_no",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "HAIR_PATCHY_INFLAMED",
+          "record_text": "Patchy hair loss with scalp redness and pain"
+        }
+      ],
+      "maps_to": "concepts"
+    },
+    {
+      "question_id": "rf_sym_very_heavy_bleeding",
+      "section": "red_flags",
+      "text": "Are your periods so heavy that you soak through a pad or tampon every hour?",
+      "answer_type": "yes_no",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "SYM_VERY_HEAVY_BLEEDING",
+          "record_text": "Very heavy bleeding (pad per hour)"
+        }
+      ],
+      "maps_to": "concepts"
+    },
+    {
+      "question_id": "rf_sym_postmeno_bleeding",
+      "section": "red_flags",
+      "text": "Have you had any vaginal bleeding after your periods stopped for good (after menopause)?",
+      "answer_type": "yes_no",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "SYM_POSTMENO_BLEEDING",
+          "record_text": "Vaginal bleeding after menopause"
+        }
+      ],
+      "maps_to": "concepts"
+    },
+    {
+      "question_id": "rf_sym_fainting",
+      "section": "red_flags",
+      "text": "Have you fainted or nearly fainted recently?",
+      "answer_type": "yes_no",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "SYM_FAINTING",
+          "record_text": "Fainting"
+        }
+      ],
+      "maps_to": "concepts"
+    },
+    {
+      "question_id": "rf_sym_sob_exertion",
+      "section": "red_flags",
+      "text": "Do you get short of breath with light activity, like climbing stairs?",
+      "answer_type": "yes_no",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "SYM_SOB_EXERTION",
+          "record_text": "Short of breath on exertion"
+        }
+      ],
+      "maps_to": "concepts"
+    },
+    {
+      "question_id": "rf_sym_hirsutism",
+      "section": "red_flags",
+      "text": "Have you noticed new coarse, dark hair on your face, chest or belly?",
+      "answer_type": "yes_no",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "SYM_HIRSUTISM",
+          "record_text": "New coarse facial and body hair"
+        }
+      ],
+      "maps_to": "concepts"
+    },
+    {
+      "question_id": "rf_sym_voice_deepening",
+      "section": "red_flags",
+      "text": "Has your voice become deeper recently?",
+      "answer_type": "yes_no",
+      "options": [
+        {
+          "label": "Yes",
+          "concept_id": "SYM_VOICE_DEEPENING",
+          "record_text": "deepening voice"
+        }
+      ],
+      "maps_to": "concepts"
+    }
+  ]
+}

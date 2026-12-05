@@ -145,6 +145,86 @@
     "LAB_TPO_AB",
     "LAB_TG_AB"
   ],
+  "data_completeness": {
+    "iron": [
+      {
+        "item": "Ferritin",
+        "status": "not_collected",
+        "line": null
+      }
+    ],
+    "thyroid": [
+      {
+        "item": "TSH",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Free T4",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Free T3",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Total T3",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Total T4",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Thyroglobulin",
+        "status": "present",
+        "line": null
+      }
+    ],
+    "autoimmune_thyroid": [
+      {
+        "item": "TPO antibodies",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Tg antibodies",
+        "status": "present",
+        "line": null
+      }
+    ],
+    "reproductive": [
+      {
+        "item": "period_past_12mo",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "reason_no_regular_period",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "age_at_last_period",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "ever_used_female_hormones",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "hysterectomy",
+        "status": "not_collected",
+        "line": null
+      }
+    ]
+  },
   "provenance": {
     "record": "Real NHANES (CDC) participant, 2011-2012, files DEMO_G + THYROD_G. Domain: Thyroid (hormone + autoimmune).",
     "patient": {

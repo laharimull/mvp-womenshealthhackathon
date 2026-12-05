@@ -24,6 +24,7 @@
   "concepts": [
     "STAGE_IRREGULAR",
     "HAIR_DIFFUSE_SHED",
+    "DUR_3_TO_6MO",
     "SYM_FATIGUE",
     "SYM_COLD_INTOL",
     "HX_NO_MEDICATION",

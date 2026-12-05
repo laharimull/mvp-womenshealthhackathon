@@ -6,6 +6,7 @@ Unknown units raise an error: a conversion is never guessed.
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -114,3 +115,24 @@ def split_list(cell) -> list[str]:
     if is_blank(cell):
         return []
     return [part.strip() for part in str(cell).split(";") if part.strip()]
+
+
+# ---------- duration ----------
+
+_UNIT_MONTHS = {"week": 12 / 52, "month": 1.0, "year": 12.0}
+# Buckets: under 3 months, 3 to under 6, 6 to 12 (inclusive), over 12
+DURATION_CONCEPTS = [(3, "DUR_UNDER_3MO"), (6, "DUR_3_TO_6MO"), (12.0001, "DUR_6_TO_12MO"),
+                     (float("inf"), "DUR_OVER_12MO")]
+
+
+def duration_months(text: str) -> float:
+    """'4 months' -> 4.0, '6 weeks' -> 1.38, '2 years' -> 24.0. Anything else raises."""
+    m = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*(week|month|year)s?\s*", str(text), flags=re.IGNORECASE)
+    if not m:
+        raise ValueError(f"Cannot read duration {text!r}")
+    return float(m.group(1)) * _UNIT_MONTHS[m.group(2).lower()]
+
+
+def duration_concept(text: str) -> str:
+    months = duration_months(text)
+    return next(cid for upper, cid in DURATION_CONCEPTS if months < upper)

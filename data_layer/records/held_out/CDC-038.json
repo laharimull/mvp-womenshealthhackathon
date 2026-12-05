@@ -140,6 +140,86 @@
   ],
   "timeline": [],
   "concepts": [],
+  "data_completeness": {
+    "iron": [
+      {
+        "item": "Ferritin",
+        "status": "not_collected",
+        "line": null
+      }
+    ],
+    "thyroid": [
+      {
+        "item": "TSH",
+        "status": "missing",
+        "line": "No TSH (thyroid-stimulating hormone) result on file"
+      },
+      {
+        "item": "Free T4",
+        "status": "missing",
+        "line": "No free thyroxine result on file"
+      },
+      {
+        "item": "Free T3",
+        "status": "missing",
+        "line": "No free triiodothyronine result on file"
+      },
+      {
+        "item": "Total T3",
+        "status": "missing",
+        "line": "No total triiodothyronine result on file"
+      },
+      {
+        "item": "Total T4",
+        "status": "missing",
+        "line": "No total thyroxine result on file"
+      },
+      {
+        "item": "Thyroglobulin",
+        "status": "missing",
+        "line": "No thyroglobulin result on file"
+      }
+    ],
+    "autoimmune_thyroid": [
+      {
+        "item": "TPO antibodies",
+        "status": "missing",
+        "line": "No TPO (thyroid peroxidase) antibody result on file"
+      },
+      {
+        "item": "Tg antibodies",
+        "status": "missing",
+        "line": "No thyroglobulin antibody result on file"
+      }
+    ],
+    "reproductive": [
+      {
+        "item": "period_past_12mo",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "reason_no_regular_period",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "age_at_last_period",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "ever_used_female_hormones",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "hysterectomy",
+        "status": "not_collected",
+        "line": null
+      }
+    ]
+  },
   "provenance": {
     "record": "Real NHANES (CDC) participant, 2011-2012, files DEMO_G + THYROD_G. Domain: Thyroid (hormone + autoimmune).",
     "patient": {

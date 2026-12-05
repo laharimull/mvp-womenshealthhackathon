@@ -11,3 +11,5 @@
   - `python data_layer/build.py`: rebuild records/, bundles/, answer_key/ from `inputs/` (never edit `inputs/`)
   - `python -m unittest discover -s data_layer/tests -v`: run data layer tests
   - `python data_layer/score_cdc.py engine_output.csv`: score engine output on the CDC gold standard
+  - `python data_layer/intake/build_questionnaire.py`: regenerate the intake questionnaire
+  - `python data_layer/intake/answers_to_record.py answers.json`: convert intake answers to a record
