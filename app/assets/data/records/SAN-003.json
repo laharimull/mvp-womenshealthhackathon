@@ -1,0 +1,615 @@
+{
+  "record_id": "SAN-003",
+  "record_type": "synthetic",
+  "split": "Development",
+  "patient": {
+    "age": 35,
+    "age_band": "35-44",
+    "life_stage": "Menstruating",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Diffuse shedding",
+    "duration": "3 months",
+    "symptoms": [
+      "Fatigue",
+      "restricted diet"
+    ],
+    "history": [
+      "Vegan diet",
+      "no supplements reported"
+    ],
+    "prior_care": "Lab results available",
+    "referral_status": "No referral"
+  },
+  "reproductive": {
+    "period_past_12mo": {
+      "value": "Yes",
+      "code": null,
+      "status": "present"
+    },
+    "reason_no_regular_period": {
+      "value": null,
+      "code": null,
+      "status": "not_applicable"
+    },
+    "age_at_last_period": {
+      "value": null,
+      "code": null,
+      "status": "not_applicable"
+    },
+    "ever_used_female_hormones": {
+      "value": "No",
+      "code": null,
+      "status": "present"
+    },
+    "hysterectomy": {
+      "value": "No",
+      "code": null,
+      "status": "present"
+    }
+  },
+  "biological": [
+    {
+      "test": "TSH",
+      "value": 1.2,
+      "unit": "mIU/L",
+      "unit_reported": "mIU/L",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "35-44",
+        "p2.5": 0.46,
+        "median": 1.54,
+        "p97.5": 5.91,
+        "n": 121,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Free T4",
+      "value": 0.76,
+      "unit": "ng/dL",
+      "unit_reported": "ng/dL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "35-44",
+        "p2.5": 0.59,
+        "median": 0.82,
+        "p97.5": 1.06,
+        "n": 121,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "TPO antibodies",
+      "value": 0.3,
+      "unit": "IU/mL",
+      "unit_reported": "IU/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "35-44",
+        "p2.5": 0.18,
+        "median": 0.5,
+        "p97.5": 68.12,
+        "n": 120,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Tg antibodies",
+      "value": 0.6,
+      "unit": "IU/mL",
+      "unit_reported": "IU/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "35-44",
+        "p2.5": 0.6,
+        "median": 0.6,
+        "p97.5": 12.43,
+        "n": 120,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Ferritin",
+      "value": 18.9,
+      "unit": "ng/mL",
+      "unit_reported": "ng/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "35-44",
+        "p2.5": 6.69,
+        "median": 49.4,
+        "p97.5": 246.85,
+        "n": 457,
+        "source": "NHANES 2021-2023, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "month": 0,
+      "date": "2026-06-01",
+      "category": "Symptom check-in",
+      "measure": "Shedding severity (0-10, self-rated)",
+      "value": 0,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 0,
+      "date": "2026-06-01",
+      "category": "Symptom check-in",
+      "measure": "Fatigue (0-10, self-rated)",
+      "value": 2,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 0,
+      "date": "2026-06-01",
+      "category": "Cycle",
+      "measure": "Period this month",
+      "value": "Yes",
+      "unit": null,
+      "unit_reported": null,
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 0,
+      "date": "2026-06-01",
+      "category": "Lab",
+      "measure": "Ferritin",
+      "value": 34.0,
+      "unit": "ng/mL",
+      "unit_reported": "ng/mL",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 0,
+      "date": "2026-06-01",
+      "category": "Lab",
+      "measure": "TSH",
+      "value": 1.25,
+      "unit": "mIU/L",
+      "unit_reported": "mIU/L",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 0,
+      "date": "2026-06-01",
+      "category": "Event",
+      "measure": "Event",
+      "value": "Switched to vegan diet; no supplements",
+      "unit": null,
+      "unit_reported": null,
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 1,
+      "date": "2026-07-01",
+      "category": "Symptom check-in",
+      "measure": "Shedding severity (0-10, self-rated)",
+      "value": 0,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 1,
+      "date": "2026-07-01",
+      "category": "Symptom check-in",
+      "measure": "Fatigue (0-10, self-rated)",
+      "value": 2,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 1,
+      "date": "2026-07-01",
+      "category": "Cycle",
+      "measure": "Period this month",
+      "value": "Yes",
+      "unit": null,
+      "unit_reported": null,
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 2,
+      "date": "2026-08-01",
+      "category": "Symptom check-in",
+      "measure": "Shedding severity (0-10, self-rated)",
+      "value": 1,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 2,
+      "date": "2026-08-01",
+      "category": "Symptom check-in",
+      "measure": "Fatigue (0-10, self-rated)",
+      "value": 3,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 2,
+      "date": "2026-08-01",
+      "category": "Cycle",
+      "measure": "Period this month",
+      "value": "Yes",
+      "unit": null,
+      "unit_reported": null,
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 3,
+      "date": "2026-09-01",
+      "category": "Symptom check-in",
+      "measure": "Shedding severity (0-10, self-rated)",
+      "value": 1,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 3,
+      "date": "2026-09-01",
+      "category": "Symptom check-in",
+      "measure": "Fatigue (0-10, self-rated)",
+      "value": 3,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 3,
+      "date": "2026-09-01",
+      "category": "Cycle",
+      "measure": "Period this month",
+      "value": "Yes",
+      "unit": null,
+      "unit_reported": null,
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 3,
+      "date": "2026-09-01",
+      "category": "Lab",
+      "measure": "Ferritin",
+      "value": 25.0,
+      "unit": "ng/mL",
+      "unit_reported": "ng/mL",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 3,
+      "date": "2026-09-01",
+      "category": "Lab",
+      "measure": "TSH",
+      "value": 1.22,
+      "unit": "mIU/L",
+      "unit_reported": "mIU/L",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 4,
+      "date": "2026-10-01",
+      "category": "Symptom check-in",
+      "measure": "Shedding severity (0-10, self-rated)",
+      "value": 3,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 4,
+      "date": "2026-10-01",
+      "category": "Symptom check-in",
+      "measure": "Fatigue (0-10, self-rated)",
+      "value": 4,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 4,
+      "date": "2026-10-01",
+      "category": "Cycle",
+      "measure": "Period this month",
+      "value": "Yes",
+      "unit": null,
+      "unit_reported": null,
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 5,
+      "date": "2026-11-01",
+      "category": "Symptom check-in",
+      "measure": "Shedding severity (0-10, self-rated)",
+      "value": 4,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 5,
+      "date": "2026-11-01",
+      "category": "Symptom check-in",
+      "measure": "Fatigue (0-10, self-rated)",
+      "value": 5,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 5,
+      "date": "2026-11-01",
+      "category": "Cycle",
+      "measure": "Period this month",
+      "value": "Yes",
+      "unit": null,
+      "unit_reported": null,
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 6,
+      "date": "2026-12-01",
+      "category": "Symptom check-in",
+      "measure": "Shedding severity (0-10, self-rated)",
+      "value": 5,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 6,
+      "date": "2026-12-01",
+      "category": "Symptom check-in",
+      "measure": "Fatigue (0-10, self-rated)",
+      "value": 5,
+      "unit": "score",
+      "unit_reported": "score",
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 6,
+      "date": "2026-12-01",
+      "category": "Cycle",
+      "measure": "Period this month",
+      "value": "Yes",
+      "unit": null,
+      "unit_reported": null,
+      "status": "present",
+      "source": "synthetic trajectory"
+    },
+    {
+      "month": 6,
+      "date": "2026-12-01",
+      "category": "Lab",
+      "measure": "Ferritin",
+      "value": 18.9,
+      "unit": "ng/mL",
+      "unit_reported": "ng/mL",
+      "status": "present",
+      "source": "NHANES result (same as this record's lab value)"
+    },
+    {
+      "month": 6,
+      "date": "2026-12-01",
+      "category": "Lab",
+      "measure": "TSH",
+      "value": 1.2,
+      "unit": "mIU/L",
+      "unit_reported": "mIU/L",
+      "status": "present",
+      "source": "NHANES result (same as this record's lab value)"
+    },
+    {
+      "month": 6,
+      "date": "2026-12-01",
+      "category": "Lab",
+      "measure": "Free T4",
+      "value": 0.76,
+      "unit": "ng/dL",
+      "unit_reported": "ng/dL",
+      "status": "present",
+      "source": "NHANES result (same as this record's lab value)"
+    },
+    {
+      "month": 6,
+      "date": "2026-12-01",
+      "category": "Lab",
+      "measure": "TPO antibodies",
+      "value": 0.3,
+      "unit": "IU/mL",
+      "unit_reported": "IU/mL",
+      "status": "present",
+      "source": "NHANES result (same as this record's lab value)"
+    },
+    {
+      "month": 6,
+      "date": "2026-12-01",
+      "category": "Event",
+      "measure": "Event",
+      "value": "Lab results available",
+      "unit": null,
+      "unit_reported": null,
+      "status": "present",
+      "source": "synthetic trajectory"
+    }
+  ],
+  "concepts": [
+    "STAGE_MENSTRUATING",
+    "HAIR_DIFFUSE_SHED",
+    "DUR_3_TO_6MO",
+    "SYM_FATIGUE",
+    "DIET_RESTRICTED",
+    "DIET_PLANT_BASED",
+    "HX_NO_SUPPLEMENTS",
+    "CARE_LABS_AVAILABLE",
+    "REF_NONE",
+    "LAB_TSH",
+    "LAB_FREE_T4",
+    "LAB_TPO_AB",
+    "LAB_TG_AB",
+    "LAB_FERRITIN",
+    "REPRO_PERIOD_12MO",
+    "REPRO_FEMALE_HORMONES",
+    "REPRO_HYSTERECTOMY"
+  ],
+  "data_completeness": {
+    "iron": [
+      {
+        "item": "Ferritin",
+        "status": "present",
+        "line": null
+      }
+    ],
+    "thyroid": [
+      {
+        "item": "TSH",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Free T4",
+        "status": "present",
+        "line": null
+      }
+    ],
+    "autoimmune_thyroid": [
+      {
+        "item": "TPO antibodies",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Tg antibodies",
+        "status": "present",
+        "line": null
+      }
+    ],
+    "reproductive": [
+      {
+        "item": "period_past_12mo",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "reason_no_regular_period",
+        "status": "not_applicable",
+        "line": null
+      },
+      {
+        "item": "age_at_last_period",
+        "status": "not_applicable",
+        "line": null
+      },
+      {
+        "item": "ever_used_female_hormones",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "hysterectomy",
+        "status": "present",
+        "line": null
+      }
+    ]
+  },
+  "provenance": {
+    "record": "Synthetic case. Patient-reported fields are written for this case; lab and reproductive values are real NHANES results from age-matched women.",
+    "patient": {
+      "source": "synthetic",
+      "nhanes_cycle": null,
+      "seqn": null,
+      "files": null
+    },
+    "patient_reported": {
+      "source": "synthetic",
+      "nhanes_cycle": null,
+      "seqn": null,
+      "files": null
+    },
+    "reproductive": {
+      "source": "NHANES",
+      "nhanes_cycle": "2017-2018",
+      "seqn": 101649,
+      "files": "RHQ_J"
+    },
+    "biological": {
+      "TSH": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 63796,
+        "files": "THYROD_G"
+      },
+      "Free T4": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 63796,
+        "files": "THYROD_G"
+      },
+      "TPO antibodies": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 63796,
+        "files": "THYROD_G"
+      },
+      "Tg antibodies": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 63796,
+        "files": "THYROD_G"
+      },
+      "Ferritin": {
+        "source": "NHANES",
+        "nhanes_cycle": "2021-2023",
+        "seqn": 140400,
+        "files": "FERTIN_L"
+      }
+    },
+    "timeline": {
+      "source": "synthetic trajectory",
+      "nhanes_cycle": null,
+      "seqn": null,
+      "files": null
+    }
+  }
+}

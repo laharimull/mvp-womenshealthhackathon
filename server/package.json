@@ -1,0 +1,24 @@
+{
+  "name": "crosscheck-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-check endpoint: suggests intake concepts from a spoken transcript (Claude API). Demo only.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "test": "node --test test/crosscheck.test.ts",
+    "test:live": "node --env-file-if-exists=.env --test test/live.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
