@@ -39,6 +39,66 @@
   "biological": [],
   "timeline": [],
   "concepts": [],
+  "data_completeness": {
+    "iron": [
+      {
+        "item": "Ferritin",
+        "status": "not_collected",
+        "line": null
+      }
+    ],
+    "thyroid": [
+      {
+        "item": "TSH",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "Free T4",
+        "status": "not_collected",
+        "line": null
+      }
+    ],
+    "autoimmune_thyroid": [
+      {
+        "item": "TPO antibodies",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "Tg antibodies",
+        "status": "not_collected",
+        "line": null
+      }
+    ],
+    "reproductive": [
+      {
+        "item": "period_past_12mo",
+        "status": "missing",
+        "line": "No answer on file for whether you had a period in the past year"
+      },
+      {
+        "item": "reason_no_regular_period",
+        "status": "missing",
+        "line": "No answer on file for the reason periods stopped"
+      },
+      {
+        "item": "age_at_last_period",
+        "status": "missing",
+        "line": "No answer on file for age at last period"
+      },
+      {
+        "item": "ever_used_female_hormones",
+        "status": "missing",
+        "line": "No answer on file for use of female hormones"
+      },
+      {
+        "item": "hysterectomy",
+        "status": "missing",
+        "line": "No answer on file for whether you had a hysterectomy"
+      }
+    ]
+  },
   "provenance": {
     "record": "Real NHANES (CDC) participant, 2017-2018, files DEMO_J + RHQ_J. Domain: Reproductive history.",
     "patient": {

@@ -126,6 +126,7 @@
   "concepts": [
     "STAGE_POSTMENO",
     "HAIR_DIFFUSE_THIN",
+    "DUR_6_TO_12MO",
     "SYM_FATIGUE",
     "HX_NO_LABS",
     "CARE_NO_VISIT",
@@ -136,6 +137,66 @@
     "REPRO_FEMALE_HORMONES",
     "REPRO_HYSTERECTOMY"
   ],
+  "data_completeness": {
+    "iron": [
+      {
+        "item": "Ferritin",
+        "status": "missing",
+        "line": "No ferritin result on file"
+      }
+    ],
+    "thyroid": [
+      {
+        "item": "TSH",
+        "status": "missing",
+        "line": "No TSH (thyroid-stimulating hormone) result on file"
+      },
+      {
+        "item": "Free T4",
+        "status": "missing",
+        "line": "No free thyroxine result on file"
+      }
+    ],
+    "autoimmune_thyroid": [
+      {
+        "item": "TPO antibodies",
+        "status": "missing",
+        "line": "No TPO (thyroid peroxidase) antibody result on file"
+      },
+      {
+        "item": "Tg antibodies",
+        "status": "missing",
+        "line": "No thyroglobulin antibody result on file"
+      }
+    ],
+    "reproductive": [
+      {
+        "item": "period_past_12mo",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "reason_no_regular_period",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "age_at_last_period",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "ever_used_female_hormones",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "hysterectomy",
+        "status": "present",
+        "line": null
+      }
+    ]
+  },
   "provenance": {
     "record": "Synthetic case. Patient-reported fields are written for this case; lab and reproductive values are real NHANES results from age-matched women.",
     "patient": {

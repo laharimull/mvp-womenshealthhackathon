@@ -135,6 +135,7 @@
   "concepts": [
     "STAGE_MENSTRUATING",
     "HAIR_DIFFUSE_THIN",
+    "DUR_6_TO_12MO",
     "SYM_FATIGUE",
     "SYM_COLD_INTOL",
     "SYM_DRY_SKIN",
@@ -150,6 +151,66 @@
     "REPRO_FEMALE_HORMONES",
     "REPRO_HYSTERECTOMY"
   ],
+  "data_completeness": {
+    "iron": [
+      {
+        "item": "Ferritin",
+        "status": "present",
+        "line": null
+      }
+    ],
+    "thyroid": [
+      {
+        "item": "TSH",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Free T4",
+        "status": "present",
+        "line": null
+      }
+    ],
+    "autoimmune_thyroid": [
+      {
+        "item": "TPO antibodies",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Tg antibodies",
+        "status": "present",
+        "line": null
+      }
+    ],
+    "reproductive": [
+      {
+        "item": "period_past_12mo",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "reason_no_regular_period",
+        "status": "not_applicable",
+        "line": null
+      },
+      {
+        "item": "age_at_last_period",
+        "status": "not_applicable",
+        "line": null
+      },
+      {
+        "item": "ever_used_female_hormones",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "hysterectomy",
+        "status": "present",
+        "line": null
+      }
+    ]
+  },
   "provenance": {
     "record": "Synthetic case. Patient-reported fields are written for this case; lab and reproductive values are real NHANES results from age-matched women.",
     "patient": {

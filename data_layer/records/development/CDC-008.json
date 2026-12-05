@@ -56,6 +56,66 @@
   ],
   "timeline": [],
   "concepts": [],
+  "data_completeness": {
+    "iron": [
+      {
+        "item": "Ferritin",
+        "status": "missing",
+        "line": "No ferritin result on file"
+      }
+    ],
+    "thyroid": [
+      {
+        "item": "TSH",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "Free T4",
+        "status": "not_collected",
+        "line": null
+      }
+    ],
+    "autoimmune_thyroid": [
+      {
+        "item": "TPO antibodies",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "Tg antibodies",
+        "status": "not_collected",
+        "line": null
+      }
+    ],
+    "reproductive": [
+      {
+        "item": "period_past_12mo",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "reason_no_regular_period",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "age_at_last_period",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "ever_used_female_hormones",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "hysterectomy",
+        "status": "not_collected",
+        "line": null
+      }
+    ]
+  },
   "provenance": {
     "record": "Real NHANES (CDC) participant, 2021-2023, files DEMO_L + FERTIN_L. Domain: Iron status.",
     "patient": {

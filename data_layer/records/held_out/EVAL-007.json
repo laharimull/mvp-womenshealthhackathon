@@ -128,6 +128,7 @@
   "concepts": [
     "STAGE_POSTMENO",
     "HAIR_DIFFUSE_SHED",
+    "DUR_3_TO_6MO",
     "SYM_PALPITATIONS",
     "SYM_WEIGHT_LOSS",
     "SYM_HEAT_INTOL",
@@ -144,6 +145,66 @@
     "REPRO_FEMALE_HORMONES",
     "REPRO_HYSTERECTOMY"
   ],
+  "data_completeness": {
+    "iron": [
+      {
+        "item": "Ferritin",
+        "status": "missing",
+        "line": "No ferritin result on file"
+      }
+    ],
+    "thyroid": [
+      {
+        "item": "TSH",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Free T4",
+        "status": "present",
+        "line": null
+      }
+    ],
+    "autoimmune_thyroid": [
+      {
+        "item": "TPO antibodies",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "Tg antibodies",
+        "status": "present",
+        "line": null
+      }
+    ],
+    "reproductive": [
+      {
+        "item": "period_past_12mo",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "reason_no_regular_period",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "age_at_last_period",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "ever_used_female_hormones",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "hysterectomy",
+        "status": "present",
+        "line": null
+      }
+    ]
+  },
   "provenance": {
     "record": "Synthetic case. Patient-reported fields are written for this case; lab and reproductive values are real NHANES results from age-matched women.",
     "patient": {

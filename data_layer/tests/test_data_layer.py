@@ -20,7 +20,7 @@ import score_cdc  # noqa: E402
 import standardize as S  # noqa: E402
 
 RECORD_KEYS = ["record_id", "record_type", "split", "patient", "patient_reported", "reproductive",
-               "biological", "timeline", "concepts", "provenance"]
+               "biological", "timeline", "concepts", "data_completeness", "provenance"]
 PATIENT_KEYS = {"age", "age_band", "life_stage", "pregnancy_status"}
 REPORTED_KEYS = {"hair_concern", "duration", "symptoms", "history", "prior_care", "referral_status"}
 REPRO_KEYS = {"period_past_12mo", "reason_no_regular_period", "age_at_last_period",
@@ -179,7 +179,7 @@ class TestNoLeaks(unittest.TestCase):
 CONCEPTS = pd.read_csv(DATA_LAYER / "concepts" / "concepts.csv", dtype=str, keep_default_na=False)
 CASE_CONCEPTS = pd.read_csv(DATA_LAYER / "concepts" / "case_concepts.csv", dtype=str, keep_default_na=False)
 CONCEPT_TYPE = dict(zip(CONCEPTS.concept_id, CONCEPTS.type))
-CONDITION_A_TYPES = {"hair_pattern", "symptom", "history", "life_stage", "care"}
+CONDITION_A_TYPES = {"hair_pattern", "duration", "symptom", "history", "life_stage", "care"}
 CONCEPT_ONLY_COLUMNS = ["red_flag", "domain_draft", "needs_clinician_review", "evidence_ids", "match_terms",
                         "cases_using"]
 
@@ -237,9 +237,12 @@ class TestConcepts(unittest.TestCase):
             if rec["record_type"] != "synthetic":
                 continue
             listed = list(CASE_CONCEPTS.loc[CASE_CONCEPTS.case_id == rid, "concept_id"])
+            hair_at = next(i for i, c in enumerate(listed) if c.startswith("HAIR_"))
+            with_duration = listed[:hair_at + 1] + [S.duration_concept(rec["patient_reported"]["duration"])] \
+                + listed[hair_at + 1:]
             repro = [c for c in structured_expected(rec) if c.startswith("REPRO_")]
             with self.subTest(rid):
-                self.assertEqual(rec["concepts"], listed + repro)
+                self.assertEqual(rec["concepts"], with_duration + repro)
                 # LAB_ concepts listed in case_concepts.csv agree with the record's labs (blank labs have none)
                 labs_with_value = [c for c in structured_expected(rec) if c.startswith("LAB_")]
                 unit_unclear = {f"LAB_{b['test']}" for b in rec["biological"] if b["status"] == "unit_unclear"}

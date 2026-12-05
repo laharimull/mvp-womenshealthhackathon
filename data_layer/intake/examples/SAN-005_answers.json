@@ -1,0 +1,25 @@
+{
+  "record_id": "INTAKE-EXAMPLE-SAN-005",
+  "answers": {
+    "age": 46,
+    "hair_pattern": "Diffuse shedding",
+    "hair_own_words": "Shedding",
+    "hair_duration": {"value": 4, "unit": "months"},
+    "symptoms": ["Fatigue", "Cold intolerance"],
+    "life_stage": "My periods have become irregular",
+    "period_past_12mo": "Yes",
+    "ever_used_female_hormones": "No",
+    "hysterectomy": "No",
+    "medication": "No",
+    "lab_results": ["The units on the lab report were unclear"],
+    "referral": "No",
+    "rf_hair_rapid_thin_temples": "No",
+    "rf_hair_patchy_inflamed": "No",
+    "rf_sym_very_heavy_bleeding": "No",
+    "rf_sym_postmeno_bleeding": "No",
+    "rf_sym_fainting": "No",
+    "rf_sym_sob_exertion": "No",
+    "rf_sym_hirsutism": "No",
+    "rf_sym_voice_deepening": "No"
+  }
+}

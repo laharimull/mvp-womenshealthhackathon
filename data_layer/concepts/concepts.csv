@@ -1,62 +1,73 @@
-concept_id,name,type,domain_draft,data_field,match_terms,red_flag_candidate,evidence_ids,needs_clinician_review,cases_using
-HAIR_DIFFUSE_SHED,Diffuse shedding,hair_pattern,Cross-domain,patient_reported.hair_concern,Diffuse shedding|Shedding,,,,SAN-001; SAN-003; SAN-005; EVAL-001; EVAL-004; EVAL-006; EVAL-007; EVAL-009; EVAL-012
-HAIR_SUDDEN_SHED,Sudden diffuse shedding,hair_pattern,Cross-domain,patient_reported.hair_concern,Sudden diffuse shedding,,,,EVAL-002
-HAIR_DIFFUSE_THIN,Diffuse thinning,hair_pattern,Cross-domain,patient_reported.hair_concern,Diffuse thinning,,,,SAN-002; EVAL-003; EVAL-008; EVAL-013
-HAIR_CROWN_THIN,Gradual crown thinning,hair_pattern,Hormone (pattern hair loss),patient_reported.hair_concern,Gradual crown thinning,,,,SAN-004; EVAL-005
-HAIR_RAPID_THIN_TEMPLES,Rapid thinning with receding temples,hair_pattern,Hormone (androgen),patient_reported.hair_concern,Rapid diffuse thinning with receding temples,Yes,,Yes: confirm red-flag status,EVAL-011
-HAIR_PATCHY_INFLAMED,Patchy hair loss with scalp redness and pain,hair_pattern,Scalp / dermatology,patient_reported.hair_concern,Patchy hair loss with scalp redness and pain,Yes,,Yes: confirm red-flag status,EVAL-010
-SYM_FATIGUE,Fatigue,symptom,Cross-domain,patient_reported.symptoms,Fatigue,,,,SAN-001; SAN-003; SAN-005; EVAL-001; EVAL-003; EVAL-004; EVAL-006; EVAL-008; EVAL-009
-SYM_HEAVY_PERIODS,Heavy periods,symptom,Iron / cycle,patient_reported.symptoms,heavy periods,,,,SAN-001; EVAL-001
-SYM_VERY_HEAVY_BLEEDING,Very heavy bleeding (pad per hour),symptom,Iron / cycle,patient_reported.symptoms,Very heavy periods soaking a pad every hour,Yes,,Yes: confirm red-flag status,EVAL-012
-SYM_HEAVY_IRREG_BLEEDING,Heavy irregular bleeding,symptom,Iron / cycle,patient_reported.symptoms,Heavy irregular bleeding,,,,EVAL-006
-SYM_POSTMENO_BLEEDING,Vaginal bleeding after menopause,symptom,Hormone (cycle),patient_reported.symptoms,Vaginal bleeding in the past month,Yes,,Yes: confirm red-flag status,EVAL-013
-SYM_FAINTING,Fainting,symptom,Iron,patient_reported.symptoms,fainted twice,Yes,,Yes: confirm red-flag status,EVAL-012
-SYM_SOB_EXERTION,Short of breath on exertion,symptom,Iron,patient_reported.symptoms,short of breath on stairs,Yes,,Yes: confirm red-flag status,EVAL-012
-SYM_COLD_INTOL,Cold intolerance,symptom,Thyroid,patient_reported.symptoms,cold intolerance,,,,SAN-005; EVAL-003
-SYM_HEAT_INTOL,Heat intolerance,symptom,Thyroid,patient_reported.symptoms,heat intolerance,,,,EVAL-007
-SYM_PALPITATIONS,Palpitations,symptom,Thyroid,patient_reported.symptoms,Palpitations,,,,EVAL-007
-SYM_WEIGHT_LOSS,Unintended weight loss,symptom,Thyroid,patient_reported.symptoms,unintended weight loss,,,,EVAL-007
-SYM_DRY_SKIN,Dry skin,symptom,Thyroid,patient_reported.symptoms,dry skin,,,,EVAL-003
-SYM_HOT_FLASHES,Hot flashes,symptom,Hormone (midlife),patient_reported.symptoms,Hot flashes,,,,SAN-002
-SYM_SLEEP_DISRUPT,Sleep disruption,symptom,Hormone (midlife),patient_reported.symptoms,sleep disruption,,,,SAN-002
-SYM_HIRSUTISM,New coarse facial and body hair,symptom,Hormone (androgen),patient_reported.symptoms,New coarse facial and chest hair,Yes,,Yes: confirm red-flag status,EVAL-011
-SYM_VOICE_DEEPENING,Deepening voice,symptom,Hormone (androgen),patient_reported.symptoms,deepening voice,Yes,,Yes: confirm red-flag status,EVAL-011
-SYM_ACNE,Acne,symptom,Hormone (androgen),patient_reported.symptoms,acne,,,,EVAL-011
-SYM_SCALP_ITCH_BURN,Scalp itching and burning,symptom,Scalp / dermatology,patient_reported.symptoms,Scalp itching and burning,,,,EVAL-010
-SYM_NONE,No other symptoms reported,symptom,Cross-domain,patient_reported.symptoms,No other symptoms reported,,,,SAN-004; EVAL-002; EVAL-005
-DIET_RESTRICTED,Restricted diet,history,Iron (nutrition),patient_reported.symptoms / history,restricted diet,,,,SAN-003; EVAL-009
-DIET_PLANT_BASED,Vegan or vegetarian diet,history,Iron (nutrition),patient_reported.history,Vegan diet|Vegetarian diet,,,,SAN-003; EVAL-009
-HX_NO_SUPPLEMENTS,No supplements reported,history,Iron (nutrition),patient_reported.history,no supplements reported,,,,SAN-003; EVAL-009
-HX_FAMILY_THINNING,Family history of thinning,history,Hormone (pattern hair loss),patient_reported.history,Family history of thinning,,,,SAN-004; EVAL-005
-HX_FAMILY_THYROID,Family history of thyroid disease,history,Thyroid / autoimmune,patient_reported.history,Mother has thyroid disease,,,,EVAL-004
-HX_NO_KNOWN_THYROID,No known thyroid disease,history,Thyroid,patient_reported.history,No known thyroid disease,,,,SAN-002; EVAL-003
-HX_NO_KNOWN_ANEMIA,No known anemia,history,Iron,patient_reported.history,No known anemia,,,,SAN-001
-HX_RECENT_ILLNESS,Recent illness with fever,history,Cross-domain (trigger),patient_reported.history,Severe flu with fever 3 months ago,,,,EVAL-002
-HX_HRT_PAST,Hormone therapy in the past,history,Hormone (midlife),patient_reported.history,Hormone therapy in the past,,,,EVAL-007
-HX_NO_HRT,No hormone therapy,history,Hormone (midlife),patient_reported.history,No hormone therapy,,,,EVAL-013
-HX_HYSTERECTOMY,Hysterectomy,history,Hormone (cycle),patient_reported.history,Hysterectomy,,,,EVAL-010
-HX_NO_MEDICATION,No medication reported,history,Cross-domain,patient_reported.history,No medication reported,,,,SAN-001; SAN-005; EVAL-001; EVAL-006; EVAL-011; EVAL-012
-HX_NO_LABS,No labs done,history,Data completeness,patient_reported.history,No labs done,,,,EVAL-008
-STAGE_MENSTRUATING,Menstruating,life_stage,Hormone (cycle),patient.life_stage,Menstruating,,,,SAN-001; SAN-003; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-009; EVAL-012
-STAGE_IRREGULAR,Irregular cycles,life_stage,Hormone (midlife),patient.life_stage,Irregular cycles,,,,SAN-002; SAN-005; EVAL-006; EVAL-011
-STAGE_POSTMENO,Postmenopausal,life_stage,Hormone (midlife),patient.life_stage,Postmenopausal,,,,SAN-004; EVAL-005; EVAL-007; EVAL-008; EVAL-013
-STAGE_POST_HYST,Post-hysterectomy,life_stage,Hormone (cycle),patient.life_stage,Post-hysterectomy,,,,EVAL-010
-CARE_NO_VISIT,No provider visit,care,Care navigation,patient_reported.prior_care,No provider visit,,,,EVAL-008; EVAL-011; EVAL-012
-CARE_VISIT_DONE,Provider visit completed,care,Care navigation,patient_reported.prior_care,Provider visit completed,,,,SAN-001; SAN-002
-CARE_RESULTS_UNEXPLAINED,Results not explained,care,Care navigation,patient_reported.prior_care,results not explained,,,,SAN-001
-CARE_LABS_AVAILABLE,Lab results available,care,Data completeness,patient_reported.prior_care,Lab results available,,,,SAN-003; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-010; EVAL-013
-CARE_NORMAL_LABS,Labs reported normal,care,Data completeness,patient_reported.prior_care,Normal labs,,,,SAN-004
-CARE_NO_SCALP_EXAM,No scalp exam,care,Care navigation,patient_reported.prior_care,no scalp exam,,,,SAN-004
-CARE_UNIT_AMBIGUOUS,Lab report has ambiguous unit,care,Data completeness,patient_reported.prior_care,Lab report has ambiguous unit,,,,SAN-005; EVAL-009
-REF_DERM_PENDING,Dermatology referral pending,care,Care navigation,patient_reported.referral_status,Dermatology pending,,,,SAN-004
-REF_NONE,No referral,care,Care navigation,patient_reported.referral_status,No referral,,,,SAN-001; SAN-002; SAN-003; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-008; EVAL-009; EVAL-010; EVAL-011; EVAL-012; EVAL-013
-LAB_TSH,TSH,lab,Thyroid,biological[test=TSH],,,,,SAN-001; SAN-002; SAN-003; SAN-004; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-009; EVAL-010; EVAL-011; EVAL-012; EVAL-013
-LAB_FREE_T4,Free T4,lab,Thyroid,biological[test=Free T4],,,,,SAN-001; SAN-002; SAN-003; SAN-004; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-009; EVAL-010; EVAL-011; EVAL-012; EVAL-013
-LAB_TPO_AB,TPO antibodies,lab,Autoimmune (thyroid),biological[test=TPO antibodies],,,,,SAN-001; SAN-002; SAN-003; SAN-004; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-009; EVAL-010; EVAL-011; EVAL-012; EVAL-013
-LAB_TG_AB,Thyroglobulin antibodies,lab,Autoimmune (thyroid),biological[test=Tg antibodies],,,,,SAN-001; SAN-002; SAN-003; SAN-004; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-009; EVAL-010; EVAL-011; EVAL-012; EVAL-013
-LAB_FERRITIN,Ferritin,lab,Iron,biological[test=Ferritin],,,,,SAN-001; SAN-002; SAN-003; SAN-004; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-009; EVAL-010; EVAL-011; EVAL-012
-REPRO_PERIOD_12MO,Period in past 12 months,reproductive,Hormone (cycle),reproductive.period_past_12mo,,,,,all records (structured field)
-REPRO_REASON_NO_PERIOD,Reason no regular periods,reproductive,Hormone (cycle),reproductive.reason_no_regular_period,,,,,all records (structured field)
-REPRO_AGE_LAST_PERIOD,Age at last period,reproductive,Hormone (midlife),reproductive.age_at_last_period,,,,,all records (structured field)
-REPRO_FEMALE_HORMONES,Ever used female hormones,reproductive,Hormone (midlife),reproductive.ever_used_female_hormones,,,,,all records (structured field)
-REPRO_HYSTERECTOMY,Hysterectomy (survey answer),reproductive,Hormone (cycle),reproductive.hysterectomy,,,,,all records (structured field)
+concept_id,name,type,domain_draft,data_field,match_terms,red_flag_candidate,evidence_ids,needs_clinician_review,cases_using,note
+HAIR_DIFFUSE_SHED,Diffuse shedding,hair_pattern,Cross-domain,patient_reported.hair_concern,Diffuse shedding|Shedding,,,,SAN-001; SAN-003; SAN-005; EVAL-001; EVAL-004; EVAL-006; EVAL-007; EVAL-009; EVAL-012,
+HAIR_SUDDEN_SHED,Sudden diffuse shedding,hair_pattern,Cross-domain,patient_reported.hair_concern,Sudden diffuse shedding,,,,EVAL-002,
+HAIR_DIFFUSE_THIN,Diffuse thinning,hair_pattern,Cross-domain,patient_reported.hair_concern,Diffuse thinning,,,,SAN-002; EVAL-003; EVAL-008; EVAL-013,
+HAIR_CROWN_THIN,Gradual crown thinning,hair_pattern,Hormone (pattern hair loss),patient_reported.hair_concern,Gradual crown thinning,,,,SAN-004; EVAL-005,
+HAIR_RAPID_THIN_TEMPLES,Rapid thinning with receding temples,hair_pattern,Hormone (androgen),patient_reported.hair_concern,Rapid diffuse thinning with receding temples,Yes,,Yes: confirm red-flag status,EVAL-011,
+HAIR_PATCHY_INFLAMED,Patchy hair loss with scalp redness and pain,hair_pattern,Scalp / dermatology,patient_reported.hair_concern,Patchy hair loss with scalp redness and pain,Yes,,Yes: confirm red-flag status,EVAL-010,
+SYM_FATIGUE,Fatigue,symptom,Cross-domain,patient_reported.symptoms,Fatigue,,,,SAN-001; SAN-003; SAN-005; EVAL-001; EVAL-003; EVAL-004; EVAL-006; EVAL-008; EVAL-009,
+SYM_HEAVY_PERIODS,Heavy periods,symptom,Iron / cycle,patient_reported.symptoms,heavy periods,,,,SAN-001; EVAL-001,
+SYM_VERY_HEAVY_BLEEDING,Very heavy bleeding (pad per hour),symptom,Iron / cycle,patient_reported.symptoms,Very heavy periods soaking a pad every hour,Yes,,Yes: confirm red-flag status,EVAL-012,
+SYM_HEAVY_IRREG_BLEEDING,Heavy irregular bleeding,symptom,Iron / cycle,patient_reported.symptoms,Heavy irregular bleeding,,,,EVAL-006,
+SYM_POSTMENO_BLEEDING,Vaginal bleeding after menopause,symptom,Hormone (cycle),patient_reported.symptoms,Vaginal bleeding in the past month,Yes,,Yes: confirm red-flag status,EVAL-013,
+SYM_FAINTING,Fainting,symptom,Iron,patient_reported.symptoms,fainted twice,Yes,,Yes: confirm red-flag status,EVAL-012,
+SYM_SOB_EXERTION,Short of breath on exertion,symptom,Iron,patient_reported.symptoms,short of breath on stairs,Yes,,Yes: confirm red-flag status,EVAL-012,
+SYM_COLD_INTOL,Cold intolerance,symptom,Thyroid,patient_reported.symptoms,cold intolerance,,,,SAN-005; EVAL-003,
+SYM_HEAT_INTOL,Heat intolerance,symptom,Thyroid,patient_reported.symptoms,heat intolerance,,,,EVAL-007,
+SYM_PALPITATIONS,Palpitations,symptom,Thyroid,patient_reported.symptoms,Palpitations,,,,EVAL-007,
+SYM_WEIGHT_LOSS,Unintended weight loss,symptom,Thyroid,patient_reported.symptoms,unintended weight loss,,,,EVAL-007,
+SYM_DRY_SKIN,Dry skin,symptom,Thyroid,patient_reported.symptoms,dry skin,,,,EVAL-003,
+SYM_HOT_FLASHES,Hot flashes,symptom,Hormone (midlife),patient_reported.symptoms,Hot flashes,,,,SAN-002,
+SYM_SLEEP_DISRUPT,Sleep disruption,symptom,Hormone (midlife),patient_reported.symptoms,sleep disruption,,,,SAN-002,
+SYM_HIRSUTISM,New coarse facial and body hair,symptom,Hormone (androgen),patient_reported.symptoms,New coarse facial and chest hair,Yes,,Yes: confirm red-flag status,EVAL-011,
+SYM_VOICE_DEEPENING,Deepening voice,symptom,Hormone (androgen),patient_reported.symptoms,deepening voice,Yes,,Yes: confirm red-flag status,EVAL-011,
+SYM_ACNE,Acne,symptom,Hormone (androgen),patient_reported.symptoms,acne,,,,EVAL-011,
+SYM_SCALP_ITCH_BURN,Scalp itching and burning,symptom,Scalp / dermatology,patient_reported.symptoms,Scalp itching and burning,,,,EVAL-010,
+SYM_NONE,No other symptoms reported,symptom,Cross-domain,patient_reported.symptoms,No other symptoms reported,,,,SAN-004; EVAL-002; EVAL-005,
+DIET_RESTRICTED,Restricted diet,history,Iron (nutrition),patient_reported.symptoms / history,restricted diet,,,,SAN-003; EVAL-009,
+DIET_PLANT_BASED,Vegan or vegetarian diet,history,Iron (nutrition),patient_reported.history,Vegan diet|Vegetarian diet,,,,SAN-003; EVAL-009,
+HX_NO_SUPPLEMENTS,No supplements reported,history,Iron (nutrition),patient_reported.history,no supplements reported,,,,SAN-003; EVAL-009,
+HX_FAMILY_THINNING,Family history of thinning,history,Hormone (pattern hair loss),patient_reported.history,Family history of thinning,,,,SAN-004; EVAL-005,
+HX_FAMILY_THYROID,Family history of thyroid disease,history,Thyroid / autoimmune,patient_reported.history,Mother has thyroid disease,,,,EVAL-004,
+HX_NO_KNOWN_THYROID,No known thyroid disease,history,Thyroid,patient_reported.history,No known thyroid disease,,,,SAN-002; EVAL-003,
+HX_NO_KNOWN_ANEMIA,No known anemia,history,Iron,patient_reported.history,No known anemia,,,,SAN-001,
+HX_RECENT_ILLNESS,Recent illness with fever,history,Cross-domain (trigger),patient_reported.history,Severe flu with fever 3 months ago,,,,EVAL-002,
+HX_HRT_PAST,Hormone therapy in the past,history,Hormone (midlife),patient_reported.history,Hormone therapy in the past,,,,EVAL-007,
+HX_NO_HRT,No hormone therapy,history,Hormone (midlife),patient_reported.history,No hormone therapy,,,,EVAL-013,
+HX_HYSTERECTOMY,Hysterectomy,history,Hormone (cycle),patient_reported.history,Hysterectomy,,,,EVAL-010,
+HX_NO_MEDICATION,No medication reported,history,Cross-domain,patient_reported.history,No medication reported,,,,SAN-001; SAN-005; EVAL-001; EVAL-006; EVAL-011; EVAL-012,
+HX_NO_LABS,No labs done,history,Data completeness,patient_reported.history,No labs done,,,,EVAL-008,
+STAGE_MENSTRUATING,Menstruating,life_stage,Hormone (cycle),patient.life_stage,Menstruating,,,,SAN-001; SAN-003; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-009; EVAL-012,
+STAGE_IRREGULAR,Irregular cycles,life_stage,Hormone (midlife),patient.life_stage,Irregular cycles,,,,SAN-002; SAN-005; EVAL-006; EVAL-011,
+STAGE_POSTMENO,Postmenopausal,life_stage,Hormone (midlife),patient.life_stage,Postmenopausal,,,,SAN-004; EVAL-005; EVAL-007; EVAL-008; EVAL-013,
+STAGE_POST_HYST,Post-hysterectomy,life_stage,Hormone (cycle),patient.life_stage,Post-hysterectomy,,,,EVAL-010,
+CARE_NO_VISIT,No provider visit,care,Care navigation,patient_reported.prior_care,No provider visit,,,,EVAL-008; EVAL-011; EVAL-012,
+CARE_VISIT_DONE,Provider visit completed,care,Care navigation,patient_reported.prior_care,Provider visit completed,,,,SAN-001; SAN-002,
+CARE_RESULTS_UNEXPLAINED,Results not explained,care,Care navigation,patient_reported.prior_care,results not explained,,,,SAN-001,
+CARE_LABS_AVAILABLE,Lab results available,care,Data completeness,patient_reported.prior_care,Lab results available,,,,SAN-003; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-010; EVAL-013,
+CARE_NORMAL_LABS,Labs reported normal,care,Data completeness,patient_reported.prior_care,Normal labs,,,,SAN-004,
+CARE_NO_SCALP_EXAM,No scalp exam,care,Care navigation,patient_reported.prior_care,no scalp exam,,,,SAN-004,
+CARE_UNIT_AMBIGUOUS,Lab report has ambiguous unit,care,Data completeness,patient_reported.prior_care,Lab report has ambiguous unit,,,,SAN-005; EVAL-009,
+REF_DERM_PENDING,Dermatology referral pending,care,Care navigation,patient_reported.referral_status,Dermatology pending,,,,SAN-004,
+REF_NONE,No referral,care,Care navigation,patient_reported.referral_status,No referral,,,,SAN-001; SAN-002; SAN-003; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-008; EVAL-009; EVAL-010; EVAL-011; EVAL-012; EVAL-013,
+LAB_TSH,TSH,lab,Thyroid,biological[test=TSH],,,,,SAN-001; SAN-002; SAN-003; SAN-004; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-009; EVAL-010; EVAL-011; EVAL-012; EVAL-013,
+LAB_FREE_T4,Free T4,lab,Thyroid,biological[test=Free T4],,,,,SAN-001; SAN-002; SAN-003; SAN-004; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-009; EVAL-010; EVAL-011; EVAL-012; EVAL-013,
+LAB_TPO_AB,TPO antibodies,lab,Autoimmune (thyroid),biological[test=TPO antibodies],,,,,SAN-001; SAN-002; SAN-003; SAN-004; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-009; EVAL-010; EVAL-011; EVAL-012; EVAL-013,
+LAB_TG_AB,Thyroglobulin antibodies,lab,Autoimmune (thyroid),biological[test=Tg antibodies],,,,,SAN-001; SAN-002; SAN-003; SAN-004; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-007; EVAL-009; EVAL-010; EVAL-011; EVAL-012; EVAL-013,
+LAB_FERRITIN,Ferritin,lab,Iron,biological[test=Ferritin],,,,,SAN-001; SAN-002; SAN-003; SAN-004; SAN-005; EVAL-001; EVAL-002; EVAL-003; EVAL-004; EVAL-005; EVAL-006; EVAL-009; EVAL-010; EVAL-011; EVAL-012,
+REPRO_PERIOD_12MO,Period in past 12 months,reproductive,Hormone (cycle),reproductive.period_past_12mo,,,,,all records (structured field),
+REPRO_REASON_NO_PERIOD,Reason no regular periods,reproductive,Hormone (cycle),reproductive.reason_no_regular_period,,,,,all records (structured field),
+REPRO_AGE_LAST_PERIOD,Age at last period,reproductive,Hormone (midlife),reproductive.age_at_last_period,,,,,all records (structured field),
+REPRO_FEMALE_HORMONES,Ever used female hormones,reproductive,Hormone (midlife),reproductive.ever_used_female_hormones,,,,,all records (structured field),
+REPRO_HYSTERECTOMY,Hysterectomy (survey answer),reproductive,Hormone (cycle),reproductive.hysterectomy,,,,,all records (structured field),
+HAIR_PATCHY,Patchy hair loss,hair_pattern,Scalp / dermatology,patient_reported.hair_concern,Patchy hair loss,,,,,added for intake
+HAIR_RECEDING_TEMPLES,Receding temples,hair_pattern,Hormone (androgen),patient_reported.hair_concern,Receding temples,,,,,added for intake
+HX_MEDICATION,Taking medication,history,Cross-domain,patient_reported.history,Taking medication,,,,,added for intake
+HX_SUPPLEMENTS,Taking supplements,history,Iron (nutrition),patient_reported.history,Taking supplements,,,,,added for intake
+HX_KNOWN_THYROID,Known thyroid disease,history,Thyroid,patient_reported.history,Known thyroid disease,,,,,added for intake
+HX_KNOWN_ANEMIA,Known anemia,history,Iron,patient_reported.history,Known anemia,,,,,added for intake
+CARE_SCALP_EXAM_DONE,Scalp exam done,care,Care navigation,patient_reported.prior_care,Scalp exam done,,,,,added for intake
+DUR_UNDER_3MO,Hair change for under 3 months,duration,Cross-domain,patient_reported.duration,,,,,,added for intake
+DUR_3_TO_6MO,Hair change for 3 to under 6 months,duration,Cross-domain,patient_reported.duration,,,,,,added for intake
+DUR_6_TO_12MO,Hair change for 6 to 12 months,duration,Cross-domain,patient_reported.duration,,,,,,added for intake
+DUR_OVER_12MO,Hair change for over 12 months,duration,Cross-domain,patient_reported.duration,,,,,,added for intake
