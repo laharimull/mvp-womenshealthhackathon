@@ -1,0 +1,174 @@
+case_id,month,date,category,measure,value,unit,value_source
+SAN-001,0,2026-06-01,Symptom check-in,"Shedding severity (0-10, self-rated)",2,score,Synthetic trajectory
+SAN-001,0,2026-06-01,Symptom check-in,"Fatigue (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-001,0,2026-06-01,Cycle,Period this month,Heavy,,Synthetic trajectory
+SAN-001,0,2026-06-01,Lab,Ferritin,31.0,ng/mL,Synthetic trajectory
+SAN-001,0,2026-06-01,Lab,TSH,0.92,mIU/L,Synthetic trajectory
+SAN-001,1,2026-07-01,Symptom check-in,"Shedding severity (0-10, self-rated)",2,score,Synthetic trajectory
+SAN-001,1,2026-07-01,Symptom check-in,"Fatigue (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-001,1,2026-07-01,Cycle,Period this month,Heavy,,Synthetic trajectory
+SAN-001,2,2026-08-01,Symptom check-in,"Shedding severity (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-001,2,2026-08-01,Symptom check-in,"Fatigue (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-001,2,2026-08-01,Cycle,Period this month,Heavy,,Synthetic trajectory
+SAN-001,3,2026-09-01,Symptom check-in,"Shedding severity (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-001,3,2026-09-01,Symptom check-in,"Fatigue (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-001,3,2026-09-01,Cycle,Period this month,Heavy,,Synthetic trajectory
+SAN-001,3,2026-09-01,Lab,Ferritin,22.0,ng/mL,Synthetic trajectory
+SAN-001,3,2026-09-01,Lab,TSH,0.89,mIU/L,Synthetic trajectory
+SAN-001,4,2026-10-01,Symptom check-in,"Shedding severity (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-001,4,2026-10-01,Symptom check-in,"Fatigue (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-001,4,2026-10-01,Cycle,Period this month,Heavy,,Synthetic trajectory
+SAN-001,5,2026-11-01,Symptom check-in,"Shedding severity (0-10, self-rated)",6,score,Synthetic trajectory
+SAN-001,5,2026-11-01,Symptom check-in,"Fatigue (0-10, self-rated)",6,score,Synthetic trajectory
+SAN-001,5,2026-11-01,Cycle,Period this month,Heavy,,Synthetic trajectory
+SAN-001,6,2026-12-01,Symptom check-in,"Shedding severity (0-10, self-rated)",6,score,Synthetic trajectory
+SAN-001,6,2026-12-01,Symptom check-in,"Fatigue (0-10, self-rated)",6,score,Synthetic trajectory
+SAN-001,6,2026-12-01,Cycle,Period this month,Heavy,,Synthetic trajectory
+SAN-001,6,2026-12-01,Lab,Ferritin,14.5,ng/mL,Case value (real NHANES donor result)
+SAN-001,6,2026-12-01,Lab,TSH,0.86,mIU/L,Case value (real NHANES donor result)
+SAN-001,6,2026-12-01,Lab,Free T4,0.9,ng/dL,Case value (real NHANES donor result)
+SAN-001,6,2026-12-01,Lab,TPO antibodies,0.3,IU/mL,Case value (real NHANES donor result)
+SAN-001,6,2026-12-01,Event,Event,Provider visit; results not explained,,Synthetic trajectory
+SAN-002,0,2026-06-01,Symptom check-in,"Shedding severity (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-002,0,2026-06-01,Symptom check-in,"Fatigue (0-10, self-rated)",2,score,Synthetic trajectory
+SAN-002,0,2026-06-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-002,0,2026-06-01,Symptom check-in,Hot flashes per week,1,count,Synthetic trajectory
+SAN-002,0,2026-06-01,Lab,Ferritin,58.0,ng/mL,Synthetic trajectory
+SAN-002,0,2026-06-01,Lab,TSH,1.2,mIU/L,Synthetic trajectory
+SAN-002,1,2026-07-01,Symptom check-in,"Shedding severity (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-002,1,2026-07-01,Symptom check-in,"Fatigue (0-10, self-rated)",2,score,Synthetic trajectory
+SAN-002,1,2026-07-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-002,1,2026-07-01,Symptom check-in,Hot flashes per week,2,count,Synthetic trajectory
+SAN-002,2,2026-08-01,Symptom check-in,"Shedding severity (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-002,2,2026-08-01,Symptom check-in,"Fatigue (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-002,2,2026-08-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-002,2,2026-08-01,Symptom check-in,Hot flashes per week,3,count,Synthetic trajectory
+SAN-002,2,2026-08-01,Event,Event,First skipped period,,Synthetic trajectory
+SAN-002,3,2026-09-01,Symptom check-in,"Shedding severity (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-002,3,2026-09-01,Symptom check-in,"Fatigue (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-002,3,2026-09-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-002,3,2026-09-01,Symptom check-in,Hot flashes per week,4,count,Synthetic trajectory
+SAN-002,3,2026-09-01,Lab,Ferritin,56.0,ng/mL,Synthetic trajectory
+SAN-002,3,2026-09-01,Lab,TSH,1.15,mIU/L,Synthetic trajectory
+SAN-002,4,2026-10-01,Symptom check-in,"Shedding severity (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-002,4,2026-10-01,Symptom check-in,"Fatigue (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-002,4,2026-10-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-002,4,2026-10-01,Symptom check-in,Hot flashes per week,5,count,Synthetic trajectory
+SAN-002,5,2026-11-01,Symptom check-in,"Shedding severity (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-002,5,2026-11-01,Symptom check-in,"Fatigue (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-002,5,2026-11-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-002,5,2026-11-01,Symptom check-in,Hot flashes per week,7,count,Synthetic trajectory
+SAN-002,6,2026-12-01,Symptom check-in,"Shedding severity (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-002,6,2026-12-01,Symptom check-in,"Fatigue (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-002,6,2026-12-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-002,6,2026-12-01,Symptom check-in,Hot flashes per week,8,count,Synthetic trajectory
+SAN-002,6,2026-12-01,Lab,Ferritin,55.3,ng/mL,Case value (real NHANES donor result)
+SAN-002,6,2026-12-01,Lab,TSH,1.12,mIU/L,Case value (real NHANES donor result)
+SAN-002,6,2026-12-01,Lab,Free T4,0.69,ng/dL,Case value (real NHANES donor result)
+SAN-002,6,2026-12-01,Lab,TPO antibodies,0.18,IU/mL,Case value (real NHANES donor result)
+SAN-002,6,2026-12-01,Event,Event,Provider visit,,Synthetic trajectory
+SAN-003,0,2026-06-01,Symptom check-in,"Shedding severity (0-10, self-rated)",0,score,Synthetic trajectory
+SAN-003,0,2026-06-01,Symptom check-in,"Fatigue (0-10, self-rated)",2,score,Synthetic trajectory
+SAN-003,0,2026-06-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-003,0,2026-06-01,Lab,Ferritin,34.0,ng/mL,Synthetic trajectory
+SAN-003,0,2026-06-01,Lab,TSH,1.25,mIU/L,Synthetic trajectory
+SAN-003,0,2026-06-01,Event,Event,Switched to vegan diet; no supplements,,Synthetic trajectory
+SAN-003,1,2026-07-01,Symptom check-in,"Shedding severity (0-10, self-rated)",0,score,Synthetic trajectory
+SAN-003,1,2026-07-01,Symptom check-in,"Fatigue (0-10, self-rated)",2,score,Synthetic trajectory
+SAN-003,1,2026-07-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-003,2,2026-08-01,Symptom check-in,"Shedding severity (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-003,2,2026-08-01,Symptom check-in,"Fatigue (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-003,2,2026-08-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-003,3,2026-09-01,Symptom check-in,"Shedding severity (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-003,3,2026-09-01,Symptom check-in,"Fatigue (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-003,3,2026-09-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-003,3,2026-09-01,Lab,Ferritin,25.0,ng/mL,Synthetic trajectory
+SAN-003,3,2026-09-01,Lab,TSH,1.22,mIU/L,Synthetic trajectory
+SAN-003,4,2026-10-01,Symptom check-in,"Shedding severity (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-003,4,2026-10-01,Symptom check-in,"Fatigue (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-003,4,2026-10-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-003,5,2026-11-01,Symptom check-in,"Shedding severity (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-003,5,2026-11-01,Symptom check-in,"Fatigue (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-003,5,2026-11-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-003,6,2026-12-01,Symptom check-in,"Shedding severity (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-003,6,2026-12-01,Symptom check-in,"Fatigue (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-003,6,2026-12-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-003,6,2026-12-01,Lab,Ferritin,18.9,ng/mL,Case value (real NHANES donor result)
+SAN-003,6,2026-12-01,Lab,TSH,1.2,mIU/L,Case value (real NHANES donor result)
+SAN-003,6,2026-12-01,Lab,Free T4,0.76,ng/dL,Case value (real NHANES donor result)
+SAN-003,6,2026-12-01,Lab,TPO antibodies,0.3,IU/mL,Case value (real NHANES donor result)
+SAN-003,6,2026-12-01,Event,Event,Lab results available,,Synthetic trajectory
+SAN-004,0,2026-06-01,Symptom check-in,"Shedding severity (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-004,0,2026-06-01,Symptom check-in,"Fatigue (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-004,0,2026-06-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-004,0,2026-06-01,Symptom check-in,Hot flashes per week,1,count,Synthetic trajectory
+SAN-004,0,2026-06-01,Lab,Ferritin,63.0,ng/mL,Synthetic trajectory
+SAN-004,0,2026-06-01,Lab,TSH,1.1,mIU/L,Synthetic trajectory
+SAN-004,1,2026-07-01,Symptom check-in,"Shedding severity (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-004,1,2026-07-01,Symptom check-in,"Fatigue (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-004,1,2026-07-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-004,1,2026-07-01,Symptom check-in,Hot flashes per week,1,count,Synthetic trajectory
+SAN-004,2,2026-08-01,Symptom check-in,"Shedding severity (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-004,2,2026-08-01,Symptom check-in,"Fatigue (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-004,2,2026-08-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-004,2,2026-08-01,Symptom check-in,Hot flashes per week,1,count,Synthetic trajectory
+SAN-004,3,2026-09-01,Symptom check-in,"Shedding severity (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-004,3,2026-09-01,Symptom check-in,"Fatigue (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-004,3,2026-09-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-004,3,2026-09-01,Symptom check-in,Hot flashes per week,0,count,Synthetic trajectory
+SAN-004,4,2026-10-01,Symptom check-in,"Shedding severity (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-004,4,2026-10-01,Symptom check-in,"Fatigue (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-004,4,2026-10-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-004,4,2026-10-01,Symptom check-in,Hot flashes per week,1,count,Synthetic trajectory
+SAN-004,5,2026-11-01,Symptom check-in,"Shedding severity (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-004,5,2026-11-01,Symptom check-in,"Fatigue (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-004,5,2026-11-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-004,5,2026-11-01,Symptom check-in,Hot flashes per week,0,count,Synthetic trajectory
+SAN-004,6,2026-12-01,Symptom check-in,"Shedding severity (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-004,6,2026-12-01,Symptom check-in,"Fatigue (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-004,6,2026-12-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-004,6,2026-12-01,Symptom check-in,Hot flashes per week,0,count,Synthetic trajectory
+SAN-004,6,2026-12-01,Lab,Ferritin,61.9,ng/mL,Case value (real NHANES donor result)
+SAN-004,6,2026-12-01,Lab,TSH,1.13,mIU/L,Case value (real NHANES donor result)
+SAN-004,6,2026-12-01,Lab,Free T4,1.04,ng/dL,Case value (real NHANES donor result)
+SAN-004,6,2026-12-01,Lab,TPO antibodies,0.18,IU/mL,Case value (real NHANES donor result)
+SAN-004,6,2026-12-01,Event,Event,Normal labs reported; no scalp exam; dermatology referral pending,,Synthetic trajectory
+SAN-005,0,2026-06-01,Symptom check-in,"Shedding severity (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-005,0,2026-06-01,Symptom check-in,"Fatigue (0-10, self-rated)",2,score,Synthetic trajectory
+SAN-005,0,2026-06-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-005,0,2026-06-01,Symptom check-in,"Cold intolerance (0-10, self-rated)",0,score,Synthetic trajectory
+SAN-005,0,2026-06-01,Lab,Ferritin,45.0,ng/mL,Synthetic trajectory
+SAN-005,0,2026-06-01,Lab,TSH,2.8,mIU/L,Synthetic trajectory
+SAN-005,0,2026-06-01,Lab,Free T4,0.78,ng/dL,Synthetic trajectory
+SAN-005,1,2026-07-01,Symptom check-in,"Shedding severity (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-005,1,2026-07-01,Symptom check-in,"Fatigue (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-005,1,2026-07-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-005,1,2026-07-01,Symptom check-in,"Cold intolerance (0-10, self-rated)",1,score,Synthetic trajectory
+SAN-005,2,2026-08-01,Symptom check-in,"Shedding severity (0-10, self-rated)",2,score,Synthetic trajectory
+SAN-005,2,2026-08-01,Symptom check-in,"Fatigue (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-005,2,2026-08-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-005,2,2026-08-01,Symptom check-in,"Cold intolerance (0-10, self-rated)",2,score,Synthetic trajectory
+SAN-005,3,2026-09-01,Symptom check-in,"Shedding severity (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-005,3,2026-09-01,Symptom check-in,"Fatigue (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-005,3,2026-09-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-005,3,2026-09-01,Symptom check-in,"Cold intolerance (0-10, self-rated)",3,score,Synthetic trajectory
+SAN-005,3,2026-09-01,Lab,Ferritin,44.0,ng/mL,Synthetic trajectory
+SAN-005,3,2026-09-01,Lab,TSH,3.7,mIU/L,Synthetic trajectory
+SAN-005,3,2026-09-01,Lab,Free T4,0.7,ng/dL,Synthetic trajectory
+SAN-005,4,2026-10-01,Symptom check-in,"Shedding severity (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-005,4,2026-10-01,Symptom check-in,"Fatigue (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-005,4,2026-10-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-005,4,2026-10-01,Symptom check-in,"Cold intolerance (0-10, self-rated)",4,score,Synthetic trajectory
+SAN-005,5,2026-11-01,Symptom check-in,"Shedding severity (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-005,5,2026-11-01,Symptom check-in,"Fatigue (0-10, self-rated)",6,score,Synthetic trajectory
+SAN-005,5,2026-11-01,Cycle,Period this month,Yes,,Synthetic trajectory
+SAN-005,5,2026-11-01,Symptom check-in,"Cold intolerance (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-005,6,2026-12-01,Symptom check-in,"Shedding severity (0-10, self-rated)",5,score,Synthetic trajectory
+SAN-005,6,2026-12-01,Symptom check-in,"Fatigue (0-10, self-rated)",6,score,Synthetic trajectory
+SAN-005,6,2026-12-01,Cycle,Period this month,No,,Synthetic trajectory
+SAN-005,6,2026-12-01,Symptom check-in,"Cold intolerance (0-10, self-rated)",6,score,Synthetic trajectory
+SAN-005,6,2026-12-01,Lab,Ferritin,43.1,ng/mL,Case value (real NHANES donor result)
+SAN-005,6,2026-12-01,Lab,TSH,4.62,mIU/L,Case value (real NHANES donor result)
+SAN-005,6,2026-12-01,Lab,Free T4,0.61,unclear (ng/dL or pmol/L),Case value (real NHANES donor result)
+SAN-005,6,2026-12-01,Lab,TPO antibodies,991.4,IU/mL,Case value (real NHANES donor result)
+SAN-005,6,2026-12-01,Event,Event,Lab report received; unit unclear,,Synthetic trajectory

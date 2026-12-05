@@ -1,0 +1,26 @@
+domain,analyte,variable,unit,nhanes_cycle,age_band,n_women,p2.5,p10,p50,p90,p97.5,pct_at_or_above_4.0,pct_below_15,pct_below_25
+Thyroid (hormone),TSH,LBXTSH1,uIU/mL (= mIU/L),2011-2012,25-34,136,0.38,0.59,1.47,4.24,7.54,,,
+Thyroid (hormone),TSH,LBXTSH1,uIU/mL (= mIU/L),2011-2012,35-44,121,0.46,0.74,1.54,2.77,5.91,,,
+Thyroid (hormone),TSH,LBXTSH1,uIU/mL (= mIU/L),2011-2012,45-54,137,0.5,0.79,1.5,3.09,8.21,,,
+Thyroid (hormone),TSH,LBXTSH1,uIU/mL (= mIU/L),2011-2012,55-60,73,0.39,0.68,1.6,3.34,28.57,,,
+Thyroid (hormone),TSH,LBXTSH1,uIU/mL (= mIU/L),2011-2012,25-60 all,467,0.4,0.72,1.54,3.29,9.1,,,
+Thyroid (hormone),Free T4,LBXT4F,ng/dL (x12.9 = pmol/L),2011-2012,25-34,136,0.65,0.68,0.8,0.92,1.1,,,
+Thyroid (hormone),Free T4,LBXT4F,ng/dL (x12.9 = pmol/L),2011-2012,35-44,121,0.59,0.66,0.82,0.99,1.06,,,
+Thyroid (hormone),Free T4,LBXT4F,ng/dL (x12.9 = pmol/L),2011-2012,45-54,137,0.55,0.67,0.81,0.97,1.1,,,
+Thyroid (hormone),Free T4,LBXT4F,ng/dL (x12.9 = pmol/L),2011-2012,55-60,73,0.64,0.66,0.8,0.98,1.13,,,
+Thyroid (hormone),Free T4,LBXT4F,ng/dL (x12.9 = pmol/L),2011-2012,25-60 all,467,0.61,0.67,0.8,0.97,1.1,,,
+Autoimmune (thyroid),TPO antibodies,LBXTPO,IU/mL,2011-2012,25-34,134,0.18,0.18,0.5,11.66,673.67,,,
+Autoimmune (thyroid),TPO antibodies,LBXTPO,IU/mL,2011-2012,35-44,120,0.18,0.18,0.5,9.55,68.12,,,
+Autoimmune (thyroid),TPO antibodies,LBXTPO,IU/mL,2011-2012,45-54,136,0.18,0.18,0.6,44.1,364.7,,,
+Autoimmune (thyroid),TPO antibodies,LBXTPO,IU/mL,2011-2012,55-60,71,0.18,0.18,0.51,18.05,412.92,,,
+Autoimmune (thyroid),TPO antibodies,LBXTPO,IU/mL,2011-2012,25-60 all,461,0.18,0.18,0.5,26.39,342.94,,,
+Autoimmune (thyroid),Thyroglobulin antibodies,LBXATG,IU/mL,2011-2012,25-34,135,0.6,0.6,0.6,1.66,6.08,4.3,,
+Autoimmune (thyroid),Thyroglobulin antibodies,LBXATG,IU/mL,2011-2012,35-44,120,0.6,0.6,0.6,2.3,12.43,6.0,,
+Autoimmune (thyroid),Thyroglobulin antibodies,LBXATG,IU/mL,2011-2012,45-54,136,0.6,0.6,0.6,9.56,19.46,14.8,,
+Autoimmune (thyroid),Thyroglobulin antibodies,LBXATG,IU/mL,2011-2012,55-60,73,0.6,0.6,0.6,12.34,71.98,14.5,,
+Autoimmune (thyroid),Thyroglobulin antibodies,LBXATG,IU/mL,2011-2012,25-60 all,464,0.6,0.6,0.6,3.57,18.49,9.7,,
+Metabolic (iron),Ferritin,LBXFER,ng/mL (= ug/L),2021-2023,25-34,408,6.98,15.17,44.65,127.0,240.35,,9.6,21.0
+Metabolic (iron),Ferritin,LBXFER,ng/mL (= ug/L),2021-2023,35-44,457,6.69,13.16,49.4,149.02,246.85,,11.5,25.6
+Metabolic (iron),Ferritin,LBXFER,ng/mL (= ug/L),2021-2023,45-54,188,6.02,10.61,50.39,172.96,401.92,,14.6,24.5
+Metabolic (iron),Ferritin,LBXFER,ng/mL (= ug/L),2021-2023,55-60,0,,,,,,,,
+Metabolic (iron),Ferritin,LBXFER,ng/mL (= ug/L),2021-2023,25-60 all,1053,6.66,13.56,49.04,144.0,273.86,,11.2,23.5
