@@ -46,3 +46,17 @@ Collaborative repository built with Claude Code.
 - A human reviews every PR, even if Claude wrote the code.
 - Mention in the PR description if the code was AI-assisted.
 - Pull `main` into your branch regularly to avoid big merge conflicts.
+
+## Data layer
+`data_layer/` holds the standardized patient data, built from `inputs/` with `python data_layer/build.py`:
+- **Records:** 18 synthetic patient records and 100 real CDC/NHANES records, one JSON each, in `records/development/` and `records/held_out/`
+- **Bundles:** condition A (patient-reported only, no labs) and condition B–D (full record) for the synthetic cases
+- **Answer key and scorer:** synthetic answer key, CDC gold standard and `score_cdc.py`
+
+Where to look:
+- **Engine:** `data_layer/records/` and `data_layer/bundles/`
+- **Evaluation:** `data_layer/answer_key/` and `data_layer/score_cdc.py`
+
+**Do not use held-out records to tune rules.** Build and tune on `development/` only; `held_out/` is for final evaluation.
+
+Details: [data_layer/README.md](data_layer/README.md)
