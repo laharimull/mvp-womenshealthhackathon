@@ -1,0 +1,24 @@
+{
+  "record_id": "EVAL-006",
+  "record_type": "synthetic",
+  "split": "Evaluation",
+  "patient": {
+    "age": 48,
+    "age_band": "45-54",
+    "life_stage": "Irregular cycles",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Diffuse shedding",
+    "duration": "6 months",
+    "symptoms": [
+      "Heavy irregular bleeding",
+      "fatigue"
+    ],
+    "history": [
+      "No medication reported"
+    ],
+    "prior_care": "Lab results available",
+    "referral_status": "No referral"
+  }
+}

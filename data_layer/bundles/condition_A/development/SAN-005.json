@@ -1,0 +1,24 @@
+{
+  "record_id": "SAN-005",
+  "record_type": "synthetic",
+  "split": "Development",
+  "patient": {
+    "age": 46,
+    "age_band": "45-54",
+    "life_stage": "Irregular cycles",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Shedding",
+    "duration": "4 months",
+    "symptoms": [
+      "Fatigue",
+      "cold intolerance"
+    ],
+    "history": [
+      "No medication reported"
+    ],
+    "prior_care": "Lab report has ambiguous unit",
+    "referral_status": "No referral"
+  }
+}

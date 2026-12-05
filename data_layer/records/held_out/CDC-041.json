@@ -1,0 +1,59 @@
+{
+  "record_id": "CDC-041",
+  "record_type": "cdc",
+  "split": "Held out",
+  "patient": {
+    "age": 55,
+    "age_band": "55-60",
+    "life_stage": null,
+    "pregnancy_status": null
+  },
+  "patient_reported": {},
+  "reproductive": {
+    "period_past_12mo": {
+      "value": "No",
+      "code": 2,
+      "status": "present"
+    },
+    "reason_no_regular_period": {
+      "value": "Hysterectomy",
+      "code": 3,
+      "status": "present"
+    },
+    "age_at_last_period": {
+      "value": 34,
+      "code": 34,
+      "status": "present"
+    },
+    "ever_used_female_hormones": {
+      "value": "Yes",
+      "code": 1,
+      "status": "present"
+    },
+    "hysterectomy": {
+      "value": "Yes",
+      "code": 1,
+      "status": "present"
+    }
+  },
+  "biological": [],
+  "timeline": [],
+  "provenance": {
+    "record": "Real NHANES (CDC) participant, 2017-2018, files DEMO_J + RHQ_J. Domain: Reproductive history.",
+    "patient": {
+      "source": "NHANES",
+      "nhanes_cycle": "2017-2018",
+      "seqn": 102911,
+      "files": "DEMO_J + RHQ_J"
+    },
+    "patient_reported": null,
+    "reproductive": {
+      "source": "NHANES",
+      "nhanes_cycle": "2017-2018",
+      "seqn": 102911,
+      "files": "DEMO_J + RHQ_J"
+    },
+    "biological": {},
+    "timeline": null
+  }
+}

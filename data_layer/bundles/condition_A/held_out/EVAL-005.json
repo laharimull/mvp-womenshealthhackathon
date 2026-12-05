@@ -1,0 +1,23 @@
+{
+  "record_id": "EVAL-005",
+  "record_type": "synthetic",
+  "split": "Evaluation",
+  "patient": {
+    "age": 52,
+    "age_band": "45-54",
+    "life_stage": "Postmenopausal",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Gradual crown thinning",
+    "duration": "2 years",
+    "symptoms": [
+      "No other symptoms reported"
+    ],
+    "history": [
+      "Family history of thinning"
+    ],
+    "prior_care": "Lab results available",
+    "referral_status": "No referral"
+  }
+}

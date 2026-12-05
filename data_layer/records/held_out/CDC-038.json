@@ -1,0 +1,164 @@
+{
+  "record_id": "CDC-038",
+  "record_type": "cdc",
+  "split": "Held out",
+  "patient": {
+    "age": 45,
+    "age_band": "45-54",
+    "life_stage": null,
+    "pregnancy_status": null
+  },
+  "patient_reported": {},
+  "reproductive": {
+    "period_past_12mo": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "reason_no_regular_period": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "age_at_last_period": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "ever_used_female_hormones": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "hysterectomy": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    }
+  },
+  "biological": [
+    {
+      "test": "TSH",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": {
+        "age_band": "45-54",
+        "p2.5": 0.5,
+        "median": 1.5,
+        "p97.5": 8.21,
+        "n": 137,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Free T4",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": {
+        "age_band": "45-54",
+        "p2.5": 0.55,
+        "median": 0.81,
+        "p97.5": 1.1,
+        "n": 137,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Free T3",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": null
+    },
+    {
+      "test": "Total T3",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": null
+    },
+    {
+      "test": "Total T4",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": null
+    },
+    {
+      "test": "Thyroglobulin",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": null
+    },
+    {
+      "test": "TPO antibodies",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": {
+        "age_band": "45-54",
+        "p2.5": 0.18,
+        "median": 0.6,
+        "p97.5": 364.7,
+        "n": 136,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Tg antibodies",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": {
+        "age_band": "45-54",
+        "p2.5": 0.6,
+        "median": 0.6,
+        "p97.5": 19.46,
+        "n": 136,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    }
+  ],
+  "timeline": [],
+  "provenance": {
+    "record": "Real NHANES (CDC) participant, 2011-2012, files DEMO_G + THYROD_G. Domain: Thyroid (hormone + autoimmune).",
+    "patient": {
+      "source": "NHANES",
+      "nhanes_cycle": "2011-2012",
+      "seqn": 68736,
+      "files": "DEMO_G + THYROD_G"
+    },
+    "patient_reported": null,
+    "reproductive": null,
+    "biological": {
+      "TSH": null,
+      "Free T4": null,
+      "Free T3": null,
+      "Total T3": null,
+      "Total T4": null,
+      "Thyroglobulin": null,
+      "TPO antibodies": null,
+      "Tg antibodies": null
+    },
+    "timeline": null
+  }
+}

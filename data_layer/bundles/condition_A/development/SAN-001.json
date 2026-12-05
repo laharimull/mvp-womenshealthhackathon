@@ -1,0 +1,25 @@
+{
+  "record_id": "SAN-001",
+  "record_type": "synthetic",
+  "split": "Development",
+  "patient": {
+    "age": 42,
+    "age_band": "35-44",
+    "life_stage": "Menstruating",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Diffuse shedding",
+    "duration": "6 months",
+    "symptoms": [
+      "Fatigue",
+      "heavy periods"
+    ],
+    "history": [
+      "No known anemia",
+      "no medication reported"
+    ],
+    "prior_care": "Provider visit completed; results not explained",
+    "referral_status": "No referral"
+  }
+}

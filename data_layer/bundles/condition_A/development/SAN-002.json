@@ -1,0 +1,24 @@
+{
+  "record_id": "SAN-002",
+  "record_type": "synthetic",
+  "split": "Development",
+  "patient": {
+    "age": 49,
+    "age_band": "45-54",
+    "life_stage": "Irregular cycles",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Diffuse thinning",
+    "duration": "8 months",
+    "symptoms": [
+      "Hot flashes",
+      "sleep disruption"
+    ],
+    "history": [
+      "No known thyroid disease"
+    ],
+    "prior_care": "Provider visit completed",
+    "referral_status": "No referral"
+  }
+}

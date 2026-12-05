@@ -1,0 +1,23 @@
+{
+  "record_id": "EVAL-010",
+  "record_type": "synthetic",
+  "split": "Evaluation",
+  "patient": {
+    "age": 39,
+    "age_band": "35-44",
+    "life_stage": "Post-hysterectomy",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Patchy hair loss with scalp redness and pain",
+    "duration": "6 weeks",
+    "symptoms": [
+      "Scalp itching and burning"
+    ],
+    "history": [
+      "Hysterectomy"
+    ],
+    "prior_care": "Lab results available",
+    "referral_status": "No referral"
+  }
+}

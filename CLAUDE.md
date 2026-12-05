@@ -7,4 +7,7 @@
 - **Safety:** Never commit `.env` files, API keys, or patient/health datasets. Ask before adding heavy dependencies.
 
 ## Commands
-- Update this section once the tech stack is initialized (e.g., `npm run dev`, `streamlit run app.py`, `pytest`).
+- Data layer (Python + pandas only), see `data_layer/README.md`:
+  - `python data_layer/build.py`: rebuild records/, bundles/, answer_key/ from `inputs/` (never edit `inputs/`)
+  - `python -m unittest discover -s data_layer/tests -v`: run data layer tests
+  - `python data_layer/score_cdc.py engine_output.csv`: score engine output on the CDC gold standard

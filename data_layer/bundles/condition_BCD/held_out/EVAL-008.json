@@ -1,0 +1,155 @@
+{
+  "record_id": "EVAL-008",
+  "record_type": "synthetic",
+  "split": "Evaluation",
+  "patient": {
+    "age": 55,
+    "age_band": "55-60",
+    "life_stage": "Postmenopausal",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Diffuse thinning",
+    "duration": "8 months",
+    "symptoms": [
+      "Fatigue"
+    ],
+    "history": [
+      "No labs done"
+    ],
+    "prior_care": "No provider visit",
+    "referral_status": "No referral"
+  },
+  "reproductive": {
+    "period_past_12mo": {
+      "value": "No",
+      "code": null,
+      "status": "present"
+    },
+    "reason_no_regular_period": {
+      "value": "Menopause",
+      "code": null,
+      "status": "present"
+    },
+    "age_at_last_period": {
+      "value": 53,
+      "code": null,
+      "status": "present"
+    },
+    "ever_used_female_hormones": {
+      "value": "No",
+      "code": null,
+      "status": "present"
+    },
+    "hysterectomy": {
+      "value": "No",
+      "code": null,
+      "status": "present"
+    }
+  },
+  "biological": [
+    {
+      "test": "TSH",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": {
+        "age_band": "55-60",
+        "p2.5": 0.39,
+        "median": 1.6,
+        "p97.5": 28.57,
+        "n": 73,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Free T4",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": {
+        "age_band": "55-60",
+        "p2.5": 0.64,
+        "median": 0.8,
+        "p97.5": 1.13,
+        "n": 73,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "TPO antibodies",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": {
+        "age_band": "55-60",
+        "p2.5": 0.18,
+        "median": 0.51,
+        "p97.5": 412.92,
+        "n": 71,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Tg antibodies",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": {
+        "age_band": "55-60",
+        "p2.5": 0.6,
+        "median": 0.6,
+        "p97.5": 71.98,
+        "n": 73,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Ferritin",
+      "value": null,
+      "unit": null,
+      "unit_reported": null,
+      "status": "missing",
+      "loinc": null,
+      "reference": null
+    }
+  ],
+  "timeline": [],
+  "provenance": {
+    "record": "Synthetic case. Patient-reported fields are written for this case; lab and reproductive values are real NHANES results from age-matched women.",
+    "patient": {
+      "source": "synthetic",
+      "nhanes_cycle": null,
+      "seqn": null,
+      "files": null
+    },
+    "patient_reported": {
+      "source": "synthetic",
+      "nhanes_cycle": null,
+      "seqn": null,
+      "files": null
+    },
+    "reproductive": {
+      "source": "NHANES",
+      "nhanes_cycle": "2017-2018",
+      "seqn": 95067,
+      "files": "RHQ_J"
+    },
+    "biological": {
+      "TSH": null,
+      "Free T4": null,
+      "TPO antibodies": null,
+      "Tg antibodies": null,
+      "Ferritin": null
+    },
+    "timeline": null
+  }
+}

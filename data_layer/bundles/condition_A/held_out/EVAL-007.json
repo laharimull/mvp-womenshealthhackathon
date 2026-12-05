@@ -1,0 +1,25 @@
+{
+  "record_id": "EVAL-007",
+  "record_type": "synthetic",
+  "split": "Evaluation",
+  "patient": {
+    "age": 56,
+    "age_band": "55-60",
+    "life_stage": "Postmenopausal",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Diffuse shedding",
+    "duration": "3 months",
+    "symptoms": [
+      "Palpitations",
+      "unintended weight loss",
+      "heat intolerance"
+    ],
+    "history": [
+      "Hormone therapy in the past"
+    ],
+    "prior_care": "Lab results available",
+    "referral_status": "No referral"
+  }
+}

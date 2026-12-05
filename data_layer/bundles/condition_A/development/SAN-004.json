@@ -1,0 +1,23 @@
+{
+  "record_id": "SAN-004",
+  "record_type": "synthetic",
+  "split": "Development",
+  "patient": {
+    "age": 54,
+    "age_band": "45-54",
+    "life_stage": "Postmenopausal",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Gradual crown thinning",
+    "duration": "18 months",
+    "symptoms": [
+      "No other symptoms reported"
+    ],
+    "history": [
+      "Family history of thinning"
+    ],
+    "prior_care": "Normal labs; no scalp exam",
+    "referral_status": "Dermatology pending"
+  }
+}

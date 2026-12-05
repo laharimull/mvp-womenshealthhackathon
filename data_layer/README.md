@@ -1,0 +1,168 @@
+# data_layer
+
+Standardized patient records for the hair/scalp engine: 18 synthetic cases and 100 real NHANES
+(CDC) participants, in one JSON structure. Everything here is generated from `inputs/` by
+`build.py`; do not hand-edit the generated folders, change the inputs or the rules and rebuild.
+
+```bash
+python data_layer/build.py                              # rebuild records/, bundles/, answer_key/
+python -m unittest discover -s data_layer/tests -v      # run the tests
+python data_layer/score_cdc.py engine_output.csv        # score engine output on CDC records
+python data_layer/score_cdc.py engine_output.csv --split Development   # dev rows only
+```
+
+Python 3.10+ and pandas only.
+
+## What each folder holds
+
+| Path | Contents |
+|---|---|
+| `records/development/` | 25 records the engine may be built and tuned on: 5 synthetic (SAN-001…005) + 20 CDC |
+| `records/held_out/` | 93 records kept for evaluation: 13 synthetic (EVAL-001…013) + 80 CDC. Do not tune on these. |
+| `bundles/condition_A/{development,held_out}/` | 18 synthetic cases, **patient + patient_reported only** (no labs, reproductive history or timeline) |
+| `bundles/condition_BCD/{development,held_out}/` | 18 synthetic cases, full record (same JSON as `records/`) |
+| `answer_key/synthetic_answer_key.csv` | Per synthetic case: the design intent, urgent flag, NHANES source people and selection criteria, moved **out** of the records. Empty `expected_considerations` and `expected_urgent_flags` columns for clinicians to fill. |
+| `answer_key/cdc_gold_standard.csv` | 470 rows, one per expected value per CDC record: `record_id, split, domain, field, expected_value, expected_unit, expected_status` |
+| `standardization_rules.csv` | Every unit conversion, NHANES code decoding and field mapping, each with the codebook sentence it comes from |
+| `standardize.py` | Applies the rules (conversions, decoding, statuses) |
+| `build.py` | Builds everything above from `inputs/` |
+| `score_cdc.py` | Scores engine output against the CDC gold standard |
+| `tests/test_data_layer.py` | Tests (structure, leaks, CDC values, conversions, scorer) |
+
+## Who uses what
+
+The roles below are placeholders: add each teammate's name in the last column.
+
+| Role | Uses | Must not open |
+|---|---|---|
+| Engine builder (AI) | `records/development/`, `bundles/*/development/` | `answer_key/`, anything in `held_out/` while tuning |
+| Evaluation run | `bundles/condition_A/held_out/` and `bundles/condition_BCD/held_out/` as engine input; `records/held_out/` CDC records | `answer_key/` (until scoring) |
+| Clinician reviewers | `answer_key/synthetic_answer_key.csv` (fill `expected_considerations`, `expected_urgent_flags`) and the matching `condition_BCD` bundle | — |
+| Scoring | `answer_key/cdc_gold_standard.csv` + `score_cdc.py`; `synthetic_answer_key.csv` | — |
+| Data prep (this folder) | `inputs/`, `standardization_rules.csv`, `build.py` | — |
+
+## Real CDC data vs synthetic
+
+* **CDC records (`CDC-001`…`CDC-100`) are real NHANES participants**, women aged 25–60, unchanged except
+  for decoding and unit standardization. Each belongs to one domain (thyroid, iron or reproductive
+  history) and only has values for that domain. `patient_reported` is empty, `life_stage` is null
+  (not in the data and not inferred) and `timeline` is empty. Survey weights are not carried over.
+* **Synthetic records (`SAN-*`, `EVAL-*`) are made-up cases.** The age, life stage and patient-reported text
+  were written for the case. The **lab and reproductive values are real NHANES results** from
+  age-matched women; `provenance` gives the NHANES cycle and SEQN for each. The 6-month `timeline`
+  (development cases only) is a synthetic trajectory except its final lab rows, which repeat the
+  case's NHANES lab values (`source` says which).
+* Reference ranges are NHANES percentiles for women 25–60 from `nhanes_reference_ranges_women25_60.csv`.
+
+## Record structure
+
+```jsonc
+{
+  "record_id": "SAN-005", "record_type": "synthetic" | "cdc",
+  "split": "Development" | "Evaluation" | "Held out",
+  "patient": {"age": 47, "age_band": "45-54", "life_stage": "...", "pregnancy_status": null},
+  "patient_reported": {"hair_concern", "duration", "symptoms": [..], "history": [..],
+                       "prior_care", "referral_status"},          // {} for CDC
+  "reproductive": {                                                // each field:
+    "period_past_12mo": {"value": "Yes", "code": 1, "status": "present"},   // code = NHANES code (CDC only)
+    "reason_no_regular_period", "age_at_last_period", "ever_used_female_hormones", "hysterectomy"
+  },
+  "biological": [ {"test": "TSH", "value": 4.62, "unit": "mIU/L", "unit_reported": "mIU/L",
+                   "status": "present", "loinc": null,
+                   "reference": {"age_band", "p2.5", "median", "p97.5", "n", "source"} | null} ],
+  "timeline": [ {"month", "date", "category", "measure", "value", "unit", "unit_reported", "status", "source"} ],
+  "provenance": {"record": "...", "patient": {...}, "patient_reported": {...},
+                 "reproductive": {...}, "biological": {"TSH": {...}}, "timeline": {...}}
+}
+```
+
+Provenance entries are `{"source": "NHANES" | "synthetic" | "synthetic trajectory", "nhanes_cycle", "seqn", "files"}`,
+or `null` where there is no value.
+
+Labs: synthetic records always list TSH, Free T4, TPO antibodies, Tg antibodies, Ferritin. CDC thyroid
+records list TSH, Free T4, Free T3, Total T3, Total T4, Thyroglobulin, TPO antibodies, Tg antibodies;
+CDC iron records list Ferritin; CDC reproductive records have no labs.
+
+### Statuses
+
+| Status | Meaning |
+|---|---|
+| `present` | Value recorded (and, for labs, in a known unit) |
+| `missing` | Value should exist but is blank (for CDC: listed in the `missing_values` column) |
+| `unit_unclear` | Lab value kept as reported, but the unit is ambiguous, so `unit` is null and **no conversion is applied** |
+| `not_applicable` | Question skipped because it did not apply (CDC: `not_applicable_skipped` column; synthetic: reason/age of last period when the person had a period in the past 12 months). Never counted as missing. |
+| `not_collected` | Reproductive fields on a CDC thyroid or iron record: that questionnaire is not part of the record |
+
+## Standardization rules
+
+All in `standardization_rules.csv`; the tests check every quoted sentence appears in the codebook.
+
+| Analyte | Standard unit | Conversion | Codebook |
+|---|---|---|---|
+| TSH | mIU/L | µIU/mL × 1.0 | THYROD_G |
+| Free T4 | ng/dL | pmol/L ÷ 12.9 (e.g. 7.74 pmol/L → 0.60 ng/dL) | THYROD_G |
+| Ferritin | ng/mL | µg/L × 1.00 | FERTIN_L |
+| Thyroglobulin | ng/mL | µg/L × 1.0 | THYROD_G |
+| Total T3 | ng/dL | nmol/L ÷ 0.0154 | THYROD_G |
+| TPO / Tg antibodies, Free T3, Total T4 | IU/mL, IU/mL, pg/mL, µg/dL | no conversion needed | THYROD_G |
+
+* A unit reported as "unclear …" keeps its value with `unit: null, status: unit_unclear`
+  (SAN-005 Free T4, EVAL-009 ferritin, one SAN-005 timeline row). Any unit without a rule raises an error.
+* NHANES codes are decoded to words (RHQ031/RHQ540/RHD280: 1 Yes, 2 No, 7 Refused, 9 Don't know;
+  RHD043: 1 Pregnancy, 2 Breast feeding, 3 Hysterectomy, 7 Menopause/Change of life, 9 Other, 77 Refused, 99 Don't know;
+  RHQ060: age in years, with 19 = "19 years or under", 60 = "60 years or older", 777 Refused, 999 Don't know).
+  Decoded words follow the codebook. Note: synthetic records write the same answer as "Menopause", CDC records as
+  "Menopause/Change of life"; treat both as the same answer.
+
+## LOINC codes (all null: not verified)
+
+LOINC codes are only filled in when confirmed on loinc.org. loinc.org could not be reached from the
+build environment (requests were refused), and the NHANES codebooks do not list LOINC codes, so
+**every `loinc` is null**. These need a verified code, added to the `loinc` column of
+`standardization_rules.csv` (then rebuild and update `test_loinc_codes_are_null_until_verified`):
+
+| Test | NHANES variable | Unit |
+|---|---|---|
+| TSH | LBXTSH1 | mIU/L |
+| Free T4 | LBXT4F | ng/dL |
+| TPO antibodies | LBXTPO | IU/mL |
+| Tg antibodies | LBXATG | IU/mL |
+| Ferritin | LBXFER | ng/mL |
+| Free T3 | LBXT3F | pg/mL |
+| Total T3 | LBXTT3 | ng/dL |
+| Total T4 | LBXTT4 | µg/dL |
+| Thyroglobulin | LBXTGN | ng/mL |
+
+## Loading a record (Python)
+
+```python
+import json
+from pathlib import Path
+
+rec = json.loads(Path("data_layer/records/development/SAN-005.json").read_text())
+labs = {lab["test"]: lab for lab in rec["biological"]}
+tsh = labs["TSH"]
+print(tsh["value"], tsh["unit"], tsh["status"])          # 4.62 mIU/L present
+if tsh["reference"]:
+    print("NHANES range:", tsh["reference"]["p2.5"], "-", tsh["reference"]["p97.5"])
+
+# all development records
+dev = [json.loads(p.read_text()) for p in Path("data_layer/records/development").glob("*.json")]
+```
+
+## Scoring CDC output
+
+The engine writes a CSV with the gold-standard columns (`record_id, field, expected_value,
+expected_unit, expected_status`), one row per value it extracted. `field` is the lab test name
+(`TSH`, `Free T4`, …) or the reproductive field name (`period_past_12mo`, …). A row is correct when
+the status and unit match exactly and the value matches: numbers are rounded to the decimals of
+the gold value (`0.84` accepts `0.8372`), text must match exactly. Rows the engine leaves out count as
+wrong. Missing and not-applicable values have an empty value and unit.
+
+## Notes and limits
+
+* Ferritin reference for ages 55–60 is `null` (n = 0: NHANES measured ferritin only to age 49).
+  Free T3, Total T3, Total T4 and Thyroglobulin have no reference ranges in the inputs (`null`).
+* `pregnancy_status` comes from the CDC `RIDEXPRG_label` column (DEMO codebook not in `inputs/`); null for synthetic.
+* `cdc_gold_standard.csv` has two extra columns beyond the spec, `split` and `domain`, used for
+  `--split` and the per-domain breakdown. Engine output does not need them.

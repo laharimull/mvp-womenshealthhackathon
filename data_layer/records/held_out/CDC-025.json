@@ -1,0 +1,204 @@
+{
+  "record_id": "CDC-025",
+  "record_type": "cdc",
+  "split": "Held out",
+  "patient": {
+    "age": 33,
+    "age_band": "25-34",
+    "life_stage": null,
+    "pregnancy_status": "Not pregnant"
+  },
+  "patient_reported": {},
+  "reproductive": {
+    "period_past_12mo": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "reason_no_regular_period": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "age_at_last_period": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "ever_used_female_hormones": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "hysterectomy": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    }
+  },
+  "biological": [
+    {
+      "test": "TSH",
+      "value": 1.25,
+      "unit": "mIU/L",
+      "unit_reported": "uIU/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "25-34",
+        "p2.5": 0.38,
+        "median": 1.47,
+        "p97.5": 7.54,
+        "n": 136,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Free T4",
+      "value": 0.9,
+      "unit": "ng/dL",
+      "unit_reported": "ng/dL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "25-34",
+        "p2.5": 0.65,
+        "median": 0.8,
+        "p97.5": 1.1,
+        "n": 136,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Free T3",
+      "value": 2.94,
+      "unit": "pg/mL",
+      "unit_reported": "pg/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": null
+    },
+    {
+      "test": "Total T3",
+      "value": 109.0,
+      "unit": "ng/dL",
+      "unit_reported": "ng/dL",
+      "status": "present",
+      "loinc": null,
+      "reference": null
+    },
+    {
+      "test": "Total T4",
+      "value": 8.47,
+      "unit": "ug/dL",
+      "unit_reported": "ug/dL",
+      "status": "present",
+      "loinc": null,
+      "reference": null
+    },
+    {
+      "test": "Thyroglobulin",
+      "value": 23.98,
+      "unit": "ng/mL",
+      "unit_reported": "ng/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": null
+    },
+    {
+      "test": "TPO antibodies",
+      "value": 0.4,
+      "unit": "IU/mL",
+      "unit_reported": "IU/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "25-34",
+        "p2.5": 0.18,
+        "median": 0.5,
+        "p97.5": 673.67,
+        "n": 134,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Tg antibodies",
+      "value": 0.6,
+      "unit": "IU/mL",
+      "unit_reported": "IU/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "25-34",
+        "p2.5": 0.6,
+        "median": 0.6,
+        "p97.5": 6.08,
+        "n": 135,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    }
+  ],
+  "timeline": [],
+  "provenance": {
+    "record": "Real NHANES (CDC) participant, 2011-2012, files DEMO_G + THYROD_G. Domain: Thyroid (hormone + autoimmune).",
+    "patient": {
+      "source": "NHANES",
+      "nhanes_cycle": "2011-2012",
+      "seqn": 68004,
+      "files": "DEMO_G + THYROD_G"
+    },
+    "patient_reported": null,
+    "reproductive": null,
+    "biological": {
+      "TSH": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 68004,
+        "files": "DEMO_G + THYROD_G"
+      },
+      "Free T4": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 68004,
+        "files": "DEMO_G + THYROD_G"
+      },
+      "Free T3": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 68004,
+        "files": "DEMO_G + THYROD_G"
+      },
+      "Total T3": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 68004,
+        "files": "DEMO_G + THYROD_G"
+      },
+      "Total T4": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 68004,
+        "files": "DEMO_G + THYROD_G"
+      },
+      "Thyroglobulin": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 68004,
+        "files": "DEMO_G + THYROD_G"
+      },
+      "TPO antibodies": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 68004,
+        "files": "DEMO_G + THYROD_G"
+      },
+      "Tg antibodies": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 68004,
+        "files": "DEMO_G + THYROD_G"
+      }
+    },
+    "timeline": null
+  }
+}

@@ -1,0 +1,52 @@
+rule_type,analyte,variable,synthetic_column,reference_analyte,from_value,to_value,operation,factor,codebook_file,codebook_evidence,loinc,note
+analyte,TSH,LBXTSH1,tsh_mIU_L,TSH,uIU/mL,mIU/L,,,THYROD_G.html,LBXTSH1 - Thyroid stimulating hormone (uIU/mL),,Standard unit mIU/L; NHANES reports uIU/mL
+analyte,Free T4,LBXT4F,free_t4_ng_dL,Free T4,ng/dL,ng/dL,,,THYROD_G.html,"LBXT4F - Thyroxine, free (ng/dL)",,
+analyte,TPO antibodies,LBXTPO,tpo_antibodies_IU_mL,TPO antibodies,IU/mL,IU/mL,,,THYROD_G.html,LBXTPO - Thyroid perioxidase antibodies (IU/mL),,Codebook spells it 'perioxidase'
+analyte,Tg antibodies,LBXATG,tg_antibodies_IU_mL,Thyroglobulin antibodies,IU/mL,IU/mL,,,THYROD_G.html,LBXATG - Thyroglobulin antibodies (IU/mL),,
+analyte,Ferritin,LBXFER,ferritin_ng_mL,Ferritin,ng/mL,ng/mL,,,FERTIN_L.html,LBXFER - Ferritin(ng/mL),,
+analyte,Free T3,LBXT3F,,,pg/mL,pg/mL,,,THYROD_G.html,"LBXT3F - Triiodothyronine (T3), free (pg/mL)",,CDC thyroid records only; no reference range in inputs
+analyte,Total T3,LBXTT3,,,ng/dL,ng/dL,,,THYROD_G.html,"LBXTT3 - Triiodothyronine (T3), total (ng/dL)",,CDC thyroid records only; no reference range in inputs
+analyte,Total T4,LBXTT4,,,ug/dL,ug/dL,,,THYROD_G.html,"LBXTT4 - Thyroxine, total (T4) (ug/dL)",,CDC thyroid records only; no reference range in inputs
+analyte,Thyroglobulin,LBXTGN,,,ng/mL,ng/mL,,,THYROD_G.html,LBXTGN - Thyroglobulin (ng/mL),,CDC thyroid records only; no reference range in inputs
+unit_conversion,TSH,,,,uIU/mL,mIU/L,multiply,1.0,THYROD_G.html,Thyroid stimulating hormone results in µIU/mL (LBXTSH1) were multiplied by 1.0 and converted into mIU/L as LBDTSH1S,,
+unit_conversion,TSH,,,,mIU/L,mIU/L,multiply,1.0,,,,Same unit
+unit_conversion,Free T4,,,,pmol/L,ng/dL,divide,12.9,THYROD_G.html,Free thyroxine results in ng/dL (LBXT4F) were multiplied by 12.9 and converted into pmol/L as LBDT4FSI,,Inverse of the codebook formula
+unit_conversion,Free T4,,,,ng/dL,ng/dL,multiply,1.0,,,,Same unit
+unit_conversion,Ferritin,,,,ug/L,ng/mL,multiply,1.00,FERTIN_L.html,The ferritin value in ng/mL (LBXFER) was converted to µg/L (LBDFERSI) by multiplying LBXFER by 1.00,,
+unit_conversion,Ferritin,,,,ng/mL,ng/mL,multiply,1.0,,,,Same unit
+unit_conversion,Thyroglobulin,,,,ug/L,ng/mL,multiply,1.0,THYROD_G.html,Thyroglobin results in ng/mL (LBXTGN) were multiplied by 1.0 and converted into µg/L as LBDTGNSI,,Codebook spells it 'Thyroglobin'
+unit_conversion,Thyroglobulin,,,,ng/mL,ng/mL,multiply,1.0,,,,Same unit
+unit_conversion,Total T3,,,,nmol/L,ng/dL,divide,0.0154,THYROD_G.html,Total triiodothyronine results in ng/dL (LBXTT3) were multiplied by .0154 and converted into nmol/L as LBDTT3SI,,Inverse of the codebook formula
+unit_conversion,Total T3,,,,ng/dL,ng/dL,multiply,1.0,,,,Same unit
+unit_conversion,TPO antibodies,,,,IU/mL,IU/mL,multiply,1.0,,,,Same unit
+unit_conversion,Tg antibodies,,,,IU/mL,IU/mL,multiply,1.0,,,,Same unit
+unit_conversion,Free T3,,,,pg/mL,pg/mL,multiply,1.0,,,,Same unit
+unit_conversion,Total T4,,,,ug/dL,ug/dL,multiply,1.0,,,,Same unit
+field_map,,RHQ031,had_period_past_12mo,,,period_past_12mo,,,RHQ_J.html,RHQ031 - Had regular periods in past 12 months,,
+field_map,,RHD043,reason_no_regular_period,,,reason_no_regular_period,,,RHQ_J.html,RHD043 - Reason not having regular periods,,
+field_map,,RHQ060,age_at_last_period,,,age_at_last_period,,,RHQ_J.html,RHQ060 - Age at last menstrual period,,
+field_map,,RHQ540,ever_used_female_hormones,,,ever_used_female_hormones,,,RHQ_J.html,RHQ540 - Ever use female hormones?,,
+field_map,,RHD280,hysterectomy,,,hysterectomy,,,RHQ_J.html,RHD280 - Had a hysterectomy?,,
+code_decode,,RHQ031,,,1,Yes,,,RHQ_J.html,1 Yes,,
+code_decode,,RHQ031,,,2,No,,,RHQ_J.html,2 No,,
+code_decode,,RHQ031,,,7,Refused,,,RHQ_J.html,7 Refused,,
+code_decode,,RHQ031,,,9,Don't know,,,RHQ_J.html,9 Don't know,,
+code_decode,,RHD043,,,1,Pregnancy,,,RHQ_J.html,1 Pregnancy,,
+code_decode,,RHD043,,,2,Breast feeding,,,RHQ_J.html,2 Breast feeding,,
+code_decode,,RHD043,,,3,Hysterectomy,,,RHQ_J.html,3 Hysterectomy,,
+code_decode,,RHD043,,,7,Menopause/Change of life,,,RHQ_J.html,7 Menopause/Change of life,,Codebook wording; synthetic records say 'Menopause'
+code_decode,,RHD043,,,9,Other,,,RHQ_J.html,9 Other,,
+code_decode,,RHD043,,,77,Refused,,,RHQ_J.html,77 Refused,,
+code_decode,,RHD043,,,99,Don't know,,,RHQ_J.html,99 Don't know,,
+code_decode,,RHQ060,,,19,19 years or under,,,RHQ_J.html,19 19 years or under,,Any other value 20-59 is the age in years
+code_decode,,RHQ060,,,60,60 years or older,,,RHQ_J.html,60 60 years or older,,
+code_decode,,RHQ060,,,777,Refused,,,RHQ_J.html,777 Refused,,
+code_decode,,RHQ060,,,999,Don't know,,,RHQ_J.html,999 Don't know,,
+code_decode,,RHQ540,,,1,Yes,,,RHQ_J.html,1 Yes,,
+code_decode,,RHQ540,,,2,No,,,RHQ_J.html,2 No,,
+code_decode,,RHQ540,,,7,Refused,,,RHQ_J.html,7 Refused,,
+code_decode,,RHQ540,,,9,Don't know,,,RHQ_J.html,9 Don't know,,
+code_decode,,RHD280,,,1,Yes,,,RHQ_J.html,1 Yes,,
+code_decode,,RHD280,,,2,No,,,RHQ_J.html,2 No,,
+code_decode,,RHD280,,,7,Refused,,,RHQ_J.html,7 Refused,,
+code_decode,,RHD280,,,9,Don't know,,,RHQ_J.html,9 Don't know,,
