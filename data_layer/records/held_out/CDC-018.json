@@ -38,6 +38,13 @@
   },
   "biological": [],
   "timeline": [],
+  "concepts": [
+    "REPRO_PERIOD_12MO",
+    "REPRO_REASON_NO_PERIOD",
+    "REPRO_AGE_LAST_PERIOD",
+    "REPRO_FEMALE_HORMONES",
+    "REPRO_HYSTERECTOMY"
+  ],
   "provenance": {
     "record": "Real NHANES (CDC) participant, 2017-2018, files DEMO_J + RHQ_J. Domain: Reproductive history.",
     "patient": {

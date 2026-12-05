@@ -21,5 +21,15 @@
     ],
     "prior_care": "No provider visit",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_IRREGULAR",
+    "HAIR_RAPID_THIN_TEMPLES",
+    "SYM_HIRSUTISM",
+    "SYM_VOICE_DEEPENING",
+    "SYM_ACNE",
+    "HX_NO_MEDICATION",
+    "CARE_NO_VISIT",
+    "REF_NONE"
+  ]
 }

@@ -21,5 +21,15 @@
     ],
     "prior_care": "Lab report has ambiguous unit",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_MENSTRUATING",
+    "HAIR_DIFFUSE_SHED",
+    "SYM_FATIGUE",
+    "DIET_RESTRICTED",
+    "DIET_PLANT_BASED",
+    "HX_NO_SUPPLEMENTS",
+    "CARE_UNIT_AMBIGUOUS",
+    "REF_NONE"
+  ]
 }

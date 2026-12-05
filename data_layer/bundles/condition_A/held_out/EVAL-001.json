@@ -20,5 +20,14 @@
     ],
     "prior_care": "Lab results available",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_MENSTRUATING",
+    "HAIR_DIFFUSE_SHED",
+    "SYM_FATIGUE",
+    "SYM_HEAVY_PERIODS",
+    "HX_NO_MEDICATION",
+    "CARE_LABS_AVAILABLE",
+    "REF_NONE"
+  ]
 }

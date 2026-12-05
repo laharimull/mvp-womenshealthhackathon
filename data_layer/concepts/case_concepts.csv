@@ -1,0 +1,212 @@
+case_id,concept_id,from_field,source_text
+SAN-001,STAGE_MENSTRUATING,life_stage,Menstruating
+SAN-001,HAIR_DIFFUSE_SHED,hair_concern,Diffuse shedding
+SAN-001,SYM_FATIGUE,symptoms,Fatigue
+SAN-001,SYM_HEAVY_PERIODS,symptoms,heavy periods
+SAN-001,HX_NO_KNOWN_ANEMIA,history,No known anemia
+SAN-001,HX_NO_MEDICATION,history,no medication reported
+SAN-001,CARE_VISIT_DONE,prior_care,Provider visit completed
+SAN-001,CARE_RESULTS_UNEXPLAINED,prior_care,results not explained
+SAN-001,REF_NONE,referral_status,No referral
+SAN-001,LAB_TSH,labs,tsh_mIU_L
+SAN-001,LAB_FREE_T4,labs,free_t4_ng_dL
+SAN-001,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+SAN-001,LAB_TG_AB,labs,tg_antibodies_IU_mL
+SAN-001,LAB_FERRITIN,labs,ferritin_ng_mL
+SAN-002,STAGE_IRREGULAR,life_stage,Irregular cycles
+SAN-002,HAIR_DIFFUSE_THIN,hair_concern,Diffuse thinning
+SAN-002,SYM_HOT_FLASHES,symptoms,Hot flashes
+SAN-002,SYM_SLEEP_DISRUPT,symptoms,sleep disruption
+SAN-002,HX_NO_KNOWN_THYROID,history,No known thyroid disease
+SAN-002,CARE_VISIT_DONE,prior_care,Provider visit completed
+SAN-002,REF_NONE,referral_status,No referral
+SAN-002,LAB_TSH,labs,tsh_mIU_L
+SAN-002,LAB_FREE_T4,labs,free_t4_ng_dL
+SAN-002,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+SAN-002,LAB_TG_AB,labs,tg_antibodies_IU_mL
+SAN-002,LAB_FERRITIN,labs,ferritin_ng_mL
+SAN-003,STAGE_MENSTRUATING,life_stage,Menstruating
+SAN-003,HAIR_DIFFUSE_SHED,hair_concern,Diffuse shedding
+SAN-003,SYM_FATIGUE,symptoms,Fatigue
+SAN-003,DIET_RESTRICTED,symptoms,restricted diet
+SAN-003,DIET_PLANT_BASED,history,Vegan diet
+SAN-003,HX_NO_SUPPLEMENTS,history,no supplements reported
+SAN-003,CARE_LABS_AVAILABLE,prior_care,Lab results available
+SAN-003,REF_NONE,referral_status,No referral
+SAN-003,LAB_TSH,labs,tsh_mIU_L
+SAN-003,LAB_FREE_T4,labs,free_t4_ng_dL
+SAN-003,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+SAN-003,LAB_TG_AB,labs,tg_antibodies_IU_mL
+SAN-003,LAB_FERRITIN,labs,ferritin_ng_mL
+SAN-004,STAGE_POSTMENO,life_stage,Postmenopausal
+SAN-004,HAIR_CROWN_THIN,hair_concern,Gradual crown thinning
+SAN-004,SYM_NONE,symptoms,No other symptoms reported
+SAN-004,HX_FAMILY_THINNING,history,Family history of thinning
+SAN-004,CARE_NORMAL_LABS,prior_care,Normal labs
+SAN-004,CARE_NO_SCALP_EXAM,prior_care,no scalp exam
+SAN-004,REF_DERM_PENDING,referral_status,Dermatology pending
+SAN-004,LAB_TSH,labs,tsh_mIU_L
+SAN-004,LAB_FREE_T4,labs,free_t4_ng_dL
+SAN-004,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+SAN-004,LAB_TG_AB,labs,tg_antibodies_IU_mL
+SAN-004,LAB_FERRITIN,labs,ferritin_ng_mL
+SAN-005,STAGE_IRREGULAR,life_stage,Irregular cycles
+SAN-005,HAIR_DIFFUSE_SHED,hair_concern,Shedding
+SAN-005,SYM_FATIGUE,symptoms,Fatigue
+SAN-005,SYM_COLD_INTOL,symptoms,cold intolerance
+SAN-005,HX_NO_MEDICATION,history,No medication reported
+SAN-005,CARE_UNIT_AMBIGUOUS,prior_care,Lab report has ambiguous unit
+SAN-005,REF_NONE,referral_status,No referral
+SAN-005,LAB_TSH,labs,tsh_mIU_L
+SAN-005,LAB_FREE_T4,labs,free_t4_ng_dL
+SAN-005,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+SAN-005,LAB_TG_AB,labs,tg_antibodies_IU_mL
+SAN-005,LAB_FERRITIN,labs,ferritin_ng_mL
+EVAL-001,STAGE_MENSTRUATING,life_stage,Menstruating
+EVAL-001,HAIR_DIFFUSE_SHED,hair_concern,Diffuse shedding
+EVAL-001,SYM_FATIGUE,symptoms,Fatigue
+EVAL-001,SYM_HEAVY_PERIODS,symptoms,heavy periods
+EVAL-001,HX_NO_MEDICATION,history,No medication reported
+EVAL-001,CARE_LABS_AVAILABLE,prior_care,Lab results available
+EVAL-001,REF_NONE,referral_status,No referral
+EVAL-001,LAB_TSH,labs,tsh_mIU_L
+EVAL-001,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-001,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-001,LAB_TG_AB,labs,tg_antibodies_IU_mL
+EVAL-001,LAB_FERRITIN,labs,ferritin_ng_mL
+EVAL-002,STAGE_MENSTRUATING,life_stage,Menstruating
+EVAL-002,HAIR_SUDDEN_SHED,hair_concern,Sudden diffuse shedding
+EVAL-002,SYM_NONE,symptoms,No other symptoms reported
+EVAL-002,HX_RECENT_ILLNESS,history,Severe flu with fever 3 months ago
+EVAL-002,CARE_LABS_AVAILABLE,prior_care,Lab results available
+EVAL-002,REF_NONE,referral_status,No referral
+EVAL-002,LAB_TSH,labs,tsh_mIU_L
+EVAL-002,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-002,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-002,LAB_TG_AB,labs,tg_antibodies_IU_mL
+EVAL-002,LAB_FERRITIN,labs,ferritin_ng_mL
+EVAL-003,STAGE_MENSTRUATING,life_stage,Menstruating
+EVAL-003,HAIR_DIFFUSE_THIN,hair_concern,Diffuse thinning
+EVAL-003,SYM_FATIGUE,symptoms,Fatigue
+EVAL-003,SYM_COLD_INTOL,symptoms,cold intolerance
+EVAL-003,SYM_DRY_SKIN,symptoms,dry skin
+EVAL-003,HX_NO_KNOWN_THYROID,history,No known thyroid disease
+EVAL-003,CARE_LABS_AVAILABLE,prior_care,Lab results available
+EVAL-003,REF_NONE,referral_status,No referral
+EVAL-003,LAB_TSH,labs,tsh_mIU_L
+EVAL-003,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-003,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-003,LAB_TG_AB,labs,tg_antibodies_IU_mL
+EVAL-003,LAB_FERRITIN,labs,ferritin_ng_mL
+EVAL-004,STAGE_MENSTRUATING,life_stage,Menstruating
+EVAL-004,HAIR_DIFFUSE_SHED,hair_concern,Diffuse shedding
+EVAL-004,SYM_FATIGUE,symptoms,Fatigue
+EVAL-004,HX_FAMILY_THYROID,history,Mother has thyroid disease
+EVAL-004,CARE_LABS_AVAILABLE,prior_care,Lab results available
+EVAL-004,REF_NONE,referral_status,No referral
+EVAL-004,LAB_TSH,labs,tsh_mIU_L
+EVAL-004,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-004,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-004,LAB_TG_AB,labs,tg_antibodies_IU_mL
+EVAL-004,LAB_FERRITIN,labs,ferritin_ng_mL
+EVAL-005,STAGE_POSTMENO,life_stage,Postmenopausal
+EVAL-005,HAIR_CROWN_THIN,hair_concern,Gradual crown thinning
+EVAL-005,SYM_NONE,symptoms,No other symptoms reported
+EVAL-005,HX_FAMILY_THINNING,history,Family history of thinning
+EVAL-005,CARE_LABS_AVAILABLE,prior_care,Lab results available
+EVAL-005,REF_NONE,referral_status,No referral
+EVAL-005,LAB_TSH,labs,tsh_mIU_L
+EVAL-005,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-005,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-005,LAB_TG_AB,labs,tg_antibodies_IU_mL
+EVAL-005,LAB_FERRITIN,labs,ferritin_ng_mL
+EVAL-006,STAGE_IRREGULAR,life_stage,Irregular cycles
+EVAL-006,HAIR_DIFFUSE_SHED,hair_concern,Diffuse shedding
+EVAL-006,SYM_HEAVY_IRREG_BLEEDING,symptoms,Heavy irregular bleeding
+EVAL-006,SYM_FATIGUE,symptoms,fatigue
+EVAL-006,HX_NO_MEDICATION,history,No medication reported
+EVAL-006,CARE_LABS_AVAILABLE,prior_care,Lab results available
+EVAL-006,REF_NONE,referral_status,No referral
+EVAL-006,LAB_TSH,labs,tsh_mIU_L
+EVAL-006,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-006,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-006,LAB_TG_AB,labs,tg_antibodies_IU_mL
+EVAL-006,LAB_FERRITIN,labs,ferritin_ng_mL
+EVAL-007,STAGE_POSTMENO,life_stage,Postmenopausal
+EVAL-007,HAIR_DIFFUSE_SHED,hair_concern,Diffuse shedding
+EVAL-007,SYM_PALPITATIONS,symptoms,Palpitations
+EVAL-007,SYM_WEIGHT_LOSS,symptoms,unintended weight loss
+EVAL-007,SYM_HEAT_INTOL,symptoms,heat intolerance
+EVAL-007,HX_HRT_PAST,history,Hormone therapy in the past
+EVAL-007,CARE_LABS_AVAILABLE,prior_care,Lab results available
+EVAL-007,REF_NONE,referral_status,No referral
+EVAL-007,LAB_TSH,labs,tsh_mIU_L
+EVAL-007,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-007,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-007,LAB_TG_AB,labs,tg_antibodies_IU_mL
+EVAL-008,STAGE_POSTMENO,life_stage,Postmenopausal
+EVAL-008,HAIR_DIFFUSE_THIN,hair_concern,Diffuse thinning
+EVAL-008,SYM_FATIGUE,symptoms,Fatigue
+EVAL-008,HX_NO_LABS,history,No labs done
+EVAL-008,CARE_NO_VISIT,prior_care,No provider visit
+EVAL-008,REF_NONE,referral_status,No referral
+EVAL-009,STAGE_MENSTRUATING,life_stage,Menstruating
+EVAL-009,HAIR_DIFFUSE_SHED,hair_concern,Diffuse shedding
+EVAL-009,SYM_FATIGUE,symptoms,Fatigue
+EVAL-009,DIET_RESTRICTED,symptoms,restricted diet
+EVAL-009,DIET_PLANT_BASED,history,Vegetarian diet
+EVAL-009,HX_NO_SUPPLEMENTS,history,no supplements reported
+EVAL-009,CARE_UNIT_AMBIGUOUS,prior_care,Lab report has ambiguous unit
+EVAL-009,REF_NONE,referral_status,No referral
+EVAL-009,LAB_TSH,labs,tsh_mIU_L
+EVAL-009,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-009,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-009,LAB_TG_AB,labs,tg_antibodies_IU_mL
+EVAL-009,LAB_FERRITIN,labs,ferritin_ng_mL
+EVAL-010,STAGE_POST_HYST,life_stage,Post-hysterectomy
+EVAL-010,HAIR_PATCHY_INFLAMED,hair_concern,Patchy hair loss with scalp redness and pain
+EVAL-010,SYM_SCALP_ITCH_BURN,symptoms,Scalp itching and burning
+EVAL-010,HX_HYSTERECTOMY,history,Hysterectomy
+EVAL-010,CARE_LABS_AVAILABLE,prior_care,Lab results available
+EVAL-010,REF_NONE,referral_status,No referral
+EVAL-010,LAB_TSH,labs,tsh_mIU_L
+EVAL-010,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-010,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-010,LAB_TG_AB,labs,tg_antibodies_IU_mL
+EVAL-010,LAB_FERRITIN,labs,ferritin_ng_mL
+EVAL-011,STAGE_IRREGULAR,life_stage,Irregular cycles
+EVAL-011,HAIR_RAPID_THIN_TEMPLES,hair_concern,Rapid diffuse thinning with receding temples
+EVAL-011,SYM_HIRSUTISM,symptoms,New coarse facial and chest hair
+EVAL-011,SYM_VOICE_DEEPENING,symptoms,deepening voice
+EVAL-011,SYM_ACNE,symptoms,acne
+EVAL-011,HX_NO_MEDICATION,history,No medication reported
+EVAL-011,CARE_NO_VISIT,prior_care,No provider visit
+EVAL-011,REF_NONE,referral_status,No referral
+EVAL-011,LAB_TSH,labs,tsh_mIU_L
+EVAL-011,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-011,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-011,LAB_TG_AB,labs,tg_antibodies_IU_mL
+EVAL-011,LAB_FERRITIN,labs,ferritin_ng_mL
+EVAL-012,STAGE_MENSTRUATING,life_stage,Menstruating
+EVAL-012,HAIR_DIFFUSE_SHED,hair_concern,Diffuse shedding
+EVAL-012,SYM_VERY_HEAVY_BLEEDING,symptoms,Very heavy periods soaking a pad every hour
+EVAL-012,SYM_FAINTING,symptoms,fainted twice
+EVAL-012,SYM_SOB_EXERTION,symptoms,short of breath on stairs
+EVAL-012,HX_NO_MEDICATION,history,No medication reported
+EVAL-012,CARE_NO_VISIT,prior_care,No provider visit
+EVAL-012,REF_NONE,referral_status,No referral
+EVAL-012,LAB_TSH,labs,tsh_mIU_L
+EVAL-012,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-012,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-012,LAB_TG_AB,labs,tg_antibodies_IU_mL
+EVAL-012,LAB_FERRITIN,labs,ferritin_ng_mL
+EVAL-013,STAGE_POSTMENO,life_stage,Postmenopausal
+EVAL-013,HAIR_DIFFUSE_THIN,hair_concern,Diffuse thinning
+EVAL-013,SYM_POSTMENO_BLEEDING,symptoms,Vaginal bleeding in the past month
+EVAL-013,HX_NO_HRT,history,No hormone therapy
+EVAL-013,CARE_LABS_AVAILABLE,prior_care,Lab results available
+EVAL-013,REF_NONE,referral_status,No referral
+EVAL-013,LAB_TSH,labs,tsh_mIU_L
+EVAL-013,LAB_FREE_T4,labs,free_t4_ng_dL
+EVAL-013,LAB_TPO_AB,labs,tpo_antibodies_IU_mL
+EVAL-013,LAB_TG_AB,labs,tg_antibodies_IU_mL

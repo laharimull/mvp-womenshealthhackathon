@@ -19,5 +19,13 @@
     ],
     "prior_care": "Lab results available",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_MENSTRUATING",
+    "HAIR_DIFFUSE_SHED",
+    "SYM_FATIGUE",
+    "HX_FAMILY_THYROID",
+    "CARE_LABS_AVAILABLE",
+    "REF_NONE"
+  ]
 }

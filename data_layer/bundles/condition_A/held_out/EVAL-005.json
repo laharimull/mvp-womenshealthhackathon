@@ -19,5 +19,13 @@
     ],
     "prior_care": "Lab results available",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_POSTMENO",
+    "HAIR_CROWN_THIN",
+    "SYM_NONE",
+    "HX_FAMILY_THINNING",
+    "CARE_LABS_AVAILABLE",
+    "REF_NONE"
+  ]
 }

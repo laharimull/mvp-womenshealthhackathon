@@ -123,6 +123,19 @@
     }
   ],
   "timeline": [],
+  "concepts": [
+    "STAGE_POSTMENO",
+    "HAIR_DIFFUSE_THIN",
+    "SYM_FATIGUE",
+    "HX_NO_LABS",
+    "CARE_NO_VISIT",
+    "REF_NONE",
+    "REPRO_PERIOD_12MO",
+    "REPRO_REASON_NO_PERIOD",
+    "REPRO_AGE_LAST_PERIOD",
+    "REPRO_FEMALE_HORMONES",
+    "REPRO_HYSTERECTOMY"
+  ],
   "provenance": {
     "record": "Synthetic case. Patient-reported fields are written for this case; lab and reproductive values are real NHANES results from age-matched women.",
     "patient": {

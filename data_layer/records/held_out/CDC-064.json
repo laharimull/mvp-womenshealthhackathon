@@ -139,6 +139,12 @@
     }
   ],
   "timeline": [],
+  "concepts": [
+    "LAB_TSH",
+    "LAB_FREE_T4",
+    "LAB_TPO_AB",
+    "LAB_TG_AB"
+  ],
   "provenance": {
     "record": "Real NHANES (CDC) participant, 2011-2012, files DEMO_G + THYROD_G. Domain: Thyroid (hormone + autoimmune).",
     "patient": {

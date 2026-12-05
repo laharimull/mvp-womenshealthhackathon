@@ -20,7 +20,7 @@ import score_cdc  # noqa: E402
 import standardize as S  # noqa: E402
 
 RECORD_KEYS = ["record_id", "record_type", "split", "patient", "patient_reported", "reproductive",
-               "biological", "timeline", "provenance"]
+               "biological", "timeline", "concepts", "provenance"]
 PATIENT_KEYS = {"age", "age_band", "life_stage", "pregnancy_status"}
 REPORTED_KEYS = {"hair_concern", "duration", "symptoms", "history", "prior_care", "referral_status"}
 REPRO_KEYS = {"period_past_12mo", "reason_no_regular_period", "age_at_last_period",
@@ -154,7 +154,8 @@ class TestNoLeaks(unittest.TestCase):
         self.assertEqual(len(BUNDLE_A), 18)
         for rid, doc in BUNDLE_A.items():
             with self.subTest(rid):
-                self.assertEqual(set(doc), {"record_id", "record_type", "split", "patient", "patient_reported"})
+                self.assertEqual(set(doc), {"record_id", "record_type", "split", "patient", "patient_reported",
+                                            "concepts"})
                 self.assertIsNone(LAB_WORDS.search(json.dumps(doc)))
 
     def test_condition_bcd_is_full_record(self):
@@ -173,6 +174,90 @@ class TestNoLeaks(unittest.TestCase):
         self.assertTrue((key.expected_urgent_flags == "").all())
         self.assertEqual(sorted(key.loc[key.urgent_case_by_design == "Yes", "record_id"]),
                          ["EVAL-010", "EVAL-011", "EVAL-012", "EVAL-013"])
+
+
+CONCEPTS = pd.read_csv(DATA_LAYER / "concepts" / "concepts.csv", dtype=str, keep_default_na=False)
+CASE_CONCEPTS = pd.read_csv(DATA_LAYER / "concepts" / "case_concepts.csv", dtype=str, keep_default_na=False)
+CONCEPT_TYPE = dict(zip(CONCEPTS.concept_id, CONCEPTS.type))
+CONDITION_A_TYPES = {"hair_pattern", "symptom", "history", "life_stage", "care"}
+CONCEPT_ONLY_COLUMNS = ["red_flag", "domain_draft", "needs_clinician_review", "evidence_ids", "match_terms",
+                        "cases_using"]
+
+
+def structured_expected(rec):
+    """LAB_ per present lab and REPRO_ per present reproductive field, read from concepts.csv data_field."""
+    by_field = dict(zip(CONCEPTS.data_field, CONCEPTS.concept_id))
+    ids = [by_field[f"biological[test={b['test']}]"] for b in rec["biological"]
+           if b["status"] == "present" and f"biological[test={b['test']}]" in by_field]
+    ids += [by_field[f"reproductive.{f}"] for f, v in rec["reproductive"].items()
+            if v["status"] == "present" and f"reproductive.{f}" in by_field]
+    return ids
+
+
+class TestConcepts(unittest.TestCase):
+    def test_every_patient_reported_term_maps_via_match_terms(self):
+        for rid, rec in RECORDS.items():
+            if rec["record_type"] != "synthetic":
+                continue
+            pr = rec["patient_reported"]
+            terms = [("patient.life_stage", rec["patient"]["life_stage"]),
+                     ("patient_reported.hair_concern", pr["hair_concern"])]
+            terms += [("patient_reported.symptoms", s) for s in pr["symptoms"]]
+            terms += [("patient_reported.history", h) for h in pr["history"]]
+            for field in ("prior_care", "referral_status"):  # may hold several items separated by ';'
+                terms += [(f"patient_reported.{field}", t) for t in S.split_list(pr[field])]
+            for field, term in terms:
+                with self.subTest(rid, field=field, term=term):
+                    hits = [c.concept_id for _, c in CONCEPTS.iterrows()
+                            if term.lower() in [t.lower() for t in c.match_terms.split("|") if t]
+                            and field.split(".")[1] in c.data_field]
+                    self.assertTrue(hits, f"no concept matches {term!r}")
+                    self.assertTrue(set(hits) & set(rec["concepts"]), f"{hits} not in record concepts")
+
+    def test_every_concept_id_exists(self):
+        known = set(CONCEPTS.concept_id)
+        for name, docs in {"records": RECORDS, "condition_A": BUNDLE_A, "condition_BCD": BUNDLE_BCD}.items():
+            for rid, doc in docs.items():
+                with self.subTest(name, record=rid):
+                    self.assertIsInstance(doc["concepts"], list)
+                    self.assertTrue(all(isinstance(c, str) for c in doc["concepts"]))
+                    self.assertEqual(len(doc["concepts"]), len(set(doc["concepts"])))
+                    self.assertLessEqual(set(doc["concepts"]), known)
+
+    def test_condition_a_has_no_lab_or_repro_concepts(self):
+        for rid, doc in BUNDLE_A.items():
+            with self.subTest(rid):
+                self.assertFalse([c for c in doc["concepts"] if c.startswith(("LAB_", "REPRO_"))])
+                self.assertTrue(all(CONCEPT_TYPE[c] in CONDITION_A_TYPES for c in doc["concepts"]))
+                full = RECORDS[rid]["concepts"]
+                self.assertEqual(doc["concepts"], [c for c in full if CONCEPT_TYPE[c] in CONDITION_A_TYPES])
+
+    def test_synthetic_concepts_are_case_concepts_plus_repro(self):
+        for rid, rec in RECORDS.items():
+            if rec["record_type"] != "synthetic":
+                continue
+            listed = list(CASE_CONCEPTS.loc[CASE_CONCEPTS.case_id == rid, "concept_id"])
+            repro = [c for c in structured_expected(rec) if c.startswith("REPRO_")]
+            with self.subTest(rid):
+                self.assertEqual(rec["concepts"], listed + repro)
+                # LAB_ concepts listed in case_concepts.csv agree with the record's labs (blank labs have none)
+                labs_with_value = [c for c in structured_expected(rec) if c.startswith("LAB_")]
+                unit_unclear = {f"LAB_{b['test']}" for b in rec["biological"] if b["status"] == "unit_unclear"}
+                self.assertEqual(len([c for c in listed if c.startswith("LAB_")]),
+                                 len(labs_with_value) + len(unit_unclear))
+
+    def test_cdc_concepts_from_present_values(self):
+        for rid, rec in RECORDS.items():
+            if rec["record_type"] == "cdc":
+                with self.subTest(rid):
+                    self.assertEqual(rec["concepts"], structured_expected(rec))
+
+    def test_no_concept_attributes_copied(self):
+        for name, docs in {"records": RECORDS, "condition_A": BUNDLE_A, "condition_BCD": BUNDLE_BCD}.items():
+            for rid, doc in docs.items():
+                text = json.dumps(doc)
+                for word in CONCEPT_ONLY_COLUMNS:
+                    self.assertNotIn(word, text, f"{name}/{rid}")
 
 
 class TestCdcValues(unittest.TestCase):

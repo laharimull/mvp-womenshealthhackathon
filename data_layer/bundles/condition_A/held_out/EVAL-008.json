@@ -19,5 +19,13 @@
     ],
     "prior_care": "No provider visit",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_POSTMENO",
+    "HAIR_DIFFUSE_THIN",
+    "SYM_FATIGUE",
+    "HX_NO_LABS",
+    "CARE_NO_VISIT",
+    "REF_NONE"
+  ]
 }

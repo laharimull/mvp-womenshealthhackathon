@@ -21,5 +21,15 @@
     ],
     "prior_care": "Lab results available",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_MENSTRUATING",
+    "HAIR_DIFFUSE_THIN",
+    "SYM_FATIGUE",
+    "SYM_COLD_INTOL",
+    "SYM_DRY_SKIN",
+    "HX_NO_KNOWN_THYROID",
+    "CARE_LABS_AVAILABLE",
+    "REF_NONE"
+  ]
 }

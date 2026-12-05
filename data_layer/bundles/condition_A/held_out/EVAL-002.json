@@ -19,5 +19,13 @@
     ],
     "prior_care": "Lab results available",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_MENSTRUATING",
+    "HAIR_SUDDEN_SHED",
+    "SYM_NONE",
+    "HX_RECENT_ILLNESS",
+    "CARE_LABS_AVAILABLE",
+    "REF_NONE"
+  ]
 }

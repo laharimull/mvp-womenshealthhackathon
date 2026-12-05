@@ -20,5 +20,14 @@
     ],
     "prior_care": "Provider visit completed",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_IRREGULAR",
+    "HAIR_DIFFUSE_THIN",
+    "SYM_HOT_FLASHES",
+    "SYM_SLEEP_DISRUPT",
+    "HX_NO_KNOWN_THYROID",
+    "CARE_VISIT_DONE",
+    "REF_NONE"
+  ]
 }

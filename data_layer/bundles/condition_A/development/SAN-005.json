@@ -20,5 +20,14 @@
     ],
     "prior_care": "Lab report has ambiguous unit",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_IRREGULAR",
+    "HAIR_DIFFUSE_SHED",
+    "SYM_FATIGUE",
+    "SYM_COLD_INTOL",
+    "HX_NO_MEDICATION",
+    "CARE_UNIT_AMBIGUOUS",
+    "REF_NONE"
+  ]
 }

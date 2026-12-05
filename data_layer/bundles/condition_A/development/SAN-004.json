@@ -19,5 +19,14 @@
     ],
     "prior_care": "Normal labs; no scalp exam",
     "referral_status": "Dermatology pending"
-  }
+  },
+  "concepts": [
+    "STAGE_POSTMENO",
+    "HAIR_CROWN_THIN",
+    "SYM_NONE",
+    "HX_FAMILY_THINNING",
+    "CARE_NORMAL_LABS",
+    "CARE_NO_SCALP_EXAM",
+    "REF_DERM_PENDING"
+  ]
 }
