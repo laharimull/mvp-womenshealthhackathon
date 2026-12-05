@@ -188,9 +188,11 @@ RULE_COLS = [
 
 def rule(**kw):
     row = {c: "" for c in RULE_COLS}
-    row.update(kw)
     row["review_status"] = "DRAFT - needs team lead and clinician sign-off"
+    row.update(kw)
     return row
+
+BLOCKED = "BLOCKED - no supplied evidence; engine must NOT use until an evidence item is added and approved"
 
 RULES = [
     # ===================== IRON =====================
@@ -219,7 +221,7 @@ RULES = [
          applies_to_conditions="A;B;C",
          uncertainty_note="Fatigue is non-specific: it also fits thyroid and midlife signals (see EV-THY-02, EV-THY-06)."),
     rule(rule_id="R-IRON-LAB-01", domain="iron", rule_type="signal",
-         inputs_required="biological[test=ferritin].value; .unit; .status; patient.age",
+         inputs_required="biological[test=Ferritin].value; .unit; .status; patient.age",
          logic="ferritin.status == present AND unit in (ng/mL, ug/L) AND 15 <= value < 25",
          output_signal="low_iron_stores_signal",
          confidence="moderate",
@@ -231,7 +233,7 @@ RULES = [
          applies_to_conditions="B;C",
          uncertainty_note="Threshold derived for women aged 15-49 without inflammation; ferritin can read higher during inflammation. If age >= 50 add UNC-AGE-01."),
     rule(rule_id="R-IRON-LAB-02", domain="iron", rule_type="signal",
-         inputs_required="biological[test=ferritin].value; .unit; .status",
+         inputs_required="biological[test=Ferritin].value; .unit; .status",
          logic="ferritin.status == present AND unit valid AND 25 <= value < 40 AND hair_concern present",
          output_signal="ferritin_lower_range_worth_discussing",
          confidence="low",
@@ -268,8 +270,8 @@ RULES = [
          applies_to_conditions="A;B;C",
          uncertainty_note="Thyroid symptoms are non-specific (about 70% of people with normal thyroid report some)."),
     rule(rule_id="R-THY-LAB-01", domain="thyroid", rule_type="signal",
-         inputs_required="biological[test=tsh].value; .status; .reference.p97_5; .reference.age_band",
-         logic="tsh.status == present AND value > reference.p97_5 (NHANES, same age band)",
+         inputs_required="biological[test=TSH].value; .status; .reference.p97.5; .reference.age_band",
+         logic="tsh.status == present AND value > reference.p97.5 (NHANES, same age band)",
          output_signal="tsh_above_population_range",
          confidence="moderate",
          evidence_ids="EV-THY-03;EV-THY-08",
@@ -280,8 +282,8 @@ RULES = [
          applies_to_conditions="B;C",
          uncertainty_note="NHANES percentiles are a population comparison, not the patient's lab range. TSH varies by time of day and season (EV-THY-05)."),
     rule(rule_id="R-THY-LAB-02", domain="thyroid", rule_type="signal",
-         inputs_required="biological[test=tsh].value; .status; .reference.p2_5",
-         logic="tsh.status == present AND value < reference.p2_5 (NHANES, same age band)",
+         inputs_required="biological[test=TSH].value; .status; .reference.p2.5",
+         logic="tsh.status == present AND value < reference.p2.5 (NHANES, same age band)",
          output_signal="tsh_below_population_range",
          confidence="moderate",
          evidence_ids="EV-THY-03;EV-THY-07",
@@ -292,8 +294,8 @@ RULES = [
          applies_to_conditions="B;C",
          uncertainty_note="Low TSH can have several causes; the engine does not interpret which."),
     rule(rule_id="R-THY-LAB-03", domain="thyroid", rule_type="signal",
-         inputs_required="biological[test=tpo_ab].value; .status; .reference.p97_5",
-         logic="tpo_ab.status == present AND value > reference.p97_5 AND (R-THY-LAB-01 fired)",
+         inputs_required="biological[test=TPO antibodies].value; .status; .reference.p97.5",
+         logic="tpo_ab.status == present AND value > reference.p97.5 AND (R-THY-LAB-01 fired)",
          output_signal="thyroid_antibodies_context",
          confidence="moderate",
          evidence_ids="EV-THY-04",
@@ -354,7 +356,7 @@ RULES = [
          uncertainty_note="Describes a pattern often seen around menopause; only a clinician's examination can say what type of hair loss it is."),
     # ===================== TREND (timeline) =====================
     rule(rule_id="T-IRON-01", domain="iron", rule_type="trend",
-         inputs_required="timeline[measure=ferritin] (>= 2 values, valid units)",
+         inputs_required="timeline[measure=Ferritin] (>= 2 values, valid units)",
          logic="latest ferritin < 25 AND latest < first value",
          output_signal="ferritin_falling_into_low_range",
          confidence="moderate",
@@ -365,7 +367,7 @@ RULES = [
          applies_to_conditions="B;C",
          uncertainty_note="Trend logic is our own design; only the 25 threshold is from evidence. Synthetic timeline data."),
     rule(rule_id="T-THY-01", domain="thyroid", rule_type="trend",
-         inputs_required="timeline[measure=tsh] (>= 2 values)",
+         inputs_required="timeline[measure=TSH] (>= 2 values)",
          logic="latest TSH > NHANES p97.5 AND earlier TSH <= p97.5",
          output_signal="tsh_rising_above_population_range",
          confidence="moderate",
@@ -376,7 +378,7 @@ RULES = [
          applies_to_conditions="B;C",
          uncertainty_note="TSH naturally varies; a single crossing may not persist."),
     rule(rule_id="T-TIME-01", domain="timing", rule_type="trend",
-         inputs_required="timeline[category=event]; timeline[measure=shedding_severity]",
+         inputs_required="timeline[category=Event]; timeline[measure=Shedding severity (0-10, self-rated)]",
          logic="a recorded event (illness, surgery, crash diet, major stress, heavy bleeding) occurs 2-4 months before shedding severity rises by >= 2 points",
          output_signal="shedding_timing_matches_possible_trigger",
          confidence="low",
@@ -387,7 +389,7 @@ RULES = [
          applies_to_conditions="B;C",
          uncertainty_note="Timing match does not prove cause; the source gives 2-3 and 3-4 months in different places. The 2-point rise is our own choice."),
     rule(rule_id="T-TIME-02", domain="timing", rule_type="trend",
-         inputs_required="patient_reported.duration OR timeline[measure=shedding_severity]",
+         inputs_required="patient_reported.duration OR timeline[measure=Shedding severity (0-10, self-rated)]",
          logic="shedding reported or recorded as ongoing for more than 6 months",
          output_signal="persistent_shedding_over_6_months",
          confidence="moderate",
@@ -399,7 +401,7 @@ RULES = [
          uncertainty_note=""),
     # ===================== MISSING INFORMATION =====================
     rule(rule_id="MI-IRON-01", domain="iron", rule_type="missing_info",
-         inputs_required="biological[test=ferritin].status",
+         inputs_required="biological[test=Ferritin].status",
          logic="hair_concern present AND ferritin.status in (missing, not_collected)",
          output_signal="missing_ferritin",
          evidence_ids="EV-TIME-02;EV-IRON-02",
@@ -407,15 +409,15 @@ RULES = [
          advocacy_question="Has my ferritin (iron stores) been checked?",
          applies_to_conditions="A;B;C"),
     rule(rule_id="MI-IRON-02", domain="iron", rule_type="missing_info",
-         inputs_required="biological[test=hemoglobin].status",
-         logic="ferritin present AND hemoglobin / CBC missing",
+         inputs_required="biological[test=Ferritin].value; R-IRON-LAB-01 / R-IRON-LAB-02 / S-IRON-01 fired",
+         logic="an iron lab rule fired (ferritin < 40, unit valid) -> add note. data_layer records carry no hemoglobin or complete blood count, so this is always unknown; fire only when ferritin is low, not on every case with ferritin",
          output_signal="missing_blood_count",
          evidence_ids="EV-TIME-02;EV-IRON-04",
          tests_to_ask="Complete blood count",
          advocacy_question="Has a complete blood count been done alongside my ferritin?",
          applies_to_conditions="B;C"),
     rule(rule_id="MI-THY-01", domain="thyroid", rule_type="missing_info",
-         inputs_required="biological[test=tsh].status",
+         inputs_required="biological[test=TSH].status",
          logic="(R-THY-SYM-01 fired OR hair_concern present) AND tsh.status in (missing, not_collected)",
          output_signal="missing_tsh",
          evidence_ids="EV-TIME-02;EV-THY-08",
@@ -423,7 +425,7 @@ RULES = [
          advocacy_question="Has my thyroid (TSH) been checked recently?",
          applies_to_conditions="A;B;C"),
     rule(rule_id="MI-THY-02", domain="thyroid", rule_type="missing_info",
-         inputs_required="biological[test=free_t4].status",
+         inputs_required="biological[test=Free T4].status",
          logic="TSH outside NHANES p2.5-p97.5 AND free_t4.status in (missing, unit_unclear)",
          output_signal="missing_or_unreadable_free_t4",
          evidence_ids="EV-THY-03",
@@ -438,8 +440,8 @@ RULES = [
          advocacy_question="I take a supplement with biotin. Could it have affected my thyroid test results?",
          applies_to_conditions="A;B;C"),
     rule(rule_id="MI-MID-01", domain="midlife", rule_type="missing_info",
-         inputs_required="reproductive (contraception, pregnancy status)",
-         logic="R-MID-SYM-01 or R-MID-SYM-02 fired AND hormonal contraception status or pregnancy status not present",
+         inputs_required="patient.pregnancy_status; reproductive.ever_used_female_hormones",
+         logic="R-MID-SYM-01 or R-MID-SYM-02 fired AND (patient.pregnancy_status is null OR current hormonal contraception unknown). data_layer has no current-contraception field (ever_used_female_hormones is lifetime, not current), so this fires for every midlife signal until intake asks about it",
          output_signal="missing_contraception_or_pregnancy_status",
          evidence_ids="EV-MID-02",
          advocacy_question="Could my contraception affect how my cycle changes are interpreted?",
@@ -461,7 +463,7 @@ RULES = [
          applies_to_conditions="B;C",
          uncertainty_note="Data-handling rule, not a clinical claim; no evidence citation needed. Matches data_layer status values."),
     rule(rule_id="UNC-AGE-01", domain="iron", rule_type="missing_info",
-         inputs_required="patient.age; biological[test=ferritin]",
+         inputs_required="patient.age; biological[test=Ferritin]",
          logic="ferritin present AND age >= 50 -> attach note: ferritin threshold studies cover women up to age 49; NHANES ferritin reference is missing for ages 55-60",
          output_signal="ferritin_threshold_uncertain_for_age",
          evidence_ids="EV-IRON-03",
@@ -506,7 +508,7 @@ RULES = [
          applies_to_conditions="A;B;C",
          uncertainty_note="Source guideline covers premenopausal women."),
     rule(rule_id="S-IRON-01", domain="safety", rule_type="safety",
-         inputs_required="biological[test=ferritin].value; .unit; .status",
+         inputs_required="biological[test=Ferritin].value; .unit; .status",
          logic="ferritin.status == present AND unit valid AND value < 15",
          output_signal="SAFETY: ferritin very low - discuss with a clinician soon",
          confidence="n/a",
@@ -517,7 +519,7 @@ RULES = [
          applies_to_conditions="B;C",
          uncertainty_note="Below both the WHO (<15) and physiologically based (~25) thresholds. 'Soon' is our wording; team to confirm."),
     rule(rule_id="S-THY-01", domain="safety", rule_type="safety",
-         inputs_required="biological[test=tsh]; biological[test=free_t4] (both present, valid units)",
+         inputs_required="biological[test=TSH]; biological[test=Free T4] (both present, valid units)",
          logic="TSH > NHANES p97.5 AND free T4 < NHANES p2.5 (or below lab range if given)",
          output_signal="SAFETY: thyroid results outside range together - discuss with a clinician soon",
          confidence="n/a",
@@ -536,6 +538,32 @@ RULES = [
          specialty="Primary care or gynecology",
          advocacy_question="My periods stopped before age 40. Could this be checked?",
          applies_to_conditions="A;B;C"),
+    # ---- Safety rules the team's concepts.csv marks as red-flag candidates, but for which
+    # ---- evidence.csv has no source yet. Placeholders only: no evidence_ids, no claim, BLOCKED.
+    rule(rule_id="S-BLEED-01-PENDING", domain="safety", rule_type="safety",
+         inputs_required="patient_reported.symptoms",
+         logic="any term in group VERY_HEAVY_BLEEDING. When it fires, it takes precedence over R-IRON-SYM-01 (whose HEAVY_PERIODS terms also match this wording)",
+         output_signal="SAFETY (pending): very heavy bleeding",
+         confidence="n/a",
+         applies_to_conditions="A;B;C",
+         uncertainty_note="Red-flag candidate in data_layer/concepts/concepts.csv. Needs a supplied evidence item, action wording and urgency.",
+         review_status=BLOCKED),
+    rule(rule_id="S-PMB-01-PENDING", domain="safety", rule_type="safety",
+         inputs_required="patient.life_stage; patient_reported.symptoms",
+         logic="life_stage == 'Postmenopausal' AND any term in group POSTMENOPAUSAL_BLEEDING",
+         output_signal="SAFETY (pending): bleeding after menopause",
+         confidence="n/a",
+         applies_to_conditions="A;B;C",
+         uncertainty_note="Red-flag candidate in concepts.csv. Needs a supplied evidence item, action wording and urgency.",
+         review_status=BLOCKED),
+    rule(rule_id="S-ANEMIA-01-PENDING", domain="safety", rule_type="safety",
+         inputs_required="patient_reported.symptoms",
+         logic="any term in group ANEMIA_WARNING (fainting, shortness of breath on exertion)",
+         output_signal="SAFETY (pending): fainting or breathlessness",
+         confidence="n/a",
+         applies_to_conditions="A;B;C",
+         uncertainty_note="Red-flag candidates in concepts.csv. Needs a supplied evidence item, action wording and urgency.",
+         review_status=BLOCKED),
     # ===================== OUT OF SCOPE =====================
     rule(rule_id="OOS-01", domain="all", rule_type="out_of_scope",
          inputs_required="patient.pregnancy_status; patient_reported.history; patient_reported.symptoms",
@@ -566,10 +594,15 @@ TERMS = {
     "BIOTIN": ["biotin", "hair supplement", "hair vitamins"],
     "PATCHY": ["patchy", "bald patch", "bald patches", "patches of hair loss", "round patch"],
     "SCALP_INFLAMMATION": ["scalp itch", "itchy scalp", "scalp pain", "painful scalp", "burning scalp", "scalp burning", "red scalp", "scalp redness", "scaly scalp"],
-    "HAIRLINE_EYEBROW": ["receding hairline", "hairline receding", "eyebrow loss", "losing eyebrows", "temple hair loss"],
-    "RAPID_SEVERE": ["sudden hair loss", "rapid hair loss", "clumps", "handfuls", "losing a lot quickly"],
+    "HAIRLINE_EYEBROW": ["receding hairline", "hairline receding", "eyebrow loss", "losing eyebrows", "temple hair loss", "receding temples"],
+    "RAPID_SEVERE": ["sudden hair loss", "rapid hair loss", "rapid thinning", "rapid diffuse thinning", "clumps", "handfuls", "losing a lot quickly"],
     "VIRILIZATION": ["deepening voice", "deeper voice", "clitoral enlargement", "increasing muscularity"],
-    "SUDDEN_HAIR_GROWTH": ["sudden facial hair", "rapid facial hair", "new body hair", "rapidly increasing hair growth"],
+    "SUDDEN_HAIR_GROWTH": ["sudden facial hair", "rapid facial hair", "new body hair", "rapidly increasing hair growth",
+                           "new coarse facial", "new coarse body", "new chest hair", "chest hair"],
+    # Groups for the BLOCKED safety rules (no supplied evidence yet; see S-*-PENDING rules).
+    "VERY_HEAVY_BLEEDING": ["soaking a pad every hour", "pad every hour", "pad per hour", "very heavy periods", "very heavy bleeding", "passing large clots"],
+    "POSTMENOPAUSAL_BLEEDING": ["bleeding after menopause", "postmenopausal bleeding", "vaginal bleeding"],
+    "ANEMIA_WARNING": ["fainted", "fainting", "passed out", "short of breath", "shortness of breath", "breathless"],
     "OUT_OF_SCOPE": ["chemotherapy", "cancer treatment", "bariatric", "gastric bypass", "postpartum", "gave birth", "new medication", "started a new medicine", "hair dye", "relaxer", "bleach"],
 }
 
@@ -578,7 +611,9 @@ def main():
     for r in RULES:
         for eid in filter(None, r["evidence_ids"].split(";")):
             assert eid in ids, f"{r['rule_id']} cites unknown {eid}"
-        if r["rule_type"] in ("signal", "safety", "trend") :
+        if r["review_status"].startswith("BLOCKED"):
+            assert not r["evidence_ids"], f"{r['rule_id']} is BLOCKED but cites evidence"
+        elif r["rule_type"] in ("signal", "safety", "trend"):
             assert r["evidence_ids"], f"{r['rule_id']} clinical rule without evidence"
     assert len({r["rule_id"] for r in RULES}) == len(RULES), "duplicate rule_id"
     assert len(ids) == len(EVIDENCE), "duplicate evidence_id"
@@ -595,6 +630,7 @@ def main():
     used = {e for r in RULES for e in r["evidence_ids"].split(";") if e}
     print(f"evidence rows: {len(EVIDENCE)}; rules: {len(RULES)}; term groups: {len(TERMS)}")
     print("evidence never cited by a rule:", sorted(ids - used) or "none")
+    print("BLOCKED rules (need evidence):", [r["rule_id"] for r in RULES if r["review_status"].startswith("BLOCKED")] or "none")
 
 if __name__ == "__main__":
     main()

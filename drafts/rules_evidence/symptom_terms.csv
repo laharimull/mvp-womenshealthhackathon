@@ -57,8 +57,11 @@ HAIRLINE_EYEBROW,hairline receding
 HAIRLINE_EYEBROW,eyebrow loss
 HAIRLINE_EYEBROW,losing eyebrows
 HAIRLINE_EYEBROW,temple hair loss
+HAIRLINE_EYEBROW,receding temples
 RAPID_SEVERE,sudden hair loss
 RAPID_SEVERE,rapid hair loss
+RAPID_SEVERE,rapid thinning
+RAPID_SEVERE,rapid diffuse thinning
 RAPID_SEVERE,clumps
 RAPID_SEVERE,handfuls
 RAPID_SEVERE,losing a lot quickly
@@ -70,6 +73,25 @@ SUDDEN_HAIR_GROWTH,sudden facial hair
 SUDDEN_HAIR_GROWTH,rapid facial hair
 SUDDEN_HAIR_GROWTH,new body hair
 SUDDEN_HAIR_GROWTH,rapidly increasing hair growth
+SUDDEN_HAIR_GROWTH,new coarse facial
+SUDDEN_HAIR_GROWTH,new coarse body
+SUDDEN_HAIR_GROWTH,new chest hair
+SUDDEN_HAIR_GROWTH,chest hair
+VERY_HEAVY_BLEEDING,soaking a pad every hour
+VERY_HEAVY_BLEEDING,pad every hour
+VERY_HEAVY_BLEEDING,pad per hour
+VERY_HEAVY_BLEEDING,very heavy periods
+VERY_HEAVY_BLEEDING,very heavy bleeding
+VERY_HEAVY_BLEEDING,passing large clots
+POSTMENOPAUSAL_BLEEDING,bleeding after menopause
+POSTMENOPAUSAL_BLEEDING,postmenopausal bleeding
+POSTMENOPAUSAL_BLEEDING,vaginal bleeding
+ANEMIA_WARNING,fainted
+ANEMIA_WARNING,fainting
+ANEMIA_WARNING,passed out
+ANEMIA_WARNING,short of breath
+ANEMIA_WARNING,shortness of breath
+ANEMIA_WARNING,breathless
 OUT_OF_SCOPE,chemotherapy
 OUT_OF_SCOPE,cancer treatment
 OUT_OF_SCOPE,bariatric
