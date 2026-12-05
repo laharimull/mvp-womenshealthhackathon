@@ -19,10 +19,11 @@ Python 3.10+ and pandas only.
 |---|---|
 | `records/development/` | 25 records the engine may be built and tuned on: 5 synthetic (SAN-001…005) + 20 CDC |
 | `records/held_out/` | 93 records kept for evaluation: 13 synthetic (EVAL-001…013) + 80 CDC. Do not tune on these. |
-| `bundles/condition_A/{development,held_out}/` | 18 synthetic cases, **patient + patient_reported only** (no labs, reproductive history or timeline) |
+| `bundles/condition_A/{development,held_out}/` | 18 synthetic cases, **patient + patient_reported only** (no labs, reproductive history or timeline), with concepts of those types only |
 | `bundles/condition_BCD/{development,held_out}/` | 18 synthetic cases, full record (same JSON as `records/`) |
 | `answer_key/synthetic_answer_key.csv` | Per synthetic case: the design intent, urgent flag, NHANES source people and selection criteria, moved **out** of the records. Empty `expected_considerations` and `expected_urgent_flags` columns for clinicians to fill. |
 | `answer_key/cdc_gold_standard.csv` | 470 rows, one per expected value per CDC record: `record_id, split, domain, field, expected_value, expected_unit, expected_status` |
+| `concepts/concepts.csv`, `concepts/case_concepts.csv` | Concept dictionary and the concepts of each synthetic case (see Concepts below) |
 | `standardization_rules.csv` | Every unit conversion, NHANES code decoding and field mapping, each with the codebook sentence it comes from |
 | `standardize.py` | Applies the rules (conversions, decoding, statuses) |
 | `build.py` | Builds everything above from `inputs/` |
@@ -71,6 +72,7 @@ The roles below are placeholders: add each teammate's name in the last column.
                    "status": "present", "loinc": null,
                    "reference": {"age_band", "p2.5", "median", "p97.5", "n", "source"} | null} ],
   "timeline": [ {"month", "date", "category", "measure", "value", "unit", "unit_reported", "status", "source"} ],
+  "concepts": ["STAGE_IRREGULAR", "HAIR_DIFFUSE_SHED", "SYM_FATIGUE", "...", "LAB_TSH", "REPRO_PERIOD_12MO"],
   "provenance": {"record": "...", "patient": {...}, "patient_reported": {...},
                  "reproductive": {...}, "biological": {"TSH": {...}}, "timeline": {...}}
 }
@@ -92,6 +94,23 @@ CDC iron records list Ferritin; CDC reproductive records have no labs.
 | `unit_unclear` | Lab value kept as reported, but the unit is ambiguous, so `unit` is null and **no conversion is applied** |
 | `not_applicable` | Question skipped because it did not apply (CDC: `not_applicable_skipped` column; synthetic: reason/age of last period when the person had a period in the past 12 months). Never counted as missing. |
 | `not_collected` | Reproductive fields on a CDC thyroid or iron record: that questionnaire is not part of the record |
+
+## Concepts
+
+`concepts/concepts.csv` is a dictionary of 61 concepts (hair patterns, symptoms, history, life stage, care,
+labs, reproductive fields) that gives every patient-reported term and structured field a stable ID, so the
+engine and the evidence base can refer to the same thing. `match_terms` lists the wording each concept is
+matched from; `case_concepts.csv` lists the concepts of each synthetic case. Both files are copied in unchanged.
+
+* Every record has `concepts`, a list of concept IDs only. Synthetic: the case's IDs from `case_concepts.csv`,
+  plus a `REPRO_` ID per reproductive field with status `present`. CDC: a `LAB_` ID per lab with status
+  `present` and a `REPRO_` ID per reproductive field with status `present` (Free T3, Total T3, Total T4 and
+  Thyroglobulin have no concept).
+* `condition_A` bundles keep only hair_pattern, symptom, history, life_stage and care concepts (no `LAB_` or
+  `REPRO_`); `condition_BCD` bundles keep all.
+* `evidence_ids` is empty for every concept: **the evidence team fills it in**.
+* `red_flag_candidate` values are **drafts that need clinician confirmation** (see `needs_clinician_review`).
+  These columns, and `domain_draft`, stay in `concepts.csv` and are never copied into records or bundles.
 
 ## Standardization rules
 

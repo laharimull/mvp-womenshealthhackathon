@@ -21,5 +21,16 @@
     ],
     "prior_care": "Provider visit completed; results not explained",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_MENSTRUATING",
+    "HAIR_DIFFUSE_SHED",
+    "SYM_FATIGUE",
+    "SYM_HEAVY_PERIODS",
+    "HX_NO_KNOWN_ANEMIA",
+    "HX_NO_MEDICATION",
+    "CARE_VISIT_DONE",
+    "CARE_RESULTS_UNEXPLAINED",
+    "REF_NONE"
+  ]
 }

@@ -131,6 +131,23 @@
     }
   ],
   "timeline": [],
+  "concepts": [
+    "STAGE_IRREGULAR",
+    "HAIR_DIFFUSE_SHED",
+    "SYM_HEAVY_IRREG_BLEEDING",
+    "SYM_FATIGUE",
+    "HX_NO_MEDICATION",
+    "CARE_LABS_AVAILABLE",
+    "REF_NONE",
+    "LAB_TSH",
+    "LAB_FREE_T4",
+    "LAB_TPO_AB",
+    "LAB_TG_AB",
+    "LAB_FERRITIN",
+    "REPRO_PERIOD_12MO",
+    "REPRO_FEMALE_HORMONES",
+    "REPRO_HYSTERECTOMY"
+  ],
   "provenance": {
     "record": "Synthetic case. Patient-reported fields are written for this case; lab and reproductive values are real NHANES results from age-matched women.",
     "patient": {

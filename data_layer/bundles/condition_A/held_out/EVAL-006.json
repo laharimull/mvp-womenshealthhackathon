@@ -20,5 +20,14 @@
     ],
     "prior_care": "Lab results available",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_IRREGULAR",
+    "HAIR_DIFFUSE_SHED",
+    "SYM_HEAVY_IRREG_BLEEDING",
+    "SYM_FATIGUE",
+    "HX_NO_MEDICATION",
+    "CARE_LABS_AVAILABLE",
+    "REF_NONE"
+  ]
 }

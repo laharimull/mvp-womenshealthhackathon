@@ -3,7 +3,7 @@
     python data_layer/build.py
 
 Writes records/, bundles/ and answer_key/ (generated folders are wiped and rebuilt).
-Reads inputs/ only; never writes to it.
+Reads inputs/ and concepts/ (never writes to either).
 """
 from __future__ import annotations
 
@@ -44,6 +44,9 @@ TIMELINE_SOURCES = {
     "Case value (real NHANES donor result)": "NHANES result (same as this record's lab value)",
 }
 SPLIT_FOLDER = {"Development": "development", "Evaluation": "held_out", "Held out": "held_out"}
+
+CONCEPTS_DIR = HERE / "concepts"
+CONDITION_A_CONCEPT_TYPES = {"hair_pattern", "symptom", "history", "life_stage", "care"}
 
 
 # ---------- helpers ----------
@@ -255,6 +258,46 @@ def cdc_record(r) -> tuple[dict, list[dict]]:
     return record, gold
 
 
+# ---------- concepts ----------
+
+def load_concepts() -> tuple[pd.DataFrame, pd.DataFrame]:
+    concepts = pd.read_csv(CONCEPTS_DIR / "concepts.csv", dtype=str, keep_default_na=False)
+    case_concepts = pd.read_csv(CONCEPTS_DIR / "case_concepts.csv", dtype=str, keep_default_na=False)
+    unknown = set(case_concepts.concept_id) - set(concepts.concept_id)
+    if unknown:
+        raise ValueError(f"case_concepts.csv uses unknown concept_ids: {sorted(unknown)}")
+    return concepts, case_concepts
+
+
+def structured_concept_maps(concepts: pd.DataFrame) -> tuple[dict, dict]:
+    """From data_field: 'biological[test=TSH]' -> {'TSH': 'LAB_TSH'}, 'reproductive.hysterectomy' -> {...}."""
+    labs, repro = {}, {}
+    for _, c in concepts.iterrows():
+        m = re.fullmatch(r"biological\[test=(.+)\]", c.data_field)
+        if m:
+            labs[m.group(1)] = c.concept_id
+        elif c.data_field.startswith("reproductive."):
+            repro[c.data_field.split(".", 1)[1]] = c.concept_id
+    return labs, repro
+
+
+def structured_concepts(rec: dict, lab_map: dict, repro_map: dict) -> list[str]:
+    """LAB_ concept per lab with status present; REPRO_ concept per reproductive field with status present."""
+    ids = [lab_map[b["test"]] for b in rec["biological"]
+           if b["status"] == S.PRESENT and b["test"] in lab_map]
+    ids += [repro_map[f] for f, v in rec["reproductive"].items()
+            if v["status"] == S.PRESENT and f in repro_map]
+    return ids
+
+
+def with_concepts(rec: dict, concept_ids: list[str]) -> dict:
+    """Insert 'concepts' just before 'provenance' (concept IDs only)."""
+    out = {k: v for k, v in rec.items() if k != "provenance"}
+    out["concepts"] = list(dict.fromkeys(concept_ids))  # de-duplicate, keep order
+    out["provenance"] = rec["provenance"]
+    return out
+
+
 # ---------- output ----------
 
 def write_json(path: Path, obj) -> None:
@@ -288,6 +331,12 @@ def main() -> None:
     timeline = read("synthetic_timeline_development.csv")
     cdc = read("cdc_test_records_100.csv")
     check_all_synthetic_columns_used(patients.columns)
+    concepts, case_concepts = load_concepts()
+    lab_map, repro_map = structured_concept_maps(concepts)
+    condition_a_ids = set(concepts.loc[concepts.type.isin(CONDITION_A_CONCEPT_TYPES), "concept_id"])
+    missing_cases = set(patients.case_id) - set(case_concepts.case_id)
+    if missing_cases:
+        raise ValueError(f"No concepts in case_concepts.csv for: {sorted(missing_cases)}")
 
     for folder in (RECORDS, BUNDLES, ANSWER_KEY):
         shutil.rmtree(folder, ignore_errors=True)
@@ -295,15 +344,21 @@ def main() -> None:
 
     for _, r in patients.iterrows():
         rec = synthetic_record(r, timeline)
+        # case_concepts.csv, plus REPRO_ concepts by the same rule as CDC (LAB_ already listed there)
+        case_ids = list(case_concepts.loc[case_concepts.case_id == r.case_id, "concept_id"])
+        repro_ids = [c for c in structured_concepts(rec, lab_map, repro_map) if c in repro_map.values()]
+        rec = with_concepts(rec, case_ids + repro_ids)
         folder = split_folder(rec["split"])
         write_json(RECORDS / folder / f"{rec['record_id']}.json", rec)
-        write_json(BUNDLES / "condition_A" / folder / f"{rec['record_id']}.json",
-                   {k: rec[k] for k in ("record_id", "record_type", "split", "patient", "patient_reported")})
+        bundle_a = {k: rec[k] for k in ("record_id", "record_type", "split", "patient", "patient_reported")}
+        bundle_a["concepts"] = [c for c in rec["concepts"] if c in condition_a_ids]
+        write_json(BUNDLES / "condition_A" / folder / f"{rec['record_id']}.json", bundle_a)
         write_json(BUNDLES / "condition_BCD" / folder / f"{rec['record_id']}.json", rec)
 
     gold = []
     for _, r in cdc.iterrows():
         rec, rows = cdc_record(r)
+        rec = with_concepts(rec, structured_concepts(rec, lab_map, repro_map))
         write_json(RECORDS / split_folder(rec["split"]) / f"{rec['record_id']}.json", rec)
         gold.extend(rows)
 

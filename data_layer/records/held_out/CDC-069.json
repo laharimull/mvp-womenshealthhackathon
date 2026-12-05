@@ -38,6 +38,7 @@
   },
   "biological": [],
   "timeline": [],
+  "concepts": [],
   "provenance": {
     "record": "Real NHANES (CDC) participant, 2017-2018, files DEMO_J + RHQ_J. Domain: Reproductive history.",
     "patient": {

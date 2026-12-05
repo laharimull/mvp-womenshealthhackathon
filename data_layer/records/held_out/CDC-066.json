@@ -55,6 +55,9 @@
     }
   ],
   "timeline": [],
+  "concepts": [
+    "LAB_FERRITIN"
+  ],
   "provenance": {
     "record": "Real NHANES (CDC) participant, 2021-2023, files DEMO_L + FERTIN_L. Domain: Iron status.",
     "patient": {

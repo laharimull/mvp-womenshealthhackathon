@@ -21,5 +21,15 @@
     ],
     "prior_care": "No provider visit",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_MENSTRUATING",
+    "HAIR_DIFFUSE_SHED",
+    "SYM_VERY_HEAVY_BLEEDING",
+    "SYM_FAINTING",
+    "SYM_SOB_EXERTION",
+    "HX_NO_MEDICATION",
+    "CARE_NO_VISIT",
+    "REF_NONE"
+  ]
 }

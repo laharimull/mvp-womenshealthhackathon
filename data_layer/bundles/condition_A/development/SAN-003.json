@@ -21,5 +21,15 @@
     ],
     "prior_care": "Lab results available",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_MENSTRUATING",
+    "HAIR_DIFFUSE_SHED",
+    "SYM_FATIGUE",
+    "DIET_RESTRICTED",
+    "DIET_PLANT_BASED",
+    "HX_NO_SUPPLEMENTS",
+    "CARE_LABS_AVAILABLE",
+    "REF_NONE"
+  ]
 }

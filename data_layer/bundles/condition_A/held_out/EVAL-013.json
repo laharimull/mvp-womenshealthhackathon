@@ -19,5 +19,13 @@
     ],
     "prior_care": "Lab results available",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_POSTMENO",
+    "HAIR_DIFFUSE_THIN",
+    "SYM_POSTMENO_BLEEDING",
+    "HX_NO_HRT",
+    "CARE_LABS_AVAILABLE",
+    "REF_NONE"
+  ]
 }

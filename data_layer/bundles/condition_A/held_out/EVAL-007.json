@@ -21,5 +21,15 @@
     ],
     "prior_care": "Lab results available",
     "referral_status": "No referral"
-  }
+  },
+  "concepts": [
+    "STAGE_POSTMENO",
+    "HAIR_DIFFUSE_SHED",
+    "SYM_PALPITATIONS",
+    "SYM_WEIGHT_LOSS",
+    "SYM_HEAT_INTOL",
+    "HX_HRT_PAST",
+    "CARE_LABS_AVAILABLE",
+    "REF_NONE"
+  ]
 }

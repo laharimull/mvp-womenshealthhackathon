@@ -139,6 +139,7 @@
     }
   ],
   "timeline": [],
+  "concepts": [],
   "provenance": {
     "record": "Real NHANES (CDC) participant, 2011-2012, files DEMO_G + THYROD_G. Domain: Thyroid (hormone + autoimmune).",
     "patient": {
