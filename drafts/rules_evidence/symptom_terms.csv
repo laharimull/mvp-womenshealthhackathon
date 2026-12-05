@@ -1,0 +1,83 @@
+term_group,term
+HEAVY_PERIODS,heavy periods
+HEAVY_PERIODS,heavy menstrual bleeding
+HEAVY_PERIODS,heavy bleeding
+HEAVY_PERIODS,flooding
+HEAVY_PERIODS,menorrhagia
+PLANT_BASED_DIET,vegan
+PLANT_BASED_DIET,vegetarian
+PLANT_BASED_DIET,plant-based
+RESTRICTED_DIET,restricted diet
+RESTRICTED_DIET,crash diet
+RESTRICTED_DIET,very low calorie
+RESTRICTED_DIET,skipping meals
+FATIGUE,fatigue
+FATIGUE,tired
+FATIGUE,tiredness
+FATIGUE,exhaustion
+FATIGUE,low energy
+THYROID_SPECIFIC,cold intolerance
+THYROID_SPECIFIC,feeling cold
+THYROID_SPECIFIC,weight gain
+THYROID_SPECIFIC,constipation
+THYROID_SPECIFIC,dry skin
+THYROID_SPECIFIC,hoarse voice
+THYROID_SPECIFIC,voice change
+IRREGULAR_CYCLES,irregular cycles
+IRREGULAR_CYCLES,irregular periods
+IRREGULAR_CYCLES,skipped periods
+IRREGULAR_CYCLES,missed periods
+VASOMOTOR,hot flashes
+VASOMOTOR,hot flushes
+VASOMOTOR,night sweats
+CROWN_GRADUAL,crown thinning
+CROWN_GRADUAL,gradual crown thinning
+CROWN_GRADUAL,widening part
+CROWN_GRADUAL,widening parting
+CROWN_GRADUAL,thinning at the top
+BIOTIN,biotin
+BIOTIN,hair supplement
+BIOTIN,hair vitamins
+PATCHY,patchy
+PATCHY,bald patch
+PATCHY,bald patches
+PATCHY,patches of hair loss
+PATCHY,round patch
+SCALP_INFLAMMATION,scalp itch
+SCALP_INFLAMMATION,itchy scalp
+SCALP_INFLAMMATION,scalp pain
+SCALP_INFLAMMATION,painful scalp
+SCALP_INFLAMMATION,burning scalp
+SCALP_INFLAMMATION,scalp burning
+SCALP_INFLAMMATION,red scalp
+SCALP_INFLAMMATION,scalp redness
+SCALP_INFLAMMATION,scaly scalp
+HAIRLINE_EYEBROW,receding hairline
+HAIRLINE_EYEBROW,hairline receding
+HAIRLINE_EYEBROW,eyebrow loss
+HAIRLINE_EYEBROW,losing eyebrows
+HAIRLINE_EYEBROW,temple hair loss
+RAPID_SEVERE,sudden hair loss
+RAPID_SEVERE,rapid hair loss
+RAPID_SEVERE,clumps
+RAPID_SEVERE,handfuls
+RAPID_SEVERE,losing a lot quickly
+VIRILIZATION,deepening voice
+VIRILIZATION,deeper voice
+VIRILIZATION,clitoral enlargement
+VIRILIZATION,increasing muscularity
+SUDDEN_HAIR_GROWTH,sudden facial hair
+SUDDEN_HAIR_GROWTH,rapid facial hair
+SUDDEN_HAIR_GROWTH,new body hair
+SUDDEN_HAIR_GROWTH,rapidly increasing hair growth
+OUT_OF_SCOPE,chemotherapy
+OUT_OF_SCOPE,cancer treatment
+OUT_OF_SCOPE,bariatric
+OUT_OF_SCOPE,gastric bypass
+OUT_OF_SCOPE,postpartum
+OUT_OF_SCOPE,gave birth
+OUT_OF_SCOPE,new medication
+OUT_OF_SCOPE,started a new medicine
+OUT_OF_SCOPE,hair dye
+OUT_OF_SCOPE,relaxer
+OUT_OF_SCOPE,bleach
