@@ -1,0 +1,91 @@
+# Hair Health app (hackathon demo)
+
+Expo (React Native, TypeScript, Expo Router) app plus a small Node server (`../server`) for the
+"Tell us in your own words" cross-check. **Not a medical device: it does not diagnose or give advice.**
+
+## Run it
+
+You need Node 22.18 or newer.
+
+**1. The cross-check server** (the only part that talks to Claude; the API key never goes in the app)
+
+```bash
+cd server
+npm install
+cp .env.example .env        # then put ANTHROPIC_API_KEY=... in server/.env (gitignored)
+                            # or skip the key: ant auth login
+npm start                   # http://localhost:8787  (POST /cross-check, GET /health)
+```
+
+**2. The app**
+
+```bash
+cd app
+npm install
+npm run web                 # easiest: opens in the browser; voice works in Chrome and Safari
+npm start                   # Expo Go on a phone: everything works except voice (typing instead)
+npx expo run:ios            # development build: needed for voice on a phone (also run:android)
+```
+
+On a phone, point the app at your computer's server: `EXPO_PUBLIC_CROSSCHECK_URL=http://<your-computer-ip>:8787 npm start`.
+
+**Tests**
+
+```bash
+cd app && npm test          # survey renders every question; SAN-005 answers round-trip
+cd server && npm test       # cross-check rules with a fake model (no API calls)
+cd server && npm run test:live   # real Claude calls (2 requests, a few cents); needs the key
+```
+
+## What's in it
+
+| Screen | What it does |
+| --- | --- |
+| Sign-up | Name, email, role. Mock auth: stored on the device (AsyncStorage), no backend. |
+| Consumer | "Start assessment", "My timeline" (assessments saved on the device), "My signal profile" (placeholder). |
+| Assessment (modal) | Rendered from `data_layer/intake/questionnaire.json`: one step per section, skip logic from `show_if`, red-flag section always shown. Then "Tell us in your own words", then results. |
+| Healthcare provider | Synthetic patients SAN-001 to SAN-005; tapping one opens a placeholder clinical brief (reported fields and data-completeness lines). |
+| Stylist / aesthetic counselor | "Coming soon: salon observation and consented care connection." Nothing else. |
+
+**Answers file.** On finish, the app builds `{"record_id", "answers"}` in exactly the format
+`data_layer/intake/answers_to_record.py` expects (results screen → "Show answers file"). Questions hidden by
+`show_if` and unanswered questions are left out.
+
+**Voice.** Uses [`expo-speech-recognition`](https://github.com/jamsch/expo-speech-recognition). On the web it
+uses the browser's speech recognition (Chrome, Safari; not Firefox). On iOS/Android it needs a development
+build; Expo Go doesn't include the native module, so the app falls back to a text box.
+
+**Cross-check.** The app sends the transcript and current answers to `POST /cross-check`. The server reads
+`concepts.csv` and `questionnaire.json` from `data_layer/` itself, asks Claude (`claude-opus-5-5`, structured
+output) for concepts she mentioned but didn't select, then checks every suggestion before returning it:
+
+- the concept exists, has a questionnaire answer, and isn't already answered (labs, reproductive answers and
+  duration are never suggested);
+- the quoted words really appear in the transcript;
+- the confirm question contains no numbers, diagnosis, causes or advice (otherwise it's replaced by a neutral
+  "You said "…". Should we add "…" to your answers?");
+- red-flag concepts come first and are asked in the questionnaire's own red-flag wording.
+
+Each suggestion shows "Yes, add it" / "No, leave it out"; nothing is added unless she taps yes. The server also
+turns on Claude's server-side fallback (if the model declines a request on safety grounds, the API retries it
+on another model).
+
+## Data
+
+`npm run sync-data` copies `questionnaire.json`, the SAN-005 example answers and the synthetic SAN-* records
+from `data_layer/` into `assets/data/` (Metro can't import files outside `app/`). A test fails if the copies
+drift. CDC records are real survey data and are not copied into the app.
+
+## Placeholders waiting for the engine
+
+- **My signal profile** (consumer home): "Coming soon" card.
+- **Clinical brief** (provider): shows the record's reported fields and data-completeness lines, labelled as a
+  placeholder.
+- **Results** after an assessment: thanks and the answers file only; no analysis.
+- Assessments are stored only on the device; nothing calls `answers_to_record.py` or the engine yet.
+- Red-flag wording is the questionnaire's DRAFT, pending clinician confirmation.
+
+## Demo limits
+
+No real auth, no encryption at rest, no server auth (a simple per-IP rate limit only), CORS open for local
+development. Don't use with real patient data.
