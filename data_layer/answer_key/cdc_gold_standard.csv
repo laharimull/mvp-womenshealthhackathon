@@ -1,0 +1,471 @@
+record_id,split,domain,field,expected_value,expected_unit,expected_status
+CDC-001,Held out,Reproductive history,period_past_12mo,,,missing
+CDC-001,Held out,Reproductive history,reason_no_regular_period,,,missing
+CDC-001,Held out,Reproductive history,age_at_last_period,,,missing
+CDC-001,Held out,Reproductive history,ever_used_female_hormones,,,missing
+CDC-001,Held out,Reproductive history,hysterectomy,,,missing
+CDC-002,Held out,Thyroid (hormone + autoimmune),TSH,1.6,mIU/L,present
+CDC-002,Held out,Thyroid (hormone + autoimmune),Free T4,0.84,ng/dL,present
+CDC-002,Held out,Thyroid (hormone + autoimmune),Free T3,3.06,pg/mL,present
+CDC-002,Held out,Thyroid (hormone + autoimmune),Total T3,102.0,ng/dL,present
+CDC-002,Held out,Thyroid (hormone + autoimmune),Total T4,7.33,ug/dL,present
+CDC-002,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,8.96,ng/mL,present
+CDC-002,Held out,Thyroid (hormone + autoimmune),TPO antibodies,3.2,IU/mL,present
+CDC-002,Held out,Thyroid (hormone + autoimmune),Tg antibodies,1.8,IU/mL,present
+CDC-003,Development,Iron status,Ferritin,96.9,ng/mL,present
+CDC-004,Held out,Iron status,Ferritin,37.3,ng/mL,present
+CDC-005,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-005,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-005,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-005,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-005,Held out,Reproductive history,hysterectomy,No,,present
+CDC-006,Held out,Thyroid (hormone + autoimmune),TSH,2.64,mIU/L,present
+CDC-006,Held out,Thyroid (hormone + autoimmune),Free T4,0.91,ng/dL,present
+CDC-006,Held out,Thyroid (hormone + autoimmune),Free T3,3.0,pg/mL,present
+CDC-006,Held out,Thyroid (hormone + autoimmune),Total T3,119.0,ng/dL,present
+CDC-006,Held out,Thyroid (hormone + autoimmune),Total T4,6.47,ug/dL,present
+CDC-006,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,31.27,ng/mL,present
+CDC-006,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.5,IU/mL,present
+CDC-006,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-007,Held out,Iron status,Ferritin,60.4,ng/mL,present
+CDC-008,Development,Iron status,Ferritin,,,missing
+CDC-009,Held out,Iron status,Ferritin,76.6,ng/mL,present
+CDC-010,Held out,Thyroid (hormone + autoimmune),TSH,2.15,mIU/L,present
+CDC-010,Held out,Thyroid (hormone + autoimmune),Free T4,0.73,ng/dL,present
+CDC-010,Held out,Thyroid (hormone + autoimmune),Free T3,3.26,pg/mL,present
+CDC-010,Held out,Thyroid (hormone + autoimmune),Total T3,124.0,ng/dL,present
+CDC-010,Held out,Thyroid (hormone + autoimmune),Total T4,8.43,ug/dL,present
+CDC-010,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,19.25,ng/mL,present
+CDC-010,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.4,IU/mL,present
+CDC-010,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-011,Held out,Thyroid (hormone + autoimmune),TSH,1.12,mIU/L,present
+CDC-011,Held out,Thyroid (hormone + autoimmune),Free T4,0.8,ng/dL,present
+CDC-011,Held out,Thyroid (hormone + autoimmune),Free T3,2.97,pg/mL,present
+CDC-011,Held out,Thyroid (hormone + autoimmune),Total T3,142.0,ng/dL,present
+CDC-011,Held out,Thyroid (hormone + autoimmune),Total T4,9.43,ug/dL,present
+CDC-011,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,11.17,ng/mL,present
+CDC-011,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.18,IU/mL,present
+CDC-011,Held out,Thyroid (hormone + autoimmune),Tg antibodies,4.8,IU/mL,present
+CDC-012,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-012,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-012,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-012,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-012,Held out,Reproductive history,hysterectomy,No,,present
+CDC-013,Held out,Reproductive history,period_past_12mo,No,,present
+CDC-013,Held out,Reproductive history,reason_no_regular_period,Menopause/Change of life,,present
+CDC-013,Held out,Reproductive history,age_at_last_period,52,,present
+CDC-013,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-013,Held out,Reproductive history,hysterectomy,No,,present
+CDC-014,Held out,Thyroid (hormone + autoimmune),TSH,1.46,mIU/L,present
+CDC-014,Held out,Thyroid (hormone + autoimmune),Free T4,0.83,ng/dL,present
+CDC-014,Held out,Thyroid (hormone + autoimmune),Free T3,3.1,pg/mL,present
+CDC-014,Held out,Thyroid (hormone + autoimmune),Total T3,120.0,ng/dL,present
+CDC-014,Held out,Thyroid (hormone + autoimmune),Total T4,7.72,ug/dL,present
+CDC-014,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,6.62,ng/mL,present
+CDC-014,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.5,IU/mL,present
+CDC-014,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-015,Held out,Iron status,Ferritin,,,missing
+CDC-016,Development,Reproductive history,period_past_12mo,Yes,,present
+CDC-016,Development,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-016,Development,Reproductive history,age_at_last_period,,,not_applicable
+CDC-016,Development,Reproductive history,ever_used_female_hormones,No,,present
+CDC-016,Development,Reproductive history,hysterectomy,No,,present
+CDC-017,Held out,Thyroid (hormone + autoimmune),TSH,2.09,mIU/L,present
+CDC-017,Held out,Thyroid (hormone + autoimmune),Free T4,0.73,ng/dL,present
+CDC-017,Held out,Thyroid (hormone + autoimmune),Free T3,3.01,pg/mL,present
+CDC-017,Held out,Thyroid (hormone + autoimmune),Total T3,110.0,ng/dL,present
+CDC-017,Held out,Thyroid (hormone + autoimmune),Total T4,7.69,ug/dL,present
+CDC-017,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,13.56,ng/mL,present
+CDC-017,Held out,Thyroid (hormone + autoimmune),TPO antibodies,6.5,IU/mL,present
+CDC-017,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-018,Held out,Reproductive history,period_past_12mo,No,,present
+CDC-018,Held out,Reproductive history,reason_no_regular_period,Menopause/Change of life,,present
+CDC-018,Held out,Reproductive history,age_at_last_period,50,,present
+CDC-018,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-018,Held out,Reproductive history,hysterectomy,No,,present
+CDC-019,Held out,Thyroid (hormone + autoimmune),TSH,1.15,mIU/L,present
+CDC-019,Held out,Thyroid (hormone + autoimmune),Free T4,0.78,ng/dL,present
+CDC-019,Held out,Thyroid (hormone + autoimmune),Free T3,2.83,pg/mL,present
+CDC-019,Held out,Thyroid (hormone + autoimmune),Total T3,92.0,ng/dL,present
+CDC-019,Held out,Thyroid (hormone + autoimmune),Total T4,6.7,ug/dL,present
+CDC-019,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,1.75,ng/mL,present
+CDC-019,Held out,Thyroid (hormone + autoimmune),TPO antibodies,325.3,IU/mL,present
+CDC-019,Held out,Thyroid (hormone + autoimmune),Tg antibodies,335.5,IU/mL,present
+CDC-020,Held out,Thyroid (hormone + autoimmune),TSH,,,missing
+CDC-020,Held out,Thyroid (hormone + autoimmune),Free T4,,,missing
+CDC-020,Held out,Thyroid (hormone + autoimmune),Free T3,,,missing
+CDC-020,Held out,Thyroid (hormone + autoimmune),Total T3,,,missing
+CDC-020,Held out,Thyroid (hormone + autoimmune),Total T4,,,missing
+CDC-020,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,,,missing
+CDC-020,Held out,Thyroid (hormone + autoimmune),TPO antibodies,,,missing
+CDC-020,Held out,Thyroid (hormone + autoimmune),Tg antibodies,,,missing
+CDC-021,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-021,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-021,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-021,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-021,Held out,Reproductive history,hysterectomy,No,,present
+CDC-022,Held out,Thyroid (hormone + autoimmune),TSH,1.18,mIU/L,present
+CDC-022,Held out,Thyroid (hormone + autoimmune),Free T4,0.92,ng/dL,present
+CDC-022,Held out,Thyroid (hormone + autoimmune),Free T3,3.99,pg/mL,present
+CDC-022,Held out,Thyroid (hormone + autoimmune),Total T3,154.0,ng/dL,present
+CDC-022,Held out,Thyroid (hormone + autoimmune),Total T4,10.04,ug/dL,present
+CDC-022,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,8.17,ng/mL,present
+CDC-022,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.4,IU/mL,present
+CDC-022,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-023,Development,Thyroid (hormone + autoimmune),TSH,1.69,mIU/L,present
+CDC-023,Development,Thyroid (hormone + autoimmune),Free T4,0.7,ng/dL,present
+CDC-023,Development,Thyroid (hormone + autoimmune),Free T3,3.26,pg/mL,present
+CDC-023,Development,Thyroid (hormone + autoimmune),Total T3,129.0,ng/dL,present
+CDC-023,Development,Thyroid (hormone + autoimmune),Total T4,8.47,ug/dL,present
+CDC-023,Development,Thyroid (hormone + autoimmune),Thyroglobulin,12.97,ng/mL,present
+CDC-023,Development,Thyroid (hormone + autoimmune),TPO antibodies,0.5,IU/mL,present
+CDC-023,Development,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-024,Development,Iron status,Ferritin,246.0,ng/mL,present
+CDC-025,Held out,Thyroid (hormone + autoimmune),TSH,1.25,mIU/L,present
+CDC-025,Held out,Thyroid (hormone + autoimmune),Free T4,0.9,ng/dL,present
+CDC-025,Held out,Thyroid (hormone + autoimmune),Free T3,2.94,pg/mL,present
+CDC-025,Held out,Thyroid (hormone + autoimmune),Total T3,109.0,ng/dL,present
+CDC-025,Held out,Thyroid (hormone + autoimmune),Total T4,8.47,ug/dL,present
+CDC-025,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,23.98,ng/mL,present
+CDC-025,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.4,IU/mL,present
+CDC-025,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-026,Held out,Iron status,Ferritin,99.1,ng/mL,present
+CDC-027,Held out,Reproductive history,period_past_12mo,No,,present
+CDC-027,Held out,Reproductive history,reason_no_regular_period,Hysterectomy,,present
+CDC-027,Held out,Reproductive history,age_at_last_period,27,,present
+CDC-027,Held out,Reproductive history,ever_used_female_hormones,Yes,,present
+CDC-027,Held out,Reproductive history,hysterectomy,Yes,,present
+CDC-028,Development,Thyroid (hormone + autoimmune),TSH,0.77,mIU/L,present
+CDC-028,Development,Thyroid (hormone + autoimmune),Free T4,0.93,ng/dL,present
+CDC-028,Development,Thyroid (hormone + autoimmune),Free T3,3.36,pg/mL,present
+CDC-028,Development,Thyroid (hormone + autoimmune),Total T3,138.0,ng/dL,present
+CDC-028,Development,Thyroid (hormone + autoimmune),Total T4,9.51,ug/dL,present
+CDC-028,Development,Thyroid (hormone + autoimmune),Thyroglobulin,19.6,ng/mL,present
+CDC-028,Development,Thyroid (hormone + autoimmune),TPO antibodies,0.3,IU/mL,present
+CDC-028,Development,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-029,Held out,Iron status,Ferritin,31.4,ng/mL,present
+CDC-030,Held out,Iron status,Ferritin,,,missing
+CDC-031,Held out,Reproductive history,period_past_12mo,No,,present
+CDC-031,Held out,Reproductive history,reason_no_regular_period,Menopause/Change of life,,present
+CDC-031,Held out,Reproductive history,age_at_last_period,44,,present
+CDC-031,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-031,Held out,Reproductive history,hysterectomy,No,,present
+CDC-032,Held out,Reproductive history,period_past_12mo,,,missing
+CDC-032,Held out,Reproductive history,reason_no_regular_period,,,missing
+CDC-032,Held out,Reproductive history,age_at_last_period,,,missing
+CDC-032,Held out,Reproductive history,ever_used_female_hormones,,,missing
+CDC-032,Held out,Reproductive history,hysterectomy,,,missing
+CDC-033,Held out,Thyroid (hormone + autoimmune),TSH,2.24,mIU/L,present
+CDC-033,Held out,Thyroid (hormone + autoimmune),Free T4,0.73,ng/dL,present
+CDC-033,Held out,Thyroid (hormone + autoimmune),Free T3,3.25,pg/mL,present
+CDC-033,Held out,Thyroid (hormone + autoimmune),Total T3,115.0,ng/dL,present
+CDC-033,Held out,Thyroid (hormone + autoimmune),Total T4,7.47,ug/dL,present
+CDC-033,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,20.02,ng/mL,present
+CDC-033,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.18,IU/mL,present
+CDC-033,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-034,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-034,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-034,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-034,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-034,Held out,Reproductive history,hysterectomy,No,,present
+CDC-035,Held out,Thyroid (hormone + autoimmune),TSH,2.58,mIU/L,present
+CDC-035,Held out,Thyroid (hormone + autoimmune),Free T4,0.74,ng/dL,present
+CDC-035,Held out,Thyroid (hormone + autoimmune),Free T3,2.97,pg/mL,present
+CDC-035,Held out,Thyroid (hormone + autoimmune),Total T3,119.0,ng/dL,present
+CDC-035,Held out,Thyroid (hormone + autoimmune),Total T4,7.34,ug/dL,present
+CDC-035,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,18.88,ng/mL,present
+CDC-035,Held out,Thyroid (hormone + autoimmune),TPO antibodies,14.5,IU/mL,present
+CDC-035,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.9,IU/mL,present
+CDC-036,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-036,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-036,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-036,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-036,Held out,Reproductive history,hysterectomy,No,,present
+CDC-037,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-037,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-037,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-037,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-037,Held out,Reproductive history,hysterectomy,No,,present
+CDC-038,Held out,Thyroid (hormone + autoimmune),TSH,,,missing
+CDC-038,Held out,Thyroid (hormone + autoimmune),Free T4,,,missing
+CDC-038,Held out,Thyroid (hormone + autoimmune),Free T3,,,missing
+CDC-038,Held out,Thyroid (hormone + autoimmune),Total T3,,,missing
+CDC-038,Held out,Thyroid (hormone + autoimmune),Total T4,,,missing
+CDC-038,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,,,missing
+CDC-038,Held out,Thyroid (hormone + autoimmune),TPO antibodies,,,missing
+CDC-038,Held out,Thyroid (hormone + autoimmune),Tg antibodies,,,missing
+CDC-039,Development,Thyroid (hormone + autoimmune),TSH,0.78,mIU/L,present
+CDC-039,Development,Thyroid (hormone + autoimmune),Free T4,0.67,ng/dL,present
+CDC-039,Development,Thyroid (hormone + autoimmune),Free T3,2.83,pg/mL,present
+CDC-039,Development,Thyroid (hormone + autoimmune),Total T3,98.0,ng/dL,present
+CDC-039,Development,Thyroid (hormone + autoimmune),Total T4,7.5,ug/dL,present
+CDC-039,Development,Thyroid (hormone + autoimmune),Thyroglobulin,48.83,ng/mL,present
+CDC-039,Development,Thyroid (hormone + autoimmune),TPO antibodies,1.9,IU/mL,present
+CDC-039,Development,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-040,Development,Iron status,Ferritin,52.2,ng/mL,present
+CDC-041,Held out,Reproductive history,period_past_12mo,No,,present
+CDC-041,Held out,Reproductive history,reason_no_regular_period,Hysterectomy,,present
+CDC-041,Held out,Reproductive history,age_at_last_period,34,,present
+CDC-041,Held out,Reproductive history,ever_used_female_hormones,Yes,,present
+CDC-041,Held out,Reproductive history,hysterectomy,Yes,,present
+CDC-042,Held out,Iron status,Ferritin,7.69,ng/mL,present
+CDC-043,Held out,Iron status,Ferritin,81.3,ng/mL,present
+CDC-044,Held out,Reproductive history,period_past_12mo,,,missing
+CDC-044,Held out,Reproductive history,reason_no_regular_period,,,missing
+CDC-044,Held out,Reproductive history,age_at_last_period,,,missing
+CDC-044,Held out,Reproductive history,ever_used_female_hormones,,,missing
+CDC-044,Held out,Reproductive history,hysterectomy,,,missing
+CDC-045,Development,Reproductive history,period_past_12mo,Yes,,present
+CDC-045,Development,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-045,Development,Reproductive history,age_at_last_period,,,not_applicable
+CDC-045,Development,Reproductive history,ever_used_female_hormones,No,,present
+CDC-045,Development,Reproductive history,hysterectomy,No,,present
+CDC-046,Held out,Thyroid (hormone + autoimmune),TSH,,,missing
+CDC-046,Held out,Thyroid (hormone + autoimmune),Free T4,,,missing
+CDC-046,Held out,Thyroid (hormone + autoimmune),Free T3,,,missing
+CDC-046,Held out,Thyroid (hormone + autoimmune),Total T3,,,missing
+CDC-046,Held out,Thyroid (hormone + autoimmune),Total T4,,,missing
+CDC-046,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,,,missing
+CDC-046,Held out,Thyroid (hormone + autoimmune),TPO antibodies,,,missing
+CDC-046,Held out,Thyroid (hormone + autoimmune),Tg antibodies,,,missing
+CDC-047,Held out,Iron status,Ferritin,40.6,ng/mL,present
+CDC-048,Held out,Iron status,Ferritin,70.8,ng/mL,present
+CDC-049,Held out,Thyroid (hormone + autoimmune),TSH,1.57,mIU/L,present
+CDC-049,Held out,Thyroid (hormone + autoimmune),Free T4,0.76,ng/dL,present
+CDC-049,Held out,Thyroid (hormone + autoimmune),Free T3,2.95,pg/mL,present
+CDC-049,Held out,Thyroid (hormone + autoimmune),Total T3,100.0,ng/dL,present
+CDC-049,Held out,Thyroid (hormone + autoimmune),Total T4,8.89,ug/dL,present
+CDC-049,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,23.01,ng/mL,present
+CDC-049,Held out,Thyroid (hormone + autoimmune),TPO antibodies,2.5,IU/mL,present
+CDC-049,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-050,Held out,Iron status,Ferritin,19.3,ng/mL,present
+CDC-051,Held out,Thyroid (hormone + autoimmune),TSH,0.7,mIU/L,present
+CDC-051,Held out,Thyroid (hormone + autoimmune),Free T4,0.76,ng/dL,present
+CDC-051,Held out,Thyroid (hormone + autoimmune),Free T3,3.07,pg/mL,present
+CDC-051,Held out,Thyroid (hormone + autoimmune),Total T3,120.0,ng/dL,present
+CDC-051,Held out,Thyroid (hormone + autoimmune),Total T4,8.21,ug/dL,present
+CDC-051,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,17.7,ng/mL,present
+CDC-051,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.6,IU/mL,present
+CDC-051,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-052,Development,Thyroid (hormone + autoimmune),TSH,0.58,mIU/L,present
+CDC-052,Development,Thyroid (hormone + autoimmune),Free T4,0.78,ng/dL,present
+CDC-052,Development,Thyroid (hormone + autoimmune),Free T3,2.77,pg/mL,present
+CDC-052,Development,Thyroid (hormone + autoimmune),Total T3,114.0,ng/dL,present
+CDC-052,Development,Thyroid (hormone + autoimmune),Total T4,8.13,ug/dL,present
+CDC-052,Development,Thyroid (hormone + autoimmune),Thyroglobulin,0.97,ng/mL,present
+CDC-052,Development,Thyroid (hormone + autoimmune),TPO antibodies,2.2,IU/mL,present
+CDC-052,Development,Thyroid (hormone + autoimmune),Tg antibodies,10.4,IU/mL,present
+CDC-053,Held out,Thyroid (hormone + autoimmune),TSH,0.99,mIU/L,present
+CDC-053,Held out,Thyroid (hormone + autoimmune),Free T4,0.71,ng/dL,present
+CDC-053,Held out,Thyroid (hormone + autoimmune),Free T3,2.98,pg/mL,present
+CDC-053,Held out,Thyroid (hormone + autoimmune),Total T3,110.0,ng/dL,present
+CDC-053,Held out,Thyroid (hormone + autoimmune),Total T4,6.59,ug/dL,present
+CDC-053,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,18.49,ng/mL,present
+CDC-053,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.18,IU/mL,present
+CDC-053,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-054,Held out,Iron status,Ferritin,24.9,ng/mL,present
+CDC-055,Development,Thyroid (hormone + autoimmune),TSH,3.24,mIU/L,present
+CDC-055,Development,Thyroid (hormone + autoimmune),Free T4,0.82,ng/dL,present
+CDC-055,Development,Thyroid (hormone + autoimmune),Free T3,3.25,pg/mL,present
+CDC-055,Development,Thyroid (hormone + autoimmune),Total T3,114.0,ng/dL,present
+CDC-055,Development,Thyroid (hormone + autoimmune),Total T4,7.72,ug/dL,present
+CDC-055,Development,Thyroid (hormone + autoimmune),Thyroglobulin,2.84,ng/mL,present
+CDC-055,Development,Thyroid (hormone + autoimmune),TPO antibodies,517.0,IU/mL,present
+CDC-055,Development,Thyroid (hormone + autoimmune),Tg antibodies,390.6,IU/mL,present
+CDC-056,Held out,Iron status,Ferritin,67.8,ng/mL,present
+CDC-057,Held out,Iron status,Ferritin,36.5,ng/mL,present
+CDC-058,Held out,Iron status,Ferritin,32.3,ng/mL,present
+CDC-059,Held out,Thyroid (hormone + autoimmune),TSH,1.69,mIU/L,present
+CDC-059,Held out,Thyroid (hormone + autoimmune),Free T4,0.69,ng/dL,present
+CDC-059,Held out,Thyroid (hormone + autoimmune),Free T3,3.13,pg/mL,present
+CDC-059,Held out,Thyroid (hormone + autoimmune),Total T3,106.0,ng/dL,present
+CDC-059,Held out,Thyroid (hormone + autoimmune),Total T4,6.67,ug/dL,present
+CDC-059,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,20.32,ng/mL,present
+CDC-059,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.8,IU/mL,present
+CDC-059,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-060,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-060,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-060,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-060,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-060,Held out,Reproductive history,hysterectomy,No,,present
+CDC-061,Held out,Iron status,Ferritin,12.6,ng/mL,present
+CDC-062,Held out,Thyroid (hormone + autoimmune),TSH,1.38,mIU/L,present
+CDC-062,Held out,Thyroid (hormone + autoimmune),Free T4,0.86,ng/dL,present
+CDC-062,Held out,Thyroid (hormone + autoimmune),Free T3,3.35,pg/mL,present
+CDC-062,Held out,Thyroid (hormone + autoimmune),Total T3,159.0,ng/dL,present
+CDC-062,Held out,Thyroid (hormone + autoimmune),Total T4,9.0,ug/dL,present
+CDC-062,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,8.68,ng/mL,present
+CDC-062,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.6,IU/mL,present
+CDC-062,Held out,Thyroid (hormone + autoimmune),Tg antibodies,2.4,IU/mL,present
+CDC-063,Held out,Reproductive history,period_past_12mo,No,,present
+CDC-063,Held out,Reproductive history,reason_no_regular_period,Other,,present
+CDC-063,Held out,Reproductive history,age_at_last_period,34,,present
+CDC-063,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-063,Held out,Reproductive history,hysterectomy,No,,present
+CDC-064,Held out,Thyroid (hormone + autoimmune),TSH,0.93,mIU/L,present
+CDC-064,Held out,Thyroid (hormone + autoimmune),Free T4,0.82,ng/dL,present
+CDC-064,Held out,Thyroid (hormone + autoimmune),Free T3,2.98,pg/mL,present
+CDC-064,Held out,Thyroid (hormone + autoimmune),Total T3,97.0,ng/dL,present
+CDC-064,Held out,Thyroid (hormone + autoimmune),Total T4,5.91,ug/dL,present
+CDC-064,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,8.62,ng/mL,present
+CDC-064,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.3,IU/mL,present
+CDC-064,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-065,Development,Reproductive history,period_past_12mo,,,missing
+CDC-065,Development,Reproductive history,reason_no_regular_period,,,missing
+CDC-065,Development,Reproductive history,age_at_last_period,,,missing
+CDC-065,Development,Reproductive history,ever_used_female_hormones,,,missing
+CDC-065,Development,Reproductive history,hysterectomy,,,missing
+CDC-066,Held out,Iron status,Ferritin,9.86,ng/mL,present
+CDC-067,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-067,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-067,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-067,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-067,Held out,Reproductive history,hysterectomy,No,,present
+CDC-068,Development,Reproductive history,period_past_12mo,No,,present
+CDC-068,Development,Reproductive history,reason_no_regular_period,Menopause/Change of life,,present
+CDC-068,Development,Reproductive history,age_at_last_period,39,,present
+CDC-068,Development,Reproductive history,ever_used_female_hormones,No,,present
+CDC-068,Development,Reproductive history,hysterectomy,No,,present
+CDC-069,Held out,Reproductive history,period_past_12mo,,,missing
+CDC-069,Held out,Reproductive history,reason_no_regular_period,,,missing
+CDC-069,Held out,Reproductive history,age_at_last_period,,,missing
+CDC-069,Held out,Reproductive history,ever_used_female_hormones,,,missing
+CDC-069,Held out,Reproductive history,hysterectomy,,,missing
+CDC-070,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-070,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-070,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-070,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-070,Held out,Reproductive history,hysterectomy,No,,present
+CDC-071,Held out,Iron status,Ferritin,102.0,ng/mL,present
+CDC-072,Held out,Thyroid (hormone + autoimmune),TSH,1.26,mIU/L,present
+CDC-072,Held out,Thyroid (hormone + autoimmune),Free T4,0.83,ng/dL,present
+CDC-072,Held out,Thyroid (hormone + autoimmune),Free T3,2.79,pg/mL,present
+CDC-072,Held out,Thyroid (hormone + autoimmune),Total T3,97.0,ng/dL,present
+CDC-072,Held out,Thyroid (hormone + autoimmune),Total T4,7.24,ug/dL,present
+CDC-072,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,13.83,ng/mL,present
+CDC-072,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.18,IU/mL,present
+CDC-072,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-073,Held out,Reproductive history,period_past_12mo,No,,present
+CDC-073,Held out,Reproductive history,reason_no_regular_period,Hysterectomy,,present
+CDC-073,Held out,Reproductive history,age_at_last_period,35,,present
+CDC-073,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-073,Held out,Reproductive history,hysterectomy,Yes,,present
+CDC-074,Held out,Iron status,Ferritin,13.6,ng/mL,present
+CDC-075,Development,Reproductive history,period_past_12mo,No,,present
+CDC-075,Development,Reproductive history,reason_no_regular_period,Hysterectomy,,present
+CDC-075,Development,Reproductive history,age_at_last_period,25,,present
+CDC-075,Development,Reproductive history,ever_used_female_hormones,No,,present
+CDC-075,Development,Reproductive history,hysterectomy,Yes,,present
+CDC-076,Held out,Iron status,Ferritin,40.2,ng/mL,present
+CDC-077,Held out,Reproductive history,period_past_12mo,,,missing
+CDC-077,Held out,Reproductive history,reason_no_regular_period,,,missing
+CDC-077,Held out,Reproductive history,age_at_last_period,,,missing
+CDC-077,Held out,Reproductive history,ever_used_female_hormones,,,missing
+CDC-077,Held out,Reproductive history,hysterectomy,,,missing
+CDC-078,Development,Thyroid (hormone + autoimmune),TSH,1.46,mIU/L,present
+CDC-078,Development,Thyroid (hormone + autoimmune),Free T4,0.76,ng/dL,present
+CDC-078,Development,Thyroid (hormone + autoimmune),Free T3,2.4,pg/mL,present
+CDC-078,Development,Thyroid (hormone + autoimmune),Total T3,76.0,ng/dL,present
+CDC-078,Development,Thyroid (hormone + autoimmune),Total T4,5.82,ug/dL,present
+CDC-078,Development,Thyroid (hormone + autoimmune),Thyroglobulin,27.95,ng/mL,present
+CDC-078,Development,Thyroid (hormone + autoimmune),TPO antibodies,0.3,IU/mL,present
+CDC-078,Development,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-079,Held out,Thyroid (hormone + autoimmune),TSH,1.11,mIU/L,present
+CDC-079,Held out,Thyroid (hormone + autoimmune),Free T4,0.86,ng/dL,present
+CDC-079,Held out,Thyroid (hormone + autoimmune),Free T3,3.57,pg/mL,present
+CDC-079,Held out,Thyroid (hormone + autoimmune),Total T3,150.0,ng/dL,present
+CDC-079,Held out,Thyroid (hormone + autoimmune),Total T4,8.86,ug/dL,present
+CDC-079,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,3.36,ng/mL,present
+CDC-079,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.8,IU/mL,present
+CDC-079,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-080,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-080,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-080,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-080,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-080,Held out,Reproductive history,hysterectomy,No,,present
+CDC-081,Held out,Iron status,Ferritin,17.4,ng/mL,present
+CDC-082,Held out,Thyroid (hormone + autoimmune),TSH,2.87,mIU/L,present
+CDC-082,Held out,Thyroid (hormone + autoimmune),Free T4,0.89,ng/dL,present
+CDC-082,Held out,Thyroid (hormone + autoimmune),Free T3,3.18,pg/mL,present
+CDC-082,Held out,Thyroid (hormone + autoimmune),Total T3,124.0,ng/dL,present
+CDC-082,Held out,Thyroid (hormone + autoimmune),Total T4,8.81,ug/dL,present
+CDC-082,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,7.69,ng/mL,present
+CDC-082,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.18,IU/mL,present
+CDC-082,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-083,Development,Reproductive history,period_past_12mo,Yes,,present
+CDC-083,Development,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-083,Development,Reproductive history,age_at_last_period,,,not_applicable
+CDC-083,Development,Reproductive history,ever_used_female_hormones,No,,present
+CDC-083,Development,Reproductive history,hysterectomy,No,,present
+CDC-084,Held out,Thyroid (hormone + autoimmune),TSH,1.1,mIU/L,present
+CDC-084,Held out,Thyroid (hormone + autoimmune),Free T4,0.96,ng/dL,present
+CDC-084,Held out,Thyroid (hormone + autoimmune),Free T3,3.19,pg/mL,present
+CDC-084,Held out,Thyroid (hormone + autoimmune),Total T3,140.0,ng/dL,present
+CDC-084,Held out,Thyroid (hormone + autoimmune),Total T4,11.16,ug/dL,present
+CDC-084,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,8.33,ng/mL,present
+CDC-084,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.6,IU/mL,present
+CDC-084,Held out,Thyroid (hormone + autoimmune),Tg antibodies,4.8,IU/mL,present
+CDC-085,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-085,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-085,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-085,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-085,Held out,Reproductive history,hysterectomy,No,,present
+CDC-086,Held out,Iron status,Ferritin,41.7,ng/mL,present
+CDC-087,Held out,Reproductive history,period_past_12mo,No,,present
+CDC-087,Held out,Reproductive history,reason_no_regular_period,Pregnancy,,present
+CDC-087,Held out,Reproductive history,age_at_last_period,,,missing
+CDC-087,Held out,Reproductive history,ever_used_female_hormones,Yes,,present
+CDC-087,Held out,Reproductive history,hysterectomy,,,missing
+CDC-088,Held out,Thyroid (hormone + autoimmune),TSH,11.97,mIU/L,present
+CDC-088,Held out,Thyroid (hormone + autoimmune),Free T4,0.68,ng/dL,present
+CDC-088,Held out,Thyroid (hormone + autoimmune),Free T3,2.9,pg/mL,present
+CDC-088,Held out,Thyroid (hormone + autoimmune),Total T3,103.0,ng/dL,present
+CDC-088,Held out,Thyroid (hormone + autoimmune),Total T4,7.32,ug/dL,present
+CDC-088,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,36.39,ng/mL,present
+CDC-088,Held out,Thyroid (hormone + autoimmune),TPO antibodies,244.9,IU/mL,present
+CDC-088,Held out,Thyroid (hormone + autoimmune),Tg antibodies,1.2,IU/mL,present
+CDC-089,Development,Reproductive history,period_past_12mo,No,,present
+CDC-089,Development,Reproductive history,reason_no_regular_period,Hysterectomy,,present
+CDC-089,Development,Reproductive history,age_at_last_period,28,,present
+CDC-089,Development,Reproductive history,ever_used_female_hormones,No,,present
+CDC-089,Development,Reproductive history,hysterectomy,Yes,,present
+CDC-090,Held out,Iron status,Ferritin,5.34,ng/mL,present
+CDC-091,Held out,Iron status,Ferritin,16.0,ng/mL,present
+CDC-092,Held out,Thyroid (hormone + autoimmune),TSH,0.81,mIU/L,present
+CDC-092,Held out,Thyroid (hormone + autoimmune),Free T4,0.77,ng/dL,present
+CDC-092,Held out,Thyroid (hormone + autoimmune),Free T3,2.98,pg/mL,present
+CDC-092,Held out,Thyroid (hormone + autoimmune),Total T3,108.0,ng/dL,present
+CDC-092,Held out,Thyroid (hormone + autoimmune),Total T4,7.63,ug/dL,present
+CDC-092,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,3.95,ng/mL,present
+CDC-092,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.4,IU/mL,present
+CDC-092,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-093,Held out,Reproductive history,period_past_12mo,,,missing
+CDC-093,Held out,Reproductive history,reason_no_regular_period,,,missing
+CDC-093,Held out,Reproductive history,age_at_last_period,,,missing
+CDC-093,Held out,Reproductive history,ever_used_female_hormones,,,missing
+CDC-093,Held out,Reproductive history,hysterectomy,,,missing
+CDC-094,Development,Iron status,Ferritin,24.5,ng/mL,present
+CDC-095,Held out,Thyroid (hormone + autoimmune),TSH,0.9,mIU/L,present
+CDC-095,Held out,Thyroid (hormone + autoimmune),Free T4,0.75,ng/dL,present
+CDC-095,Held out,Thyroid (hormone + autoimmune),Free T3,2.8,pg/mL,present
+CDC-095,Held out,Thyroid (hormone + autoimmune),Total T3,90.0,ng/dL,present
+CDC-095,Held out,Thyroid (hormone + autoimmune),Total T4,6.72,ug/dL,present
+CDC-095,Held out,Thyroid (hormone + autoimmune),Thyroglobulin,3.28,ng/mL,present
+CDC-095,Held out,Thyroid (hormone + autoimmune),TPO antibodies,0.3,IU/mL,present
+CDC-095,Held out,Thyroid (hormone + autoimmune),Tg antibodies,0.6,IU/mL,present
+CDC-096,Development,Iron status,Ferritin,239.0,ng/mL,present
+CDC-097,Held out,Iron status,Ferritin,39.8,ng/mL,present
+CDC-098,Development,Thyroid (hormone + autoimmune),TSH,2.02,mIU/L,present
+CDC-098,Development,Thyroid (hormone + autoimmune),Free T4,0.69,ng/dL,present
+CDC-098,Development,Thyroid (hormone + autoimmune),Free T3,3.13,pg/mL,present
+CDC-098,Development,Thyroid (hormone + autoimmune),Total T3,123.0,ng/dL,present
+CDC-098,Development,Thyroid (hormone + autoimmune),Total T4,6.28,ug/dL,present
+CDC-098,Development,Thyroid (hormone + autoimmune),Thyroglobulin,0.8,ng/mL,present
+CDC-098,Development,Thyroid (hormone + autoimmune),TPO antibodies,21.7,IU/mL,present
+CDC-098,Development,Thyroid (hormone + autoimmune),Tg antibodies,19.7,IU/mL,present
+CDC-099,Held out,Iron status,Ferritin,14.4,ng/mL,present
+CDC-100,Held out,Reproductive history,period_past_12mo,Yes,,present
+CDC-100,Held out,Reproductive history,reason_no_regular_period,,,not_applicable
+CDC-100,Held out,Reproductive history,age_at_last_period,,,not_applicable
+CDC-100,Held out,Reproductive history,ever_used_female_hormones,No,,present
+CDC-100,Held out,Reproductive history,hysterectomy,No,,present

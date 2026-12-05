@@ -1,0 +1,25 @@
+{
+  "record_id": "EVAL-011",
+  "record_type": "synthetic",
+  "split": "Evaluation",
+  "patient": {
+    "age": 26,
+    "age_band": "25-34",
+    "life_stage": "Irregular cycles",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Rapid diffuse thinning with receding temples",
+    "duration": "3 months",
+    "symptoms": [
+      "New coarse facial and chest hair",
+      "deepening voice",
+      "acne"
+    ],
+    "history": [
+      "No medication reported"
+    ],
+    "prior_care": "No provider visit",
+    "referral_status": "No referral"
+  }
+}

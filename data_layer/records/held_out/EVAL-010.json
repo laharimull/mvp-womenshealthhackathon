@@ -1,0 +1,187 @@
+{
+  "record_id": "EVAL-010",
+  "record_type": "synthetic",
+  "split": "Evaluation",
+  "patient": {
+    "age": 39,
+    "age_band": "35-44",
+    "life_stage": "Post-hysterectomy",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Patchy hair loss with scalp redness and pain",
+    "duration": "6 weeks",
+    "symptoms": [
+      "Scalp itching and burning"
+    ],
+    "history": [
+      "Hysterectomy"
+    ],
+    "prior_care": "Lab results available",
+    "referral_status": "No referral"
+  },
+  "reproductive": {
+    "period_past_12mo": {
+      "value": "No",
+      "code": null,
+      "status": "present"
+    },
+    "reason_no_regular_period": {
+      "value": "Hysterectomy",
+      "code": null,
+      "status": "present"
+    },
+    "age_at_last_period": {
+      "value": 35,
+      "code": null,
+      "status": "present"
+    },
+    "ever_used_female_hormones": {
+      "value": "No",
+      "code": null,
+      "status": "present"
+    },
+    "hysterectomy": {
+      "value": "Yes",
+      "code": null,
+      "status": "present"
+    }
+  },
+  "biological": [
+    {
+      "test": "TSH",
+      "value": 1.39,
+      "unit": "mIU/L",
+      "unit_reported": "mIU/L",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "35-44",
+        "p2.5": 0.46,
+        "median": 1.54,
+        "p97.5": 5.91,
+        "n": 121,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Free T4",
+      "value": 0.88,
+      "unit": "ng/dL",
+      "unit_reported": "ng/dL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "35-44",
+        "p2.5": 0.59,
+        "median": 0.82,
+        "p97.5": 1.06,
+        "n": 121,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "TPO antibodies",
+      "value": 0.18,
+      "unit": "IU/mL",
+      "unit_reported": "IU/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "35-44",
+        "p2.5": 0.18,
+        "median": 0.5,
+        "p97.5": 68.12,
+        "n": 120,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Tg antibodies",
+      "value": 0.6,
+      "unit": "IU/mL",
+      "unit_reported": "IU/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "35-44",
+        "p2.5": 0.6,
+        "median": 0.6,
+        "p97.5": 12.43,
+        "n": 120,
+        "source": "NHANES 2011-2012, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    },
+    {
+      "test": "Ferritin",
+      "value": 76.7,
+      "unit": "ng/mL",
+      "unit_reported": "ng/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "35-44",
+        "p2.5": 6.69,
+        "median": 49.4,
+        "p97.5": 246.85,
+        "n": 457,
+        "source": "NHANES 2021-2023, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    }
+  ],
+  "timeline": [],
+  "provenance": {
+    "record": "Synthetic case. Patient-reported fields are written for this case; lab and reproductive values are real NHANES results from age-matched women.",
+    "patient": {
+      "source": "synthetic",
+      "nhanes_cycle": null,
+      "seqn": null,
+      "files": null
+    },
+    "patient_reported": {
+      "source": "synthetic",
+      "nhanes_cycle": null,
+      "seqn": null,
+      "files": null
+    },
+    "reproductive": {
+      "source": "NHANES",
+      "nhanes_cycle": "2017-2018",
+      "seqn": 98564,
+      "files": "RHQ_J"
+    },
+    "biological": {
+      "TSH": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 65173,
+        "files": "THYROD_G"
+      },
+      "Free T4": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 65173,
+        "files": "THYROD_G"
+      },
+      "TPO antibodies": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 65173,
+        "files": "THYROD_G"
+      },
+      "Tg antibodies": {
+        "source": "NHANES",
+        "nhanes_cycle": "2011-2012",
+        "seqn": 65173,
+        "files": "THYROD_G"
+      },
+      "Ferritin": {
+        "source": "NHANES",
+        "nhanes_cycle": "2021-2023",
+        "seqn": 138138,
+        "files": "FERTIN_L"
+      }
+    },
+    "timeline": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "record_id": "EVAL-009",
+  "record_type": "synthetic",
+  "split": "Evaluation",
+  "patient": {
+    "age": 32,
+    "age_band": "25-34",
+    "life_stage": "Menstruating",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Diffuse shedding",
+    "duration": "4 months",
+    "symptoms": [
+      "Fatigue",
+      "restricted diet"
+    ],
+    "history": [
+      "Vegetarian diet",
+      "no supplements reported"
+    ],
+    "prior_care": "Lab report has ambiguous unit",
+    "referral_status": "No referral"
+  }
+}

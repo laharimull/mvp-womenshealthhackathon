@@ -1,0 +1,23 @@
+{
+  "record_id": "EVAL-008",
+  "record_type": "synthetic",
+  "split": "Evaluation",
+  "patient": {
+    "age": 55,
+    "age_band": "55-60",
+    "life_stage": "Postmenopausal",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Diffuse thinning",
+    "duration": "8 months",
+    "symptoms": [
+      "Fatigue"
+    ],
+    "history": [
+      "No labs done"
+    ],
+    "prior_care": "No provider visit",
+    "referral_status": "No referral"
+  }
+}

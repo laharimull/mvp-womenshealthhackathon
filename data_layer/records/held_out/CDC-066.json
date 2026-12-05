@@ -1,0 +1,78 @@
+{
+  "record_id": "CDC-066",
+  "record_type": "cdc",
+  "split": "Held out",
+  "patient": {
+    "age": 47,
+    "age_band": "45-54",
+    "life_stage": null,
+    "pregnancy_status": null
+  },
+  "patient_reported": {},
+  "reproductive": {
+    "period_past_12mo": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "reason_no_regular_period": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "age_at_last_period": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "ever_used_female_hormones": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    },
+    "hysterectomy": {
+      "value": null,
+      "code": null,
+      "status": "not_collected"
+    }
+  },
+  "biological": [
+    {
+      "test": "Ferritin",
+      "value": 9.86,
+      "unit": "ng/mL",
+      "unit_reported": "ng/mL",
+      "status": "present",
+      "loinc": null,
+      "reference": {
+        "age_band": "45-54",
+        "p2.5": 6.02,
+        "median": 50.39,
+        "p97.5": 401.92,
+        "n": 188,
+        "source": "NHANES 2021-2023, women aged 25-60 (nhanes_reference_ranges_women25_60.csv)"
+      }
+    }
+  ],
+  "timeline": [],
+  "provenance": {
+    "record": "Real NHANES (CDC) participant, 2021-2023, files DEMO_L + FERTIN_L. Domain: Iron status.",
+    "patient": {
+      "source": "NHANES",
+      "nhanes_cycle": "2021-2023",
+      "seqn": 140871,
+      "files": "DEMO_L + FERTIN_L"
+    },
+    "patient_reported": null,
+    "reproductive": null,
+    "biological": {
+      "Ferritin": {
+        "source": "NHANES",
+        "nhanes_cycle": "2021-2023",
+        "seqn": 140871,
+        "files": "DEMO_L + FERTIN_L"
+      }
+    },
+    "timeline": null
+  }
+}

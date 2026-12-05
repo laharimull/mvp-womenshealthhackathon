@@ -1,0 +1,23 @@
+{
+  "record_id": "EVAL-002",
+  "record_type": "synthetic",
+  "split": "Evaluation",
+  "patient": {
+    "age": 30,
+    "age_band": "25-34",
+    "life_stage": "Menstruating",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Sudden diffuse shedding",
+    "duration": "2 months",
+    "symptoms": [
+      "No other symptoms reported"
+    ],
+    "history": [
+      "Severe flu with fever 3 months ago"
+    ],
+    "prior_care": "Lab results available",
+    "referral_status": "No referral"
+  }
+}

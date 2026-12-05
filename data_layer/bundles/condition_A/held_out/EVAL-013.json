@@ -1,0 +1,23 @@
+{
+  "record_id": "EVAL-013",
+  "record_type": "synthetic",
+  "split": "Evaluation",
+  "patient": {
+    "age": 60,
+    "age_band": "55-60",
+    "life_stage": "Postmenopausal",
+    "pregnancy_status": null
+  },
+  "patient_reported": {
+    "hair_concern": "Diffuse thinning",
+    "duration": "6 months",
+    "symptoms": [
+      "Vaginal bleeding in the past month"
+    ],
+    "history": [
+      "No hormone therapy"
+    ],
+    "prior_care": "Lab results available",
+    "referral_status": "No referral"
+  }
+}
