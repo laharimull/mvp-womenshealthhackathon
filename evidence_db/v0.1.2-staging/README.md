@@ -43,3 +43,7 @@ Note: the files in `scripts/` are provenance copies. They read the NotebookLM Ro
 `inputs/` holds the 10 NotebookLM verification files for Rounds 5A and 5B, exactly as the evidence team delivered them. Every staged row traces back to them: `source_claims_add.csv` already holds each claim row verbatim, and these files add the publication lists, rule coverage, statistics and discrepancy logs. They are literature metadata, not patient data.
 
 Re-validated on main after PR 52 (ID renumbering): 41 of 42 checks pass, with the same M04 warning as before. No staged row references a renumbered ID, and the staged IDs EV-SAFE-17 to 71 and EV-IRON-47 to 60 clash with neither v0.1.1 nor `drafts/rules_evidence/evidence.csv`.
+
+## 18-ID reconciliation (2026-12-06)
+
+`reconciliation/` compares the 18 evidence IDs that carry different text in `drafts/rules_evidence/evidence.csv` and the DB. It covers each ID's classification, authoritative claim and citation, the rules that cite it, and the proposed remap. It also reports Round 5 integration status. The DB-side fixes are in `tables_delta/claims_update.csv` (7 fields) and `publications_update.csv` (PUB-0126 Chaker year and URL fix, plus PUB-0122/0123/0124 details). Review issues ISS-R5-REC-01 to 06 are added. Approval statuses are unchanged.
