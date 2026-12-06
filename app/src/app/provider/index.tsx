@@ -9,6 +9,9 @@ export default function ProviderHome() {
     <Screen footer={<SignOut />}>
       <Title>Patients</Title>
       <Notice>Synthetic demo patients only. No real patient data is shown.</Notice>
+      <Card title="Research evaluation" testID="open-research" onPress={() => router.push('/research')}>
+        <Body muted>Compare conditions A–D on the development cases</Body>
+      </Card>
       {patients.map((p) => (
         <Card key={p.record_id} title={p.record_id} testID={`patient-${p.record_id}`}
           onPress={() => router.push({ pathname: '/provider/[id]', params: { id: p.record_id } })}>

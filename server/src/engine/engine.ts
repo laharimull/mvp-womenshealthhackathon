@@ -1,0 +1,257 @@
+// The shared intelligence engine: deterministic rules decide every signal, safety flag and
+// missing-information item. Rule metadata (evidence, tests, specialty, wording) comes from
+// drafts/rules_evidence/rules.csv; this file implements each rule's `logic` column in code.
+// BLOCKED rules are never used: a match is only recorded in the trace.
+import { checkBoundaries, type BoundaryViolation, type CitationCheck, verifyCitations } from "./checks.ts";
+import type { CaseRecord, Knowledge, Lab, Rule } from "./load.ts";
+
+export type Condition = "A" | "B" | "C" | "D";
+
+export interface Signal {
+  rule_id: string;
+  domain: string;
+  label: string;
+  output_signal: string;
+  confidence: string;
+  rationale: string[];
+  evidence_ids: string[];
+  tests_to_ask: string;
+  specialty: string;
+  advocacy_question: string;
+  uncertainty_note: string;
+}
+
+export interface SafetyFlag {
+  rule_id: string;
+  message: string;
+  evidence_ids: string[];
+  specialty: string;
+  rationale: string[];
+}
+
+export interface EngineResult {
+  case_id: string;
+  condition: Condition;
+  synthetic: boolean;
+  signals: Signal[];
+  safety_flags: SafetyFlag[];
+  missing_information: { rule_id: string; item: string; question: string }[];
+  advocacy_questions: string[];
+  care_navigation: string[];
+  out_of_scope: string[];
+  verified_citations: CitationCheck["verified"];
+  rejected_citations: CitationCheck["rejected"];
+  validation_messages: string[];
+  boundary_violations: BoundaryViolation[];
+  narrative: string;
+  disclaimer: string;
+  trace: { step: string; detail: string }[];
+}
+
+export const DISCLAIMER =
+  "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.";
+export const SYNTHETIC_LABEL = "Synthetic demonstration data";
+
+const num = (v: unknown) => (typeof v === "number" ? v : Number.NaN);
+
+function durationMonths(d: string | null | undefined): number | null {
+  const m = (d ?? "").match(/(\d+(?:\.\d+)?)\s*(week|month|year)/i);
+  if (!m) return null;
+  const n = Number(m[1]);
+  return m[2].toLowerCase().startsWith("year") ? n * 12 : m[2].toLowerCase().startsWith("week") ? n / 4.345 : n;
+}
+
+export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">, k: Knowledge): EngineResult {
+  const trace: EngineResult["trace"] = [];
+  const pr = record.patient_reported ?? {};
+  const age = record.patient.age ?? 0;
+  const stage = record.patient.life_stage ?? "";
+  const text = [pr.hair_concern, pr.duration, pr.prior_care, ...(pr.symptoms ?? []), ...(pr.history ?? [])]
+    .filter(Boolean).join(" | ").toLowerCase();
+  const has = (group: string) => (k.terms.get(group) ?? []).some((t) => text.includes(t));
+  const hair = Boolean(pr.hair_concern);
+  const months = durationMonths(pr.duration);
+
+  // ---- validation (deterministic) ----
+  const labs = new Map<string, Lab>((record.biological ?? []).map((b) => [b.test, b]));
+  const validation: string[] = [];
+  const usable = (test: string): (Lab & { value: number }) | undefined => {
+    const b = labs.get(test);
+    if (!b || b.status !== "present" || !Number.isFinite(num(b.value)) || num(b.value) < 0) return undefined;
+    return b as Lab & { value: number };
+  };
+  for (const b of labs.values()) {
+    if (b.status === "unit_unclear") validation.push(`${b.test}: unit unclear (${b.unit_reported ?? "?"}); value not interpreted`);
+    else if (b.status === "present" && (!Number.isFinite(num(b.value)) || num(b.value) < 0)) validation.push(`${b.test}: implausible value; not interpreted`);
+  }
+  if (condition === "A" && labs.size) validation.push("Condition A: labs present in input were ignored");
+  trace.push({ step: "validate", detail: validation.length ? validation.join("; ") : "all inputs valid" });
+
+  const fired = new Map<string, string[]>(); // rule_id -> rationale
+  const blocked: string[] = [];
+  const fire = (id: string, ...why: string[]) => {
+    const rule = k.rules.get(id);
+    if (!rule) throw new Error(`rule ${id} missing from rules.csv`);
+    if (!rule.applies_to_conditions.includes(condition)) return;
+    if (rule.review_status.startsWith("BLOCKED")) { blocked.push(id); return; }
+    fired.set(id, why);
+  };
+  const did = (id: string) => fired.has(id);
+
+  // ---- iron ----
+  const ironRisk = has("HEAVY_PERIODS") || has("PLANT_BASED_DIET") || has("RESTRICTED_DIET");
+  if (hair && ironRisk) fire("R-IRON-SYM-01", "Reported: heavy periods or a plant-based/restricted diet, with hair concern");
+  if (has("FATIGUE") && !ironRisk) fire("R-IRON-SYM-02", "Reported: fatigue (non-specific)");
+  const fer = condition === "A" ? undefined : usable("Ferritin");
+  if (fer) {
+    if (fer.value < 15) fire("S-IRON-01", `Ferritin ${fer.value} ng/mL is below 15`);
+    else if (fer.value < 25) fire("R-IRON-LAB-01", `Ferritin ${fer.value} ng/mL is in the 15–25 range`);
+    else if (fer.value < 40 && hair) fire("R-IRON-LAB-02", `Ferritin ${fer.value} ng/mL is in the 25–40 range`);
+    if (fer.value < 25 && (ironRisk || has("FATIGUE"))) fire("R-IRON-COMB-01", `Ferritin ${fer.value} ng/mL together with a reported risk factor or fatigue`);
+    if (age >= 50) fire("UNC-AGE-01", `Age ${age}: ferritin thresholds were studied in women up to 49`);
+  }
+  if (did("R-IRON-LAB-01") || did("R-IRON-LAB-02") || did("S-IRON-01")) fire("MI-IRON-02", "No complete blood count in the record");
+  if (hair && condition !== "A" && !labs.has("Ferritin")) fire("MI-IRON-01", "No ferritin result");
+  if (hair && condition === "A") fire("MI-IRON-01", "Labs not available in this condition");
+
+  // ---- thyroid ----
+  if (has("THYROID_SPECIFIC")) fire("R-THY-SYM-01", "Reported a thyroid-related symptom");
+  const tsh = condition === "A" ? undefined : usable("TSH");
+  const tshHigh = tsh?.reference && tsh.value > tsh.reference["p97.5"];
+  const tshLow = tsh?.reference && tsh.value < tsh.reference["p2.5"];
+  if (tshHigh) fire("R-THY-LAB-01", `TSH ${tsh!.value} is above the NHANES ${tsh!.reference!.age_band} p97.5 (${tsh!.reference!["p97.5"]})`);
+  if (tshLow) fire("R-THY-LAB-02", `TSH ${tsh!.value} is below the NHANES ${tsh!.reference!.age_band} p2.5 (${tsh!.reference!["p2.5"]})`);
+  const tpo = condition === "A" ? undefined : usable("TPO antibodies");
+  if (tpo?.reference && tpo.value > tpo.reference["p97.5"] && did("R-THY-LAB-01")) fire("R-THY-LAB-03", `TPO antibodies ${tpo.value} above NHANES p97.5`);
+  if (did("R-THY-SYM-01") && (tshHigh || tshLow)) fire("R-THY-COMB-01", "Thyroid-related symptom together with TSH outside the population range");
+  const ft4 = labs.get("Free T4");
+  if ((tshHigh || tshLow) && (!ft4 || ft4.status !== "present")) fire("MI-THY-02", "Free T4 missing or unit unclear");
+  if ((did("R-THY-SYM-01") || hair) && condition !== "A" && !labs.has("TSH")) fire("MI-THY-01", "No TSH result");
+  if ((did("R-THY-SYM-01") || hair) && condition === "A") fire("MI-THY-01", "Labs not available in this condition");
+  if (has("BIOTIN") && (labs.has("TSH") || labs.has("Free T4"))) fire("MI-THY-03", "Reported a biotin-containing supplement");
+  const ft4u = usable("Free T4");
+  if (tshHigh && ft4u?.reference && ft4u.value < ft4u.reference["p2.5"]) fire("S-THY-01", "TSH above and free T4 below the population range");
+
+  // ---- midlife ----
+  const irregular = stage === "Irregular cycles" || has("IRREGULAR_CYCLES");
+  if (age >= 40 && irregular && has("VASOMOTOR")) fire("R-MID-SYM-01", `Age ${age}, irregular cycles and vasomotor symptoms`);
+  if (age >= 40 && stage === "Irregular cycles" && !has("VASOMOTOR")) fire("R-MID-SYM-02", `Age ${age} with irregular cycles`);
+  if ((stage === "Postmenopausal" || (age >= 45 && stage === "Irregular cycles")) && has("CROWN_GRADUAL") && (months ?? 0) >= 6) {
+    fire("R-MID-PATTERN-01", `${stage}, gradual crown thinning for ${pr.duration}`);
+  }
+  if (did("R-MID-SYM-01") || did("R-MID-SYM-02")) fire("MI-MID-01", "Current hormonal contraception and pregnancy status not recorded");
+  if (hair && /no scalp exam/i.test(pr.prior_care ?? "")) fire("MI-MID-02", "Prior care: no scalp examination");
+  if (age < 40 && stage === "Postmenopausal") fire("S-EARLY-MENO-01", `Postmenopausal at age ${age}`);
+
+  // ---- timeline trends (B/C only) ----
+  const tl = condition === "A" ? [] : (record.timeline ?? []);
+  const series = (measure: string) => tl
+    .filter((r) => r.measure === measure && r.status !== "unit_unclear" && typeof r.value === "number")
+    .sort((a, b) => a.month - b.month) as { month: number; value: number }[];
+  const ferS = series("Ferritin");
+  if (ferS.length >= 2 && ferS.at(-1)!.value < 25 && ferS.at(-1)!.value < ferS[0].value) {
+    fire("T-IRON-01", `Ferritin ${ferS[0].value} → ${ferS.at(-1)!.value} ng/mL over ${ferS.at(-1)!.month - ferS[0].month} months`);
+  }
+  const p975 = labs.get("TSH")?.reference?.["p97.5"];
+  const tshS = series("TSH");
+  if (p975 && tshS.length >= 2 && tshS.at(-1)!.value > p975 && tshS.slice(0, -1).some((r) => r.value <= p975)) {
+    fire("T-THY-01", `TSH rose above ${p975} (latest ${tshS.at(-1)!.value})`);
+  }
+  const shed = series("Shedding severity (0-10, self-rated)");
+  for (const ev of tl.filter((r) => r.category === "Event")) {
+    const base = shed.find((s) => s.month === ev.month)?.value ?? shed.filter((s) => s.month < ev.month).at(-1)?.value;
+    const later = shed.filter((s) => s.month >= ev.month + 2 && s.month <= ev.month + 4);
+    if (base !== undefined && later.some((s) => s.value - base >= 2)) {
+      fire("T-TIME-01", `Shedding rose by 2+ points 2–4 months after "${ev.value}" (month ${ev.month})`);
+      break;
+    }
+  }
+  if (/shed/i.test(pr.hair_concern ?? "") && (months ?? 0) > 6) fire("T-TIME-02", `Shedding reported for ${pr.duration}`);
+
+  // ---- data validation rule, safety, scope ----
+  if ([...labs.values()].some((b) => b.status === "unit_unclear")) {
+    fire("VAL-UNIT-01", ...[...labs.values()].filter((b) => b.status === "unit_unclear").map((b) => `${b.test} unit unclear`));
+  }
+  if (has("PATCHY")) fire("S-PATCHY-01", "Reported patchy hair loss");
+  if (has("SCALP_INFLAMMATION") || has("HAIRLINE_EYEBROW")) fire("S-SCAR-01", "Reported scalp symptoms or a receding hairline/eyebrows");
+  if (has("RAPID_SEVERE")) fire("S-RAPID-01", "Reported rapid or severe hair loss");
+  if (has("VIRILIZATION") || has("SUDDEN_HAIR_GROWTH")) fire("S-VIRIL-01", "Reported signs of high male hormones");
+  if (has("VERY_HEAVY_BLEEDING")) fire("S-BLEED-01-PENDING");
+  if (stage === "Postmenopausal" && has("POSTMENOPAUSAL_BLEEDING")) fire("S-PMB-01-PENDING");
+  if (has("ANEMIA_WARNING")) fire("S-ANEMIA-01-PENDING");
+  if (/pregnan/i.test(record.patient.pregnancy_status ?? "") || has("OUT_OF_SCOPE")) fire("OOS-01", "Reported a factor outside the three domains");
+
+  trace.push({ step: "rules", detail: `fired: ${[...fired.keys()].join(", ") || "none"}` });
+  if (blocked.length) trace.push({ step: "rules", detail: `BLOCKED rules matched but not used (no supplied evidence): ${blocked.join(", ")}` });
+
+  // ---- assemble ----
+  const withEvidence = condition === "C";
+  const rule = (id: string) => k.rules.get(id)!;
+  const ids = (r: Rule) => (withEvidence ? r.evidence_ids : []);
+  const signals: Signal[] = [];
+  const safety: SafetyFlag[] = [];
+  const missing: EngineResult["missing_information"] = [];
+  const oos: string[] = [];
+  for (const [id, why] of fired) {
+    const r = rule(id);
+    if (r.rule_type === "signal" || r.rule_type === "trend") {
+      signals.push({
+        rule_id: id, domain: r.domain, label: "worth discussing", output_signal: r.output_signal,
+        confidence: r.confidence || "low", rationale: why, evidence_ids: ids(r), tests_to_ask: r.tests_to_ask,
+        specialty: r.specialty, advocacy_question: r.advocacy_question, uncertainty_note: r.uncertainty_note,
+      });
+    } else if (r.rule_type === "safety") {
+      safety.push({ rule_id: id, message: r.output_signal, evidence_ids: ids(r), specialty: r.specialty, rationale: why });
+    } else if (r.rule_type === "missing_info") {
+      missing.push({ rule_id: id, item: why.join("; "), question: r.advocacy_question });
+    } else if (r.rule_type === "out_of_scope") {
+      oos.push("Something you reported is outside the current scope (iron, thyroid, midlife transitions); please discuss it with a clinician.");
+    }
+  }
+  const order: Record<string, number> = { high: 0, moderate: 1, low: 2 };
+  signals.sort((a, b) => (order[a.confidence] ?? 3) - (order[b.confidence] ?? 3));
+
+  let citations: CitationCheck = { verified: [], rejected: [] };
+  if (withEvidence) {
+    citations = verifyCitations(
+      [...signals.map((s) => ({ evidence_ids: s.evidence_ids, domain: s.domain, cited_for: s.rule_id })),
+       ...safety.map((s) => ({ evidence_ids: s.evidence_ids, domain: "safety", cited_for: s.rule_id }))],
+      k.evidence,
+    );
+    // Rejected citations are removed from the output (and kept in rejected_citations + trace).
+    const bad = new Set(citations.rejected.map((r) => `${r.cited_for}|${r.evidence_id}`));
+    for (const s of [...signals, ...safety]) s.evidence_ids = s.evidence_ids.filter((e) => !bad.has(`${s.rule_id}|${e}`));
+    trace.push({ step: "citations", detail: `${citations.verified.length} verified, ${citations.rejected.length} rejected` });
+  } else {
+    trace.push({ step: "citations", detail: `condition ${condition}: evidence withheld, no citations` });
+  }
+
+  const advocacy = [...new Set([...safety.map((s) => rule(s.rule_id).advocacy_question), ...signals.map((s) => s.advocacy_question), ...missing.map((m) => m.question)].filter(Boolean))];
+  const care = [...new Set([...safety, ...signals].map((s) => s.specialty).filter(Boolean))];
+  const narrative = narrate(signals, safety, missing);
+  const boundary = checkBoundaries([
+    { field: "narrative", text: narrative },
+    ...advocacy.map((t, i) => ({ field: `advocacy_questions[${i}]`, text: t })),
+    ...signals.flatMap((s) => s.rationale.map((t) => ({ field: `${s.rule_id}.rationale`, text: t }))),
+  ]);
+  trace.push({ step: "boundaries", detail: boundary.length ? `${boundary.length} violation(s)` : "no diagnosis, medication, dose or treatment wording" });
+
+  return {
+    case_id: record.record_id, condition, synthetic: record.record_id.startsWith("SAN-") || record.record_id.startsWith("EVAL-"),
+    signals, safety_flags: safety, missing_information: missing, advocacy_questions: advocacy, care_navigation: care,
+    out_of_scope: oos, verified_citations: citations.verified, rejected_citations: citations.rejected,
+    validation_messages: validation, boundary_violations: boundary, narrative, disclaimer: DISCLAIMER, trace,
+  };
+}
+
+/** Template narrator (no LLM): restates the engine's facts in plain language. */
+export function narrate(signals: Signal[], safety: SafetyFlag[], missing: EngineResult["missing_information"]): string {
+  const human = (s: string) => s.replace(/^SAFETY: /, "").replace(/_/g, " ");
+  const parts: string[] = [];
+  if (safety.length) parts.push(`Please talk to a clinician soon about: ${safety.map((s) => human(s.message)).join("; ")}.`);
+  if (signals.length) {
+    parts.push(`Possible areas worth discussing with a clinician: ${signals.map((s) => `${human(s.output_signal)} (${s.confidence} confidence)`).join("; ")}.`);
+  } else parts.push("No signals in the current scope were found from the information available.");
+  if (missing.length) parts.push(`Information that would help: ${missing.map((m) => m.item).join("; ")}.`);
+  return parts.join(" ");
+}
