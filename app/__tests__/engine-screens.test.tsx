@@ -6,6 +6,7 @@ import path from 'node:path';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import PatientBrief from '@/app/provider/[id]';
+import { MatchedEvidence } from '@/components/MatchedEvidence';
 import SignalProfile from '@/app/profile';
 import { caseOutput, type EngineResponse, SAVED } from '@/lib/engine';
 import { getAssessments } from '@/lib/storage';
@@ -130,20 +131,31 @@ describe('clinical brief', () => {
     expect(screen.queryByTestId('brief-placeholder')).toBeNull();
   });
 
-  test('SAN-001: "Evidence matched to her record" shows database rows, cross-domain first, labelled DRAFT', async () => {
-    params.mockReturnValue({ id: 'SAN-001' });
+  test('SAN-005: "Evidence matched to her record" shows database rows, cross-domain first, labelled DRAFT', async () => {
+    params.mockReturnValue({ id: 'SAN-005' });
     await signInProvider();
     await render(<PatientBrief />);
     await waitFor(() => expect(screen.getByTestId('matched-evidence')).toBeTruthy());
-    const rows = SAVED['SAN-001'].output.retrieved_evidence ?? [];
+    const rows = SAVED['SAN-005'].output.retrieved_evidence ?? [];
     expect(rows.length).toBeGreaterThan(0);
     expect(screen.getByTestId('matched-evidence-draft')).toBeTruthy();
-    expect(screen.getAllByText('DRAFT')).toHaveLength(rows.length);
+    expect(screen.getAllByText('DRAFT')).toHaveLength(rows.filter((r) => r.supports.length).length);
     expect(rows[0].group).toBe('cross_domain');
     expect(screen.getByTestId('matched-group-cross_domain')).toBeTruthy();
-    // EV-XD-07 quotes her ferritin against the threshold it meets.
-    expect([screen.getByTestId('matched-threshold-EV-XD-07-TH-015').props.children].flat().join('')).toMatch(/^Her value: Ferritin 14\.5 ng\/mL \(threshold < 30 ug\/L; applies when: .+\)$/);
+    // EV-IRON-11 quotes her ferritin against the threshold it meets.
+    expect([screen.getByTestId('matched-threshold-EV-IRON-11-TH-002').props.children].flat().join('')).toMatch(/^Her value: Ferritin 43\.1 ng\/mL \(threshold <= 50 ug\/L; applies when: .+\)$/);
     for (const e of rows.filter((r) => r.clinician_only)) expect(screen.getByTestId(`matched-clinician-${e.evidence_id}`)).toBeTruthy();
+  });
+
+  test('rows that support no signal are listed under a collapsed "Context (no matching signal)"', async () => {
+    const out = SAVED['SAN-005'].output;
+    const rows = out.retrieved_evidence ?? [];
+    const [ctx, ...rest] = rows;
+    await render(<MatchedEvidence output={{ ...out, retrieved_evidence: [{ ...ctx, supports: [] }, ...rest] }} />);
+    expect(screen.queryByTestId(`matched-${ctx.evidence_id}`)).toBeNull();
+    for (const e of rest) expect(screen.getByTestId(`matched-${e.evidence_id}`)).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('matched-context-toggle'));
+    expect(within(screen.getByTestId('matched-context')).getByTestId(`matched-${ctx.evidence_id}`)).toBeTruthy();
   });
 
   test('her own profile never shows database evidence', () => {

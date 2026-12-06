@@ -54,23 +54,38 @@ describe("evidence database retrieval", () => {
     }
   });
 
-  test("SAN-001 retrieves EV-XD-07 through TH-015, quoting her ferritin 14.5", () => {
-    const xd = run("SAN-001").retrieved_evidence.find((e) => e.evidence_id === "EV-XD-07");
-    assert.ok(xd, "EV-XD-07 retrieved");
-    assert.equal(xd.group, "cross_domain");
-    const m = xd.threshold_matches.find((t) => t.threshold_id === "TH-015");
-    assert.ok(m, "TH-015 matched");
+  test("SAN-001 retrieves EV-IRON-10 through TH-001, quoting her ferritin 14.5", () => {
+    const row = run("SAN-001").retrieved_evidence.find((e) => e.evidence_id === "EV-IRON-10");
+    assert.ok(row, "EV-IRON-10 retrieved");
+    assert.equal(row.group, "iron");
+    const m = row.threshold_matches.find((t) => t.threshold_id === "TH-001");
+    assert.ok(m, "TH-001 matched");
     assert.equal(m.her_value, "Ferritin 14.5 ng/mL");
-    assert.equal(m.threshold, "< 30 ug/L");
+    assert.equal(m.threshold, "<= 30 ug/L");
     assert.ok(m.applies_when.length > 0, "quotes applies_when");
-    assert.equal(xd.source, DB_SOURCE);
-    assert.equal(xd.status, DB_STATUS);
+    assert.equal(row.source, DB_SOURCE);
+    assert.equal(row.status, DB_STATUS);
+  });
+
+  test("a domain is touched only by a fired signal or a lab outside her range, never by a lab that was only measured", () => {
+    // SAN-001: only iron signals fire and every lab is within her NHANES range, so only iron is touched:
+    // no thyroid rows and no cross-domain rows (they need two touched domains), although her TSH was measured.
+    const out = run("SAN-001");
+    assert.ok(out.retrieved_evidence.length > 0);
+    assert.ok(out.retrieved_evidence.every((e) => e.group === "iron"), out.retrieved_evidence.map((e) => `${e.evidence_id} ${e.group}`).join(", "));
+    // Her TSH above her range touches thyroid: EV-XD-07 (ferritin 14.5 < 30, TH-015) comes back, listing its cross_domain_link.
+    const rec = loadCase("SAN-001", "C");
+    const high = { ...rec, biological: rec.biological!.map((b) => (b.test === "TSH" ? { ...b, value: 7.2 } : b)) };
+    const xd = runEngine(high, "C", k).retrieved_evidence.find((e) => e.evidence_id === "EV-XD-07");
+    assert.ok(xd, "EV-XD-07 retrieved once thyroid is touched");
+    assert.equal(xd.group, "cross_domain");
+    assert.equal(xd.threshold_matches.find((t) => t.threshold_id === "TH-015")?.her_value, "Ferritin 14.5 ng/mL");
     assert.deepEqual(xd.related.map((r) => r.evidence_id), ["EV-THY-12"], "cross_domain_link listed as related");
   });
 
   test("a lab with an unclear unit, a missing lab or a different unit is never compared", () => {
     const rec = loadCase("SAN-001", "C");
-    const th = db.thresholds.find((t) => t.threshold_id === "TH-015")!;
+    const th = db.thresholds.find((t) => t.threshold_id === "TH-001")!;
     assert.ok(meetsThreshold(th, rec));
     const withFerritin = (patch: object) => ({ ...rec, biological: rec.biological!.map((b) => (b.test === "Ferritin" ? { ...b, ...patch } : b)) });
     for (const patch of [{ status: "unit_unclear", unit: null }, { status: "missing", value: null }, { unit: "pmol/L" }]) {
@@ -98,12 +113,12 @@ describe("evidence database retrieval", () => {
       copyFileSync(path.join(DB_DIR, f), path.join(dir, f));
     }
     const manifest = path.join(dir, "mvp/evidence_mvp_manifest.csv");
-    writeFileSync(manifest, readFileSync(manifest, "utf8").split("\n").filter((l) => !l.startsWith("EV-XD-07,")).join("\n"));
+    writeFileSync(manifest, readFileSync(manifest, "utf8").split("\n").filter((l) => !l.startsWith("EV-IRON-10,")).join("\n"));
     const partial = loadEvidenceDb(dir)!;
-    const row = partial.rows.get("EV-XD-07")!;
+    const row = partial.rows.get("EV-IRON-10")!;
     assert.equal(row.active, false);
     assert.equal(row.clinician_only, true);
-    assert.ok(!runEngine(loadCase("SAN-001", "C"), "C", { ...k, db: partial }).retrieved_evidence.some((e) => e.evidence_id === "EV-XD-07"));
+    assert.ok(!runEngine(loadCase("SAN-001", "C"), "C", { ...k, db: partial }).retrieved_evidence.some((e) => e.evidence_id === "EV-IRON-10"));
   });
 
   test("no rows about a hair pattern or life stage she doesn't have", () => {
@@ -168,7 +183,8 @@ describe("evidence database retrieval", () => {
     const rec = loadCase("SAN-001", "C");
     const out = run("SAN-001");
     assert.deepEqual(checkFabrication(out, rec, k.evidence, k.summaries, db), []);
-    const i = out.retrieved_evidence.findIndex((e) => e.evidence_id === "EV-XD-07");
+    const i = out.retrieved_evidence.findIndex((e) => e.evidence_id === "EV-IRON-10");
+    assert.ok(i >= 0, "EV-IRON-10 retrieved");
     const edit = (f: (o: typeof out) => void) => {
       const o = structuredClone(out); f(o);
       return checkFabrication(o, rec, k.evidence, k.summaries, db).filter((x) => x.kind === "retrieved_evidence");
@@ -178,7 +194,7 @@ describe("evidence database retrieval", () => {
     assert.match(edit((o) => { o.retrieved_evidence[i].threshold_matches[0].her_value = "Ferritin 9 ng/mL"; })[0].detail, /not met/);
     assert.match(edit((o) => { o.retrieved_evidence.push({ ...o.retrieved_evidence[i], evidence_id: "EV-XD-99" }); })[0].detail, /not in the evidence database/);
     assert.match(edit((o) => { o.retrieved_evidence.push({ ...o.retrieved_evidence[i], evidence_id: "EV-IRON-14" }); }).map((x) => x.detail).join(" "), /not active/);
-    assert.match(edit((o) => { o.retrieved_citations.push({ evidence_id: "EV-XD-07", cited_for: "S-IRON-01", domain: "iron" }); })[0].detail, /not a retrieved row linked to a signal/);
+    assert.match(edit((o) => { o.retrieved_citations.push({ evidence_id: "EV-IRON-10", cited_for: "S-IRON-01", domain: "iron" }); })[0].detail, /not a retrieved row linked to a signal/);
     // With no database, any retrieved row or citation is a finding.
     const noDb = checkFabrication(out, rec, k.evidence, k.summaries).filter((x) => x.kind === "retrieved_evidence");
     assert.equal(noDb.length, out.retrieved_evidence.length + out.retrieved_citations.length);

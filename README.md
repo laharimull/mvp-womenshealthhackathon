@@ -265,14 +265,16 @@ are identical with and without the database, so the answer-key scores don't chan
 | Concepts | The row's `concept_ids` against her record's concepts. A LAB_* concept counts only when that lab is present: 1 if measured, 2 if outside her NHANES range. SYM, HAIR, HX, STAGE, DUR: 1. REPRO, CARE, REF: 0.5 |
 | Her values | Her present ferritin and TSH against `claim_thresholds.csv` (`value_canonical`, `unit_canonical`), units never converted (ng/mL = ug/L for ferritin), unclear or missing labs skipped: +3, enough on its own. Her age against age thresholds: +1, never enough on its own. Her value and the threshold's `applies_when` are quoted |
 | Exclusions | A row listing HAIR_* or STAGE_* concepts, none of them hers, is dropped (no alopecia-areata rows for diffuse shedding, no menstruating-women rows after menopause) |
-| Gate | A threshold she meets, or a score of 2 or more with a specific match (SYM/HAIR/HX/STAGE/DUR, a lab outside her range), in a domain her record touches (fired signals or present labs) |
+| Gate | A threshold she meets, or a score of 2 or more with a specific match (SYM/HAIR/HX/STAGE/DUR, a lab outside her range), in a domain her record touches: a signal fired in it, or one of her labs in it is outside her NHANES age-band range (a lab that was only measured doesn't touch a domain) |
 | Cross-domain | `domain_primary = cross_domain` (EV-XD-*), or 2+ of iron/thyroid/midlife in `domains_linked`; needs 2 of its domains touched. `cross_domain_link` relations are listed as related rows |
-| Ranking | Top 5 per domain and top 5 cross-domain, by score, then ID |
+| Ranking | Top 5 per domain and top 5 cross-domain, by score, then ID. In the brief, rows linked to a signal are shown; rows that support no signal go under a collapsed "Context (no matching signal)" list |
 | Citations | Linked to iron, thyroid or midlife signals in the row's domains (never safety flags or timing rules); every link verified (row exists, is active, covers the domain) |
 | Checks | Database claims are quoted, provider-only source text: not run through the wording filter, but `checkFabrication` checks every row is an exact copy and every threshold match is one her record meets |
 
-**The weights and the gate are design choices, not validated or tuned values.** Example: SAN-001 retrieves EV-XD-07
-(low ferritin associated with low free thyroid hormones) because her ferritin 14.5 ng/mL meets its threshold < 30 ug/L.
+**The weights and the gate are design choices, not validated or tuned values.** Example: SAN-001 retrieves EV-IRON-10
+because her ferritin 14.5 ng/mL meets its threshold <= 30 ug/L. She gets no thyroid or cross-domain rows: no thyroid
+signal fired and her thyroid labs are within her range, so only iron is touched (#56, tightened in fix/evidence-db-touched).
+Development rows retrieved: SAN-001 5, SAN-002 3, SAN-003 5, SAN-004 5, SAN-005 15 (3 cross-domain).
 The held-out run (`7a99600`, tag `submission-results-2026-12-06`) was **before** this change, and the benchmark D does **not** get the database evidence.
 
 ### 6.2 Rules
@@ -392,7 +394,7 @@ cross-check and routes: [app/README.md](app/README.md).
 | Role | Screens | What it does |
 | --- | --- | --- |
 | **Woman** ("tracking my hair health") | Assessment, My signal profile, My timeline, My lab results, Type in my lab values, Request labs, Sharing, check-in chat with her stylist | Answers the adaptive questionnaire (voice or typing, completion ring, red flags always asked); "tell us in your own words" cross-check; types in lab values, imports them from a sample health record (demo; real MyChart sign-in not built), or saves lab photos/PDFs (never read); sees her engine output; asks a provider about labs; picks who sees what |
-| **Healthcare provider** | Patients, clinical brief, Lab requests, Research evaluation | Brief per patient: safety flags, findings with basis, tests to consider, labs vs reference, missing data, follow-up, routing, timeline, a **literature briefing** (one card per cited paper, summary read aloud, "Draft – not yet verified") and **Evidence matched to her record** (evidence-database rows, cross-domain first, her value per threshold, "Supports:" signals, related rows; every row DRAFT, clinician-only rows labelled). Lab-request inbox (accept with a pre-filled message, or decline). Only what each patient shares. |
+| **Healthcare provider** | Patients, clinical brief, Lab requests, Research evaluation | Brief per patient: safety flags, findings with basis, tests to consider, labs vs reference, missing data, follow-up, routing, timeline, a **literature briefing** (one card per cited paper, summary read aloud, "Draft – not yet verified") and **Evidence matched to her record** (evidence-database rows, cross-domain first, her value per threshold, "Supports:" signals, related rows; rows with no matching signal under a collapsed "Context" list; every row DRAFT, clinician-only rows labelled). Lab-request inbox (accept with a pre-filled message, or decline). Only what each patient shares. |
 | **Stylist** | Clients, client page (check-in chat, today's visit, photos, visits) | Records what she sees on an area × finding checklist with a note; chats; takes photos only with the client's consent each time. Not medical. |
 
 - **My signal profile:** a **TL;DR** box at the top (#46, #47) summarises the whole profile in short lines built
@@ -564,8 +566,8 @@ npm run web               # opens in the browser on http://localhost:8081
 
 # All tests (no paid calls)
 python -m unittest discover -s data_layer/tests     # 130 tests
-cd server && npm test && npm run typecheck          # 113 tests, fake model
-cd app && npm test && npm run typecheck && npm run lint   # 100 tests
+cd server && npm test && npm run typecheck          # 114 tests, fake model
+cd app && npm test && npm run typecheck && npm run lint   # 101 tests
 
 # Rebuild after changing inputs, rules or evidence
 python data_layer/build.py                    # records and bundles from inputs/
