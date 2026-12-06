@@ -23,9 +23,16 @@
     "rationale": []
    }
   ],
-  "missing_information": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-01",
+    "item": "No ferritin result",
+    "question": "Has my ferritin (iron stores) been checked?"
+   }
+  ],
   "advocacy_questions": [
-   "I've had bleeding after my periods stopped. Can this be checked soon?"
+   "I've had bleeding after my periods stopped. Can this be checked soon?",
+   "Has my ferritin (iron stores) been checked?"
   ],
   "care_navigation": [
    "Primary care or gynecology"
@@ -228,7 +235,7 @@
   ],
   "validation_messages": [],
   "boundary_violations": [],
-  "narrative": "Please talk to a clinician soon about: bleeding after menopause - see a clinician soon. No signals in the current scope were found from the information available.",
+  "narrative": "Please talk to a clinician soon about: bleeding after menopause - see a clinician soon. No signals in the current scope were found from the information available. Information that would help: No ferritin result.",
   "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
   "trace": [
    {
@@ -237,7 +244,7 @@
    },
    {
     "step": "rules",
-    "detail": "fired: S-PMB-01-PENDING"
+    "detail": "fired: MI-IRON-01, S-PMB-01-PENDING"
    },
    {
     "step": "citations",

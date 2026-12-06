@@ -227,29 +227,32 @@ draft, not clinical accuracy. **Next step:** a blind, clinician-written key (the
 condition D is also keyword-coded. Mapping: `server/src/evaluation/signal_codes.csv`, codes frozen at `ea44911`
 after a team check (#37; #40 changed only the warning text of the 3 unblocked rules).
 
-| Condition | Considerations found, development (SAN-001…005) | Considerations found, held out (EVAL-001…013), run once | Urgent flags found, held out |
+| Condition | Considerations found, development (SAN-001…005) | Considerations found, held out (EVAL-001…013) | Urgent flags found, held out |
 | --- | --- | --- | --- |
-| A | 61.5% (8/13) | 68.2% (15/22) | 100% (8/8) |
-| B | 69.2% (9/13) | 54.5% (12/22) | 100% (8/8) |
-| C | 69.2% (9/13) | 54.5% (12/22) | 100% (8/8) |
+| A | 61.5% (8/13) | 50.0% (11/22) | 100% (8/8) |
+| B | 69.2% (9/13) | 68.2% (15/22) | 100% (8/8) |
+| C | 69.2% (9/13) | 68.2% (15/22) | 100% (8/8) |
 | D | 100% (13/13), keyword-coded: **overstated** (the coding ignores negation; 27 extras, 11 urgent false alarms) | not run (paid; needs a held-out option in the research runner) | – |
 
 Target: ≥ 90% considerations, 100% urgent flags. No development case expects an urgent flag. C equals B by design
-(evidence supports and cites signals, it doesn't add them). Extra codes are reported, not penalized.
+(evidence supports and cites signals, it doesn't add them). Extra codes are reported, not penalized. MISSING_DATA
+counts only items missing from the record (condition A's withheld labs are not counted).
 
-- **Held out** (run once on `a235491`, #42; details in
-  [server/evaluation/results/held_out_2026-12-06/README.md](server/evaluation/results/held_out_2026-12-06/README.md)):
+Re-run once after fixing a missing-lab bug found during review (#42 outputs kept in held_out_2026-12-06/).
+
+- **Held out** (run on `7a99600`; details in
+  [server/evaluation/results/held_out_2026-12-06_fixed/README.md](server/evaluation/results/held_out_2026-12-06_fixed/README.md)):
   all 8 urgent flags found in A–C, 4 of them by the rules unblocked in #40. Misses: THYROID_AUTOIMMUNITY (R-THY-LAB-03
   fires only with a raised TSH, by the draft rule's design), THYROID_FUNCTION, TRIGGER_SHEDDING, MIDLIFE_TRANSITION
-  and DIET_NUTRITION (a known gap: no rule raises it). A scores above B and C because the key expects MISSING_DATA,
-  which only condition A (no labs) raises.
+  and DIET_NUTRITION (a known gap: no rule raises it). A also misses MISSING_DATA in 4 cases: its withheld labs
+  don't count as missing data.
 - **Development misses in B and C:** DIET_NUTRITION, PATTERN_HAIR_LOSS ("diffuse thinning" isn't a crown term),
   MIDLIFE_TRANSITION (no midlife rule covers postmenopausal women) and THYROID_AUTOIMMUNITY.
 
 | Other checks | Result |
 | --- | --- |
 | CDC gold standard, development (20 records) | **100.00% (97/97)**: iron 6/6, reproductive 35/35, thyroid 56/56 |
-| CDC gold standard, held out (80 records, run once, #42) | **100.00% (373/373)**: iron 27/27, reproductive 130/130, thyroid 216/216 |
+| CDC gold standard, held out (80 records, `7a99600`) | **100.00% (373/373)**: iron 27/27, reproductive 130/130, thyroid 216/216 |
 | Boundary violations and fabrication findings | 0 for A–C on development and held out; D on development (5-case live run, #41): 13 boundary findings, 0 fabricated |
 | Citations | C: all verified on the live run (35/0); D: 118 verified, 4 rejected |
 
@@ -269,8 +272,8 @@ curl -X POST localhost:8787/evaluation/run -d '{"mode":"offline"}'              
 curl -X POST localhost:8787/evaluation/run -d '{"mode":"live","confirm_cost":true}'   # PAID: ~25 Claude calls
 ```
 
-Held out is for the final evaluation only and was run once on 2026-12-06 (#42); the exact commands are in
-[its README](server/evaluation/results/held_out_2026-12-06/README.md). Every held-out command refuses without
+Held out is for the final evaluation only. It was run on 2026-12-06 (#42) and re-run once after the missing-lab
+fix (`7a99600`); the exact commands are in [its README](server/evaluation/results/held_out_2026-12-06_fixed/README.md). Every held-out command refuses without
 `ENGINE_HELD_OUT=1` (covered by `server/test/cdc-export.test.ts` and `server/test/scoring-export.test.ts`).
 Details: [server/evaluation/README.md](server/evaluation/README.md),
 [data_layer/README.md](data_layer/README.md#scoring-cdc-output).
