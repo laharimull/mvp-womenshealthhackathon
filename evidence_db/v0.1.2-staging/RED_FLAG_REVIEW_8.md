@@ -217,7 +217,7 @@ no recovery after fainting). Today's rules have **no emergency tier**: every one
   alopecia listed among virilising symptoms; rapid development suggests a tumour); Alenezi, Ezzat, Miteva. Frontal
   fibrosing alopecia part I. J Am Acad Dermatol 2026;94:1059-72, https://doi.org/10.1016/j.jaad.2024.10.126 .
 - **Supported trigger:** temple recession is a red flag **only in context**: (a) with virilising signs, rapid onset →
-  endocrine; (b) with eyebrow loss, band-like frontal recession after menopause, or scalp symptoms → dermatology for
+  endocrine; (b) with eyebrow loss, band-like frontal recession (most often after menopause, but FFA also occurs before menopause, so menopausal status must not exclude it; review 2026-12-06), or scalp symptoms → dermatology for
   possible frontal fibrosing alopecia (scarring, permanent). Rapid diffuse thinning alone has no source that makes it
   urgent (EV-MID-04 only says investigations are warranted when loss is severe or rapid).
 - **Clinical qualifiers:** project decision stands: eyebrow loss is not an automatic urgent flag; escalate only with

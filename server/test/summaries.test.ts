@@ -209,9 +209,9 @@ describe("knowledge base", () => {
     assert.equal(identifierFor("url:https://www.nice.org.uk/guidance/ng88"), null);
   });
 
-  test("an evidence ID reused for a different paper in v0.1.1 resolves to different papers", () => {
+  test("an evidence ID reused for a different paper in the evidence database resolves to different papers", () => {
     const cur = new Map(loadRows(SOURCES.current).map((r) => [r.evidence_id, r.key]));
-    const v011 = new Map(loadRows(SOURCES["v0.1.1"]).map((r) => [r.evidence_id, r.key]));
+    const v011 = new Map(loadRows(SOURCES.db).map((r) => [r.evidence_id, r.key]));
     assert.equal(cur.get("EV-THY-03"), "doi:10.1016/s0140-6736(17)30703-1"); // Chaker 2017
     assert.notEqual(v011.get("EV-THY-03"), cur.get("EV-THY-03"));
   });
@@ -247,7 +247,7 @@ describe("checking several papers at once", () => {
     assert.deepEqual(await mapLimit([], 4, async () => 1), []);
   });
 
-  test("dry run on v0.1.1 checks papers in parallel, counts each outcome and makes no Claude call", async () => {
+  test("dry run on the evidence database checks papers in parallel, counts each outcome and makes no Claude call", async () => {
     let inFlight = 0, most = 0, calls = 0;
     const fakeNet: Fetch = async (url) => {
       calls++; inFlight++; most = Math.max(most, inFlight);
@@ -260,8 +260,8 @@ describe("checking several papers at once", () => {
     };
     const lines: string[] = [];
     const noModels = () => { throw new Error("no Claude call in a dry run"); };
-    const r = await draftMain(["--source", "v0.1.1", "--concurrency", "6"], fakeNet, noModels, (l: string) => lines.push(l));
-    const todo = papersWithoutSummary(loadRows(SOURCES["v0.1.1"]), loadSummaryTexts(SOURCES["v0.1.1"].summaries));
+    const r = await draftMain(["--source", "db", "--concurrency", "6"], fakeNet, noModels, (l: string) => lines.push(l));
+    const todo = papersWithoutSummary(loadRows(SOURCES.db), loadSummaryTexts(SOURCES.db.summaries));
     const web = todo.filter((p) => p.key.startsWith("url:")).length;
     assert.equal(r.drafted, 0);
     assert.equal(r.counts.open + r.counts.not_open + r.counts.bot_check + r.counts.web_page, todo.length);

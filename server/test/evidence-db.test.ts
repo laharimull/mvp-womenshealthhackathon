@@ -1,4 +1,4 @@
-// Evidence database v0.1.1 retrieval (condition C only, alongside evidence.csv). No network, no LLM.
+// Evidence database retrieval (version named in evidence_db/CURRENT) (condition C only, alongside evidence.csv). No network, no LLM.
 import assert from "node:assert/strict";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
@@ -7,7 +7,7 @@ import { describe, test } from "node:test";
 
 import { checkFabrication } from "../src/engine/checks.ts";
 import { runEngine } from "../src/engine/engine.ts";
-import { CORE, DB_DIR, DB_SOURCE, DB_STATUS, loadEvidenceDb, meetsThreshold, verifyRetrievedCitations } from "../src/engine/evidence_db.ts";
+import { CORE, DB_DIR, DB_SOURCE, DB_STATUS, DB_VERSION, EVIDENCE_POOL, loadEvidenceDb, PROVISIONAL, meetsThreshold, verifyRetrievedCitations } from "../src/engine/evidence_db.ts";
 import { DEV_CASES, loadCase, loadKnowledge } from "../src/engine/load.ts";
 import { toResult } from "../src/evaluation/conditionD.ts";
 
@@ -16,10 +16,18 @@ const db = k.db!;
 const run = (id: string, c: "A" | "B" | "C" = "C", kn = k) => runEngine(loadCase(id, c), c, kn);
 
 describe("evidence database retrieval", () => {
-  test("the database loads: 129 rows, 97 active, thresholds and relations", () => {
-    assert.ok(db, "evidence_db/v0.1.1 is loaded by loadKnowledge");
-    assert.equal(db.rows.size, 129);
+  test("the database named in evidence_db/CURRENT loads: v0.1.2, 197 rows, still 97 active, thresholds and relations", () => {
+    assert.ok(db, "the evidence database is loaded by loadKnowledge");
+    assert.equal(DB_VERSION, readFileSync(path.join(DB_DIR, "..", "CURRENT"), "utf8").trim());
+    assert.equal(path.basename(DB_DIR), "v0.1.2");
+    assert.equal(DB_SOURCE, "Evidence DB v0.1.2");
+    assert.equal(db.rows.size, 197);
     assert.equal([...db.rows.values()].filter((r) => r.active).length, 97);
+    // Rounds 5A/5B are loaded but none is active: approval and safety filters are unchanged.
+    const r5 = [...db.rows.values()].filter((r) => /^EV-SAFE-(1[7-9]|[2-6]\d|7[01])$|^EV-IRON-(06|4[7-9]|5\d|60)$/.test(r.evidence_id));
+    assert.equal(r5.length, 68);
+    assert.ok(r5.every((r) => !r.active));
+    assert.equal(r5.filter((r) => r.activation_status === "blocked_pending_clinical_safety_signoff").length, 53);
     assert.ok(db.thresholds.length > 0 && db.relations.length > 0);
   });
 
@@ -206,5 +214,24 @@ describe("evidence database retrieval", () => {
       assert.ok(!run(id).boundary_violations.some((v) => v.field.startsWith("retrieved")), id);
       assert.deepEqual(run(id).boundary_violations, run(id, "C", { ...k, db: null }).boundary_violations, id);
     }
+  });
+});
+
+describe("provisional demo evidence pool (EVIDENCE_POOL=provisional_internal_demo; internal synthetic-case demo only)", () => {
+  const demo = loadEvidenceDb(DB_DIR, undefined, PROVISIONAL)!;
+  const ids = (d: typeof demo) => new Set([...d.rows.values()].filter((r) => r.active).map((r) => r.evidence_id));
+  test("default runs are unchanged: the pool is used only when asked for", () => {
+    assert.equal(EVIDENCE_POOL, process.env.EVIDENCE_POOL === PROVISIONAL ? PROVISIONAL : "available_for_internal_evaluation");
+    assert.equal(ids(loadEvidenceDb(DB_DIR, undefined, "available_for_internal_evaluation")!).size, 97);
+  });
+  test("the pool is 93 source-verified non-safety rows, including EV-IRON-06 v2, and never a safety row", () => {
+    const pool = ids(demo);
+    assert.equal(pool.size, 93);
+    assert.ok(pool.has("EV-IRON-06"));
+    assert.ok([...pool].every((id) => !id.startsWith("EV-SAFE")));
+    assert.ok([...demo.rows.values()].filter((r) => r.active).every((r) => r.activation_status !== "blocked_pending_clinical_safety_signoff"));
+  });
+  test("the pool keeps the patient / clinician-only split", () => {
+    for (const r of demo.rows.values()) if (r.active) assert.equal(r.clinician_only, r.output_scope !== "patient_and_clinician");
   });
 });

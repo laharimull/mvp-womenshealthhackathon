@@ -55,27 +55,27 @@
       },
       {
        "evidence_id": "EV-IRON-29",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-IRON-30",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-IRON-10",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-IRON-11",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-IRON-43",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       }
      ]
@@ -109,27 +109,27 @@
       },
       {
        "evidence_id": "EV-IRON-29",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-IRON-30",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-IRON-10",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-IRON-11",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-IRON-43",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       }
      ]
@@ -169,27 +169,27 @@
       },
       {
        "evidence_id": "EV-IRON-29",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-IRON-30",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-IRON-10",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-IRON-11",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-IRON-43",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       }
      ]
@@ -449,7 +449,7 @@
   "retrieved_evidence": [
    {
     "evidence_id": "EV-IRON-29",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
     "link": "https://doi.org/10.1038/s41430-021-01047-5",
@@ -488,7 +488,7 @@
    },
    {
     "evidence_id": "EV-IRON-30",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
     "link": "https://doi.org/10.1038/s41430-021-01047-5",
@@ -527,7 +527,7 @@
    },
    {
     "evidence_id": "EV-IRON-10",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
     "link": "https://doi.org/10.1182/bloodadvances.2025015950",
@@ -564,7 +564,7 @@
    },
    {
     "evidence_id": "EV-IRON-11",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
     "link": "https://doi.org/10.1182/bloodadvances.2025015950",
@@ -602,7 +602,7 @@
    },
    {
     "evidence_id": "EV-IRON-43",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Cheng T, Fang H, Wang Y, et al. The Diagnostic Value of Serum Ferritin for Telogen Effluvium: A Cross-Sectional Comparative Study. Clin Cosmet Investig Dermatol. 2021. PMID: 33603430; DOI: 10.2147/CCID.S291170",
     "link": "https://doi.org/10.2147/CCID.S291170",

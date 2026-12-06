@@ -1,17 +1,19 @@
 // The evidence databases that have paper-summary files, and how a row maps to a paper. Mirrors
 // data_layer/evidence/sync_summaries.py: summaries are matched by PAPER (DOI, else PMID, else link), never by
-// evidence ID, because evidence_db v0.1.1 reuses some IDs for different papers.
+// evidence ID, because the evidence database reuses some IDs for different papers. The database version comes from
+// evidence_db/CURRENT (the same pointer the engine uses).
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { DATA_LAYER, parseCsv } from "../data.ts";
+import { DB_DIR, DB_VERSION } from "../engine/evidence_db.ts";
 
 const REPO = path.resolve(DATA_LAYER, "..");
 
 export interface KbRow { evidence_id: string; citation: string; claim: string; key: string }
 
 export interface Source {
-  name: "current" | "v0.1.1";
+  name: "current" | "db";
   evidence: string;
   summaries: string;
   row: (r: Record<string, string>) => KbRow;
@@ -48,10 +50,10 @@ export const SOURCES: Record<Source["name"], Source> = {
     summaries: path.join(DATA_LAYER, "evidence", "paper_summaries.csv"),
     row: (r) => ({ evidence_id: r.evidence_id, citation: r.citation, claim: r.claim_supported, key: paperKey(r.identifier) }),
   },
-  "v0.1.1": {
-    name: "v0.1.1",
-    evidence: path.join(REPO, "evidence_db", "v0.1.1", "mvp", "evidence_mvp.csv"),
-    summaries: path.join(DATA_LAYER, "evidence", "paper_summaries_v0.1.1.csv"),
+  db: {
+    name: "db",
+    evidence: path.join(DB_DIR, "mvp", "evidence_mvp.csv"),
+    summaries: path.join(DATA_LAYER, "evidence", `paper_summaries_${DB_VERSION}.csv`),
     row: (r) => ({ evidence_id: r.evidence_id, citation: r.citation, claim: r["one-line claim"], key: paperKey(r.link, r.citation) }),
   },
 };

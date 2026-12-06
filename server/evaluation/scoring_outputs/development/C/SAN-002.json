@@ -49,17 +49,17 @@
       },
       {
        "evidence_id": "EV-MID-19",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-MID-32",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-MID-33",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       }
      ]
@@ -249,7 +249,7 @@
   "retrieved_evidence": [
    {
     "evidence_id": "EV-MID-19",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "National Institute for Health and Care Excellence. Menopause: identification and management. NICE guideline NG23. 2015 (updated 2024).",
     "link": "https://www.nice.org.uk/guidance/ng23/chapter/Recommendations",
@@ -285,7 +285,7 @@
    },
    {
     "evidence_id": "EV-MID-32",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Islam RM, Bond M, Ghalebeigi A, et al. Prevalence and severity of symptoms across the menopause transition: cross-sectional findings from the Australian Women's Midlife Years (AMY) Study. Lancet Diabetes Endocrinol. 2025;13:765-776. PMID: 40720963; DOI: 10.1016/S2213-8587(25)00138-X",
     "link": "https://doi.org/10.1016/S2213-8587(25)00138-X",
@@ -311,7 +311,7 @@
    },
    {
     "evidence_id": "EV-MID-33",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Islam RM, Bond M, Ghalebeigi A, et al. Prevalence and severity of symptoms across the menopause transition: cross-sectional findings from the Australian Women's Midlife Years (AMY) Study. Lancet Diabetes Endocrinol. 2025;13:765-776. PMID: 40720963; DOI: 10.1016/S2213-8587(25)00138-X",
     "link": "https://doi.org/10.1016/S2213-8587(25)00138-X",

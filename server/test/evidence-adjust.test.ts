@@ -8,7 +8,7 @@ import { describe, test } from "node:test";
 import { checkFabrication } from "../src/engine/checks.ts";
 import { runEngine } from "../src/engine/engine.ts";
 import { confidenceStep, csvStrength, dbStrength, SUGGESTED_LABEL } from "../src/engine/evidence_adjust.ts";
-import { LAB_DOMAIN, meetsThreshold, verifyRetrievedCitations } from "../src/engine/evidence_db.ts";
+import { DB_SOURCE, LAB_DOMAIN, meetsThreshold, verifyRetrievedCitations } from "../src/engine/evidence_db.ts";
 import { type CaseRecord, DEV_CASES, loadCase, loadKnowledge } from "../src/engine/load.ts";
 import { parseCsv } from "../src/data.ts";
 
@@ -113,7 +113,7 @@ describe("condition C: evidence adjusts conclusions", () => {
     const unmatched = o1.retrieved_evidence.find((e) => !e.threshold_matches.length && !e.matched_concepts.some((c) => /^(SYM|HAIR|HX|STAGE|DUR)_/.test(c)));
     if (unmatched) {
       const o = structuredClone(o1);
-      o.signals.find((s) => s.rule_id === s0.rule_id)!.confidence_adjustment!.evidence.push({ evidence_id: unmatched.evidence_id, source: "Evidence DB v0.1.1", strength: "strong" });
+      o.signals.find((s) => s.rule_id === s0.rule_id)!.confidence_adjustment!.evidence.push({ evidence_id: unmatched.evidence_id, source: DB_SOURCE, strength: "strong" });
       assert.ok(checkFabrication(o, san1, k.evidence, k.summaries, k.db).some((f) => /matched her record/.test(f.detail)));
     }
   });

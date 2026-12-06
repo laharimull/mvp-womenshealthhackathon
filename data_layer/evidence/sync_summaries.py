@@ -2,9 +2,10 @@
 
 Two databases, one summaries file each (same columns: evidence_id, summary_text, status, verified_by):
   current  drafts/rules_evidence/evidence.csv          -> data_layer/evidence/paper_summaries.csv      (the engine uses this)
-  v0.1.1   evidence_db/v0.1.1/mvp/evidence_mvp.csv     -> data_layer/evidence/paper_summaries_v0.1.1.csv (proposed, not yet used)
+  db       evidence_db/<CURRENT>/mvp/evidence_mvp.csv  -> data_layer/evidence/paper_summaries_<CURRENT>.csv
+           (<CURRENT> = the version named in evidence_db/CURRENT, the same pointer the engine uses)
 
-Evidence IDs are NOT shared between the two databases (v0.1.1 reuses some IDs for different papers), so summaries are
+Evidence IDs are NOT shared between the two databases (the evidence database reuses some IDs for different papers), so summaries are
 matched by PAPER: its DOI, else PMID, else link. For each file:
 - adds a row for every evidence row that has none;
 - fills an EMPTY row with the paper's summary if this file or the other file already has one for the same paper
@@ -31,6 +32,7 @@ import pandas as pd
 DATA_LAYER = Path(__file__).resolve().parents[1]
 REPO = DATA_LAYER.parent
 COLUMNS = ["evidence_id", "summary_text", "status", "verified_by"]
+DB_VERSION = (REPO / "evidence_db" / "CURRENT").read_text(encoding="utf-8").strip()
 
 
 @dataclass(frozen=True)
@@ -45,8 +47,8 @@ class Source:
 SOURCES = [
     Source("current", REPO / "drafts" / "rules_evidence" / "evidence.csv",
            DATA_LAYER / "evidence" / "paper_summaries.csv", "evidence_id", ("identifier",)),
-    Source("v0.1.1", REPO / "evidence_db" / "v0.1.1" / "mvp" / "evidence_mvp.csv",
-           DATA_LAYER / "evidence" / "paper_summaries_v0.1.1.csv", "evidence_id", ("link", "citation")),
+    Source("db", REPO / "evidence_db" / DB_VERSION / "mvp" / "evidence_mvp.csv",
+           DATA_LAYER / "evidence" / f"paper_summaries_{DB_VERSION}.csv", "evidence_id", ("link", "citation")),
 ]
 
 DOI = re.compile(r"10\.\d{4,9}/[^\s;,]+", re.I)

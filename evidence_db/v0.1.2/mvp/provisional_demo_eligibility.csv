@@ -1,0 +1,198 @@
+evidence_id,output_scope,domain_primary,activation_status,ai_verification_status,source_verification_tier,depends_on_proposed_concepts,contains_treatment_content,record_status,open_blocking_issues,eligible,provisional_demo_status,exclusion_reasons
+EV-IRON-10,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-11,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-12,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-IRON-13,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-14,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_TSAT;LAB_HB;LAB_CRP
+EV-IRON-15,clinician_only,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-17,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-IRON-18,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB;LAB_CRP
+EV-IRON-19,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-20,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-21,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_CRP
+EV-IRON-23,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-IRON-24,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-26,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-IRON-27,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-IRON-29,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-30,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-31,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-32,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-36,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-40,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-IRON-41,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-42,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-43,clinician_only,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-44,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-46,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-01,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-03,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-IRON-04,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,legacy_bundle,,no,,needs_unimplemented_concepts:LAB_TSAT;LAB_HB;LAB_CRP | record_status:legacy_bundle
+EV-IRON-05,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,legacy_bundle,,no,,needs_unimplemented_concepts:LAB_HB | record_status:legacy_bundle
+EV-IRON-09,patient_and_clinician,iron,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-10,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-11,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-12,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-13,clinician_only,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-14,patient_and_clinician,thyroid,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:HX_BIOTIN
+EV-THY-16,clinician_only,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-17,clinician_only,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-18,clinician_only,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-19,clinician_only,thyroid,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:HX_BIOTIN
+EV-THY-20,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-21,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-22,patient_and_clinician,thyroid,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:HX_BIOTIN
+EV-THY-23,clinician_only,thyroid,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:HX_BIOTIN
+EV-THY-26,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-27,patient_and_clinician,thyroid,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:HX_BIOTIN
+EV-THY-28,patient_and_clinician,thyroid,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:HX_BIOTIN
+EV-THY-30,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-33,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-34,clinician_only,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-36,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-37,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-39,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-40,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-01,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-02,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-03,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-THY-05,patient_and_clinician,thyroid,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,legacy_bundle,,no,,needs_unimplemented_concepts:HX_BIOTIN | record_status:legacy_bundle
+EV-THY-07,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,legacy_bundle,,no,,record_status:legacy_bundle
+EV-THY-08,patient_and_clinician,thyroid,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-10,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-11,clinician_only,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-13,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-15,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-16,clinician_only,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-17,clinician_only,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-18,clinician_only,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-19,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-20,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-21,patient_and_clinician,midlife,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:HX_HORMONAL_CONTRACEPTION
+EV-MID-22,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-23,clinician_only,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-24,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-25,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-26,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-27,clinician_only,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-28,patient_and_clinician,midlife,available_for_internal_evaluation,partially_supported,verified_full_text,no,no,active,,no,,claim_not_fully_supported:partially_supported
+EV-MID-29,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-30,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-31,clinician_only,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-32,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-33,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-34,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-35,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-36,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-39,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-40,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-41,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-42,clinician_only,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-43,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-44,clinician_only,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-47,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-48,clinician_only,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-49,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-50,clinician_only,hair_scalp,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-51,patient_and_clinician,hair_scalp,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-52,patient_and_clinician,hair_scalp,available_for_internal_evaluation,partially_supported,verified_full_text,no,no,active,,no,,claim_not_fully_supported:partially_supported
+EV-MID-53,patient_and_clinician,hair_scalp,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-SAFE-72,patient_and_clinician,safety,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_EYEBROW_LOSS
+EV-SAFE-73,patient_and_clinician,safety,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_EYEBROW_LOSS
+EV-SAFE-74,patient_and_clinician,safety,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_EYEBROW_LOSS
+EV-SAFE-76,patient_and_clinician,safety,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-77,clinician_only,safety,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-78,clinician_only,safety,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-MID-01,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-MID-02,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,legacy_bundle,,no,,record_status:legacy_bundle
+EV-MID-03,patient_and_clinician,midlife,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-SAFE-01,patient_and_clinician,safety,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_EYEBROW_LOSS
+EV-SAFE-02,patient_and_clinician,safety,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_EYEBROW_LOSS
+EV-SAFE-03,patient_and_clinician,safety,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-04,patient_and_clinician,safety,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-XD-01,patient_and_clinician,cross_domain,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-XD-02,clinician_only,cross_domain,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-XD-04,patient_and_clinician,cross_domain,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-XD-05,clinician_only,cross_domain,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-XD-07,patient_and_clinician,cross_domain,available_for_internal_evaluation,partially_supported,verified_full_text,no,no,active,,no,,claim_not_fully_supported:partially_supported
+EV-XD-09,patient_and_clinician,cross_domain,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-XD-10,patient_and_clinician,cross_domain,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-XD-11,clinician_only,cross_domain,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-XD-12,clinician_only,cross_domain,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-XD-13,clinician_only,cross_domain,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-XD-16,clinician_only,cross_domain,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-XD-18,patient_and_clinician,cross_domain,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_TSAT;LAB_HB
+EV-XD-19,patient_and_clinician,cross_domain,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_TSAT
+EV-XD-20,patient_and_clinician,cross_domain,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-XD-21,clinician_only,cross_domain,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-XD-22,clinician_only,cross_domain,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-XD-23,patient_and_clinician,cross_domain,available_for_internal_evaluation,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-XD-24,patient_and_clinician,cross_domain,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-SAFE-17,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,yes,active,ISS-R5A-D10,no,,safety_row | needs_unimplemented_concepts:SYM_BLEEDING_UNCONTROLLED;SYM_SHOCK_SIGNS | treatment_content | open_blocking_issue:ISS-R5A-D10
+EV-SAFE-18,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_SHOCK_SIGNS;SYM_CONFUSION_SUDDEN
+EV-SAFE-19,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,ISS-R5A-D03,no,,safety_row | needs_unimplemented_concepts:SYM_HOURLY_SOAK_HOURS;SYM_CHEST_PAIN;SYM_DYSPNEA_SEVERE_SUDDEN;SYM_DIZZY_PERSISTENT | open_blocking_issue:ISS-R5A-D03
+EV-SAFE-20,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,yes,active,,no,,safety_row | needs_unimplemented_concepts:SYM_SHOCK_SIGNS | treatment_content
+EV-SAFE-21,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,ISS-R5A-D01;ISS-R5A-D02,no,,safety_row | needs_unimplemented_concepts:SYM_HOURLY_SOAK_HOURS;SYM_LARGE_CLOTS;HX_BLEEDING_DISORDER | open_blocking_issue:ISS-R5A-D01;ISS-R5A-D02
+EV-SAFE-22,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-23,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,ISS-R5A-D01,no,,safety_row | needs_unimplemented_concepts:SYM_HOURLY_SOAK_HOURS | open_blocking_issue:ISS-R5A-D01
+EV-SAFE-24,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,ISS-R5A-D01,no,,safety_row | needs_unimplemented_concepts:SYM_DIZZY_PERSISTENT;SYM_CHEST_PAIN | open_blocking_issue:ISS-R5A-D01
+EV-SAFE-25,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,ISS-R5A-D01,no,,safety_row | needs_unimplemented_concepts:SYM_LARGE_CLOTS | open_blocking_issue:ISS-R5A-D01
+EV-SAFE-26,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-27,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,ISS-R5A-D01,no,,safety_row | needs_unimplemented_concepts:SYM_HOURLY_SOAK_HOURS;SYM_LARGE_CLOTS | open_blocking_issue:ISS-R5A-D01
+EV-SAFE-28,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,ISS-R5A-D01,no,,safety_row | needs_unimplemented_concepts:SYM_HOURLY_SOAK_HOURS;SYM_DIZZY_PERSISTENT | open_blocking_issue:ISS-R5A-D01
+EV-SAFE-29,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_INTERMENSTRUAL_BLEEDING
+EV-SAFE-30,clinician_only,safety,blocked_pending_clinical_safety_signoff,partially_supported,verified_full_text,yes,no,active,,no,,safety_row | claim_not_fully_supported:partially_supported | needs_unimplemented_concepts:SYM_INTERMENSTRUAL_BLEEDING;HX_METABOLIC;HX_PCOS;HX_ENDOCRINE_CANCER_THERAPY
+EV-SAFE-31,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_INTERMENSTRUAL_BLEEDING
+EV-SAFE-32,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,ISS-R5A-D10,no,,safety_row | needs_unimplemented_concepts:HX_PREGNANT_CURRENT;HX_RECENT_CHILDBIRTH | open_blocking_issue:ISS-R5A-D10
+EV-SAFE-33,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,abstract_only,yes,no,active,,no,,safety_row | source_not_verified_in_full_text:abstract_only | needs_unimplemented_concepts:SYM_HOURLY_SOAK_HOURS
+EV-SAFE-34,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_PMB_RECURRENT
+EV-SAFE-35,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_PMB_RECURRENT
+EV-SAFE-37,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-38,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:HX_HORMONAL_CONTRACEPTION
+EV-SAFE-39,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-40,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-41,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-42,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:HX_MHT_ORAL;HX_MHT_TRANSDERMAL
+EV-SAFE-43,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-44,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:LAB_HB
+EV-SAFE-46,clinician_only,safety,blocked_pending_clinical_safety_signoff,partially_supported,verified_full_text,yes,no,active,,no,,safety_row | claim_not_fully_supported:partially_supported | needs_unimplemented_concepts:HX_MHT_ORAL;HX_MHT_TRANSDERMAL;HX_METABOLIC;HX_DIABETES;HX_PCOS
+EV-SAFE-47,clinician_only,safety,blocked_pending_clinical_safety_signoff,partially_supported,verified_full_text,yes,no,active,,no,,safety_row | claim_not_fully_supported:partially_supported | needs_unimplemented_concepts:HX_MHT_ORAL;HX_MHT_TRANSDERMAL;HX_METABOLIC;HX_LYNCH_COWDEN;HX_DIABETES;HX_PCOS
+EV-SAFE-48,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-49,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-50,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_CHEST_PAIN
+EV-SAFE-51,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_CHEST_PAIN
+EV-SAFE-52,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_DYSPNEA_SEVERE_SUDDEN;SYM_DIZZY_PERSISTENT;SYM_CONFUSION_SUDDEN;SYM_BLEEDING_UNCONTROLLED
+EV-SAFE-53,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,ISS-R5A-D09,no,,safety_row | needs_unimplemented_concepts:SYM_DIZZY_PERSISTENT;SYM_BLEEDING_UNCONTROLLED;SYM_CONFUSION_SUDDEN | open_blocking_issue:ISS-R5A-D09
+EV-SAFE-54,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,ISS-R5A-D09,no,,safety_row | needs_unimplemented_concepts:SYM_FAINT_RED_FLAGS;SYM_CHEST_PAIN;HX_PREGNANT_CURRENT;HX_DIABETES | open_blocking_issue:ISS-R5A-D09
+EV-SAFE-55,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-56,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_DYSPNEA_SEVERE_SUDDEN
+EV-SAFE-57,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,ISS-R5A-D09,no,,safety_row | needs_unimplemented_concepts:SYM_DYSPNEA_NEW_OR_WORSE | open_blocking_issue:ISS-R5A-D09
+EV-SAFE-58,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_SHOCK_SIGNS;SYM_CONFUSION_SUDDEN
+EV-SAFE-59,patient_and_clinician,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_CHEST_PAIN;SYM_DYSPNEA_SEVERE_SUDDEN
+EV-SAFE-60,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,abstract_only,yes,yes,active,,no,,safety_row | source_not_verified_in_full_text:abstract_only | needs_unimplemented_concepts:LAB_HB | treatment_content
+EV-SAFE-61,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_FAINT_RED_FLAGS;SYM_CHEST_PAIN
+EV-SAFE-62,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-63,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_DYSPNEA_SEVERE_SUDDEN;SYM_CHEST_PAIN;SYM_SHOCK_SIGNS;SYM_CONFUSION_SUDDEN
+EV-SAFE-64,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:SYM_DYSPNEA_NEW_OR_WORSE
+EV-SAFE-65,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-66,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-67,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:LAB_HB
+EV-SAFE-68,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,no,active,,no,,safety_row
+EV-SAFE-69,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,no,yes,active,,no,,safety_row | treatment_content
+EV-SAFE-70,clinician_only,safety,blocked_pending_clinical_safety_signoff,supported,verified_full_text,yes,no,active,,no,,safety_row | needs_unimplemented_concepts:LAB_HB
+EV-SAFE-71,clinician_only,safety,blocked_pending_clinical_safety_signoff,not_verified,verified_full_text,no,no,active,,no,,safety_row | claim_not_fully_supported:not_verified
+EV-IRON-47,clinician_only,iron,available_for_internal_evaluation_after_approval,supported,abstract_only,no,no,active,,no,,source_not_verified_in_full_text:abstract_only
+EV-IRON-48,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_CRP
+EV-IRON-49,clinician_only,iron,available_for_internal_evaluation_after_approval,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-50,patient_and_clinician,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-IRON-51,patient_and_clinician,iron,available_for_internal_evaluation_after_approval,supported,reference_only,no,no,active,,no,,source_not_verified_in_full_text:reference_only
+EV-IRON-52,clinician_only,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:HX_BLOOD_DONOR
+EV-IRON-53,clinician_only,iron,available_for_internal_evaluation_after_approval,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-54,clinician_only,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_CRP;HX_METABOLIC
+EV-IRON-55,clinician_only,iron,available_for_internal_evaluation_after_approval,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-56,clinician_only,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:HX_IRON_SUPPLEMENT
+EV-IRON-57,patient_and_clinician,iron,available_for_internal_evaluation_after_approval,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-58,patient_and_clinician,iron,available_for_internal_evaluation_after_approval,partially_supported,abstract_only,no,no,active,,no,,claim_not_fully_supported:partially_supported | source_not_verified_in_full_text:abstract_only
+EV-IRON-59,clinician_only,iron,available_for_internal_evaluation_after_approval,supported,verified_full_text,no,no,active,,yes,provisional_internal_demo,
+EV-IRON-60,clinician_only,iron,blocked_until_data_layer_adds_concepts,supported,verified_full_text,yes,no,active,,no,,needs_unimplemented_concepts:LAB_HB
+EV-IRON-06,patient_and_clinician,iron,available_for_internal_evaluation_after_approval,supported,verified_full_text,no,no,active,ISS-R5B-DISC-06;ISS-R5B-DISC-08;ISS-R5B-DISC-09;ISS-R5B-DISC-10,yes,provisional_internal_demo,
