@@ -1,0 +1,72 @@
+{
+ "case_id": "EVAL-013",
+ "condition": "A",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-013",
+  "condition": "A",
+  "synthetic": true,
+  "signals": [],
+  "safety_flags": [
+   {
+    "rule_id": "S-PMB-01-PENDING",
+    "message": "SAFETY: bleeding after menopause - see a clinician soon",
+    "evidence_ids": [],
+    "specialty": "Primary care or gynecology",
+    "rationale": []
+   }
+  ],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-01",
+    "item": "Labs not available in this condition",
+    "question": "Has my ferritin (iron stores) been checked?"
+   },
+   {
+    "rule_id": "MI-THY-01",
+    "item": "Labs not available in this condition",
+    "question": "Has my thyroid (TSH) been checked recently?"
+   }
+  ],
+  "advocacy_questions": [
+   "I've had bleeding after my periods stopped. Can this be checked soon?",
+   "Has my ferritin (iron stores) been checked?",
+   "Has my thyroid (TSH) been checked recently?"
+  ],
+  "care_navigation": [
+   "Primary care or gynecology"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [],
+  "reproductive_context": [],
+  "cited_evidence": [],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Please talk to a clinician soon about: bleeding after menopause - see a clinician soon. No signals in the current scope were found from the information available. Information that would help: Labs not available in this condition.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: MI-IRON-01, MI-THY-01, S-PMB-01-PENDING"
+   },
+   {
+    "step": "citations",
+    "detail": "condition A: evidence withheld, no citations"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}
