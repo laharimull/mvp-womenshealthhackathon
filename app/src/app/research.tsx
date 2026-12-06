@@ -1,8 +1,9 @@
-// Research evaluation tab: development cases x conditions A-D, automatic checks and the
-// output-reviewer agent's findings. Synthetic demonstration data only.
+// Research evaluation tab: the committed final results (FinalResults, no server), then the live research runner:
+// development cases x conditions A-D, automatic checks and the output-reviewer agent's findings. Synthetic data only.
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { FinalResults } from '@/components/FinalResults';
 import { Body, Button, Card, Heading, Notice, Screen, Title } from '@/components/ui';
 import { type CaseRun, type Condition, CONDITION_INFO, getLatestRun, type Run, runEvaluation, type Summary } from '@/lib/evaluation';
 import { colors, fonts, space, type } from '@/lib/theme';
@@ -94,6 +95,9 @@ export default function Research() {
   return (
     <Screen>
       <Title>Research evaluation</Title>
+      <FinalResults />
+
+      <Heading>Live research run (needs the server, paid)</Heading>
       <Notice>Synthetic demonstration data · development cases only (held-out cases are not read). These are automatic checks, not the team’s clinical rubric.</Notice>
 
       <View style={{ gap: space.sm }}>

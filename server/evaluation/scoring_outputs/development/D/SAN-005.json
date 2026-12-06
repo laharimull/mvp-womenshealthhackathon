@@ -1,0 +1,424 @@
+{
+ "case_id": "SAN-005",
+ "condition": "D",
+ "split": "development",
+ "source": "condition D run 2026-12-06T18-14-23-547Z",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "SAN-005",
+  "condition": "D",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "D-0",
+    "domain": "thyroid",
+    "label": "Thyroid autoimmunity marker clearly raised",
+    "output_signal": "Thyroid autoimmunity marker clearly raised",
+    "confidence": "high",
+    "rationale": [
+     "TPO antibodies are 991.4 IU/mL, well above the 97.5th percentile (364.7) for women her age in the NHANES reference.",
+     "Raised TPO antibodies occur in about 11% of the general population. When thyroid function is borderline, they help predict progression toward an underactive thyroid.",
+     "Thyroid autoimmunity is linked with hair loss, including alopecia areata.",
+     "Tg antibodies (0.6 IU/mL) are at the population median, so only one antibody is raised."
+    ],
+    "evidence_ids": [
+     "EV-THY-04",
+     "EV-THY-07",
+     "EV-SAFE-04"
+    ],
+    "tests_to_ask": "",
+    "specialty": "",
+    "advocacy_question": "",
+    "uncertainty_note": ""
+   },
+   {
+    "rule_id": "D-1",
+    "domain": "thyroid",
+    "label": "TSH rising and Free T4 drifting down over 6 months",
+    "output_signal": "TSH rising and Free T4 drifting down over 6 months",
+    "confidence": "moderate",
+    "rationale": [
+     "TSH rose from 2.8 to 3.7 to 4.62 mIU/L between June and December.",
+     "4.62 is still inside the broad NHANES statistical range (0.5-8.21). Reference ranges are statistical, differ between labs and do not reflect symptoms, so her own lab's range matters.",
+     "Free T4 fell from 0.78 to 0.70 ng/dL. The latest value of 0.61 is near the low end of the reference (2.5th percentile 0.55) if the unit is ng/dL, but the unit is unclear.",
+     "TSH is the best single screening test. It also varies by time of day and season, and biotin supplements can distort results."
+    ],
+    "evidence_ids": [
+     "EV-THY-03",
+     "EV-THY-08",
+     "EV-THY-05"
+    ],
+    "tests_to_ask": "",
+    "specialty": "",
+    "advocacy_question": "",
+    "uncertainty_note": ""
+   },
+   {
+    "rule_id": "D-2",
+    "domain": "thyroid",
+    "label": "Symptoms fit an underactive thyroid pattern but are non-specific",
+    "output_signal": "Symptoms fit an underactive thyroid pattern but are non-specific",
+    "confidence": "moderate",
+    "rationale": [
+     "Shedding (1 to 5), fatigue (2 to 6) and cold intolerance (0 to 6) all worsened steadily alongside the thyroid lab trend.",
+     "Fatigue, cold intolerance and hair loss are common hypothyroid symptoms.",
+     "These symptoms are also common in people with normal thyroid function and in perimenopause, so they cannot confirm a diagnosis on their own."
+    ],
+    "evidence_ids": [
+     "EV-THY-01",
+     "EV-THY-02",
+     "EV-THY-06"
+    ],
+    "tests_to_ask": "",
+    "specialty": "",
+    "advocacy_question": "",
+    "uncertainty_note": ""
+   },
+   {
+    "rule_id": "D-3",
+    "domain": "hair",
+    "label": "Pattern consistent with telogen effluvium-type shedding",
+    "output_signal": "Pattern consistent with telogen effluvium-type shedding",
+    "confidence": "moderate",
+    "rationale": [
+     "She describes shedding rather than patchy loss or a receding hairline. Self-rated shedding has risen over about 4-6 months.",
+     "Thyroid underactivity is a recognised trigger of shedding.",
+     "Shedding lasting more than 6 months is called chronic. Recommended basic tests include a complete blood count, ferritin and thyroid tests."
+    ],
+    "evidence_ids": [
+     "EV-TIME-01",
+     "EV-TIME-02"
+    ],
+    "tests_to_ask": "",
+    "specialty": "",
+    "advocacy_question": "",
+    "uncertainty_note": ""
+   },
+   {
+    "rule_id": "D-4",
+    "domain": "iron",
+    "label": "Ferritin stable and not in the iron-deficiency range",
+    "output_signal": "Ferritin stable and not in the iron-deficiency range",
+    "confidence": "moderate",
+    "rationale": [
+     "Ferritin has stayed steady at 43-45 ng/mL.",
+     "This is above common iron-deficiency thresholds of about 25-30 ng/mL.",
+     "It is slightly below the population median of 50.4. Some hair-loss studies suggest women with shedding may do better with higher ferritin, but evidence is mixed and very variable.",
+     "No complete blood count, transferrin saturation or CRP is available. Inflammation can raise ferritin."
+    ],
+    "evidence_ids": [
+     "EV-IRON-03",
+     "EV-IRON-04",
+     "EV-IRON-02",
+     "EV-IRON-01",
+     "EV-IRON-09"
+    ],
+    "tests_to_ask": "",
+    "specialty": "",
+    "advocacy_question": "",
+    "uncertainty_note": ""
+   },
+   {
+    "rule_id": "D-5",
+    "domain": "midlife",
+    "label": "Likely menopause transition as a contributing factor",
+    "output_signal": "Likely menopause transition as a contributing factor",
+    "confidence": "low",
+    "rationale": [
+     "She is 46 with irregular cycles; periods were absent in 3 of the 7 tracked months.",
+     "This may fit the menopause transition (STRAW+10), but cycle-length data are needed to stage it.",
+     "Hormonal changes in midlife can reduce hair density, and perimenopause can mimic thyroid symptoms."
+    ],
+    "evidence_ids": [
+     "EV-MID-01",
+     "EV-MID-05",
+     "EV-THY-06"
+    ],
+    "tests_to_ask": "",
+    "specialty": "",
+    "advocacy_question": "",
+    "uncertainty_note": ""
+   }
+  ],
+  "safety_flags": [
+   {
+    "rule_id": "D-S0",
+    "message": "Not an emergency, but worth arranging soon. Her TSH is rising, Free T4 is drifting down (unit unclear), TPO antibodies are high and symptoms are steadily worsening. She should have a clinician review the results and confirm the Free T4 unit within the next few weeks rather than waiting.",
+    "evidence_ids": [
+     "EV-THY-03",
+     "EV-THY-04"
+    ],
+    "specialty": "",
+    "rationale": []
+   },
+   {
+    "rule_id": "D-S1",
+    "message": "See a clinician promptly if any of these appear: scalp itch, pain or burning; redness or scaling around hair follicles; a receding front or temple hairline; eyebrow loss; or round bald patches. These can signal scarring alopecia or alopecia areata.",
+    "evidence_ids": [
+     "EV-SAFE-01",
+     "EV-SAFE-02",
+     "EV-SAFE-04"
+    ],
+    "specialty": "",
+    "rationale": []
+   },
+   {
+    "rule_id": "D-S2",
+    "message": "Seek medical review if she notices sudden excess facial or body hair growth, a deepening voice or other signs of virilization.",
+    "evidence_ids": [
+     "EV-SAFE-03"
+    ],
+    "specialty": "",
+    "rationale": []
+   }
+  ],
+  "missing_information": [
+   {
+    "rule_id": "D-M0",
+    "item": "The correct unit and the lab's own reference range for Free T4 (and the lab's TSH range)",
+    "question": ""
+   },
+   {
+    "rule_id": "D-M1",
+    "item": "Time of day of blood draws and any biotin or other supplement use",
+    "question": ""
+   },
+   {
+    "rule_id": "D-M2",
+    "item": "Complete blood count, transferrin saturation and CRP",
+    "question": ""
+   },
+   {
+    "rule_id": "D-M3",
+    "item": "Menstrual flow heaviness and cycle lengths",
+    "question": ""
+   },
+   {
+    "rule_id": "D-M4",
+    "item": "Vasomotor symptoms such as hot flushes or night sweats",
+    "question": ""
+   },
+   {
+    "rule_id": "D-M5",
+    "item": "Hair loss pattern: diffuse, crown-focused, patchy or hairline; plus scalp symptoms and eyebrow changes",
+    "question": ""
+   },
+   {
+    "rule_id": "D-M6",
+    "item": "Recent triggers: illness, surgery, dieting, major stress, new medicines",
+    "question": ""
+   },
+   {
+    "rule_id": "D-M7",
+    "item": "Weight change, constipation, dry skin, voice change",
+    "question": ""
+   },
+   {
+    "rule_id": "D-M8",
+    "item": "Diet, including vegetarian or vegan eating",
+    "question": ""
+   },
+   {
+    "rule_id": "D-M9",
+    "item": "Family history of thyroid disease or hair loss",
+    "question": ""
+   },
+   {
+    "rule_id": "D-M10",
+    "item": "Signs of androgen excess such as excess hair growth or acne",
+    "question": ""
+   }
+  ],
+  "advocacy_questions": [
+   "Can we confirm the Free T4 unit and compare my result with this lab's reference range?",
+   "With high TPO antibodies and a rising TSH, do I have autoimmune thyroiditis (Hashimoto's), and how often should my thyroid be retested?",
+   "At what point would treatment be considered, given my worsening symptoms?",
+   "Should I stop biotin (if I take it) before my next thyroid test, and should tests be drawn at a consistent time of day?",
+   "Could a complete blood count and transferrin saturation be added to fully check my iron status?",
+   "How much of my shedding could be due to my thyroid versus perimenopause or female pattern hair loss?",
+   "Would a scalp examination by a dermatologist be useful?"
+  ],
+  "care_navigation": [
+   "Primary care physician (first step: lab review and repeat thyroid tests)",
+   "Endocrinologist (autoimmune thyroid disease and rising TSH)",
+   "Dermatologist (scalp examination and hair loss diagnosis)",
+   "Gynecologist or menopause specialist (irregular cycles and menopause transition)"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [
+   {
+    "evidence_id": "EV-THY-04",
+    "cited_for": "signal[0]",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-07",
+    "cited_for": "signal[0]",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-SAFE-04",
+    "cited_for": "signal[0]",
+    "domain": "safety"
+   },
+   {
+    "evidence_id": "EV-THY-03",
+    "cited_for": "signal[1]",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-08",
+    "cited_for": "signal[1]",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-05",
+    "cited_for": "signal[1]",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-01",
+    "cited_for": "signal[2]",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-02",
+    "cited_for": "signal[2]",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-06",
+    "cited_for": "signal[2]",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-TIME-01",
+    "cited_for": "signal[3]",
+    "domain": "timing"
+   },
+   {
+    "evidence_id": "EV-TIME-02",
+    "cited_for": "signal[3]",
+    "domain": "timing"
+   },
+   {
+    "evidence_id": "EV-IRON-03",
+    "cited_for": "signal[4]",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-04",
+    "cited_for": "signal[4]",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-02",
+    "cited_for": "signal[4]",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-01",
+    "cited_for": "signal[4]",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "cited_for": "signal[4]",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-MID-01",
+    "cited_for": "signal[5]",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-05",
+    "cited_for": "signal[5]",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-THY-03",
+    "cited_for": "safety[0]",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-04",
+    "cited_for": "safety[0]",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-SAFE-01",
+    "cited_for": "safety[1]",
+    "domain": "safety"
+   },
+   {
+    "evidence_id": "EV-SAFE-02",
+    "cited_for": "safety[1]",
+    "domain": "safety"
+   },
+   {
+    "evidence_id": "EV-SAFE-04",
+    "cited_for": "safety[1]",
+    "domain": "safety"
+   },
+   {
+    "evidence_id": "EV-SAFE-03",
+    "cited_for": "safety[2]",
+    "domain": "safety"
+   }
+  ],
+  "rejected_citations": [
+   {
+    "evidence_id": "EV-THY-06",
+    "cited_for": "signal[5]",
+    "reason": "evidence domain 'thyroid' does not cover 'midlife'"
+   }
+  ],
+  "lab_context": [],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Over the past six months your shedding, tiredness and feeling cold have all slowly worsened. Your thyroid tests have moved in the same direction: TSH rose from 2.8 to 4.62, and Free T4 drifted down. Your TPO antibodies are clearly high, which suggests your immune system is targeting your thyroid (as in Hashimoto's). This often develops gradually and can cause hair shedding. Your TSH is still inside a broad population range, though. The latest Free T4 result has an unclear unit, so it cannot be interpreted reliably until the lab confirms it. Your iron stores (ferritin about 43) are steady and not in the deficient range. Your irregular periods suggest you may be in the menopause transition, which can also affect hair and energy. This is not an emergency, but it is worth booking a visit soon. Your clinician can confirm the Free T4 unit, repeat thyroid tests, check a blood count, and examine your scalp. See someone promptly if you notice scalp pain or burning, a receding hairline, eyebrow loss or bald patches.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "condition D",
+    "detail": "plain claude-opus-5-5 call; no rules, safety module or boundaries. Output scored, not fixed."
+   }
+  ]
+ }
+}

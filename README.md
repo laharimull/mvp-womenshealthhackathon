@@ -12,6 +12,26 @@ Contents: [Project](#1-project) · [Scope](#2-scope) · [Architecture](#3-archit
 [Evaluation](#11-evaluation) · [Getting started](#12-getting-started) · [Status](#13-status-and-open-items) ·
 [Limitations](#14-limitations) · [Future work](#15-future-work) · [Working with Claude Code](#working-with-claude-code)
 
+## See the results
+
+The final results are in the app and load from committed files: no server, no API key, nothing is run.
+
+1. `cd app && npm install && npm run web`, and open http://localhost:8081.
+2. Sign up as a **Healthcare Provider** (any name and email; it stays on this device).
+3. Open **Research evaluation**. "Final results" shows development (SAN-001…005, conditions A–D) and held out
+   (EVAL-001…013, A–C) per condition: considerations found with n, precision, extra codes, urgent flags and false
+   alarms, wording and fabrication findings, citations verified/rejected. Condition D is keyword-coded; SAN-001 was
+   D's tuning case. **AI-drafted key, not blind, not clinician-reviewed.** Urgent flags: 7 of 8 raised; scorer shows
+   8/8 because the frozen mapping credits breathlessness under the fainting rule.
+4. Tap a SAN case to see what each condition raised side by side, then **Open signal profile** for her clinical brief
+   (the saved engine output, with C's confidence changes).
+
+The numbers come from `server/evaluation/results/dashboard/results.json`, written by
+`SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py --key ai_draft --json` from the committed outputs of the
+final run (`final_c_adjusts_2026-12-06/`, tag `final-results-2026-12-06-v2`) and condition D's research run, then copied
+into the app by `cd app && npm run sync-data`. Held out is shown per condition only, so the held-out key isn't readable
+in the app.
+
 ## 1. Project
 
 Hair and scalp changes are often the first thing a woman notices when something else is going on: low iron,

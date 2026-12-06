@@ -41,6 +41,7 @@ export default function RootLayout() {
         <Stack.Screen name="provider/index" options={{ title: 'Patients', headerBackVisible: false }} />
         <Stack.Screen name="provider/[id]" options={{ title: 'Clinical brief' }} />
         <Stack.Screen name="research" options={{ title: 'Research evaluation' }} />
+        <Stack.Screen name="results/[id]" options={{ title: 'Results by patient' }} />
         <Stack.Screen name="stylist/index" options={{ title: 'Stylist', headerBackVisible: false }} />
         <Stack.Screen name="stylist/[client]" options={{ title: 'Client' }} />
         <Stack.Screen name="sharing" options={{ title: 'Sharing' }} />

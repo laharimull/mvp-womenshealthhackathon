@@ -27,7 +27,7 @@ test('shows a summary card for each condition from the latest run', async () => 
   await waitFor(() => expect(screen.getByTestId('summary-D')).toBeTruthy());
   for (const c of ['A', 'B', 'C', 'D']) expect(screen.getByTestId(`summary-${c}`)).toBeTruthy();
   expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining('/evaluation/latest'), undefined);
-  expect(screen.getByText(/Synthetic demonstration data/)).toBeTruthy();
+  expect(screen.getAllByText(/Synthetic demonstration data/).length).toBeGreaterThan(0);
 });
 
 test('a live run needs a confirmation tap and sends confirm_cost', async () => {

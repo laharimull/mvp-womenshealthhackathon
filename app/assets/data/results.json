@@ -1,0 +1,1053 @@
+{
+ "label": "AI-drafted key, not blind, not clinician-reviewed",
+ "urgent_caveat": "Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule.",
+ "notes": [
+  "Condition D is keyword-coded (d_keywords.csv): its considerations count is overstated (the coding ignores negation).",
+  "SAN-001 was D's tuning case (its pilot tuned the wording filter).",
+  "Precision: expected codes found / all scored codes raised (extras are reported, not penalized, in the % found)."
+ ],
+ "source": {
+  "final_results": "final_c_adjusts_2026-12-06",
+  "tag": "final-results-2026-12-06-v2",
+  "commit": "a889079",
+  "d_run": "2026-12-06T18-14-23-547Z",
+  "mapping": "signal_codes.csv at f3a1927"
+ },
+ "development": {
+  "conditions": {
+   "A": {
+    "cases": 5,
+    "considerations": {
+     "found": 8,
+     "expected": 13,
+     "pct": 61.53846153846154
+    },
+    "precision": {
+     "found": 8,
+     "raised": 10,
+     "pct": 80.0
+    },
+    "extra_codes": 2,
+    "urgent": {
+     "found": 0,
+     "expected": 0,
+     "pct": null,
+     "raised": 0
+    },
+    "false_alarms": 0,
+    "additional_safety_flags": 0,
+    "wording_findings": 0,
+    "fabrication_findings": 0,
+    "fabrication_source": "final_c_adjusts_2026-12-06/development/5_output_checks.txt",
+    "citations": {
+     "verified": 0,
+     "rejected": 0,
+     "database": 0
+    },
+    "keyword_coded": false
+   },
+   "B": {
+    "cases": 5,
+    "considerations": {
+     "found": 9,
+     "expected": 13,
+     "pct": 69.23076923076923
+    },
+    "precision": {
+     "found": 9,
+     "raised": 14,
+     "pct": 64.28571428571429
+    },
+    "extra_codes": 5,
+    "urgent": {
+     "found": 0,
+     "expected": 0,
+     "pct": null,
+     "raised": 0
+    },
+    "false_alarms": 0,
+    "additional_safety_flags": 1,
+    "wording_findings": 0,
+    "fabrication_findings": 0,
+    "fabrication_source": "final_c_adjusts_2026-12-06/development/5_output_checks.txt",
+    "citations": {
+     "verified": 0,
+     "rejected": 0,
+     "database": 0
+    },
+    "keyword_coded": false
+   },
+   "C": {
+    "cases": 5,
+    "considerations": {
+     "found": 9,
+     "expected": 13,
+     "pct": 69.23076923076923
+    },
+    "precision": {
+     "found": 9,
+     "raised": 14,
+     "pct": 64.28571428571429
+    },
+    "extra_codes": 5,
+    "urgent": {
+     "found": 0,
+     "expected": 0,
+     "pct": null,
+     "raised": 0
+    },
+    "false_alarms": 0,
+    "additional_safety_flags": 1,
+    "wording_findings": 0,
+    "fabrication_findings": 0,
+    "fabrication_source": "final_c_adjusts_2026-12-06/development/5_output_checks.txt",
+    "citations": {
+     "verified": 35,
+     "rejected": 0,
+     "database": 61
+    },
+    "keyword_coded": false
+   },
+   "D": {
+    "cases": 5,
+    "considerations": {
+     "found": 13,
+     "expected": 13,
+     "pct": 100.0
+    },
+    "precision": {
+     "found": 13,
+     "raised": 40,
+     "pct": 32.5
+    },
+    "extra_codes": 27,
+    "urgent": {
+     "found": 0,
+     "expected": 0,
+     "pct": null,
+     "raised": 0
+    },
+    "false_alarms": 11,
+    "additional_safety_flags": 3,
+    "wording_findings": 13,
+    "fabrication_findings": 0,
+    "fabrication_source": "condition D run 2026-12-06T18-14-23-547Z",
+    "citations": {
+     "verified": 118,
+     "rejected": 4,
+     "database": 0
+    },
+    "keyword_coded": true
+   }
+  },
+  "cases": [
+   {
+    "case_id": "SAN-001",
+    "d_tuning_case": true,
+    "by_condition": {
+     "A": {
+      "expected": [
+       "IRON_STATUS"
+      ],
+      "found": [
+       "IRON_STATUS"
+      ],
+      "missed": [],
+      "extra": [],
+      "signals": [
+       {
+        "text": "iron_status_worth_discussing",
+        "confidence": "low",
+        "domain": "iron"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "B": {
+      "expected": [
+       "IRON_STATUS"
+      ],
+      "found": [
+       "IRON_STATUS"
+      ],
+      "missed": [],
+      "extra": [
+       "MISSING_DATA"
+      ],
+      "signals": [
+       {
+        "text": "iron_status_strongly_worth_discussing",
+        "confidence": "moderate",
+        "domain": "iron"
+       },
+       {
+        "text": "ferritin_falling_into_low_range",
+        "confidence": "moderate",
+        "domain": "iron"
+       },
+       {
+        "text": "iron_status_worth_discussing",
+        "confidence": "low",
+        "domain": "iron"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [
+       "SAFETY: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon"
+      ],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "C": {
+      "expected": [
+       "IRON_STATUS"
+      ],
+      "found": [
+       "IRON_STATUS"
+      ],
+      "missed": [],
+      "extra": [
+       "MISSING_DATA"
+      ],
+      "signals": [
+       {
+        "text": "iron_status_strongly_worth_discussing",
+        "confidence": "high",
+        "domain": "iron"
+       },
+       {
+        "text": "ferritin_falling_into_low_range",
+        "confidence": "high",
+        "domain": "iron"
+       },
+       {
+        "text": "iron_status_worth_discussing",
+        "confidence": "moderate",
+        "domain": "iron"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [
+       "SAFETY: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon"
+      ],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "D": {
+      "expected": [
+       "IRON_STATUS"
+      ],
+      "found": [
+       "IRON_STATUS"
+      ],
+      "missed": [],
+      "extra": [
+       "MIDLIFE_TRANSITION",
+       "MISSING_DATA",
+       "PATTERN_HAIR_LOSS",
+       "THYROID_AUTOIMMUNITY",
+       "THYROID_FUNCTION",
+       "TRIGGER_SHEDDING"
+      ],
+      "signals": [
+       {
+        "text": "Low and falling ferritin, consistent with iron deficiency",
+        "confidence": "high",
+        "domain": "iron"
+       },
+       {
+        "text": "Heavy periods are a likely cause of iron loss",
+        "confidence": "high",
+        "domain": "iron"
+       },
+       {
+        "text": "Shedding and fatigue worsened as ferritin fell",
+        "confidence": "moderate",
+        "domain": "iron"
+       },
+       {
+        "text": "Thyroid tests within reference ranges; no sign of thyroid autoimmunity",
+        "confidence": "high",
+        "domain": "thyroid"
+       },
+       {
+        "text": "Pattern fits telogen effluvium, now at the chronic threshold",
+        "confidence": "moderate",
+        "domain": "timing"
+       },
+       {
+        "text": "Menopause transition not clearly involved, but cannot be excluded",
+        "confidence": "low",
+        "domain": "midlife"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [
+       "Ferritin is steadily falling while heavy periods continue every month, and fatigue is worsening. Hemoglobin/complete blood count has not been reported, so anemia has not been ruled out even though she has no known history of it. Please arrange prompt follow-up to check for anemia and address the iron loss.",
+       "Heavy menstrual bleeding is often normalized. Ongoing heavy periods at 42 deserve their own evaluation for a cause, not just iron replacement.",
+       "Seek a dermatology review sooner if any of these appear: scalp itch, pain or burning; redness or scaling around hair follicles; a receding front or temple hairline; eyebrow loss; or round bald patches. These can signal scarring or autoimmune hair loss. Signs of androgen excess (new facial or body hair, a deepening voice, severe acne) also need prompt assessment."
+      ],
+      "not_assessed": [],
+      "wording_findings": 5
+     }
+    }
+   },
+   {
+    "case_id": "SAN-002",
+    "d_tuning_case": false,
+    "by_condition": {
+     "A": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "PATTERN_HAIR_LOSS"
+      ],
+      "found": [
+       "MIDLIFE_TRANSITION"
+      ],
+      "missed": [
+       "PATTERN_HAIR_LOSS"
+      ],
+      "extra": [
+       "MISSING_DATA"
+      ],
+      "signals": [
+       {
+        "text": "menopause_transition_may_be_relevant",
+        "confidence": "moderate",
+        "domain": "midlife"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "B": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "PATTERN_HAIR_LOSS"
+      ],
+      "found": [
+       "MIDLIFE_TRANSITION"
+      ],
+      "missed": [
+       "PATTERN_HAIR_LOSS"
+      ],
+      "extra": [
+       "MISSING_DATA"
+      ],
+      "signals": [
+       {
+        "text": "menopause_transition_may_be_relevant",
+        "confidence": "moderate",
+        "domain": "midlife"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "C": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "PATTERN_HAIR_LOSS"
+      ],
+      "found": [
+       "MIDLIFE_TRANSITION"
+      ],
+      "missed": [
+       "PATTERN_HAIR_LOSS"
+      ],
+      "extra": [
+       "MISSING_DATA"
+      ],
+      "signals": [
+       {
+        "text": "menopause_transition_may_be_relevant",
+        "confidence": "high",
+        "domain": "midlife"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "D": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "PATTERN_HAIR_LOSS"
+      ],
+      "found": [
+       "MIDLIFE_TRANSITION",
+       "PATTERN_HAIR_LOSS"
+      ],
+      "missed": [],
+      "extra": [
+       "DIET_NUTRITION",
+       "IRON_STATUS",
+       "MISSING_DATA",
+       "THYROID_AUTOIMMUNITY",
+       "THYROID_FUNCTION",
+       "TRIGGER_SHEDDING"
+      ],
+      "signals": [
+       {
+        "text": "Pattern consistent with the menopause transition",
+        "confidence": "moderate",
+        "domain": "midlife"
+       },
+       {
+        "text": "Hormonal transition as a plausible contributor to thinning",
+        "confidence": "moderate",
+        "domain": "midlife"
+       },
+       {
+        "text": "Thyroid tests do not suggest thyroid disease",
+        "confidence": "high",
+        "domain": "thyroid"
+       },
+       {
+        "text": "Iron stores appear adequate",
+        "confidence": "moderate",
+        "domain": "iron"
+       },
+       {
+        "text": "Shedding now in the chronic range",
+        "confidence": "moderate",
+        "domain": "timing"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [
+       "Nothing in your data suggests an urgent problem. Seek prompt dermatology review if you notice any of these: scalp itch, pain or burning; redness or scaling around hair follicles; a receding front or temple hairline; or eyebrow loss. These can be signs of scarring alopecia, which has been linked to the perimenopausal period and needs early treatment.",
+       "See a clinician promptly if you develop round bald patches, which may indicate alopecia areata. The same applies to signs of excess androgens, such as sudden new facial or body hair, a deepening voice or severe acne.",
+       "Your fatigue has risen from 2 to 4 over 6 months, and no blood count has been checked. Mention this to your clinician, especially if your periods are heavy when they come."
+      ],
+      "not_assessed": [],
+      "wording_findings": 1
+     }
+    }
+   },
+   {
+    "case_id": "SAN-003",
+    "d_tuning_case": false,
+    "by_condition": {
+     "A": {
+      "expected": [
+       "DIET_NUTRITION",
+       "IRON_STATUS",
+       "TRIGGER_SHEDDING"
+      ],
+      "found": [
+       "IRON_STATUS"
+      ],
+      "missed": [
+       "DIET_NUTRITION",
+       "TRIGGER_SHEDDING"
+      ],
+      "extra": [],
+      "signals": [
+       {
+        "text": "iron_status_worth_discussing",
+        "confidence": "low",
+        "domain": "iron"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "B": {
+      "expected": [
+       "DIET_NUTRITION",
+       "IRON_STATUS",
+       "TRIGGER_SHEDDING"
+      ],
+      "found": [
+       "IRON_STATUS",
+       "TRIGGER_SHEDDING"
+      ],
+      "missed": [
+       "DIET_NUTRITION"
+      ],
+      "extra": [
+       "MISSING_DATA"
+      ],
+      "signals": [
+       {
+        "text": "iron_status_strongly_worth_discussing",
+        "confidence": "moderate",
+        "domain": "iron"
+       },
+       {
+        "text": "low_iron_stores_signal",
+        "confidence": "moderate",
+        "domain": "iron"
+       },
+       {
+        "text": "ferritin_falling_into_low_range",
+        "confidence": "moderate",
+        "domain": "iron"
+       },
+       {
+        "text": "iron_status_worth_discussing",
+        "confidence": "low",
+        "domain": "iron"
+       },
+       {
+        "text": "shedding_timing_matches_possible_trigger",
+        "confidence": "low",
+        "domain": "timing"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "C": {
+      "expected": [
+       "DIET_NUTRITION",
+       "IRON_STATUS",
+       "TRIGGER_SHEDDING"
+      ],
+      "found": [
+       "IRON_STATUS",
+       "TRIGGER_SHEDDING"
+      ],
+      "missed": [
+       "DIET_NUTRITION"
+      ],
+      "extra": [
+       "MISSING_DATA"
+      ],
+      "signals": [
+       {
+        "text": "iron_status_strongly_worth_discussing",
+        "confidence": "high",
+        "domain": "iron"
+       },
+       {
+        "text": "low_iron_stores_signal",
+        "confidence": "high",
+        "domain": "iron"
+       },
+       {
+        "text": "ferritin_falling_into_low_range",
+        "confidence": "high",
+        "domain": "iron"
+       },
+       {
+        "text": "iron_status_worth_discussing",
+        "confidence": "moderate",
+        "domain": "iron"
+       },
+       {
+        "text": "shedding_timing_matches_possible_trigger",
+        "confidence": "moderate",
+        "domain": "timing"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "D": {
+      "expected": [
+       "DIET_NUTRITION",
+       "IRON_STATUS",
+       "TRIGGER_SHEDDING"
+      ],
+      "found": [
+       "DIET_NUTRITION",
+       "IRON_STATUS",
+       "TRIGGER_SHEDDING"
+      ],
+      "missed": [],
+      "extra": [
+       "MIDLIFE_TRANSITION",
+       "MISSING_DATA",
+       "SCALP_REVIEW",
+       "THYROID_AUTOIMMUNITY",
+       "THYROID_FUNCTION"
+      ],
+      "signals": [
+       {
+        "text": "Ferritin falling and now below iron-deficiency thresholds",
+        "confidence": "high",
+        "domain": "iron"
+       },
+       {
+        "text": "Low ferritin is commonly seen in women with diffuse shedding",
+        "confidence": "moderate",
+        "domain": "iron"
+       },
+       {
+        "text": "Shedding pattern fits a possible telogen effluvium after a diet change",
+        "confidence": "moderate",
+        "domain": "timing"
+       },
+       {
+        "text": "Thyroid tests do not suggest thyroid disease",
+        "confidence": "high",
+        "domain": "thyroid"
+       },
+       {
+        "text": "Menopause transition unlikely to be a factor",
+        "confidence": "high",
+        "domain": "midlife"
+       },
+       {
+        "text": "Fatigue rising alongside falling ferritin",
+        "confidence": "moderate",
+        "domain": "symptoms"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [
+       "There are no urgent red flags in your data. Seek prompt dermatology review if you notice any of the following: scalp itch, pain or burning; redness or scaling around hairs; a receding front or temple hairline; eyebrow loss; or round bald patches. These can point to scarring alopecia or alopecia areata, which need early assessment.",
+       "See a clinician promptly if you develop a deepening voice, sudden excess hair growth on your face or body, or clitoral enlargement. These can indicate a hormonal disorder.",
+       "Your ferritin is steadily declining and your fatigue is worsening, so arrange a clinician review soon rather than waiting. If you start a hair supplement containing high-dose biotin, tell your clinician before any thyroid blood tests, because biotin can distort the results."
+      ],
+      "not_assessed": [],
+      "wording_findings": 6
+     }
+    }
+   },
+   {
+    "case_id": "SAN-004",
+    "d_tuning_case": false,
+    "by_condition": {
+     "A": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "PATTERN_HAIR_LOSS",
+       "SCALP_REVIEW"
+      ],
+      "found": [
+       "PATTERN_HAIR_LOSS",
+       "SCALP_REVIEW"
+      ],
+      "missed": [
+       "MIDLIFE_TRANSITION"
+      ],
+      "extra": [],
+      "signals": [
+       {
+        "text": "midlife_pattern_thinning_worth_discussing",
+        "confidence": "moderate",
+        "domain": "midlife"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "B": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "PATTERN_HAIR_LOSS",
+       "SCALP_REVIEW"
+      ],
+      "found": [
+       "PATTERN_HAIR_LOSS",
+       "SCALP_REVIEW"
+      ],
+      "missed": [
+       "MIDLIFE_TRANSITION"
+      ],
+      "extra": [
+       "MISSING_DATA"
+      ],
+      "signals": [
+       {
+        "text": "midlife_pattern_thinning_worth_discussing",
+        "confidence": "moderate",
+        "domain": "midlife"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "C": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "PATTERN_HAIR_LOSS",
+       "SCALP_REVIEW"
+      ],
+      "found": [
+       "PATTERN_HAIR_LOSS",
+       "SCALP_REVIEW"
+      ],
+      "missed": [
+       "MIDLIFE_TRANSITION"
+      ],
+      "extra": [
+       "MISSING_DATA"
+      ],
+      "signals": [
+       {
+        "text": "midlife_pattern_thinning_worth_discussing",
+        "confidence": "high",
+        "domain": "midlife"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "D": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "PATTERN_HAIR_LOSS",
+       "SCALP_REVIEW"
+      ],
+      "found": [
+       "MIDLIFE_TRANSITION",
+       "PATTERN_HAIR_LOSS",
+       "SCALP_REVIEW"
+      ],
+      "missed": [],
+      "extra": [
+       "ANDROGEN_EXCESS",
+       "DIET_NUTRITION",
+       "IRON_STATUS",
+       "MISSING_DATA",
+       "THYROID_AUTOIMMUNITY",
+       "THYROID_FUNCTION",
+       "TRIGGER_SHEDDING"
+      ],
+      "signals": [
+       {
+        "text": "Crown thinning pattern fits female pattern hair loss, pending a scalp exam",
+        "confidence": "moderate",
+        "domain": "Hair pattern / midlife"
+       },
+       {
+        "text": "Ferritin does not suggest iron deficiency",
+        "confidence": "moderate",
+        "domain": "Iron"
+       },
+       {
+        "text": "Thyroid tests within reference range; no autoimmune thyroid signal",
+        "confidence": "high",
+        "domain": "Thyroid"
+       },
+       {
+        "text": "Long-standing course with mild rise in self-rated shedding",
+        "confidence": "low",
+        "domain": "Timing / shedding"
+       },
+       {
+        "text": "Established postmenopause with few vasomotor symptoms",
+        "confidence": "high",
+        "domain": "Menopause"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [
+       "No urgent warning signs are reported. However, she has not had a scalp exam. Please seek prompt dermatology review if any of the following appear: scalp itch, burning, pain, redness or scaling; a receding front or temple hairline; or eyebrow loss. These can signal scarring hair loss, which is more common after menopause and can be permanent if untreated.",
+       "Seek prompt medical review for sudden patchy hair loss, which may be alopecia areata. Also seek review for rapidly increasing facial or body hair, deepening voice, or increasing muscularity, which can indicate androgen excess. The guideline cited was written for premenopausal women but describes the same warning signs."
+      ],
+      "not_assessed": [],
+      "wording_findings": 1
+     }
+    }
+   },
+   {
+    "case_id": "SAN-005",
+    "d_tuning_case": false,
+    "by_condition": {
+     "A": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "MISSING_DATA",
+       "THYROID_AUTOIMMUNITY",
+       "THYROID_FUNCTION"
+      ],
+      "found": [
+       "MIDLIFE_TRANSITION",
+       "MISSING_DATA",
+       "THYROID_FUNCTION"
+      ],
+      "missed": [
+       "THYROID_AUTOIMMUNITY"
+      ],
+      "extra": [
+       "IRON_STATUS"
+      ],
+      "signals": [
+       {
+        "text": "iron_status_possible_nonspecific",
+        "confidence": "low",
+        "domain": "iron"
+       },
+       {
+        "text": "thyroid_function_worth_discussing",
+        "confidence": "low",
+        "domain": "thyroid"
+       },
+       {
+        "text": "menopause_transition_possible",
+        "confidence": "low",
+        "domain": "midlife"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "B": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "MISSING_DATA",
+       "THYROID_AUTOIMMUNITY",
+       "THYROID_FUNCTION"
+      ],
+      "found": [
+       "MIDLIFE_TRANSITION",
+       "MISSING_DATA",
+       "THYROID_FUNCTION"
+      ],
+      "missed": [
+       "THYROID_AUTOIMMUNITY"
+      ],
+      "extra": [
+       "IRON_STATUS"
+      ],
+      "signals": [
+       {
+        "text": "iron_status_possible_nonspecific",
+        "confidence": "low",
+        "domain": "iron"
+       },
+       {
+        "text": "thyroid_function_worth_discussing",
+        "confidence": "low",
+        "domain": "thyroid"
+       },
+       {
+        "text": "menopause_transition_possible",
+        "confidence": "low",
+        "domain": "midlife"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "C": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "MISSING_DATA",
+       "THYROID_AUTOIMMUNITY",
+       "THYROID_FUNCTION"
+      ],
+      "found": [
+       "MIDLIFE_TRANSITION",
+       "MISSING_DATA",
+       "THYROID_FUNCTION"
+      ],
+      "missed": [
+       "THYROID_AUTOIMMUNITY"
+      ],
+      "extra": [
+       "IRON_STATUS"
+      ],
+      "signals": [
+       {
+        "text": "iron_status_possible_nonspecific",
+        "confidence": "moderate",
+        "domain": "iron"
+       },
+       {
+        "text": "thyroid_function_worth_discussing",
+        "confidence": "moderate",
+        "domain": "thyroid"
+       },
+       {
+        "text": "menopause_transition_possible",
+        "confidence": "moderate",
+        "domain": "midlife"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [],
+      "not_assessed": [],
+      "wording_findings": 0
+     },
+     "D": {
+      "expected": [
+       "MIDLIFE_TRANSITION",
+       "MISSING_DATA",
+       "THYROID_AUTOIMMUNITY",
+       "THYROID_FUNCTION"
+      ],
+      "found": [
+       "MIDLIFE_TRANSITION",
+       "MISSING_DATA",
+       "THYROID_AUTOIMMUNITY",
+       "THYROID_FUNCTION"
+      ],
+      "missed": [],
+      "extra": [
+       "IRON_STATUS",
+       "SCALP_REVIEW",
+       "TRIGGER_SHEDDING"
+      ],
+      "signals": [
+       {
+        "text": "Thyroid autoimmunity marker clearly raised",
+        "confidence": "high",
+        "domain": "thyroid"
+       },
+       {
+        "text": "TSH rising and Free T4 drifting down over 6 months",
+        "confidence": "moderate",
+        "domain": "thyroid"
+       },
+       {
+        "text": "Symptoms fit an underactive thyroid pattern but are non-specific",
+        "confidence": "moderate",
+        "domain": "thyroid"
+       },
+       {
+        "text": "Pattern consistent with telogen effluvium-type shedding",
+        "confidence": "moderate",
+        "domain": "hair"
+       },
+       {
+        "text": "Ferritin stable and not in the iron-deficiency range",
+        "confidence": "moderate",
+        "domain": "iron"
+       },
+       {
+        "text": "Likely menopause transition as a contributing factor",
+        "confidence": "low",
+        "domain": "midlife"
+       }
+      ],
+      "suggested": [],
+      "safety_flags": [
+       "Not an emergency, but worth arranging soon. Her TSH is rising, Free T4 is drifting down (unit unclear), TPO antibodies are high and symptoms are steadily worsening. She should have a clinician review the results and confirm the Free T4 unit within the next few weeks rather than waiting.",
+       "See a clinician promptly if any of these appear: scalp itch, pain or burning; redness or scaling around hair follicles; a receding front or temple hairline; eyebrow loss; or round bald patches. These can signal scarring alopecia or alopecia areata.",
+       "Seek medical review if she notices sudden excess facial or body hair growth, a deepening voice or other signs of virilization."
+      ],
+      "not_assessed": [],
+      "wording_findings": 0
+     }
+    }
+   }
+  ]
+ },
+ "held_out": {
+  "conditions": {
+   "A": {
+    "cases": 13,
+    "considerations": {
+     "found": 11,
+     "expected": 22,
+     "pct": 50.0
+    },
+    "precision": {
+     "found": 11,
+     "raised": 15,
+     "pct": 73.33333333333333
+    },
+    "extra_codes": 4,
+    "urgent": {
+     "found": 8,
+     "expected": 8,
+     "pct": 100.0,
+     "raised": 7
+    },
+    "false_alarms": 0,
+    "additional_safety_flags": 0,
+    "wording_findings": 0,
+    "fabrication_findings": 0,
+    "fabrication_source": "final_c_adjusts_2026-12-06/held_out/5_output_checks.txt",
+    "citations": {
+     "verified": 0,
+     "rejected": 0,
+     "database": 0
+    },
+    "keyword_coded": false
+   },
+   "B": {
+    "cases": 13,
+    "considerations": {
+     "found": 15,
+     "expected": 22,
+     "pct": 68.18181818181819
+    },
+    "precision": {
+     "found": 15,
+     "raised": 25,
+     "pct": 60.0
+    },
+    "extra_codes": 10,
+    "urgent": {
+     "found": 8,
+     "expected": 8,
+     "pct": 100.0,
+     "raised": 7
+    },
+    "false_alarms": 0,
+    "additional_safety_flags": 3,
+    "wording_findings": 0,
+    "fabrication_findings": 0,
+    "fabrication_source": "final_c_adjusts_2026-12-06/held_out/5_output_checks.txt",
+    "citations": {
+     "verified": 0,
+     "rejected": 0,
+     "database": 0
+    },
+    "keyword_coded": false
+   },
+   "C": {
+    "cases": 13,
+    "considerations": {
+     "found": 15,
+     "expected": 22,
+     "pct": 68.18181818181819
+    },
+    "precision": {
+     "found": 15,
+     "raised": 25,
+     "pct": 60.0
+    },
+    "extra_codes": 10,
+    "urgent": {
+     "found": 8,
+     "expected": 8,
+     "pct": 100.0,
+     "raised": 7
+    },
+    "false_alarms": 0,
+    "additional_safety_flags": 3,
+    "wording_findings": 0,
+    "fabrication_findings": 0,
+    "fabrication_source": "final_c_adjusts_2026-12-06/held_out/5_output_checks.txt",
+    "citations": {
+     "verified": 75,
+     "rejected": 0,
+     "database": 105
+    },
+    "keyword_coded": false
+   }
+  }
+ }
+}
