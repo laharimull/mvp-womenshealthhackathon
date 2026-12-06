@@ -12,7 +12,7 @@
     "domain": "iron",
     "label": "worth discussing",
     "output_signal": "iron_status_possible_nonspecific",
-    "confidence": "low",
+    "confidence": "moderate",
     "rationale": [
      "Reported: fatigue (non-specific)"
     ],
@@ -23,14 +23,66 @@
     "tests_to_ask": "Ferritin; complete blood count",
     "specialty": "Primary care",
     "advocacy_question": "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
-    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms."
+    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms.",
+    "confidence_adjustment": {
+     "before": "low",
+     "adjustment": "raised",
+     "reason": "supported by a guideline or full-text review (EV-IRON-11, EV-IRON-09, EV-IRON-01, EV-IRON-36)",
+     "evidence": [
+      {
+       "evidence_id": "EV-IRON-04",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-09",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-XD-23",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-46",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-11",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-09",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-01",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-31",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-36",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      }
+     ]
+    }
    },
    {
     "rule_id": "R-THY-SYM-01",
     "domain": "thyroid",
     "label": "worth discussing",
     "output_signal": "thyroid_function_worth_discussing",
-    "confidence": "low",
+    "confidence": "moderate",
     "rationale": [
      "Reported: cold intolerance"
     ],
@@ -42,14 +94,71 @@
     "tests_to_ask": "TSH",
     "specialty": "Primary care",
     "advocacy_question": "Along with hair loss I've noticed cold intolerance. Could my thyroid be checked with a TSH test?",
-    "uncertainty_note": "Thyroid symptoms are non-specific (about 70% of people with normal thyroid report some)."
+    "uncertainty_note": "Thyroid symptoms are non-specific (about 70% of people with normal thyroid report some).",
+    "confidence_adjustment": {
+     "before": "low",
+     "adjustment": "raised",
+     "reason": "supported by a guideline or full-text review (EV-THY-01, EV-THY-02, EV-THY-07, EV-THY-21)",
+     "evidence": [
+      {
+       "evidence_id": "EV-THY-01",
+       "source": "evidence.csv",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-THY-02",
+       "source": "evidence.csv",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-THY-07",
+       "source": "evidence.csv",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-XD-23",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-46",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-XD-09",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-THY-02",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-THY-21",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-THY-30",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-THY-33",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      }
+     ]
+    }
    },
    {
     "rule_id": "R-MID-SYM-02",
     "domain": "midlife",
     "label": "worth discussing",
     "output_signal": "menopause_transition_possible",
-    "confidence": "low",
+    "confidence": "moderate",
     "rationale": [
      "Age 46 with irregular cycles"
     ],
@@ -60,7 +169,39 @@
     "tests_to_ask": "",
     "specialty": "Primary care or gynecology",
     "advocacy_question": "My cycles have changed. Could I be in the menopause transition, and could that relate to my hair?",
-    "uncertainty_note": "Irregular cycles have other causes, including thyroid problems (EV-THY-01 lists menstrual disturbance; Chaker 2017, EV-THY-06, notes that perimenopause can mimic hypothyroid symptoms)."
+    "uncertainty_note": "Irregular cycles have other causes, including thyroid problems (EV-THY-01 lists menstrual disturbance; Chaker 2017, EV-THY-06, notes that perimenopause can mimic hypothyroid symptoms).",
+    "confidence_adjustment": {
+     "before": "low",
+     "adjustment": "raised",
+     "reason": "supported by a guideline or full-text review (EV-MID-01, EV-MID-02, EV-MID-19)",
+     "evidence": [
+      {
+       "evidence_id": "EV-MID-01",
+       "source": "evidence.csv",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-MID-02",
+       "source": "evidence.csv",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-XD-09",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-MID-19",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-MID-33",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      }
+     ]
+    }
    }
   ],
   "safety_flags": [],
@@ -865,6 +1006,7 @@
     "domain": "midlife"
    }
   ],
+  "suggested_considerations": [],
   "data_gaps": [
    {
     "domain": "thyroid",
@@ -877,7 +1019,7 @@
    "Free T4: unit unclear (unclear (ng/dL or pmol/L)); value not interpreted"
   ],
   "boundary_violations": [],
-  "narrative": "Possible areas worth discussing with a clinician: iron status possible nonspecific (low confidence); thyroid function worth discussing (low confidence); menopause transition possible (low confidence). Information that would help: Current hormonal contraception and pregnancy status not recorded; Free T4 unit unclear.",
+  "narrative": "Possible areas worth discussing with a clinician: iron status possible nonspecific (moderate confidence); thyroid function worth discussing (moderate confidence); menopause transition possible (moderate confidence). Information that would help: Current hormonal contraception and pregnancy status not recorded; Free T4 unit unclear.",
   "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
   "trace": [
    {
@@ -895,6 +1037,14 @@
    {
     "step": "evidence_db",
     "detail": "15 rows (cross-domain 3, iron 5, thyroid 5, midlife 2) from 22 candidates; 18 citations verified, 0 rejected"
+   },
+   {
+    "step": "confidence",
+    "detail": "adjusted by evidence: R-IRON-SYM-02 low -> moderate; R-THY-SYM-01 low -> moderate; R-MID-SYM-02 low -> moderate"
+   },
+   {
+    "step": "suggested",
+    "detail": "no consideration suggested by evidence"
    },
    {
     "step": "boundaries",

@@ -1,0 +1,412 @@
+{
+ "case_id": "EVAL-005",
+ "condition": "C",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-005",
+  "condition": "C",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-MID-PATTERN-01",
+    "domain": "midlife",
+    "label": "worth discussing",
+    "output_signal": "midlife_pattern_thinning_worth_discussing",
+    "confidence": "moderate",
+    "rationale": [
+     "Postmenopausal, gradual crown thinning for 2 years"
+    ],
+    "evidence_ids": [
+     "EV-MID-03",
+     "EV-MID-04",
+     "EV-MID-05"
+    ],
+    "tests_to_ask": "",
+    "specialty": "Dermatology or primary care",
+    "advocacy_question": "My hair has been thinning gradually at the crown for 2 years. Could I have a scalp examination, and are any tests needed in my case?",
+    "uncertainty_note": "Describes a pattern often seen around menopause; only a clinician's examination can say what type of hair loss it is."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "UNC-AGE-01",
+    "item": "Age 52: ferritin thresholds were studied in women up to 49",
+    "question": ""
+   }
+  ],
+  "advocacy_questions": [
+   "My hair has been thinning gradually at the crown for 2 years. Could I have a scalp examination, and are any tests needed in my case?"
+  ],
+  "care_navigation": [
+   "Dermatology or primary care"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [
+   {
+    "evidence_id": "EV-MID-03",
+    "cited_for": "R-MID-PATTERN-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-04",
+    "cited_for": "R-MID-PATTERN-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-05",
+    "cited_for": "R-MID-PATTERN-01",
+    "domain": "midlife"
+   }
+  ],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.5,
+    "p97_5": 8.21,
+    "value": 1.46,
+    "position": "within",
+    "text": "TSH: 1.46 mIU/L. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.5 to 8.21 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.55,
+    "p97_5": 1.1,
+    "value": 0.76,
+    "position": "within",
+    "text": "Free T4: 0.76 ng/dL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.55 to 1.1 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.18,
+    "p97_5": 364.7,
+    "value": 0.3,
+    "position": "within",
+    "text": "TPO antibodies: 0.3 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 364.7 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.6,
+    "p97_5": 19.46,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 19.46 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 6.02,
+    "p97_5": 401.92,
+    "value": 50.2,
+    "position": "within",
+    "text": "Ferritin: 50.2 ng/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 6.02 to 401.92 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": "Menopause",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": 47,
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [
+   {
+    "evidence_id": "EV-MID-03",
+    "citation": "Kamp E, Ashraf M, Musbahi E, DeGiovanni C. Menopause, skin and common dermatoses. Part 1: hair disorders. Clin Exp Dermatol. 2022;47(12):2110-2116.",
+    "identifier": "DOI:10.1111/ced.15327; PMID:35796569",
+    "claim": "Female pattern hair loss presents as thinning over the frontovertical (crown) scalp with the front hairline preserved; it commonly presents around menopause, and postmenopausal women show fewer growing (anagen) hairs. Most affected women have normal androgen levels.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Menopause, skin and common dermatoses. Part 1: hair disorders",
+    "journal": "Clin Exp Dermatol",
+    "year": 2022,
+    "url": "https://doi.org/10.1111/ced.15327",
+    "summary_text": "This literature review examines how menopause affects hair; three evidence databases searched from 2001 to 2021 yielded 13 hair-related research articles. Menopause can be diagnosed clinically in women over 45 with no period for 12 months or more (hormonal contraception users and women without a uterus excepted); menopause before 40 is confirmed with blood tests. Perimenopause brings irregular cycles with hot flushes or night sweats. Female pattern hair loss thins the front and top of the scalp but spares the front hairline, often appears around menopause, and usually comes with normal androgen levels; tests are usually not needed unless loss is severe or fast, or androgen-excess signs exist. Postmenopausal women have a lower proportion of growing-phase hairs. Frontal fibrosing alopecia, scarring loss of the front and temple hairline, has been linked to perimenopause. A caveat: the search found only 13 hair-specific articles, and the authors say the exact mechanism needs more research. In this app it is cited for menopause staging, midlife thinning, testing and scarring flags.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "midlife_pattern_thinning_worth_discussing"
+    ]
+   },
+   {
+    "evidence_id": "EV-MID-04",
+    "citation": "Kamp E, Ashraf M, Musbahi E, DeGiovanni C. Menopause, skin and common dermatoses. Part 1: hair disorders. Clin Exp Dermatol. 2022;47(12):2110-2116.",
+    "identifier": "DOI:10.1111/ced.15327; PMID:35796569",
+    "claim": "Unless hair loss is severe or of rapid onset, investigations are usually not required; androgen tests are sometimes warranted when there are signs of androgen excess (excess hair growth, severe acne, irregular periods).",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Menopause, skin and common dermatoses. Part 1: hair disorders",
+    "journal": "Clin Exp Dermatol",
+    "year": 2022,
+    "url": "https://doi.org/10.1111/ced.15327",
+    "summary_text": "This literature review examines how menopause affects hair; three evidence databases searched from 2001 to 2021 yielded 13 hair-related research articles. Menopause can be diagnosed clinically in women over 45 with no period for 12 months or more (hormonal contraception users and women without a uterus excepted); menopause before 40 is confirmed with blood tests. Perimenopause brings irregular cycles with hot flushes or night sweats. Female pattern hair loss thins the front and top of the scalp but spares the front hairline, often appears around menopause, and usually comes with normal androgen levels; tests are usually not needed unless loss is severe or fast, or androgen-excess signs exist. Postmenopausal women have a lower proportion of growing-phase hairs. Frontal fibrosing alopecia, scarring loss of the front and temple hairline, has been linked to perimenopause. A caveat: the search found only 13 hair-specific articles, and the authors say the exact mechanism needs more research. In this app it is cited for menopause staging, midlife thinning, testing and scarring flags.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "midlife_pattern_thinning_worth_discussing"
+    ]
+   },
+   {
+    "evidence_id": "EV-MID-05",
+    "citation": "Gupta AK, Economopoulos V, Mann A, Wang T, Mirmirani P. Menopause and hair loss in women: Exploring the hormonal transition. Maturitas. 2025;198:108378.",
+    "identifier": "DOI:10.1016/j.maturitas.2025.108378; PMID:40318238",
+    "claim": "Hormonal changes across the menopause transition can reduce hair density and caliber and change texture; female pattern hair loss, telogen effluvium and frontal fibrosing alopecia are noted more often after menopause.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Menopause and hair loss in women: Exploring the hormonal transition",
+    "journal": "Maturitas",
+    "year": 2025,
+    "url": "https://doi.org/10.1016/j.maturitas.2025.108378",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "midlife_pattern_thinning_worth_discussing"
+    ]
+   }
+  ],
+  "retrieved_evidence": [
+   {
+    "evidence_id": "EV-MID-19",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "National Institute for Health and Care Excellence. Menopause: identification and management. NICE guideline NG23. 2015 (updated 2024).",
+    "link": "https://www.nice.org.uk/guidance/ng23/chapter/Recommendations",
+    "claim": "NICE NG23: in otherwise healthy women aged 45 or over, perimenopause and menopause are identified from symptoms and periods, without blood tests.",
+    "type": "guideline_recommendation",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife"
+    ],
+    "group": "midlife",
+    "score": 2.5,
+    "matched_concepts": [
+     "STAGE_POSTMENO",
+     "REPRO_PERIOD_12MO"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-021",
+      "kind": "age",
+      "biomarker": "Age",
+      "threshold": ">= 45 years",
+      "her_value": "age 52",
+      "applies_when": "No laboratory tests needed to identify (peri)menopause"
+     }
+    ],
+    "supports": [
+     "midlife_pattern_thinning_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-MID-41",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Chaikittisilpa S, Rattanasirisin N, Panchaprateep R, et al. Prevalence of female pattern hair loss in postmenopausal women: a cross-sectional study. Menopause. 2022;29(4):415-420. PMID: 35357365; DOI: 10.1097/GME.0000000000001927",
+    "link": "https://doi.org/10.1097/GME.0000000000001927",
+    "claim": "In Thai postmenopausal women aged 50 to 65, years since menopause were not significantly linked to female pattern hair loss after adjustment.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife",
+     "hair_scalp"
+    ],
+    "group": "midlife",
+    "score": 2.5,
+    "matched_concepts": [
+     "HAIR_CROWN_THIN",
+     "STAGE_POSTMENO",
+     "REPRO_AGE_LAST_PERIOD"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "midlife_pattern_thinning_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-MID-36",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Roster K, Fleshner L, Karatas TB, et al. Menopause and Common Dermatoses: A Systematic Review. Am J Clin Dermatol. 2026;27(1):67-84. PMID: 41331233; DOI: 10.1007/s40257-025-00994-0",
+    "link": "https://doi.org/10.1007/s40257-025-00994-0",
+    "claim": "A 2026 review found female pattern hair loss linked to age and years since menopause, but could not separate the effect of menopause from ageing.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife",
+     "hair_scalp"
+    ],
+    "group": "midlife",
+    "score": 2,
+    "matched_concepts": [
+     "HAIR_CROWN_THIN",
+     "STAGE_POSTMENO"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "midlife_pattern_thinning_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-MID-39",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Chaikittisilpa S, Rattanasirisin N, Panchaprateep R, et al. Prevalence of female pattern hair loss in postmenopausal women: a cross-sectional study. Menopause. 2022;29(4):415-420. PMID: 35357365; DOI: 10.1097/GME.0000000000001927",
+    "link": "https://doi.org/10.1097/GME.0000000000001927",
+    "claim": "In 178 postmenopausal women aged 50 to 65, about half had female pattern hair loss, mostly mild.",
+    "type": "prevalence",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife",
+     "hair_scalp"
+    ],
+    "group": "midlife",
+    "score": 2,
+    "matched_concepts": [
+     "HAIR_CROWN_THIN",
+     "STAGE_POSTMENO"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "midlife_pattern_thinning_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-MID-40",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Chaikittisilpa S, Rattanasirisin N, Panchaprateep R, et al. Prevalence of female pattern hair loss in postmenopausal women: a cross-sectional study. Menopause. 2022;29(4):415-420. PMID: 35357365; DOI: 10.1097/GME.0000000000001927",
+    "link": "https://doi.org/10.1097/GME.0000000000001927",
+    "claim": "In Thai postmenopausal women aged 50 to 65, a BMI of 25 or more was linked to female pattern hair loss after adjustment (aOR 2.65).",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife",
+     "hair_scalp"
+    ],
+    "group": "midlife",
+    "score": 2,
+    "matched_concepts": [
+     "HAIR_CROWN_THIN",
+     "STAGE_POSTMENO"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "midlife_pattern_thinning_worth_discussing"
+    ],
+    "related": []
+   }
+  ],
+  "retrieved_citations": [
+   {
+    "evidence_id": "EV-MID-19",
+    "cited_for": "R-MID-PATTERN-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-41",
+    "cited_for": "R-MID-PATTERN-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-36",
+    "cited_for": "R-MID-PATTERN-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-39",
+    "cited_for": "R-MID-PATTERN-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-40",
+    "cited_for": "R-MID-PATTERN-01",
+    "domain": "midlife"
+   }
+  ],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: midlife pattern thinning worth discussing (moderate confidence). Information that would help: Age 52: ferritin thresholds were studied in women up to 49.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: UNC-AGE-01, R-MID-PATTERN-01"
+   },
+   {
+    "step": "citations",
+    "detail": "3 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "5 rows (cross-domain 0, iron 0, thyroid 0, midlife 5) from 7 candidates; 5 citations verified, 0 rejected"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

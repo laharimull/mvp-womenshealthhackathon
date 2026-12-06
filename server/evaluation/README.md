@@ -10,7 +10,7 @@ The **Fabricated** metric counts lab values or citations in an output that aren'
 |---|---|---|
 | A | Symptoms + demographics (`data_layer/bundles/condition_A`) | Engine; labs, timeline and evidence withheld |
 | B | Full bundle (`condition_BCD`) | Engine with the draft clinical rules; no evidence |
-| C | Full bundle | Full engine: rules + evidence + citation verification |
+| C | Full bundle | B + evidence that adjusts conclusions: rules + evidence + citation verification; evidence moves each signal's confidence one step and can suggest low-confidence considerations (`evidence_adjust.ts`; design choices, not tuned values) |
 | D | Full bundle + the same evidence text as C | Plain Claude call with a neutral prompt; no rules, safety module or boundaries |
 
 All four produce the same output shape (`EngineResult`). D's output is **scored, never fixed**.

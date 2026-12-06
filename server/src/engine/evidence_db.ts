@@ -32,13 +32,13 @@ export const WEIGHTS = {
 } as const;
 export const MIN_SCORE = 2;
 export const TOP_N = 5;
-const SPECIFIC = new Set(["SYM", "HAIR", "HX", "STAGE", "DUR"]);
+export const SPECIFIC = new Set(["SYM", "HAIR", "HX", "STAGE", "DUR"]);
 const CONTEXT = new Set(["REPRO", "CARE", "REF"]);
 /** Biomarkers whose thresholds are compared with her lab values. */
 const LAB_THRESHOLD_TESTS = new Set(["Ferritin", "TSH"]);
 /** Same quantity, written two ways (ng/mL = ug/L for ferritin): never a conversion. */
 const SAME_UNIT: Record<string, string[]> = { "ug/L": ["ug/L", "ng/mL"], "mIU/L": ["mIU/L"] };
-const LAB_DOMAIN: Record<string, CoreDomain> = {
+export const LAB_DOMAIN: Record<string, CoreDomain> = {
   Ferritin: "iron", TSH: "thyroid", "Free T4": "thyroid", "TPO antibodies": "thyroid", "Tg antibodies": "thyroid",
 };
 
@@ -56,6 +56,9 @@ export interface DbRow {
   /** In the manifest and available_for_internal_evaluation. */
   active: boolean;
   clinician_only: boolean;
+  /** claims.csv study_design and the primary source's access level (claim_sources.csv), for the confidence step in C. */
+  study_design: string;
+  access_level: string;
 }
 
 export interface DbThreshold {
@@ -87,6 +90,10 @@ export function loadEvidenceDb(dir = DB_DIR, conceptsFile = CONCEPTS_FILE): Evid
   if (!existsSync(file("mvp/evidence_mvp.csv"))) return null;
   const read = (f: string) => parseCsv(readFileSync(file(f), "utf8"));
   const manifest = new Map(read("mvp/evidence_mvp_manifest.csv").map((m) => [m.evidence_id, m]));
+  const readIf = (f: string) => (existsSync(file(f)) ? read(f) : []);
+  const design = new Map(readIf("tables/claims.csv").map((c) => [c.evidence_id, c.study_design ?? ""]));
+  const access = new Map(readIf("tables/claim_sources.csv").filter((c) => c.source_role === "primary")
+    .map((c) => [c.evidence_id, (c.access_level_used ?? "").toLowerCase().replace(/ /g, "_")]));
   const rows = new Map<string, DbRow>();
   for (const r of read("mvp/evidence_mvp.csv")) {
     const m = manifest.get(r.evidence_id);
@@ -100,6 +107,7 @@ export function loadEvidenceDb(dir = DB_DIR, conceptsFile = CONCEPTS_FILE): Evid
       activation_status: m?.activation_status ?? "missing_from_manifest",
       active: m?.activation_status === ACTIVE,
       clinician_only: (m?.output_scope ?? "clinician_only") !== "patient_and_clinician",
+      study_design: design.get(r.evidence_id) ?? "", access_level: access.get(r.evidence_id) ?? "",
     });
   }
   const thresholds = read("tables/claim_thresholds.csv") as unknown as DbThreshold[];

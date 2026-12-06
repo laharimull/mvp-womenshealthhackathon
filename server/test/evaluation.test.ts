@@ -35,8 +35,10 @@ describe("engine on development cases", () => {
       assert.match(r.safety_flags[0].message, /below common iron-deficiency cut-offs/);
       assert.doesNotMatch(r.safety_flags[0].message, /very low/);
       assert.equal(r.signals[0].rule_id, "R-IRON-COMB-01");
-      // Item 3: moderate until Auerbach 2025 and Munro 2023 are read in full.
-      assert.equal(r.signals[0].confidence, "moderate");
+      // Item 3: the rule's confidence is moderate until Auerbach 2025 and Munro 2023 are read in full. B keeps it;
+      // C starts from it and records how the evidence moved it (feat/evidence-adjusts-c).
+      if (c === "B") assert.equal(r.signals[0].confidence, "moderate");
+      else assert.equal(r.signals[0].confidence_adjustment?.before, "moderate");
     }
   });
 

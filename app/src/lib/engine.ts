@@ -17,6 +17,38 @@ export interface Signal {
   specialty: string;
   advocacy_question: string;
   uncertainty_note: string;
+  /** Condition C only: how the evidence behind it moved its confidence. */
+  confidence_adjustment?: ConfidenceAdjustment;
+}
+
+export interface ConfidenceAdjustment {
+  before: string;
+  adjustment: 'raised' | 'lowered' | 'kept';
+  reason: string;
+  evidence: { evidence_id: string; source: string; strength: 'strong' | 'weak' | 'neutral' }[];
+}
+
+/** Condition C only: a consideration an evidence-database row suggests where no rule raised a signal (low confidence). */
+export interface SuggestedConsideration {
+  domain: string;
+  consideration: string;
+  label: 'suggested by evidence';
+  confidence: 'low';
+  evidence_id: string;
+  threshold_id: string;
+  biomarker: string;
+  her_value: string;
+  threshold: string;
+  applies_when: string;
+  matched_concepts: string[];
+  source: string;
+  status: string;
+  citation: string;
+  link: string;
+  claim: string;
+  output_scope: string;
+  /** Approved for patient and clinician output; otherwise provider brief only. */
+  patient_safe: boolean;
 }
 
 export interface SafetyFlag {
@@ -109,6 +141,8 @@ export interface EngineOutput {
   /** Evidence database rows matched to her record: provider brief only. Absent in outputs saved before this was added. */
   retrieved_evidence?: RetrievedEvidence[];
   retrieved_citations?: RetrievedCitation[];
+  /** Condition C only; patient views show only patient-safe ones. */
+  suggested_considerations?: SuggestedConsideration[];
   data_gaps: { domain: string; item: string; status: string; line: string }[];
   validation_messages: string[];
   narrative: string;

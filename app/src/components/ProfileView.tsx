@@ -61,6 +61,8 @@ export function SafetyFlags({ output }: { output: EngineOutput }) {
 }
 
 export function Signals({ output }: { output: EngineOutput }) {
+  // Only patient-safe evidence suggestions reach her own view (clinician-only ones stay in the provider brief).
+  const suggested = (output.suggested_considerations ?? []).filter((p) => p.patient_safe);
   return (
     <Card title="Worth discussing" testID="signals">
       {output.signals.length === 0 ? (
@@ -83,6 +85,16 @@ export function Signals({ output }: { output: EngineOutput }) {
           </View>
         ))
       )}
+      {suggested.map((p) => (
+        <View key={`${p.domain}-${p.evidence_id}`} style={styles.item} testID={`suggested-${p.domain}`}>
+          <View style={styles.row}>
+            <Pill domain={p.domain}>{domainName(p.domain)}</Pill>
+            <Pill>suggested by evidence · low confidence</Pill>
+          </View>
+          <Text style={styles.itemTitle}>{p.consideration}</Text>
+          <Text style={type.small}>{"From draft research evidence, not one of the tool's rules."}</Text>
+        </View>
+      ))}
     </Card>
   );
 }

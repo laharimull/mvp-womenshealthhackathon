@@ -14,7 +14,7 @@
     "domain": "midlife",
     "label": "worth discussing",
     "output_signal": "menopause_transition_may_be_relevant",
-    "confidence": "moderate",
+    "confidence": "high",
     "rationale": [
      "Age 49, irregular cycles and hot flashes"
     ],
@@ -26,7 +26,44 @@
     "tests_to_ask": "",
     "specialty": "Primary care or gynecology (menopause care)",
     "advocacy_question": "I'm 49, my cycles have become irregular and I have hot flashes. Could the menopause transition be part of my hair changes, and what else should we rule out?",
-    "uncertainty_note": "Our data has no FSH or estradiol, so staging rests on cycles and symptoms only. Hormonal contraception can mask cycle changes."
+    "uncertainty_note": "Our data has no FSH or estradiol, so staging rests on cycles and symptoms only. Hormonal contraception can mask cycle changes.",
+    "confidence_adjustment": {
+     "before": "moderate",
+     "adjustment": "raised",
+     "reason": "supported by a guideline or full-text review (EV-MID-01, EV-MID-02, EV-MID-19)",
+     "evidence": [
+      {
+       "evidence_id": "EV-MID-01",
+       "source": "evidence.csv",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-MID-02",
+       "source": "evidence.csv",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-MID-05",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-MID-19",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-MID-32",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-MID-33",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      }
+     ]
+    }
    }
   ],
   "safety_flags": [],
@@ -316,10 +353,11 @@
     "domain": "midlife"
    }
   ],
+  "suggested_considerations": [],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
-  "narrative": "Possible areas worth discussing with a clinician: menopause transition may be relevant (moderate confidence). Information that would help: Current hormonal contraception and pregnancy status not recorded.",
+  "narrative": "Possible areas worth discussing with a clinician: menopause transition may be relevant (high confidence). Information that would help: Current hormonal contraception and pregnancy status not recorded.",
   "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
   "trace": [
    {
@@ -337,6 +375,14 @@
    {
     "step": "evidence_db",
     "detail": "3 rows (cross-domain 0, iron 0, thyroid 0, midlife 3) from 3 candidates; 3 citations verified, 0 rejected"
+   },
+   {
+    "step": "confidence",
+    "detail": "adjusted by evidence: R-MID-SYM-01 moderate -> high"
+   },
+   {
+    "step": "suggested",
+    "detail": "no consideration suggested by evidence"
    },
    {
     "step": "boundaries",

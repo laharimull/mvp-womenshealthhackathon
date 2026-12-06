@@ -1,0 +1,5 @@
+
+> crosscheck-server@0.1.0 export-cdc
+> node scripts/export-cdc.ts --held-out
+
+Wrote 373 rows for 80 CDC records to ../engine_output.csv

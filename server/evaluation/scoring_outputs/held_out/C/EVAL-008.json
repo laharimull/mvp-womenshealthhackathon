@@ -25,7 +25,24 @@
     "tests_to_ask": "Ferritin; complete blood count",
     "specialty": "Primary care",
     "advocacy_question": "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
-    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms."
+    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms.",
+    "confidence_adjustment": {
+     "before": "low",
+     "adjustment": "kept",
+     "reason": "already low; only abstract-only or single association studies (EV-IRON-04, EV-IRON-09)",
+     "evidence": [
+      {
+       "evidence_id": "EV-IRON-04",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-09",
+       "source": "evidence.csv",
+       "strength": "weak"
+      }
+     ]
+    }
    }
   ],
   "safety_flags": [],
@@ -193,6 +210,7 @@
   ],
   "retrieved_evidence": [],
   "retrieved_citations": [],
+  "suggested_considerations": [],
   "data_gaps": [
    {
     "domain": "iron",
@@ -245,6 +263,14 @@
    {
     "step": "evidence_db",
     "detail": "0 rows (cross-domain 0, iron 0, thyroid 0, midlife 0) from 0 candidates; 0 citations verified, 0 rejected"
+   },
+   {
+    "step": "confidence",
+    "detail": "no confidence changed by evidence"
+   },
+   {
+    "step": "suggested",
+    "detail": "no consideration suggested by evidence"
    },
    {
     "step": "boundaries",

@@ -1,0 +1,67 @@
+{
+ "case_id": "EVAL-007",
+ "condition": "A",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-007",
+  "condition": "A",
+  "synthetic": true,
+  "signals": [],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-01",
+    "item": "Labs not available in this condition",
+    "question": "Has my ferritin (iron stores) been checked?"
+   },
+   {
+    "rule_id": "MI-THY-01",
+    "item": "Labs not available in this condition",
+    "question": "Has my thyroid (TSH) been checked recently?"
+   }
+  ],
+  "advocacy_questions": [
+   "Has my ferritin (iron stores) been checked?",
+   "Has my thyroid (TSH) been checked recently?"
+  ],
+  "care_navigation": [],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [],
+  "reproductive_context": [],
+  "cited_evidence": [],
+  "retrieved_evidence": [],
+  "retrieved_citations": [],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "No signals in the current scope were found from the information available. Information that would help: Labs not available in this condition.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: MI-IRON-01, MI-THY-01"
+   },
+   {
+    "step": "citations",
+    "detail": "condition A: evidence withheld, no citations"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "condition A: evidence database not used"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

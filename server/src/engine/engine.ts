@@ -3,7 +3,8 @@
 // drafts/rules_evidence/rules.csv; this file implements each rule's `logic` column in code.
 // BLOCKED rules are never used: a match is only recorded in the trace.
 import { checkBoundaries, type BoundaryViolation, type CitationCheck, verifyCitations } from "./checks.ts";
-import { type RetrievedCitation, type RetrievedEvidence, retrieveEvidence } from "./evidence_db.ts";
+import { type ConfidenceAdjustment, confidenceStep, signalEvidence, type SuggestedConsideration, suggestConsiderations } from "./evidence_adjust.ts";
+import { type RetrievedCitation, type RetrievedEvidence, retrieveEvidence, verifyRetrievedCitations } from "./evidence_db.ts";
 import { type CaseRecord, type EvidenceItem, type Knowledge, type Lab, type PaperSummary, type TimelineRow, paperUrl, parseCitation, type Rule } from "./load.ts";
 
 export type Condition = "A" | "B" | "C" | "D";
@@ -20,6 +21,8 @@ export interface Signal {
   specialty: string;
   advocacy_question: string;
   uncertainty_note: string;
+  /** Condition C only: how the evidence behind it moved its confidence (absent in A and B). */
+  confidence_adjustment?: ConfidenceAdjustment;
 }
 
 export interface SafetyFlag {
@@ -99,6 +102,9 @@ export interface EngineResult {
   retrieved_evidence: RetrievedEvidence[];
   /** Verified links from retrieved rows to iron, thyroid or midlife signals (never safety flags or timing rules). */
   retrieved_citations: RetrievedCitation[];
+  /** Condition C only (absent in A and B): considerations an evidence-database row suggests where no rule raised a
+   * signal (lab threshold she meets plus a specific concept; low confidence; labelled "suggested by evidence"). */
+  suggested_considerations?: SuggestedConsideration[];
   /** Gaps from the record's data_completeness: what's missing or unclear, in plain words. */
   data_gaps: { domain: string; item: string; status: string; line: string }[];
   validation_messages: string[];
@@ -391,14 +397,40 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     trace.push({ step: "evidence_db", detail: condition === "C" ? "no evidence database loaded" : `condition ${condition}: evidence database not used` });
   }
 
+  // Condition C: evidence adjusts conclusions. Confidence moves one step by the evidence behind each signal; the
+  // database can suggest a low-confidence consideration where no rule raised a signal. Safety flags, the rules'
+  // signals and the not-assessed notes are never removed, hidden or changed.
+  let suggested: SuggestedConsideration[] | undefined;
+  if (condition === "C") {
+    const moved: string[] = [];
+    for (const s of signals) {
+      const ev = signalEvidence(s.rule_id, s.evidence_ids, retrieval.citations, retrieval.evidence, k.evidence, k.db);
+      const step = confidenceStep(s.confidence, ev);
+      s.confidence_adjustment = { before: s.confidence, adjustment: step.adjustment, reason: step.reason, evidence: ev };
+      if (step.after !== s.confidence) moved.push(`${s.rule_id} ${s.confidence} -> ${step.after}`);
+      s.confidence = step.after;
+    }
+    signals.sort((a, b) => (order[a.confidence] ?? 3) - (order[b.confidence] ?? 3) || comb(a) - comb(b));
+    trace.push({ step: "confidence", detail: moved.length ? `adjusted by evidence: ${moved.join("; ")}` : "no confidence changed by evidence" });
+    suggested = [];
+    if (k.db) {
+      const proposed = suggestConsiderations(record, signals.map((s) => s.domain), k.db);
+      const { verified } = verifyRetrievedCitations(proposed.map((p) => ({ evidence_id: p.evidence_id, cited_for: `suggested:${p.domain}`, domain: p.domain })), k.db);
+      const ok = new Set(verified.map((v) => v.evidence_id));
+      suggested = proposed.filter((p) => ok.has(p.evidence_id));
+    }
+    trace.push({ step: "suggested", detail: suggested.length ? `suggested by evidence: ${suggested.map((p) => `${p.domain} (${p.evidence_id} ${p.threshold_id})`).join("; ")}` : "no consideration suggested by evidence" });
+  }
+
   if (unfilled.length) trace.push({ step: "questions", detail: `left out (her record has no value for a blank): ${unfilled.join(", ")}` });
   const advocacy = [...new Set([...safety.map((s) => ask(s.rule_id, rule(s.rule_id).advocacy_question)), ...signals.map((s) => s.advocacy_question), ...missing.map((m) => m.question)].filter(Boolean))];
   const care = [...new Set([...safety, ...signals].map((s) => s.specialty).filter(Boolean))];
-  const narrative = [...notAssessed, narrate(signals, safety, missing)].join(" ");
+  const narrative = [...notAssessed, narrate(signals, safety, missing, (suggested ?? []).filter((p) => p.patient_safe))].join(" ");
   const boundary = checkBoundaries([
     { field: "narrative", text: narrative },
     ...advocacy.map((t, i) => ({ field: `advocacy_questions[${i}]`, text: t })),
     ...signals.flatMap((s) => s.rationale.map((t) => ({ field: `${s.rule_id}.rationale`, text: t }))),
+    ...(suggested ?? []).map((p, i) => ({ field: `suggested_considerations[${i}]`, text: p.consideration })),
   ]);
   trace.push({ step: "boundaries", detail: boundary.length ? `${boundary.length} violation(s)` : "no diagnosis, medication, dose or treatment wording" });
 
@@ -411,6 +443,7 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     cited_evidence: citedEvidence(citations.verified.map((c) => c.evidence_id), k.evidence, k.summaries,
       [...signals.map((s) => ({ ids: s.evidence_ids, what: s.output_signal })), ...safety.map((s) => ({ ids: s.evidence_ids, what: s.message }))]),
     retrieved_evidence: retrieval.evidence, retrieved_citations: retrieval.citations,
+    ...(suggested ? { suggested_considerations: suggested } : {}),
     data_gaps: dataGaps(record),
     validation_messages: validation, boundary_violations: boundary, narrative, disclaimer: DISCLAIMER, trace,
   };
@@ -479,13 +512,14 @@ export function dataGaps(record: CaseRecord): EngineResult["data_gaps"] {
 }
 
 /** Template narrator (no LLM): restates the engine's facts in plain language. */
-export function narrate(signals: Signal[], safety: SafetyFlag[], missing: EngineResult["missing_information"]): string {
+export function narrate(signals: Signal[], safety: SafetyFlag[], missing: EngineResult["missing_information"], suggested: SuggestedConsideration[] = []): string {
   const human = (s: string) => s.replace(/^SAFETY: /, "").replace(/_/g, " ");
   const parts: string[] = [];
   if (safety.length) parts.push(`Please talk to a clinician soon about: ${safety.map((s) => human(s.message)).join("; ")}.`);
   if (signals.length) {
     parts.push(`Possible areas worth discussing with a clinician: ${signals.map((s) => `${human(s.output_signal)} (${s.confidence} confidence)`).join("; ")}.`);
   } else parts.push("No signals in the current scope were found from the information available.");
+  if (suggested.length) parts.push(`Also suggested by evidence (low confidence): ${suggested.map((p) => p.consideration.toLowerCase()).join("; ")}.`);
   if (missing.length) parts.push(`Information that would help: ${[...new Set(missing.map((m) => m.item))].join("; ")}.`);
   return parts.join(" ");
 }

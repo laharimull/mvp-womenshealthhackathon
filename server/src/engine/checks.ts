@@ -1,6 +1,7 @@
 // Deterministic output checks shared by the engine and the evaluation:
 // citation verification (brief rule 5) and the non-diagnostic boundary filter (brief rule 3).
-import { type EvidenceDb, meetsThreshold } from "./evidence_db.ts";
+import { confidenceStep, csvStrength, dbStrength, matchedHerRecord, SUGGESTED_LABEL, SUGGESTION_TEXT } from "./evidence_adjust.ts";
+import { type EvidenceDb, LAB_DOMAIN, meetsThreshold, SPECIFIC } from "./evidence_db.ts";
 import type { EvidenceItem } from "./load.ts";
 
 export interface CitationCheck {
@@ -99,7 +100,7 @@ export function checkBoundaries(fields: { field: string; text: string }[]): Boun
 // and evidence.csv. Used on engine output (should always be clean) and on condition D (free text).
 
 export interface FabricationFinding {
-  kind: "lab_value" | "citation" | "retrieved_evidence";
+  kind: "lab_value" | "citation" | "retrieved_evidence" | "evidence_adjustment";
   where: string;
   detail: string;
 }
@@ -222,10 +223,36 @@ export function checkFabrication(
     }
   }
 
+  // Condition C: confidence steps must follow from the evidence they name; suggestions are checked below.
+  for (const s of out.signals) {
+    const a = s.confidence_adjustment;
+    if (!a) continue;
+    const where = `${s.rule_id}.confidence_adjustment`;
+    for (const e of a.evidence) {
+      const real = e.source === "evidence.csv"
+        ? (evidence.has(e.evidence_id) ? csvStrength(evidence.get(e.evidence_id)!) : null)
+        : (db?.rows.get(e.evidence_id)?.active ? dbStrength(db.rows.get(e.evidence_id)!) : null);
+      if (real === null) findings.push({ kind: "evidence_adjustment", where, detail: `${e.evidence_id} is not in ${e.source} (or not active)` });
+      else if (e.source !== "evidence.csv" && !(out.retrieved_evidence ?? []).some((r) => r.evidence_id === e.evidence_id && matchedHerRecord(r)
+        && (out.retrieved_citations ?? []).some((c) => c.evidence_id === e.evidence_id && c.cited_for === s.rule_id))) {
+        findings.push({ kind: "evidence_adjustment", where, detail: `${e.evidence_id} is not a retrieved row cited for this signal that matched her record` });
+      }
+      else if (real !== e.strength) findings.push({ kind: "evidence_adjustment", where, detail: `${e.evidence_id} is ${real}, not ${e.strength}` });
+    }
+    const step = confidenceStep(a.before, a.evidence);
+    if (step.after !== s.confidence || step.adjustment !== a.adjustment) {
+      findings.push({ kind: "evidence_adjustment", where, detail: `${a.before} -> ${s.confidence} (${a.adjustment}) does not follow from its evidence` });
+    }
+  }
+
   // Evidence database rows and citations.
   const retrieved = out.retrieved_evidence ?? [];
   const retrievedCitations = out.retrieved_citations ?? [];
+  const suggested = out.suggested_considerations ?? [];
   if (!db) {
+    for (const [i, p] of suggested.entries()) {
+      findings.push({ kind: "evidence_adjustment", where: `suggested_considerations[${i}]`, detail: `${p.evidence_id}: no evidence database to check it against` });
+    }
     for (const [i, e] of retrieved.entries()) {
       findings.push({ kind: "retrieved_evidence", where: `retrieved_evidence[${i}]`, detail: `${e.evidence_id}: no evidence database to check it against` });
     }
@@ -251,6 +278,31 @@ export function checkFabrication(
       }
     }
   }
+  // Every suggested consideration: an active row copied exactly, a threshold of that row her record really meets, a
+  // specific concept shared with her record, in a domain where no signal was raised; low confidence.
+  const mine = new Set(record.concepts ?? []);
+  for (const [i, p] of suggested.entries()) {
+    const where = `suggested_considerations[${i}]`;
+    const bad = (detail: string) => findings.push({ kind: "evidence_adjustment", where, detail: `${p.evidence_id}: ${detail}` });
+    const row = db.rows.get(p.evidence_id);
+    if (!row) { bad("not in the evidence database"); continue; }
+    if (!row.active) bad(`not active (${row.activation_status})`);
+    if (p.citation !== row.citation || p.link !== row.link || p.claim !== row.claim || p.output_scope !== row.output_scope || p.patient_safe !== !row.clinician_only) {
+      bad("text differs from the evidence database");
+    }
+    const t = db.thresholds.find((x) => x.threshold_id === p.threshold_id && x.evidence_id === p.evidence_id);
+    const real = t ? meetsThreshold(t, record) : null;
+    if (!real || real.kind !== "lab" || real.her_value !== p.her_value || real.threshold !== p.threshold || real.applies_when !== p.applies_when) {
+      bad(`${p.threshold_id} (${p.her_value} ${p.threshold}) is not met by her record`);
+    }
+    if (!real || LAB_DOMAIN[real.biomarker] !== p.domain) bad(`threshold lab is not in domain ${p.domain}`);
+    if (!p.matched_concepts.length || p.matched_concepts.some((c) => !mine.has(c) || !row.concept_ids.includes(c) || !SPECIFIC.has(c.split("_")[0]))) {
+      bad("no specific concept shared with her record");
+    }
+    if (out.signals.some((s) => s.domain === p.domain)) bad(`a rule already raised a ${p.domain} signal`);
+    if (p.confidence !== "low" || p.label !== SUGGESTED_LABEL || p.consideration !== SUGGESTION_TEXT[p.domain]) bad("not labelled as a low-confidence suggestion");
+  }
+
   const retrievedIds = new Set(retrieved.map((e) => e.evidence_id));
   const signalIds = new Set(out.signals.map((s) => s.rule_id));
   for (const [i, c] of retrievedCitations.entries()) {

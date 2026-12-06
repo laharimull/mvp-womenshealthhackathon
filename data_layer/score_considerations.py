@@ -54,6 +54,9 @@ KEYS = {"clinician": KEY_PATH, "ai_draft": HERE / "answer_key" / "ai_draft_answe
 BUNDLES = HERE / "bundles" / "condition_BCD"
 OUTPUTS = REPO / "server" / "evaluation" / "scoring_outputs"
 SIGNAL_CODES = REPO / "server" / "src" / "evaluation" / "signal_codes.csv"
+# Condition C's considerations "suggested by evidence": (evidence ID, threshold ID) -> code, built from the evidence
+# database's own concepts and domains by data_layer/evidence/build_evidence_codes.py (never from answer_key/).
+EVIDENCE_CODES = REPO / "server" / "src" / "evaluation" / "evidence_codes.csv"
 D_KEYWORDS = REPO / "server" / "src" / "evaluation" / "d_keywords.csv"
 CODES = HERE / "evaluation" / "consideration_codes.csv"
 CONCEPTS = HERE / "concepts" / "concepts.csv"
@@ -89,7 +92,7 @@ def reading_note(results: list[dict]) -> list[str]:
     cases = {r["case_id"]: len(r["expected"]) for r in results if r["considerations_filled"]}
     return ["How to read these results:",
             "  - Extra codes (raised but not in the key) are reported, not penalized: the % is recall of the key's codes.",
-            "  - C equals B by design: evidence supports and cites signals, it doesn't add them, so C raises the same codes as B.",
+            "  - C = B + evidence that adjusts conclusions: confidence steps don't change codes; considerations suggested by evidence add codes (evidence_codes.csv).",
             f"  - n = {sum(cases.values())} expected codes across {len(cases)} cases: one case moves a score by several points.",
             "  - Scored against an AI-drafted answer key (not blind, not clinician-reviewed); condition D is keyword-coded.",
             f"  - MISSING_DATA counts only items missing from the record: condition A's \"{WITHHELD_BY_CONDITION}\" items "
@@ -194,9 +197,21 @@ def load_signal_codes(path=SIGNAL_CODES) -> dict[str, dict]:
                         "type": r.rule_type, "blocked": r.basis.startswith("BLOCKED")} for r in read_csv(path).itertuples()}
 
 
-def engine_codes(file: dict, mapping: dict) -> Raised:
-    """Conditions A-C: by rule ID."""
+def load_evidence_codes(path=EVIDENCE_CODES) -> dict[tuple[str, str], str]:
+    return {(r.evidence_id, r.threshold_id): r.consideration_code for r in read_csv(path).itertuples()}
+
+
+def engine_codes(file: dict, mapping: dict, evidence_codes: dict | None = None) -> Raised:
+    """Conditions A-C: by rule ID; C's suggested considerations by evidence_codes.csv."""
     out, raised = file["output"], Raised()
+    suggested = out.get("suggested_considerations") or []
+    if suggested:
+        evidence_codes = load_evidence_codes() if evidence_codes is None else evidence_codes
+    for p in suggested:
+        code = evidence_codes.get((p["evidence_id"], p["threshold_id"]))
+        if code is None:
+            raise ValueError(f"{file['case_id']} {file['condition']}: {p['evidence_id']} {p['threshold_id']} is not in evidence_codes.csv")
+        raised.codes.add(code)
     items = ([(s["rule_id"], False) for s in out["signals"]] + [(s["rule_id"], True) for s in out["safety_flags"]]
              + [(m["rule_id"], False) for m in from_record(out["missing_information"])])
     for rule_id, is_safety in items:
@@ -332,7 +347,7 @@ def report(results: list[dict], show_d_matches=False, mapping=None, splits=tuple
     mapping = load_signal_codes() if mapping is None else mapping
     gaps = known_gaps(mapping)
     lines = [KEY_LABEL + ".",
-             f"Mapping: signal_codes.csv at {mapping_commit()}. Excluded from scoring: {', '.join(excluded_rules(mapping))} "
+             f"Mapping: signal_codes.csv at {mapping_commit()}; condition C's suggested considerations by evidence_codes.csv. Excluded from scoring: {', '.join(excluded_rules(mapping))} "
              "(outside the tool's scope).",
              "Urgent-flag recall counts only the key's red-flag concepts; safety flags without one are listed as "
              "\"additional safety flags raised\", neither credited nor penalized."]

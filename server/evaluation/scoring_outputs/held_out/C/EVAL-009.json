@@ -14,7 +14,7 @@
     "domain": "iron",
     "label": "worth discussing",
     "output_signal": "iron_status_worth_discussing",
-    "confidence": "low",
+    "confidence": "moderate",
     "rationale": [
      "Reported: a vegetarian diet and a restricted diet, with hair concern"
     ],
@@ -26,7 +26,44 @@
     "tests_to_ask": "Ferritin; complete blood count",
     "specialty": "Primary care (gynecology if heavy periods)",
     "advocacy_question": "I have hair shedding and a vegetarian diet and a restricted diet. Could I have my ferritin and a blood count checked?",
-    "uncertainty_note": "Risk factor only. Many women with these factors have normal iron stores."
+    "uncertainty_note": "Risk factor only. Many women with these factors have normal iron stores.",
+    "confidence_adjustment": {
+     "before": "low",
+     "adjustment": "raised",
+     "reason": "supported by a guideline or full-text review (EV-IRON-09)",
+     "evidence": [
+      {
+       "evidence_id": "EV-IRON-04",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-05",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-06",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-09",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-29",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-30",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      }
+     ]
+    }
    }
   ],
   "safety_flags": [],
@@ -309,6 +346,7 @@
     "domain": "iron"
    }
   ],
+  "suggested_considerations": [],
   "data_gaps": [
    {
     "domain": "iron",
@@ -321,7 +359,7 @@
    "Ferritin: unit unclear (unclear (ng/mL or other)); value not interpreted"
   ],
   "boundary_violations": [],
-  "narrative": "Possible areas worth discussing with a clinician: iron status worth discussing (low confidence). Information that would help: Ferritin unit unclear.",
+  "narrative": "Possible areas worth discussing with a clinician: iron status worth discussing (moderate confidence). Information that would help: Ferritin unit unclear.",
   "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
   "trace": [
    {
@@ -339,6 +377,14 @@
    {
     "step": "evidence_db",
     "detail": "3 rows (cross-domain 0, iron 3, thyroid 0, midlife 0) from 3 candidates; 3 citations verified, 0 rejected"
+   },
+   {
+    "step": "confidence",
+    "detail": "adjusted by evidence: R-IRON-SYM-01 low -> moderate"
+   },
+   {
+    "step": "suggested",
+    "detail": "no consideration suggested by evidence"
    },
    {
     "step": "boundaries",

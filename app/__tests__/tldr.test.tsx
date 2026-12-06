@@ -17,22 +17,23 @@ describe('tldr', () => {
   test('SAN-001: safety first, then iron with the engine\'s reason, what would help and where to start', () => {
     expect(tldr(out('SAN-001'))).toEqual([
       'Most important: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon.',
-      'The main area worth discussing with a clinician is your iron (moderate confidence), based on: ferritin 14.5 ng/mL together with reported heavy periods and fatigue.',
+      'The main area worth discussing with a clinician is your iron (high confidence), based on: ferritin 14.5 ng/mL together with reported heavy periods and fatigue.',
       'Information that would help: no complete blood count in the record.',
       `A good place to start is primary care, and there are ${out('SAN-001').advocacy_questions.length} questions below you can bring.`,
       TLDR_CLOSING,
     ]);
   });
 
+  // Condition C's confidence moves one step with the evidence behind each signal (feat/evidence-adjusts-c).
   test('SAN-005: three areas at the same confidence are named together', () => {
     expect(tldr(out('SAN-005'))[0]).toBe(
-      'Three areas may be worth discussing with a clinician, each with low confidence: your iron (reported: fatigue (non-specific)), your thyroid (reported: cold intolerance) and midlife changes (age 46 with irregular cycles).');
+      'Three areas may be worth discussing with a clinician, each with moderate confidence: your iron (reported: fatigue (non-specific)), your thyroid (reported: cold intolerance) and midlife changes (age 46 with irregular cycles).');
   });
 
   test('SAN-003: areas at different confidence are ordered strongest first', () => {
     const areas = tldr(out('SAN-003'))[0];
-    expect(areas.startsWith('Two areas may be worth discussing with a clinician: your iron (moderate confidence;')).toBe(true);
-    expect(areas).toContain('a possible trigger for your shedding (low confidence;');
+    expect(areas.startsWith('Two areas may be worth discussing with a clinician: your iron (high confidence;')).toBe(true);
+    expect(areas).toContain('a possible trigger for your shedding (moderate confidence;');
   });
 
   test('every sentence comes from the output: safety messages, missing items and care are copied', () => {

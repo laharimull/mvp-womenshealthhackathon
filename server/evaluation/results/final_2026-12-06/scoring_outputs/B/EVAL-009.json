@@ -1,0 +1,176 @@
+{
+ "case_id": "EVAL-009",
+ "condition": "B",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-009",
+  "condition": "B",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-IRON-SYM-01",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_worth_discussing",
+    "confidence": "low",
+    "rationale": [
+     "Reported: a vegetarian diet and a restricted diet, with hair concern"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Ferritin; complete blood count",
+    "specialty": "Primary care (gynecology if heavy periods)",
+    "advocacy_question": "I have hair shedding and a vegetarian diet and a restricted diet. Could I have my ferritin and a blood count checked?",
+    "uncertainty_note": "Risk factor only. Many women with these factors have normal iron stores."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "VAL-UNIT-01",
+    "item": "Ferritin unit unclear",
+    "question": "One of my results has an unclear unit. Could you confirm the unit from the original lab report?"
+   }
+  ],
+  "advocacy_questions": [
+   "I have hair shedding and a vegetarian diet and a restricted diet. Could I have my ferritin and a blood count checked?",
+   "One of my results has an unclear unit. Could you confirm the unit from the original lab report?"
+  ],
+  "care_navigation": [
+   "Primary care (gynecology if heavy periods)"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.38,
+    "p97_5": 7.54,
+    "value": 1.47,
+    "position": "within",
+    "text": "TSH: 1.47 mIU/L. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.38 to 7.54 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.65,
+    "p97_5": 1.1,
+    "value": 0.7,
+    "position": "within",
+    "text": "Free T4: 0.7 ng/dL. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.65 to 1.1 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.18,
+    "p97_5": 673.67,
+    "value": 0.5,
+    "position": "within",
+    "text": "TPO antibodies: 0.5 IU/mL. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 673.67 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.6,
+    "p97_5": 6.08,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 6.08 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": null,
+    "status": "unit_unclear",
+    "age_band": "25-34",
+    "p2_5": 6.98,
+    "p97_5": 240.35,
+    "value": null,
+    "position": null,
+    "text": "The unit for Ferritin wasn't clear, so it isn't compared with anything. Your clinician can confirm the unit on the report."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [],
+  "retrieved_evidence": [],
+  "retrieved_citations": [],
+  "data_gaps": [
+   {
+    "domain": "iron",
+    "item": "Ferritin",
+    "status": "unit_unclear",
+    "line": "Ferritin unit unclear; confirm with the lab report"
+   }
+  ],
+  "validation_messages": [
+   "Ferritin: unit unclear (unclear (ng/mL or other)); value not interpreted"
+  ],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: iron status worth discussing (low confidence). Information that would help: Ferritin unit unclear.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "Ferritin: unit unclear (unclear (ng/mL or other)); value not interpreted"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-IRON-SYM-01, VAL-UNIT-01"
+   },
+   {
+    "step": "citations",
+    "detail": "condition B: evidence withheld, no citations"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "condition B: evidence database not used"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

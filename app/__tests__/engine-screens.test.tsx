@@ -7,6 +7,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 
 import PatientBrief from '@/app/provider/[id]';
 import { MatchedEvidence } from '@/components/MatchedEvidence';
+import { SuggestedByEvidence } from '@/components/EngineOutput';
+import { Signals as PatientSignals } from '@/components/ProfileView';
 import SignalProfile from '@/app/profile';
 import { caseOutput, type EngineResponse, SAVED } from '@/lib/engine';
 import { getAssessments } from '@/lib/storage';
@@ -145,6 +147,28 @@ describe('clinical brief', () => {
     // EV-IRON-11 quotes her ferritin against the threshold it meets.
     expect([screen.getByTestId('matched-threshold-EV-IRON-11-TH-002').props.children].flat().join('')).toMatch(/^Her value: Ferritin 43\.1 ng\/mL \(threshold <= 50 ug\/L; applies when: .+\)$/);
     for (const e of rows.filter((r) => r.clinician_only)) expect(screen.getByTestId(`matched-clinician-${e.evidence_id}`)).toBeTruthy();
+  });
+
+  test('SAN-001 brief: each signal shows how the evidence moved its confidence', async () => {
+    params.mockReturnValue({ id: 'SAN-001' });
+    await signInProvider();
+    await render(<PatientBrief />);
+    await waitFor(() => expect(screen.getByTestId('confidence-adjustment-R-IRON-COMB-01')).toBeTruthy());
+    expect([screen.getByTestId('confidence-adjustment-R-IRON-COMB-01').props.children].flat().join('')).toMatch(/^Confidence by evidence: moderate → high \(raised\): supported by a guideline or full-text review \(/);
+  });
+
+  test('suggestions by evidence: the brief shows all, her own view only patient-safe ones', async () => {
+    const out = SAVED['SAN-002'].output;
+    const base = { domain: 'iron', consideration: 'Iron status may be worth discussing with a clinician', label: 'suggested by evidence' as const, confidence: 'low' as const,
+      evidence_id: 'EV-IRON-11', threshold_id: 'TH-002', biomarker: 'Ferritin', her_value: 'Ferritin 40 ng/mL', threshold: '<= 50 ug/L', applies_when: 'adults',
+      matched_concepts: ['HAIR_DIFFUSE_THIN'], source: 'Evidence DB v0.1.1', status: 'DRAFT', citation: 'c', link: 'l', claim: 'claim', output_scope: 'patient_and_clinician', patient_safe: true };
+    const withOne = (patient_safe: boolean) => ({ ...out, suggested_considerations: [{ ...base, patient_safe, output_scope: patient_safe ? 'patient_and_clinician' : 'clinician_only' }] });
+    await render(<SuggestedByEvidence output={withOne(false)} audience="clinician" />);
+    expect(screen.getByTestId('suggested-iron')).toBeTruthy();
+    await render(<PatientSignals output={withOne(false)} />);
+    expect(screen.queryByTestId('suggested-iron')).toBeNull();
+    await render(<PatientSignals output={withOne(true)} />);
+    expect(screen.getByTestId('suggested-iron')).toBeTruthy();
   });
 
   test('rows that support no signal are listed under a collapsed "Context (no matching signal)"', async () => {
