@@ -160,7 +160,7 @@ device. Screens, voice, cross-check and routes: [app/README.md](app/README.md).
 
 | Role | Screens | What it does |
 | --- | --- | --- |
-| **Woman** ("tracking my hair health") | Assessment, My timeline, My lab results, Type in my lab values, My signal profile, Request labs, Sharing, check-in chat with her stylist | Answers the questionnaire (voice or typing, completion ring, red flags always asked); "tell us in your own words" cross-check; types in lab values or saves lab photos/PDFs (never read); sees her engine output; asks a provider about labs; picks who sees what |
+| **Woman** ("tracking my hair health") | Assessment, My timeline, My lab results, Type in my lab values, My signal profile, Request labs, Sharing, check-in chat with her stylist | Answers the questionnaire (voice or typing, completion ring, red flags always asked); "tell us in your own words" cross-check; types in lab values, imports them from a sample health record (demo; real MyChart sign-in not built), or saves lab photos/PDFs (never read); sees her engine output; asks a provider about labs; picks who sees what |
 | **Healthcare provider** | Patients, clinical brief, Lab requests, Research evaluation | Brief per patient: safety flags, findings with basis, tests to consider, labs vs reference, missing data, follow-up, routing, timeline and a **literature briefing** (one card per cited paper, summary read aloud, "Draft – not yet verified"). Lab-request inbox (accept with a pre-filled message, or decline). Only what each patient shares. |
 | **Stylist** | Clients, client page (check-in chat, today's visit, photos, visits) | Records what she sees on an area × finding checklist with a note; chats; takes photos only with the client's consent each time. Not medical. |
 
@@ -300,16 +300,17 @@ Claude calls and need the key.
 
 ## 12. Status and open items
 
-Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). All PRs #1–#27 are merged; no PR is open.
+Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). All PRs #1–#35 are merged; no PR is open.
 
 | Done | In progress | Blocked (needs a person) |
 | --- | --- | --- |
-| Data layer (118 records, bundles, concepts, intake) | Health-record (MyChart) import demo: branch `feat/health-record-import` on Angel's machine, not on GitHub, no PR (Angel) | Answer key: expected considerations and urgent flags, written blind to engine output (Natalie + clinician) |
+| Data layer (118 records, bundles, concepts, intake) | Real MyChart sign-in (SMART on FHIR): needs the app registered at fhir.epic.com; not built | Answer key: expected considerations and urgent flags, written blind to engine output (Natalie + clinician) |
 | Engine A–C on development; citation verifier; fabrication check | Condition D on all 5 development cases with current rules (paid, Angel) | Clinician sign-off on rules, red flags and consent wording (Natalie + clinician) |
 | Patient, clinician and stylist screens; sharing and consent | Held-out evaluation run (once, at the end) | Evidence for the 3 BLOCKED safety rules; full read of Auerbach 2025 and Munro 2023; a source for EV-IRON-06 (Xiaoyang) |
 | Lab requests, provider inbox, specialist card (#27) | Fill sheet for the synthetic answer key, to be filled blind (`data_layer/answer_key/README.md`) | Held-out count: 10 (plan) or 13 (data) (Natalie) |
 | CDC export and development score (#26) | Connecting evidence database v0.1.1 to the engine | |
 | Literature briefing; 10 of 18 paper summaries (draft) | | |
+| Health-record import demo (#32): a synthetic sample FHIR record fills her latest labs and sends earlier results as lab history, which reaches the trend rules; "Connect with MyChart" is shown disabled ("coming soon") | | |
 
 ## 13. Limitations
 
