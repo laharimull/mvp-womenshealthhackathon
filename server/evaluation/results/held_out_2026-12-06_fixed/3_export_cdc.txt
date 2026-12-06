@@ -1,0 +1,1 @@
+Wrote 373 rows for 80 CDC records to ../engine_output.csv

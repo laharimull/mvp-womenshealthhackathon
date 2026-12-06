@@ -7,7 +7,7 @@ not clinical accuracy.
 - **Commit run on:** `a235491` (`main` at `480e2a5`, plus the output-check script `npm run check-outputs`, added before the run).
 - **Rules and evidence:** as merged in #40 (`bc657e8`). The 3 former BLOCKED safety rules are unblocked; no rule is BLOCKED.
 - **Mapping:** `signal_codes.csv` codes and red-flag concepts as frozen at `ea44911`. #40 changed only the warning text and a note for the 3 unblocked rules, so the scorer reports the file at `bc657e8`.
-- **Run once:** nothing was re-run or fixed afterwards.
+- **Superseded:** re-run once after fixing a missing-lab bug found during review; the current results are in `../held_out_2026-12-06_fixed/`. This folder keeps #42's logs and its output files (`scoring_outputs/`).
 
 ## Commands (each run once; output saved in this folder)
 
