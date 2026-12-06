@@ -1,4 +1,7 @@
-import { AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_700Bold, useFonts } from '@expo-google-fonts/atkinson-hyperlegible';
+import { DMSans_400Regular } from '@expo-google-fonts/dm-sans/400Regular';
+import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
+import { Fraunces_600SemiBold } from '@expo-google-fonts/fraunces/600SemiBold';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -9,7 +12,7 @@ import { colors, fonts } from '@/lib/theme';
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({ AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_700Bold });
+  const [loaded, error] = useFonts({ DMSans_400Regular, DMSans_700Bold, Fraunces_600SemiBold });
 
   useEffect(() => {
     if (loaded || error) SplashScreen.hideAsync();
@@ -24,12 +27,13 @@ export default function RootLayout() {
         screenOptions={{
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.primary,
-          headerTitleStyle: { fontFamily: fonts.bold, fontSize: 20, color: colors.text },
+          headerTitleStyle: { fontFamily: fonts.display, fontSize: 20, color: colors.text },
+          headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background },
         }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="sign-up" options={{ title: 'Welcome' }} />
-        <Stack.Screen name="consumer" options={{ title: 'Your hair health', headerBackVisible: false }} />
+        <Stack.Screen name="sign-up" options={{ headerShown: false }} />
+        <Stack.Screen name="consumer" options={{ headerShown: false }} />
         <Stack.Screen name="provider/index" options={{ title: 'Patients', headerBackVisible: false }} />
         <Stack.Screen name="provider/[id]" options={{ title: 'Clinical brief' }} />
         <Stack.Screen name="research" options={{ title: 'Research evaluation' }} />

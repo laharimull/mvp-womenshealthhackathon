@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { Wordmark } from '@/components/Brand';
 import { Body, Button, Notice, Screen, Title } from '@/components/ui';
 import { homeFor, isValidEmail, ROLES, type Role, saveUser, signUpProblem } from '@/lib/storage';
 import { colors, fonts, space, TAP, type } from '@/lib/theme';
@@ -26,6 +27,10 @@ export default function SignUp() {
 
   return (
     <Screen>
+      <View style={styles.brand}>
+        <Wordmark size={52} />
+        <Text style={styles.tagline}>Notice the signals your body is sending, and bring them to your care.</Text>
+      </View>
       <Title>Create your account</Title>
       <Body muted>Demo only: your details stay on this device.</Body>
 
@@ -59,14 +64,16 @@ export default function SignUp() {
 }
 
 const styles = StyleSheet.create({
+  brand: { gap: space.md, paddingTop: space.lg, paddingBottom: space.md },
+  tagline: { ...type.body, fontSize: 19, color: colors.textMuted },
   field: { gap: space.sm },
   label: { ...type.body, fontFamily: fonts.bold },
   input: {
-    ...type.body, minHeight: TAP + 8, borderWidth: 2, borderColor: colors.border, borderRadius: 12,
+    ...type.body, minHeight: TAP + 8, borderWidth: 2, borderColor: colors.border, borderRadius: 14,
     paddingHorizontal: space.md, backgroundColor: colors.surface,
   },
   role: {
-    minHeight: TAP + 16, padding: space.md, borderRadius: 12, borderWidth: 2, borderColor: colors.border,
+    minHeight: TAP + 16, padding: space.md, borderRadius: 16, borderWidth: 2, borderColor: colors.border,
     backgroundColor: colors.surface, gap: 2,
   },
   roleOn: { borderColor: colors.primary, backgroundColor: colors.selected },

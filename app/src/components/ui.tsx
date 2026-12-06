@@ -110,19 +110,20 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface, flexDirection: 'row', justifyContent: 'center',
   },
   button: {
-    minHeight: TAP, paddingHorizontal: space.lg, paddingVertical: space.sm + 4, borderRadius: 12,
+    minHeight: TAP, paddingHorizontal: space.lg, paddingVertical: space.sm + 4, borderRadius: 999,
     alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.primary,
   },
   buttonPrimary: { backgroundColor: colors.primary },
   buttonSecondary: { backgroundColor: colors.surface },
-  buttonText: { fontFamily: 'AtkinsonHyperlegible_700Bold', textAlign: 'center' },
+  buttonText: { fontFamily: fonts.bold, textAlign: 'center' },
   card: {
-    backgroundColor: colors.surface, borderRadius: 16, padding: space.lg, gap: space.sm,
+    backgroundColor: colors.surface, borderRadius: 20, padding: space.lg, gap: space.sm,
     borderWidth: 1, borderColor: colors.border, minHeight: TAP,
+    shadowColor: colors.primary, shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 1,
   },
   notice: {
     backgroundColor: colors.notice, borderColor: colors.noticeBorder, borderWidth: 1,
-    borderRadius: 12, padding: space.md,
+    borderRadius: 14, padding: space.md,
   },
 });
 
