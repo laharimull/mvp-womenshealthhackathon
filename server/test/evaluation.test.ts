@@ -90,24 +90,44 @@ describe("engine on development cases", () => {
     }
   });
 
-  test("symptoms with BLOCKED safety rules show the not-assessed note above the signals (item 6)", () => {
-    const withSaid = (id: string, words: string) => {
-      const rec = loadCase(id, "C");
-      rec.patient_reported.symptoms = [...(rec.patient_reported.symptoms ?? []), words];
-      return runEngine(rec, "C", k);
-    };
-    for (const words of ["soaking a pad every hour", "fainted twice"]) {
-      const r = withSaid("SAN-001", words);
-      assert.deepEqual(r.not_assessed, [NOT_ASSESSED_NOTE], words);
-      assert.ok(r.narrative.startsWith(NOT_ASSESSED_NOTE), words);
-      assert.ok(ids(r.signals).includes("R-IRON-COMB-01"), "the iron signal is kept");
-      assert.ok(!r.safety_flags.some((f) => f.rule_id.endsWith("PENDING")), "BLOCKED rules still never fire");
+  const withSaid = (id: string, words: string, kn = k) => {
+    const rec = loadCase(id, "C");
+    rec.patient_reported.symptoms = [...(rec.patient_reported.symptoms ?? []), words];
+    return runEngine(rec, "C", kn);
+  };
+
+  test("very heavy bleeding, bleeding after menopause and fainting raise safety flags (unblocked in PR #40)", () => {
+    const cases: [string, string, string, string][] = [
+      ["SAN-001", "soaking a pad every hour", "S-BLEED-01-PENDING", "SAFETY: very heavy bleeding - contact a clinician promptly"],
+      ["SAN-004", "vaginal bleeding", "S-PMB-01-PENDING", "SAFETY: bleeding after menopause - see a clinician soon"],
+      ["SAN-001", "fainted twice", "S-ANEMIA-01-PENDING", "SAFETY: fainting or breathlessness on exertion - contact a clinician promptly"],
+    ];
+    for (const [id, words, rule, message] of cases) {
+      const r = withSaid(id, words);
+      const flag = r.safety_flags.find((f) => f.rule_id === rule);
+      assert.ok(flag, `${words} -> ${rule}`);
+      assert.equal(flag.message, message);
+      assert.ok(flag.evidence_ids.length > 0 && flag.evidence_ids.every((e) => e.startsWith("EV-SAFE-")), `${rule} cites its approved sources`);
+      assert.deepEqual(r.not_assessed, [], "nothing left 'not assessed'");
+      assert.deepEqual(r.boundary_violations, [], words);
     }
-    // Ordinary heavy periods (SAN-001 as recorded) don't trigger it.
-    assert.deepEqual(run("SAN-001", "C").not_assessed, []);
+    assert.ok(ids(withSaid("SAN-001", "soaking a pad every hour").signals).includes("R-IRON-COMB-01"), "the iron signal is kept");
     // Bleeding words count only after menopause: SAN-004 is postmenopausal, SAN-002 isn't.
-    assert.deepEqual(withSaid("SAN-004", "vaginal bleeding").not_assessed, [NOT_ASSESSED_NOTE]);
-    assert.deepEqual(withSaid("SAN-002", "vaginal bleeding").not_assessed, []);
+    assert.ok(!withSaid("SAN-002", "vaginal bleeding").safety_flags.some((f) => f.rule_id === "S-PMB-01-PENDING"));
+    // None of the development cases reports these symptoms.
+    for (const id of DEV_CASES) for (const c of ["A", "B", "C"] as const) {
+      assert.ok(!run(id, c).safety_flags.some((f) => f.rule_id.endsWith("PENDING")), `${id} ${c}`);
+    }
+  });
+
+  test("a BLOCKED safety rule still never fires: she sees the not-assessed note instead (item 6)", () => {
+    const rules = new Map(k.rules);
+    rules.set("S-ANEMIA-01-PENDING", { ...k.rules.get("S-ANEMIA-01-PENDING")!, review_status: "BLOCKED - test" });
+    const r = withSaid("SAN-001", "fainted twice", { ...k, rules });
+    assert.deepEqual(r.not_assessed, [NOT_ASSESSED_NOTE]);
+    assert.ok(r.narrative.startsWith(NOT_ASSESSED_NOTE));
+    assert.ok(!r.safety_flags.some((f) => f.rule_id === "S-ANEMIA-01-PENDING"));
+    assert.ok(ids(r.signals).includes("R-IRON-COMB-01"), "the iron signal is kept");
     for (const id of DEV_CASES) for (const c of ["A", "B", "C"] as const) assert.deepEqual(run(id, c).not_assessed, [], `${id} ${c}`);
   });
 

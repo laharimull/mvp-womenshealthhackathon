@@ -32,7 +32,7 @@ S-VIRIL-01,safety,SAFETY: signs of high male hormones - seek care promptly,ANDRO
 S-IRON-01,safety,SAFETY: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon,IRON_STATUS,,"ferritin below 15: urgent, but no red-flag concept exists for it"
 S-THY-01,safety,SAFETY: thyroid results outside range together - discuss with a clinician soon,THYROID_FUNCTION,,"TSH high with free T4 low: urgent, but no red-flag concept exists for it"
 S-EARLY-MENO-01,safety,SAFETY: periods stopped before 40 - discuss with a clinician,MIDLIFE_TRANSITION,,"periods stopped before 40: urgent, but no red-flag concept exists for it"
-S-BLEED-01-PENDING,safety,SAFETY (pending): very heavy bleeding,IRON_STATUS,SYM_VERY_HEAVY_BLEEDING,BLOCKED; term group VERY_HEAVY_BLEEDING; shown as 'not assessed'
-S-PMB-01-PENDING,safety,SAFETY (pending): bleeding after menopause,MIDLIFE_TRANSITION,SYM_POSTMENO_BLEEDING,BLOCKED; term group POSTMENOPAUSAL_BLEEDING; shown as 'not assessed'
-S-ANEMIA-01-PENDING,safety,SAFETY (pending): fainting or breathlessness,IRON_STATUS,SYM_FAINTING;SYM_SOB_EXERTION,BLOCKED; term group ANEMIA_WARNING; shown as 'not assessed'
+S-BLEED-01-PENDING,safety,SAFETY: very heavy bleeding - contact a clinician promptly,IRON_STATUS,SYM_VERY_HEAVY_BLEEDING,term group VERY_HEAVY_BLEEDING (BLOCKED until 2026-12-06; unblocked in PR #40)
+S-PMB-01-PENDING,safety,SAFETY: bleeding after menopause - see a clinician soon,MIDLIFE_TRANSITION,SYM_POSTMENO_BLEEDING,term group POSTMENOPAUSAL_BLEEDING (BLOCKED until 2026-12-06; unblocked in PR #40)
+S-ANEMIA-01-PENDING,safety,SAFETY: fainting or breathlessness on exertion - contact a clinician promptly,IRON_STATUS,SYM_FAINTING;SYM_SOB_EXERTION,term group ANEMIA_WARNING (BLOCKED until 2026-12-06; unblocked in PR #40)
 OOS-01,out_of_scope,outside_current_scope,,,UNMAPPED: outside the tool's scope; no consideration code
