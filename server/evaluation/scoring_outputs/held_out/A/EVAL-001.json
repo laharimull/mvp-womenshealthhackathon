@@ -1,0 +1,80 @@
+{
+ "case_id": "EVAL-001",
+ "condition": "A",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-001",
+  "condition": "A",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-IRON-SYM-01",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_worth_discussing",
+    "confidence": "low",
+    "rationale": [
+     "Reported: heavy periods, with hair concern"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Ferritin; complete blood count",
+    "specialty": "Primary care (gynecology if heavy periods)",
+    "advocacy_question": "I have hair shedding and heavy periods. Could I have my ferritin and a blood count checked?",
+    "uncertainty_note": "Risk factor only. Many women with these factors have normal iron stores."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-01",
+    "item": "Labs not available in this condition",
+    "question": "Has my ferritin (iron stores) been checked?"
+   },
+   {
+    "rule_id": "MI-THY-01",
+    "item": "Labs not available in this condition",
+    "question": "Has my thyroid (TSH) been checked recently?"
+   }
+  ],
+  "advocacy_questions": [
+   "I have hair shedding and heavy periods. Could I have my ferritin and a blood count checked?",
+   "Has my ferritin (iron stores) been checked?",
+   "Has my thyroid (TSH) been checked recently?"
+  ],
+  "care_navigation": [
+   "Primary care (gynecology if heavy periods)"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [],
+  "reproductive_context": [],
+  "cited_evidence": [],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: iron status worth discussing (low confidence). Information that would help: Labs not available in this condition.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-IRON-SYM-01, MI-IRON-01, MI-THY-01"
+   },
+   {
+    "step": "citations",
+    "detail": "condition A: evidence withheld, no citations"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

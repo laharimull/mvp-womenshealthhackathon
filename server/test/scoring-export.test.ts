@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, test } from "node:test";
 
+import { checkOutputs } from "../scripts/check-outputs.ts";
 import { blockedSafetyRules, exportD, exportScoring, SCORING_DIR, syntheticIds } from "../scripts/export-scoring.ts";
 import { runEngine } from "../src/engine/engine.ts";
 import { DEV_CASES, HeldOutError, loadCase, loadKnowledge } from "../src/engine/load.ts";
@@ -74,5 +75,17 @@ describe("export-scoring", () => {
     const src = readFileSync(path.join(import.meta.dirname, "..", "scripts", "export-scoring.ts"), "utf8")
       .split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
     assert.doesNotMatch(src, /answer_key/);
+  });
+});
+
+describe("check-outputs", () => {
+  test("held-out outputs need ENGINE_HELD_OUT=1", () => {
+    assert.throws(() => checkOutputs({ split: "held_out", env: {}, k }), HeldOutError);
+  });
+
+  test("development: no boundary violations or fabrication findings in A, B or C", () => {
+    const rows = checkOutputs({ env: {}, k });
+    assert.deepEqual(rows.map((r) => [r.condition, r.cases, r.boundary_violations, r.fabrication_findings]).filter(([c]) => c !== "D"),
+      [["A", 5, 0, 0], ["B", 5, 0, 0], ["C", 5, 0, 0]]);
   });
 });

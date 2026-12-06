@@ -16,7 +16,8 @@
     "save-outputs": "node scripts/save-outputs.ts",
     "export-cdc": "node scripts/export-cdc.ts",
     "draft-summaries": "node --env-file-if-exists=.env scripts/draft-summaries.ts",
-    "export-scoring": "node scripts/export-scoring.ts"
+    "export-scoring": "node scripts/export-scoring.ts",
+    "check-outputs": "node scripts/check-outputs.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
