@@ -1,0 +1,260 @@
+{
+ "case_id": "EVAL-002",
+ "condition": "C",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-002",
+  "condition": "C",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-IRON-LAB-02",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "ferritin_lower_range_worth_discussing",
+    "confidence": "low",
+    "rationale": [
+     "Ferritin 33.1 ng/mL is in the 25–40 range"
+    ],
+    "evidence_ids": [
+     "EV-IRON-01",
+     "EV-IRON-02",
+     "EV-IRON-04",
+     "EV-IRON-08"
+    ],
+    "tests_to_ask": "",
+    "specialty": "Primary care",
+    "advocacy_question": "My ferritin is 33.1 ng/mL, which may be in the normal lab range. Studies of women with hair loss often look at levels under 30-40. Is that relevant for me?",
+    "uncertainty_note": "Not a deficiency threshold. The 30-40 range comes from hair-loss studies with very high heterogeneity."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-02",
+    "item": "No complete blood count in the record",
+    "question": "Has a complete blood count been done alongside my ferritin?"
+   }
+  ],
+  "advocacy_questions": [
+   "My ferritin is 33.1 ng/mL, which may be in the normal lab range. Studies of women with hair loss often look at levels under 30-40. Is that relevant for me?",
+   "Has a complete blood count been done alongside my ferritin?"
+  ],
+  "care_navigation": [
+   "Primary care"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [
+   {
+    "evidence_id": "EV-IRON-01",
+    "cited_for": "R-IRON-LAB-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-02",
+    "cited_for": "R-IRON-LAB-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-04",
+    "cited_for": "R-IRON-LAB-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-08",
+    "cited_for": "R-IRON-LAB-02",
+    "domain": "iron"
+   }
+  ],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.38,
+    "p97_5": 7.54,
+    "value": 1.05,
+    "position": "within",
+    "text": "TSH: 1.05 mIU/L. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.38 to 7.54 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.65,
+    "p97_5": 1.1,
+    "value": 0.78,
+    "position": "within",
+    "text": "Free T4: 0.78 ng/dL. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.65 to 1.1 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.18,
+    "p97_5": 673.67,
+    "value": 0.18,
+    "position": "within",
+    "text": "TPO antibodies: 0.18 IU/mL. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 673.67 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.6,
+    "p97_5": 6.08,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 6.08 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 6.98,
+    "p97_5": 240.35,
+    "value": 33.1,
+    "position": "within",
+    "text": "Ferritin: 33.1 ng/mL. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 6.98 to 240.35 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [
+   {
+    "evidence_id": "EV-IRON-01",
+    "citation": "Treister-Goltzman Y, Yarza S, Peleg R. Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis. Skin Appendage Disord. 2022;8(2):83-92.",
+    "identifier": "DOI:10.1159/000519952; PMID:35415182",
+    "claim": "Across 18 studies, women with nonscarring alopecia had lower ferritin than controls (pooled mean difference about -18.5, reported in ng/dL but likely ng/mL; very high heterogeneity, I2 = 93%). Iron-deficiency anemia was not more common in women with alopecia.",
+    "read_status": "full_text_fetch",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis",
+    "journal": "Skin Appendage Disord",
+    "year": 2022,
+    "url": "https://doi.org/10.1159/000519952",
+    "summary_text": "This systematic review and meta-analysis pooled 36 studies covering 10,029 women, 6,641 with hair loss and 3,388 controls, to ask whether low iron stores go along with nonscarring hair loss such as telogen effluvium, female pattern hair loss and alopecia areata. In the 18 studies comparing average ferritin against controls, women with hair loss had lower levels, a pooled mean difference of about 18.5, and the gap was slightly wider in premenopausal women. With a strict cut-off of 10–15, about 21% of women with hair loss had low ferritin, which the authors see as similar to the general population; with a looser 30–40 cut-off the figure was 59%, which they see as higher. Iron-deficiency anaemia (8%, from 5 studies) seemed no more common than in women generally. Limitations: results varied widely between studies, and nearly all studies recruited from referral centres or tertiary hospitals. In this app it is cited for lower ferritin in women with nonscarring hair loss, and for how often ferritin falls below the 30–40 and 10–15 cut-offs.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "ferritin_lower_range_worth_discussing"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-02",
+    "citation": "Treister-Goltzman Y, Yarza S, Peleg R. Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis. Skin Appendage Disord. 2022;8(2):83-92.",
+    "identifier": "DOI:10.1159/000519952; PMID:35415182",
+    "claim": "In women with nonscarring hair loss, pooled prevalence of ferritin below a 30-40 cut-off was 59%, and below a 10-15 cut-off was 21%. The authors conclude women with hair loss can benefit from higher ferritin levels.",
+    "read_status": "full_text_fetch",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis",
+    "journal": "Skin Appendage Disord",
+    "year": 2022,
+    "url": "https://doi.org/10.1159/000519952",
+    "summary_text": "This systematic review and meta-analysis pooled 36 studies covering 10,029 women, 6,641 with hair loss and 3,388 controls, to ask whether low iron stores go along with nonscarring hair loss such as telogen effluvium, female pattern hair loss and alopecia areata. In the 18 studies comparing average ferritin against controls, women with hair loss had lower levels, a pooled mean difference of about 18.5, and the gap was slightly wider in premenopausal women. With a strict cut-off of 10–15, about 21% of women with hair loss had low ferritin, which the authors see as similar to the general population; with a looser 30–40 cut-off the figure was 59%, which they see as higher. Iron-deficiency anaemia (8%, from 5 studies) seemed no more common than in women generally. Limitations: results varied widely between studies, and nearly all studies recruited from referral centres or tertiary hospitals. In this app it is cited for lower ferritin in women with nonscarring hair loss, and for how often ferritin falls below the 30–40 and 10–15 cut-offs.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "ferritin_lower_range_worth_discussing"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-04",
+    "citation": "Auerbach M, DeLoughery TG, Tirnauer JS. Iron Deficiency in Adults: A Review. JAMA. 2025;333(20):1813-1823.",
+    "identifier": "DOI:10.1001/jama.2025.0452; PMID:40159291",
+    "claim": "Iron deficiency is typically identified by ferritin <30 ng/mL in people without inflammatory conditions, or transferrin saturation <20%. Common causes include menstrual bleeding and low dietary iron. Testing should be considered with risk factors such as heavy menstrual bleeding; fatigue is a recognized symptom.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Iron Deficiency in Adults: A Review",
+    "journal": "JAMA",
+    "year": 2025,
+    "url": "https://doi.org/10.1001/jama.2025.0452",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "ferritin_lower_range_worth_discussing"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-08",
+    "citation": "Rasheed H, Mahgoub D, Hegazy R, et al. Serum ferritin and vitamin D in female hair loss: do they play a role? Skin Pharmacol Physiol. 2013;26(2):101-107.",
+    "identifier": "DOI:10.1159/000346698; PMID:23428658",
+    "claim": "Ferritin was lower in women with telogen effluvium (14.7 ug/L) or female pattern hair loss (23.9 ug/L) than in controls (43.5 ug/L); suggested cut-offs were 27.5 and 29.4 ug/L.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Serum ferritin and vitamin D in female hair loss: do they play a role?",
+    "journal": "Skin Pharmacol Physiol",
+    "year": 2013,
+    "url": "https://doi.org/10.1159/000346698",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "ferritin_lower_range_worth_discussing"
+    ]
+   }
+  ],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: ferritin lower range worth discussing (low confidence). Information that would help: No complete blood count in the record.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-IRON-LAB-02, MI-IRON-02"
+   },
+   {
+    "step": "citations",
+    "detail": "4 verified, 0 rejected"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

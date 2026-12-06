@@ -1,0 +1,407 @@
+{
+ "case_id": "EVAL-006",
+ "condition": "C",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-006",
+  "condition": "C",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-IRON-COMB-01",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_strongly_worth_discussing",
+    "confidence": "moderate",
+    "rationale": [
+     "Ferritin 11.6 ng/mL together with reported fatigue"
+    ],
+    "evidence_ids": [
+     "EV-IRON-03",
+     "EV-IRON-04",
+     "EV-IRON-05",
+     "EV-IRON-07"
+    ],
+    "tests_to_ask": "Complete blood count; transferrin saturation",
+    "specialty": "Primary care (gynecology if heavy periods)",
+    "advocacy_question": "My ferritin is 11.6 ng/mL and I have fatigue. Could we talk about why my iron may be low and what follow-up makes sense?",
+    "uncertainty_note": "Rated moderate, not high, until Auerbach 2025 and Munro 2023 are read in full (only their abstracts were read). A strong reason to discuss with a clinician, not a diagnosis. The cause of low ferritin needs a clinician's assessment."
+   },
+   {
+    "rule_id": "R-IRON-SYM-02",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_possible_nonspecific",
+    "confidence": "low",
+    "rationale": [
+     "Reported: fatigue (non-specific)"
+    ],
+    "evidence_ids": [
+     "EV-IRON-04",
+     "EV-IRON-09"
+    ],
+    "tests_to_ask": "Ferritin; complete blood count",
+    "specialty": "Primary care",
+    "advocacy_question": "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms."
+   },
+   {
+    "rule_id": "R-MID-SYM-02",
+    "domain": "midlife",
+    "label": "worth discussing",
+    "output_signal": "menopause_transition_possible",
+    "confidence": "low",
+    "rationale": [
+     "Age 48 with irregular cycles"
+    ],
+    "evidence_ids": [
+     "EV-MID-01",
+     "EV-MID-02"
+    ],
+    "tests_to_ask": "",
+    "specialty": "Primary care or gynecology",
+    "advocacy_question": "My cycles have changed. Could I be in the menopause transition, and could that relate to my hair?",
+    "uncertainty_note": "Irregular cycles have other causes, including thyroid problems (EV-THY-01 lists menstrual disturbance; Chaker 2017, EV-THY-06, notes that perimenopause can mimic hypothyroid symptoms)."
+   }
+  ],
+  "safety_flags": [
+   {
+    "rule_id": "S-IRON-01",
+    "message": "SAFETY: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon",
+    "evidence_ids": [
+     "EV-IRON-03",
+     "EV-IRON-04"
+    ],
+    "specialty": "Primary care",
+    "rationale": [
+     "Ferritin 11.6 ng/mL is below 15"
+    ]
+   }
+  ],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-02",
+    "item": "No complete blood count in the record",
+    "question": "Has a complete blood count been done alongside my ferritin?"
+   },
+   {
+    "rule_id": "MI-MID-01",
+    "item": "Current hormonal contraception and pregnancy status not recorded",
+    "question": "Could my contraception affect how my cycle changes are interpreted?"
+   }
+  ],
+  "advocacy_questions": [
+   "My ferritin is 11.6 ng/mL. Could we discuss this soon?",
+   "My ferritin is 11.6 ng/mL and I have fatigue. Could we talk about why my iron may be low and what follow-up makes sense?",
+   "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+   "My cycles have changed. Could I be in the menopause transition, and could that relate to my hair?",
+   "Has a complete blood count been done alongside my ferritin?",
+   "Could my contraception affect how my cycle changes are interpreted?"
+  ],
+  "care_navigation": [
+   "Primary care",
+   "Primary care (gynecology if heavy periods)",
+   "Primary care or gynecology"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [
+   {
+    "evidence_id": "EV-IRON-03",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-04",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-05",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-07",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-04",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-MID-01",
+    "cited_for": "R-MID-SYM-02",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-02",
+    "cited_for": "R-MID-SYM-02",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-IRON-03",
+    "cited_for": "S-IRON-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-04",
+    "cited_for": "S-IRON-01",
+    "domain": "iron"
+   }
+  ],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.5,
+    "p97_5": 8.21,
+    "value": 1.25,
+    "position": "within",
+    "text": "TSH: 1.25 mIU/L. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.5 to 8.21 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.55,
+    "p97_5": 1.1,
+    "value": 0.78,
+    "position": "within",
+    "text": "Free T4: 0.78 ng/dL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.55 to 1.1 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.18,
+    "p97_5": 364.7,
+    "value": 0.5,
+    "position": "within",
+    "text": "TPO antibodies: 0.5 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 364.7 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.6,
+    "p97_5": 19.46,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 19.46 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 6.02,
+    "p97_5": 401.92,
+    "value": 11.6,
+    "position": "within",
+    "text": "Ferritin: 11.6 ng/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 6.02 to 401.92 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [
+   {
+    "evidence_id": "EV-IRON-03",
+    "citation": "Mei Z, Addo OY, Jefferds ME, Sharma AJ, Flores-Ayala RC, Brittenham GM. Physiologically based serum ferritin thresholds for iron deficiency in children and non-pregnant women: a US NHANES serial cross-sectional study. Lancet Haematol. 2021;8(8):e572-e582.",
+    "identifier": "DOI:10.1016/S2352-3026(21)00168-X; PMID:34329578",
+    "claim": "Using NHANES data, a physiologically based serum ferritin threshold for iron deficiency in non-pregnant women aged 15-49 is about 25 ug/L (= ng/mL), higher than the WHO expert-opinion threshold of <15 ug/L.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Physiologically based serum ferritin thresholds for iron deficiency in children and non-pregnant women: a US NHANES serial cross-sectional study",
+    "journal": "Lancet Haematol",
+    "year": 2021,
+    "url": "https://doi.org/10.1016/S2352-3026(21)00168-X",
+    "summary_text": "This study asked at what serum ferritin level the body starts running short of iron for making red blood cells, instead of relying on the WHO cut-offs, which rest on expert opinion. The authors used a serial cross-sectional design drawing on US NHANES data from 2003–06, 2007–10 and 2015–18. After removing people with signs of infection, very high ferritin, or (in women) inflammation or possible liver disease, they analysed 7498 non-pregnant women aged 15–49 and 2569 young children. For each ferritin level they followed haemoglobin and soluble transferrin receptor, two separate markers of iron-limited red cell production. In women, both markers turned at roughly 25 μg/L, above the WHO cut-off of under 15 μg/L. The transferrin-receptor turning point was lower in women aged 15–19 than in those aged 20–49. The authors state a limitation: only US data were examined, so the thresholds need checking in other healthy populations. In this app it is cited for the ferritin ranges behind its iron signals, including the very-low-ferritin safety prompt and age-related threshold uncertainty.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing",
+     "SAFETY: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-04",
+    "citation": "Auerbach M, DeLoughery TG, Tirnauer JS. Iron Deficiency in Adults: A Review. JAMA. 2025;333(20):1813-1823.",
+    "identifier": "DOI:10.1001/jama.2025.0452; PMID:40159291",
+    "claim": "Iron deficiency is typically identified by ferritin <30 ng/mL in people without inflammatory conditions, or transferrin saturation <20%. Common causes include menstrual bleeding and low dietary iron. Testing should be considered with risk factors such as heavy menstrual bleeding; fatigue is a recognized symptom.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Iron Deficiency in Adults: A Review",
+    "journal": "JAMA",
+    "year": 2025,
+    "url": "https://doi.org/10.1001/jama.2025.0452",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_possible_nonspecific",
+     "SAFETY: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-05",
+    "citation": "Munro MG, Mast AE, Powers JM, et al. The relationship between heavy menstrual bleeding, iron deficiency, and iron deficiency anemia. Am J Obstet Gynecol. 2023;229(1):1-9.",
+    "identifier": "DOI:10.1016/j.ajog.2023.01.017; PMID:36706856",
+    "claim": "Heavy menstrual bleeding is highly prevalent in reproductive-aged women and is a major contributor to iron deficiency and iron-deficiency anemia; both are often normalized and under-recognized.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "The relationship between heavy menstrual bleeding, iron deficiency, and iron deficiency anemia",
+    "journal": "Am J Obstet Gynecol",
+    "year": 2023,
+    "url": "https://doi.org/10.1016/j.ajog.2023.01.017",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-07",
+    "citation": "Karakoyun O, Ayhan E, Yildiz I. Retrospective Review of 2851 Female Patients With Telogen Effluvium: A Single-Center Experience. J Cosmet Dermatol. 2025;24(2):e70037.",
+    "identifier": "DOI:10.1111/jocd.70037; PMID:39950230",
+    "claim": "Among women diagnosed with telogen effluvium who had ferritin tested (n=2,413), 46.5% had ferritin below the lab's reference range; ferritin deficiency was concentrated in ages 18-45. TSH was outside range in only about 3.5% of those tested.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Retrospective Review of 2851 Female Patients With Telogen Effluvium: A Single-Center Experience",
+    "journal": "J Cosmet Dermatol",
+    "year": 2025,
+    "url": "https://doi.org/10.1111/jocd.70037",
+    "summary_text": "This single-centre study looked at routine blood test results in women diagnosed with telogen effluvium, a common type of diffuse, non-scarring hair shedding. Researchers at Dicle University looked back through the records of 2851 female patients seen at one university dermatology clinic between 2010 and 2024; most (83.5%) were aged 18 to 45. Of the 2413 women who had ferritin measured, 1123 (46.5%) were below the laboratory reference range, most of them (961) in women aged 18 to 45, the age group that made up most of the sample. Low haemoglobin was less frequent, seen in 317 of 2496 tested. TSH was below range in 29 and above range in 63 of the 2606 women tested. A key limitation, evident from the design, is that there was no comparison group of women without hair loss, so the study shows how often results were abnormal but cannot show that they caused the shedding. In this app it is cited for the signal that iron status is strongly worth discussing.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "citation": "Shamiya S, Robb C, Gupta SD, Matelski J, Walsh C, Murji A. Symptoms of Non-anemic Iron Deficiency Among Women of Reproductive Age: A Systematic Review and Meta-Analysis. J Obstet Gynaecol Can. 2026:103568.",
+    "identifier": "DOI:10.1016/j.jogc.2026.103568; PMID:43098267",
+    "claim": "Non-anemic iron deficiency in women of reproductive age may be linked to symptoms such as fatigue, reduced exercise capacity and hair loss, but the evidence is limited and definitions of iron deficiency vary (ferritin cut-offs from <12 to <50 ug/L).",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Symptoms of Non-anemic Iron Deficiency Among Women of Reproductive Age: A Systematic Review and Meta-Analysis",
+    "journal": "J Obstet Gynaecol Can",
+    "year": 2026,
+    "url": "https://doi.org/10.1016/j.jogc.2026.103568",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_possible_nonspecific"
+    ]
+   },
+   {
+    "evidence_id": "EV-MID-01",
+    "citation": "Harlow SD, Gass M, Hall JE, et al. Executive summary of the Stages of Reproductive Aging Workshop + 10: addressing the unfinished agenda of staging reproductive aging. Menopause. 2012;19(4):387-395.",
+    "identifier": "DOI:10.1097/gme.0b013e31824d8f40; PMID:22343510",
+    "claim": "STRAW+10 staging: early menopausal transition = persistent difference of 7 days or more in length of consecutive cycles; late transition = 60 days or more without a period. Vasomotor symptoms are likely in the late transition.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Executive summary of the Stages of Reproductive Aging Workshop + 10: addressing the unfinished agenda of staging reproductive aging",
+    "journal": "Menopause",
+    "year": 2012,
+    "url": "https://doi.org/10.1097/gme.0b013e31824d8f40",
+    "summary_text": "This executive summary reports the 2011 STRAW+10 workshop, where 41 scientists from five countries reviewed cohort data on midlife women and updated the 2001 staging system for reproductive ageing by consensus. It is a consensus report, not a new study. Menstrual bleeding patterns stay the main staging criteria, with hormone and ovarian markers used only as supportive evidence. In the early menopausal transition, consecutive cycle lengths differ persistently by 7 days or more; the late transition is signalled by a gap of 60 days or longer without bleeding, a stage thought to last 1 to 3 years on average, with vasomotor symptoms likely. The panel judged the system usable for most women, whatever their age, ethnic background, body size or lifestyle. A limitation the authors state: assays for markers such as AMH are not standardised, and women with PCOS, hysterectomy or chronic illness are hard to stage. In this app it is cited for how the menopause transition stages are defined.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "menopause_transition_possible"
+    ]
+   },
+   {
+    "evidence_id": "EV-MID-02",
+    "citation": "Kamp E, Ashraf M, Musbahi E, DeGiovanni C. Menopause, skin and common dermatoses. Part 1: hair disorders. Clin Exp Dermatol. 2022;47(12):2110-2116.",
+    "identifier": "DOI:10.1111/ced.15327; PMID:35796569",
+    "claim": "Perimenopause is marked by irregular cycles with vasomotor symptoms; menopause can be diagnosed without labs in women over 45 with no period for 12 months (excluding hormonal contraception or no uterus). Premature menopause (<40) needs lab confirmation.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Menopause, skin and common dermatoses. Part 1: hair disorders",
+    "journal": "Clin Exp Dermatol",
+    "year": 2022,
+    "url": "https://doi.org/10.1111/ced.15327",
+    "summary_text": "This literature review examines how menopause affects hair; three evidence databases searched from 2001 to 2021 yielded 13 hair-related research articles. Menopause can be diagnosed clinically in women over 45 with no period for 12 months or more (hormonal contraception users and women without a uterus excepted); menopause before 40 is confirmed with blood tests. Perimenopause brings irregular cycles with hot flushes or night sweats. Female pattern hair loss thins the front and top of the scalp but spares the front hairline, often appears around menopause, and usually comes with normal androgen levels; tests are usually not needed unless loss is severe or fast, or androgen-excess signs exist. Postmenopausal women have a lower proportion of growing-phase hairs. Frontal fibrosing alopecia, scarring loss of the front and temple hairline, has been linked to perimenopause. A caveat: the search found only 13 hair-specific articles, and the authors say the exact mechanism needs more research. In this app it is cited for menopause staging, midlife thinning, testing and scarring flags.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "menopause_transition_possible"
+    ]
+   }
+  ],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Please talk to a clinician soon about: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon. Possible areas worth discussing with a clinician: iron status strongly worth discussing (moderate confidence); iron status possible nonspecific (low confidence); menopause transition possible (low confidence). Information that would help: No complete blood count in the record; Current hormonal contraception and pregnancy status not recorded.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-IRON-SYM-02, S-IRON-01, R-IRON-COMB-01, MI-IRON-02, R-MID-SYM-02, MI-MID-01"
+   },
+   {
+    "step": "citations",
+    "detail": "10 verified, 0 rejected"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

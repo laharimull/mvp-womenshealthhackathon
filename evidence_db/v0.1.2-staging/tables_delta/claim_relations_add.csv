@@ -1,0 +1,39 @@
+from_id,to_id,relation,note
+EV-SAFE-21,EV-SAFE-23,diverges_from,"Merck ""see a doctor immediately"" vs provider contact/earlier visit (ISS-R5A-D02)"
+EV-SAFE-21,EV-SAFE-25,diverges_from,"Merck ""see a doctor immediately"" vs provider contact/earlier visit (ISS-R5A-D02)"
+EV-SAFE-21,EV-SAFE-27,diverges_from,"Merck ""see a doctor immediately"" vs provider contact/earlier visit (ISS-R5A-D02)"
+EV-SAFE-21,EV-SAFE-28,diverges_from,"Merck ""see a doctor immediately"" vs provider contact/earlier visit (ISS-R5A-D02)"
+EV-SAFE-21,EV-SAFE-24,diverges_from,"Merck ""see a doctor immediately"" vs provider contact/earlier visit (ISS-R5A-D02)"
+EV-SAFE-19,EV-SAFE-52,qualifies,ACOG AND-wording must not override independent emergency signs (D03)
+EV-SAFE-19,EV-SAFE-53,qualifies,ACOG AND-wording must not override independent emergency signs (D03)
+EV-SAFE-32,EV-SAFE-23,qualifies,Pregnancy/postpartum boundary: separate pathway (D10)
+EV-SAFE-32,EV-SAFE-25,qualifies,Pregnancy/postpartum boundary: separate pathway (D10)
+EV-SAFE-32,EV-SAFE-27,qualifies,Pregnancy/postpartum boundary: separate pathway (D10)
+EV-SAFE-32,EV-SAFE-28,qualifies,Pregnancy/postpartum boundary: separate pathway (D10)
+EV-SAFE-70,EV-SAFE-71,diverges_from,NICE offers FIT in IDA; BSG: insufficient grounds to recommend (weak) (D06)
+EV-SAFE-42,EV-SAFE-34,diverges_from,UK fast-track cancer pathway vs US ACOG TVUS + sampling (D07)
+EV-SAFE-59,EV-SAFE-50,qualifies,Chest pain/dyspnoea must not be attributed to anaemia (AHA)
+EV-SAFE-59,EV-SAFE-51,qualifies,Chest pain/dyspnoea must not be attributed to anaemia (AHA)
+EV-SAFE-60,EV-SAFE-69,qualifies,Inpatient transfusion threshold; not outpatient reassurance
+EV-SAFE-24,EV-SAFE-59,diverges_from,"OWH lists chest pain under ""call the doctor""; AHA says 911 (ISS-R5A-V04)"
+EV-SAFE-26,EV-IRON-05,supports,Heavy periods -> iron deficiency anaemia
+EV-SAFE-34,EV-SAFE-36,supersedes,ACOG 2026 update supersedes CO 734 in part
+EV-SAFE-35,EV-SAFE-34,qualifies,Recurrence re-evaluation after TVUS-only pathway
+EV-SAFE-22,EV-SAFE-39,supports,Prompt evaluation of PMB; Merck gives ~1 week
+EV-SAFE-54,EV-SAFE-61,supports,US and UK fainting emergency features overlap
+EV-SAFE-56,EV-SAFE-63,supports,US and UK severe dyspnoea -> emergency
+EV-SAFE-67,EV-SAFE-68,qualifies,Premenopausal IDA: GI work-up only with extra features
+EV-SAFE-29,EV-IRON-23,qualifies,Same NG88 section; 1.2.4 adds examination for related symptoms
+EV-IRON-47,EV-IRON-06,supports,Pooled MA
+EV-IRON-48,EV-IRON-06,supports,Menstruating women
+EV-IRON-57,EV-IRON-06,supports,ASH Table 1 risk factor
+EV-IRON-49,EV-IRON-06,qualifies,No clear diet gap without menstruation
+EV-IRON-50,EV-IRON-06,qualifies,Lower stores != IDA
+EV-IRON-51,EV-IRON-06,qualifies,Menstrual loss dominant
+EV-IRON-52,EV-IRON-06,qualifies,Non-diet predictors stronger
+EV-IRON-54,EV-IRON-06,qualifies,BMI/inflammation confounding
+EV-IRON-56,EV-IRON-06,qualifies,Supplement reverse causation
+EV-IRON-58,EV-IRON-06,qualifies,Planned diets can be adequate
+EV-IRON-59,EV-IRON-06,qualifies,Most women adequate
+EV-IRON-57,EV-IRON-04,qualifies,Same ASH 2026 guideline; Table 1 risk factors feed <=50 ng/mL threshold in Rec 3
+EV-IRON-51,EV-IRON-23,cross_domain_link,Heavy menstrual bleeding -> iron stores

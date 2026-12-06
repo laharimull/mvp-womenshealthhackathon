@@ -1,0 +1,39 @@
+# Evidence DB v0.1.2 staging: Round 5A (safety) + Round 5B (diet and iron)
+
+**Status: STAGING ONLY. This is not a v0.1.2 release.** Every new and revised row is awaiting human and clinical approval. No clinical rule, `evidence.csv`, engine code or v0.1.1 file was changed. Note: on main, PR #40 already switched on draft versions of these safety rules (`S-*-01-PENDING`, review_status 'DRAFT - not reviewed by a clinician'), citing the repo's own EV-SAFE-05 to 14. This staging set leaves them as they are. Its new evidence is marked `blocked_pending_clinical_safety_signoff`, meaning it is not approved for rule use. The repo's EV-SAFE-10 to 14 and the DB's EV-SAFE-10 to 14 are different claims. Nothing is renumbered, and `safety/repo_evidence_crosswalk.csv` maps them.
+
+This is an incremental delta on the v0.1.1 schema (`evidence_db/v0.1.1/`). Apply it by appending each `tables_delta/*_add.csv` file to the v0.1.1 table of the same name. `publications_update.csv` and `claims_revise.csv` change existing rows.
+
+## What's in it
+| Item | Count |
+|---|---|
+| New safety claims EV-SAFE-17 to EV-SAFE-71 (from 46 reconciled 5A claims; 1 merged into existing EV-IRON-23; 6 split; 1 added from BSG Statement 10 full text) | 55 |
+| New diet-iron claims EV-IRON-47 to EV-IRON-60 (from 18 5B claims; 2 unverifiable and 2 contradicted not converted) | 14 |
+| EV-IRON-06 revised v1 -> v2 (ID kept) | 1 |
+| New publications PUB-0240 to PUB-0289; updates to PUB-0135 (BSG, now full text) and PUB-0124 (Haider, abstract verified) | 50 + 2 |
+| Review issues (ISS-R5A-D01..D13, ISS-R5A-V01..V05, ISS-R5B-DISC-01..12) | 30 |
+| Proposed new concepts (safety triggers) | 16 |
+| MVP delta rows (32 patient, 36 clinician-only) | 68 |
+
+## Key files
+- `SAFETY_RULE_HANDOFF_5A.md`: handoff for Angel and Natalie covering supported triggers, urgency tiers and the open clinical decisions. The red-flag candidate review section is included.
+- `safety/safety_rule_evidence_map.csv`: one row per trigger with tier, AND/OR logic, qualifiers, exclusions, evidence IDs and conflicts.
+- `EV_IRON_06_REPLACEMENT_5B.md`: EV-IRON-06 v2 claim, sources and engine limits.
+- `mvp_delta/`: the 6-column export (full, patient and clinician-only) plus the approval manifest. Every safety row is `blocked_pending_clinical_safety_signoff`.
+- `validation/`: checks and the report.
+- `scripts/`: build scripts (curation, 5A build, 5B merge, rule map, exports and validation).
+
+## Urgency tiers (new vocabulary)
+`emergency_assessment` (911/ED), `same_day_urgent_assessment`, `prompt_outpatient_or_expedited_referral`, `routine_follow_up` and `context_only`. US sources are prioritised. UK rows are clinician context only.
+
+## Provenance
+- Round 5A and 5B claims were reconciled and verified in NotebookLM by the team.
+- Claude checked sources at the original pages:
+  - 7 US emergency passages.
+  - BSG Statement 10 (full text).
+  - Slywitch 2021 Table 4.
+  - ASH 2026 Table 1.
+- Crossref retraction checks found none in the 5B DOIs. Raj 2025 has an erratum.
+- All `verified_by` values are AI only. Nothing is human-verified yet.
+
+Note: the files in `scripts/` are provenance copies. They read the NotebookLM Round 5A/5B CSV uploads, which are not in the repo, and use scratch paths. Run order: build_5A, rules_5A, build_5B, mvp_validate, handoff.

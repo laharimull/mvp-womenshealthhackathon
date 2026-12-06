@@ -1,0 +1,24 @@
+threshold_id,evidence_id,pub_id,biomarker,operator,value,value_high,unit,unit_canonical,value_canonical,threshold_role,applies_when,source_strength,exact_location
+TH-026,EV-SAFE-18,PUB-0267,Heart rate,>,120,,beats/min,beats/min,120,red_flag,Class 3 hypovolaemic shock (generic table); clinician measure,narrative_review,Clinical evaluation and diagnosis section; Table 2 'Classes of hypovolemic shock'
+TH-027,EV-SAFE-19,PUB-0245,Pads or tampons changed per hour,>=,1,,per hour,per hour,1,red_flag,"For more than 2 hours in a row, with chest pain, shortness of breath and light-headedness (source wording)",expert_consensus,FAQ: 'What is the difference between chronic and acute abnormal uterine bleeding?'
+TH-028,EV-SAFE-21,PUB-0250,Pads or tampons soaked per hour,>,1,,per hour,per hour,1,red_flag,For more than 2 hours (Merck 'excessive bleeding'),expert_consensus,Evaluation of Vaginal Bleeding - Warning signs; When to see a doctor
+TH-029,EV-SAFE-23,PUB-0249,Pads or tampons soaked per hour,>=,1,,per hour,per hour,1,red_flag,For more than 2 hours in a row,expert_consensus,When to see a doctor
+TH-030,EV-SAFE-24,PUB-0248,Pads or tampons soaked,>=,1,,per 1-2 hours,per 1-2 hours,1,red_flag,Call the doctor,expert_consensus,Heavy bleeding - When to call the doctor
+TH-031,EV-SAFE-24,PUB-0248,Period length,>,8,,days,days,8,red_flag,Call the doctor,expert_consensus,Heavy bleeding - When to call the doctor
+TH-032,EV-SAFE-25,PUB-0241,Pads or tampons soaked per hour,>=,1,,per hour,per hour,1,diagnostic,For several hours in a row (HMB sign),expert_consensus,Signs and symptoms
+TH-033,EV-SAFE-25,PUB-0241,Period length,>,7,,days,days,7,diagnostic,HMB sign,expert_consensus,Signs and symptoms
+TH-034,EV-SAFE-27,PUB-0270,Pads or tampons soaked per hour,>=,1,,per hour,per hour,1,diagnostic,For 2 to 3 hours in a row,expert_consensus,Symptoms list; 'When to Contact a Medical Professional'
+TH-035,EV-SAFE-28,PUB-0247,Pads or tampons soaked per hour,>=,1,,per hour,per hour,1,red_flag,For 2 to 3 hours,expert_consensus,When to Contact a Medical Professional
+TH-036,EV-SAFE-31,PUB-0269,Pad or tampon change interval,<=,2,1,hours,hours,2,diagnostic,NHS: every 1 to 2 hours,expert_consensus,'What are heavy periods?'; 'Non-urgent advice: See a GP if'
+TH-037,EV-SAFE-32,PUB-0264,Pads soaked,>=,1,,per hour,per hour,1,red_flag,Pregnancy or within 1 year after delivery,expert_consensus,Key points; Vaginal bleeding or discharge after pregnancy
+TH-038,EV-SAFE-34,PUB-0242,Endometrial thickness (TVUS),<=,4,,mm,mm,4,supportive_criterion,Ultrasound alone only in select single-episode patients (ACOG 2026),guideline,Background; Updated Clinical Recommendation; Box 1 and Box 2
+TH-039,EV-SAFE-38,PUB-0251,Months without a period,>=,12,,months,months,12,staging_criterion,Defines menopause for PMB triggers,expert_consensus,When to Contact a Medical Professional
+TH-040,EV-SAFE-42,PUB-0271,Age,>=,55,,years,years,55,testing_eligibility,UK suspected cancer pathway referral for unexplained PMB,guideline,Recommendation 1.5.12
+TH-041,EV-SAFE-46,PUB-0272,Time since starting HRT,>,6,,months,months,6,red_flag,First bleeding after this point -> TVS within 6 weeks,guideline,Key messages: 'When to investigate unscheduled bleeding on HRT'
+TH-042,EV-SAFE-46,PUB-0272,Time since changing HRT,>,3,,months,months,3,red_flag,First bleeding after this point -> TVS within 6 weeks,guideline,Key messages: 'When to investigate unscheduled bleeding on HRT'
+TH-043,EV-SAFE-47,PUB-0272,BMI,>=,40,,kg/m2,kg/m2,40,red_flag,Major risk factor -> USCP referral (on HRT),guideline,Key messages: 'When to investigate unscheduled bleeding on HRT'; 'Endometrial cancer risk factors in women taking HRT'
+TH-044,EV-SAFE-54,PUB-0260,Time to regain alertness after fainting,>,2,,minutes,minutes,2,red_flag,'Within a couple of minutes' (approximate),expert_consensus,When to Contact a Medical Professional
+TH-045,EV-SAFE-54,PUB-0260,Age,>,50,,years,years,50,red_flag,Fainting -> call 911,expert_consensus,When to Contact a Medical Professional
+TH-046,EV-SAFE-60,PUB-0265,Hb,<,7,,g/dL,g/dL,7,research_only,Inpatient transfusion threshold only; never an outpatient reassurance cut-off,guideline,Abstract - Recommendation 1
+TH-047,EV-SAFE-61,PUB-0274,Time to wake after fainting,>,1,,minutes,minutes,1,red_flag,NHS 999 criterion,expert_consensus,'Immediate action required: Call 999 if someone'
+TH-048,EV-IRON-48,PUB-0277,Ferritin,<,30,,ug/L,ng/mL,30,research_only,Study definition of iron deficiency (Slywitch 2021); not a diagnostic cut-off for EV-IRON-06 (DISC-05),cross_sectional,Table 4

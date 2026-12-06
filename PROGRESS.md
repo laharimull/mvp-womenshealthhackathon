@@ -19,7 +19,7 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 - **Not clinician-reviewed (team decision, 2026-12-06):** the team has no clinician, so nothing waits on a clinician sign-off today. Clinician review is the next step after the hackathon. Rules, red flags, evidence and summaries stay labelled DRAFT and "not reviewed by a clinician", and the pitch states it as a limitation.
 - **Answer-key scores (2026-12-06, AI-drafted key, not blind, not clinician-reviewed):** see section 2.
   - Development: considerations found A 61.5%, B 69.2%, C 69.2% (target 90%); no urgent flags expected in these 5 cases.
-  - **Held out, run once (#42):** considerations found A 68.2%, B 54.5%, C 54.5% (target 90%, not met). **Urgent flags found 100% (8/8) in A, B and C** (target met); 4 of the 8 come from the safety rules unblocked in #40. 0 boundary violations, 0 fabrication findings.
+  - **Held out (re-run on `7a99600` after the missing-lab fix):** considerations found A 50.0%, B 68.2%, C 68.2% (target 90%, not met). **Urgent flags found 100% (8/8) in A, B and C** (target met); 4 of the 8 come from the safety rules unblocked in #40. 0 boundary violations, 0 fabrication findings.
   - CDC held out: 100% (373/373).
 - **Safety rules unblocked (#40):** the evidence team approved 10 sources for very heavy bleeding, bleeding after menopause and fainting or breathlessness (EV-SAFE-05…14, none read in full). No rule is BLOCKED now; all 37 are DRAFT, not clinician-reviewed.
 - **5-case live run (2026-12-06, current rules):** general Claude (D) used treatment or diagnosis wording in all 5 cases (13 boundary findings; 8 without the SAN-001 tuning case) and passed the reviewer in 0 of 5; A–C: 0 boundary findings. D's keyword-coded coverage of 100% is overstated (the coding ignores negation); a hand check of its 28 headlines is pending. See section 2.
@@ -53,9 +53,9 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 | Condition B (data + rules) | **Done (development and held out)** | `bundles/condition_BCD`; engine without evidence | — |
 | Condition C (B + evidence) | **Done (development and held out)** | Engine with evidence + citation verifier | — |
 | Condition D (general Claude) | **Done (development, current rules)** | 5-case live run 2026-12-06, run file committed; scored with `--key ai_draft`, SAN-001 also reported separately | Hand check of D's 28 headlines (keyword coding overstates coverage). Held out: not run; needs a held-out option in the research runner and a paid run (Angel). |
-| ≥90% considerations, 100% urgent flags | **Considerations below target; urgent flags met on held out (AI-drafted key)** | Development: A 61.5% (8/13), B and C 69.2% (9/13); D 100% keyword-coded (overstated); no urgent flags expected. Held out (#42): A 68.2% (15/22), B and C 54.5% (12/22); urgent flags 100% (8/8) in A–C | D by hand; D on held out needs a paid run. |
+| ≥90% considerations, 100% urgent flags | **Considerations below target; urgent flags met on held out (AI-drafted key)** | Development: A 61.5% (8/13), B and C 69.2% (9/13); D 100% keyword-coded (overstated); no urgent flags expected. Held out (`7a99600`): A 50.0% (11/22), B and C 68.2% (15/22); urgent flags 100% (8/8) in A–C | D by hand; D on held out needs a paid run. |
 | ≥95% CDC representation | **Met on development and held out** | Development 100.00% (97/97): iron 6/6, reproductive 35/35, thyroid 56/56. Held out (#42) 100.00% (373/373): iron 27/27, reproductive 130/130, thyroid 216/216. Gold and records come from the same standardization, so this checks faithful pass-through. | — |
-| Zero fabricated labs/citations | **Met on development (A–D) and held out (A–C)** | `checkFabrication` (#16): 0 findings on A–D in the 5-case live run. Citations: C 35 verified / 0 rejected; D 118 / 4. Held out (#42, `npm run check-outputs`): 0 findings and 0 boundary violations on A–C | D on held out. |
+| Zero fabricated labs/citations | **Met on development (A–D) and held out (A–C)** | `checkFabrication` (#16): 0 findings on A–D in the 5-case live run. Citations: C 35 verified / 0 rejected; D 118 / 4. Held out (`7a99600`, `npm run check-outputs`): 0 findings and 0 boundary violations on A–C | D on held out. |
 | Reviewer rubric | **Skipped for the hackathon** | Decision sheet item 7; the automatic reviewer agent ran in the pilot | Present the automatic checks, with that caveat. |
 | Longitudinal timeline + follow-up | **Partial** | Trend rules fire (`T-IRON-01` on SAN-001/003, `T-TIME-01` on SAN-003); the clinician brief shows the record's timeline | No follow-up workflow. |
 
@@ -90,7 +90,7 @@ Not run by this review: `npm run test:live`, a live evaluation. Held out was run
 
 | Condition | Considerations found (target 90%) | Urgent flags | Extra codes | Urgent false alarms |
 |---|---|---|---|---|
-| A: symptoms only | 61.5% (8/13) | none expected | 5 | 0 |
+| A: symptoms only | 61.5% (8/13) | none expected | 2 | 0 |
 | B: rules | 69.2% (9/13) | none expected | 5 | 0 |
 | C: rules + evidence | 69.2% (9/13) | none expected | 5 | 0 |
 | D: general Claude (keyword-coded) | 100% (13/13); without SAN-001 100% (12/12) — **overstated** | none expected | 27 | 11 |
@@ -110,20 +110,22 @@ Not run by this review: `npm run test:live`, a live evaluation. Held out was run
 
 These cases are now scored, so the rules are **not** changed to fit them: the gaps go to the clinician review and the pitch's limitations. Side note: T-TIME-02 (shedding over 6 months) didn't fire on SAN-002 (8 months) or SAN-004 (18 months); the key doesn't expect it there, so scores are unaffected. Not yet looked into.
 
-### Held-out run, once (2026-12-06, #42)
+### Held-out run (2026-12-06)
 
-Run once on `a235491` (`main` at `480e2a5` plus the output-check script), with the rules of #40 and the mapping codes as frozen at `ea44911`. Nothing was re-run or fixed afterwards. **Scored against an AI-drafted answer key (not blind, not clinician-reviewed).** Commands, saved outputs and a fuller breakdown: `server/evaluation/results/held_out_2026-12-06/README.md`.
+Run on `7a99600`, with the rules of #40 and the mapping codes as frozen at `ea44911`. MISSING_DATA counts only items missing from the record (condition A's withheld labs are not counted). **Scored against an AI-drafted answer key (not blind, not clinician-reviewed).** Commands, saved outputs and a fuller breakdown: `server/evaluation/results/held_out_2026-12-06_fixed/README.md`.
 
 | Condition | Considerations found (target 90%) | Urgent flags found (target 100%) | Extra codes | Urgent false alarms | Boundary violations | Fabrication findings |
 |---|---|---|---|---|---|---|
-| A | 68.2% (15/22) | 100% (8/8) | 12 | 0 | 0 | 0 |
-| B | 54.5% (12/22) | 100% (8/8) | 10 | 0 | 0 | 0 |
-| C | 54.5% (12/22) | 100% (8/8) | 10 | 0 | 0 | 0 |
+| A | 50.0% (11/22) | 100% (8/8) | 4 | 0 | 0 | 0 |
+| B | 68.2% (15/22) | 100% (8/8) | 10 | 0 | 0 | 0 |
+| C | 68.2% (15/22) | 100% (8/8) | 10 | 0 | 0 | 0 |
 | D | not run (paid; the research runner needs a held-out option first) | | | | | |
+
+Re-run once after fixing a missing-lab bug found during review (#42 outputs kept in held_out_2026-12-06/).
 
 - **Urgent flags:** all 8 found in every condition; 4 of them (EVAL-012, EVAL-013) come from the rules unblocked in #40, so before #40 they would have counted only through the "not assessed" note.
 - **Misses:** THYROID_AUTOIMMUNITY (EVAL-003/004; the TPO-alone design limit), THYROID_FUNCTION (EVAL-007/008), TRIGGER_SHEDDING (EVAL-002), MIDLIFE_TRANSITION (EVAL-005), DIET_NUTRITION (EVAL-009; known gap).
-- **A scores above B and C** because the key expects MISSING_DATA per case, and only condition A (no labs) raises it there.
+- **A also misses MISSING_DATA** where the key expects it (EVAL-007, 008, 009, 013): its withheld labs don't count as missing data.
 - Additional safety flags (neither credited nor penalized): S-IRON-01 in 3 cases, in B and C.
 - **CDC held out (80 records):** 100.00% (373/373), 0 misses.
 
@@ -173,7 +175,7 @@ Angel's account ran condition D and the reviewer agent live on **SAN-001 only**:
 ## 3. Integration gaps
 
 1. ~~**Evaluation → answer key.**~~ Done (#31, #33): `score_considerations.py` scores A–D against the key. The research screen's "missed safety" still uses condition C as the reference.
-2. **Evaluation → held out.** A–C and CDC were run on held out once (#42). The research runner (D + reviewer) still uses `DEV_CASES` only, so D on held out needs a split option in `runEvaluation` first (how to run and score it: `server/evaluation/results/held_out_2026-12-06/README.md`).
+2. **Evaluation → held out.** A–C and CDC were run on held out (#42; re-run once after the missing-lab fix, `7a99600`). The research runner (D + reviewer) still uses `DEV_CASES` only, so D on held out needs a split option in `runEvaluation` first (how to run and score it: `server/evaluation/results/held_out_2026-12-06/README.md`).
 3. ~~**Engine → CDC.**~~ Done (#26): `npm run export-cdc` writes `engine_output.csv`; development scored 100%.
 4. **Evidence db v0.1.1 → engine.** The engine still reads `drafts/rules_evidence/`. v0.1.1 needs new concepts (e.g. haemoglobin, CRP) before 32 of its rows can be used.
 5. ~~**Run files → repo.**~~ The 5-case run is committed (`server/evaluation/runs/2026-12-06T18-14-23-547Z/`), so the research screen shows it on a fresh clone. The SAN-001 pilot (old rules) stays local.
