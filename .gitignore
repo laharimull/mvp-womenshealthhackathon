@@ -7,3 +7,6 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+# Audit files from npm run draft-summaries (contain quotes from papers)
+summary_runs/
