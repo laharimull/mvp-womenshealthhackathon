@@ -1,24 +1,36 @@
-import { router } from 'expo-router';
+// Provider home: patients who share their information with this provider (src/lib/access.ts). Synthetic demo
+// patients carry a labelled demo consent; a client on this device appears once she connects with this provider.
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 
 import { SignOut } from '@/components/SignOut';
 import { Body, Card, Notice, Screen, Title } from '@/components/ui';
-import { patients } from '@/lib/records';
+import { type ClientSummary, clientsFor, viewerFrom } from '@/lib/access';
+import { categoryLabel, onSharingChange } from '@/lib/sharing';
+import { getUser } from '@/lib/storage';
 
 export default function ProviderHome() {
+  const [clients, setClients] = useState<ClientSummary[] | null>(null);
+
+  const reload = useCallback(async () => {
+    const v = viewerFrom(await getUser());
+    setClients(v && v.kind === 'provider' ? await clientsFor(v) : []);
+  }, []);
+  useFocusEffect(useCallback(() => { reload(); }, [reload]));
+  useEffect(() => onSharingChange(() => { reload(); }), [reload]);
+
   return (
     <Screen footer={<SignOut />}>
       <Title>Patients</Title>
-      <Notice>Synthetic demo patients only. No real patient data is shown.</Notice>
+      <Notice>Only patients who share their information with you appear here. SAN-001…005 are synthetic demo patients with a demo consent.</Notice>
       <Card title="Research evaluation" testID="open-research" onPress={() => router.push('/research')}>
         <Body muted>Compare conditions A–D on the development cases</Body>
       </Card>
-      {patients.map((p) => (
-        <Card key={p.record_id} title={p.record_id} testID={`patient-${p.record_id}`}
-          onPress={() => router.push({ pathname: '/provider/[id]', params: { id: p.record_id } })}>
-          <Body>
-            {[p.patient.age != null ? `Age ${p.patient.age}` : null, p.patient.life_stage].filter(Boolean).join(' · ')}
-          </Body>
-          <Body muted>{p.patient_reported.hair_concern ?? 'No hair concern recorded'}</Body>
+      {clients === null ? <Body muted>Loading…</Body> : null}
+      {clients?.map((c) => (
+        <Card key={c.id} title={c.name} testID={`patient-${c.id}`}
+          onPress={() => router.push({ pathname: '/provider/[id]', params: { id: c.id } })}>
+          <Body muted>{c.shared.length ? `Shares: ${c.shared.map(categoryLabel).join(', ')}` : 'Connected, nothing shared yet'}</Body>
         </Card>
       ))}
     </Screen>

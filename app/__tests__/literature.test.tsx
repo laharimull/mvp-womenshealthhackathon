@@ -1,4 +1,5 @@
 // Literature briefing on the clinician brief: one card per cited paper, draft badge, read-aloud with progress.
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import * as Speech from 'expo-speech';
 import { useLocalSearchParams } from 'expo-router';
@@ -18,6 +19,8 @@ const IDS = ['SAN-001', 'SAN-002', 'SAN-003', 'SAN-004', 'SAN-005'];
 
 async function openBrief(id: string, output: EngineOutput = SAVED[id].output) {
   params.mockReturnValue({ id });
+  // A signed-in provider: SAN patients share their brief with any provider (demo consent).
+  await AsyncStorage.setItem('hairhealth.user', JSON.stringify({ name: 'Dr Test', email: 'dr.test@example.com', role: 'provider' }));
   const load = jest.fn(async (): Promise<EngineResponse> => ({ ...SAVED[id], output, source: 'live' }));
   await render(<PatientBrief load={load} />);
   await waitFor(() => expect(screen.getByTestId('literature-briefing')).toBeTruthy());

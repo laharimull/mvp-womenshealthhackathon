@@ -1,5 +1,11 @@
 // Mock auth and on-device history. Demo only: nothing leaves the device except the cross-check call.
+// One client's data per device ("the owner"). Signing out keeps it, so a stylist or provider she connected with
+// can sign in on this device and see what she chose to share; "Delete my data" (Sharing screen) erases it.
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
+import { clearLabs } from '@/lib/labs';
+import { forgetSalonRecords } from '@/lib/salon';
+import { accountId, forgetClient, registerAccount } from '@/lib/sharing';
 
 import type { Answers } from '@/lib/questionnaire';
 
@@ -31,18 +37,44 @@ export interface Assessment {
 
 const USER_KEY = 'hairhealth.user';
 const ASSESSMENTS_KEY = 'hairhealth.assessments';
+const OWNER_KEY = 'hairhealth.owner';
 
 export async function getUser(): Promise<User | null> {
   const raw = await AsyncStorage.getItem(USER_KEY);
   return raw ? (JSON.parse(raw) as User) : null;
 }
 
-export async function saveUser(user: User): Promise<void> {
-  await AsyncStorage.setItem(USER_KEY, JSON.stringify(user));
+/** The client whose data is on this device (her email, lower-case), if any. */
+export async function getOwner(): Promise<string | null> {
+  return AsyncStorage.getItem(OWNER_KEY);
 }
 
+/** Why this sign-up can't go ahead, or null. A second client can't take over another client's data. */
+export async function signUpProblem(user: User): Promise<string | null> {
+  const owner = await getOwner();
+  if (user.role === 'consumer' && owner && owner !== accountId(user.email)) {
+    return 'This demo device already holds another person\'s hair-health data. Sign in with her email, or ask her to use "Delete my data" on her Sharing screen first.';
+  }
+  return null;
+}
+
+export async function saveUser(user: User): Promise<void> {
+  await AsyncStorage.setItem(USER_KEY, JSON.stringify(user));
+  await registerAccount(user);
+  if (user.role === 'consumer' && !(await getOwner())) await AsyncStorage.setItem(OWNER_KEY, accountId(user.email));
+}
+
+/** Signs out only. Her data, sharing choices and consent log stay on this device. */
 export async function signOut(): Promise<void> {
-  await AsyncStorage.multiRemove([USER_KEY, ASSESSMENTS_KEY]);
+  await AsyncStorage.removeItem(USER_KEY);
+}
+
+/** Erases the client's data on this device: assessments, lab files, connections, consent log, salon records. */
+export async function deleteMyData(clientId: string): Promise<void> {
+  await clearLabs();
+  await forgetSalonRecords(clientId);
+  await forgetClient(clientId);
+  await AsyncStorage.multiRemove([ASSESSMENTS_KEY, OWNER_KEY, USER_KEY]);
 }
 
 export async function getAssessments(): Promise<Assessment[]> {
