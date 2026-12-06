@@ -131,6 +131,27 @@ describe("engine on development cases", () => {
     for (const id of DEV_CASES) for (const c of ["A", "B", "C"] as const) assert.deepEqual(run(id, c).not_assessed, [], `${id} ${c}`);
   });
 
+  test("a lab marked missing or not collected asks whether it was checked (B, C); condition A says labs are withheld", () => {
+    const withLab = (id: string, c: "A" | "B" | "C", test: string, status: string) => {
+      const rec = loadCase(id, c);
+      rec.biological = (rec.biological ?? []).map((b) => (b.test === test ? { ...b, value: null, status } : b));
+      return runEngine(rec, c, k);
+    };
+    const items = (r: ReturnType<typeof run>, rule: string) => r.missing_information.filter((m) => m.rule_id === rule).map((m) => m.item);
+    for (const [test, rule, item] of [["Ferritin", "MI-IRON-01", "No ferritin result"], ["TSH", "MI-THY-01", "No TSH result"]] as const) {
+      for (const status of ["missing", "not_collected"]) {
+        for (const c of ["B", "C"] as const) assert.deepEqual(items(withLab("SAN-002", c, test, status), rule), [item], `${test} ${status} ${c}`);
+        assert.deepEqual(items(withLab("SAN-002", "A", test, status), rule), ["Labs not available in this condition"], `${test} ${status} A`);
+      }
+      // Present, or present with an unclear unit (covered by VAL-UNIT-01 / MI-THY-02): not "no result".
+      for (const c of ["B", "C"] as const) {
+        assert.deepEqual(items(run("SAN-002", c), rule), [], `${test} present ${c}`);
+        assert.deepEqual(items(withLab("SAN-002", c, test, "unit_unclear"), rule), [], `${test} unit_unclear ${c}`);
+      }
+      assert.deepEqual(items(run("SAN-002", "A"), rule), ["Labs not available in this condition"], `${test} A`);
+    }
+  });
+
   test("engine output never breaks the non-diagnostic boundary", () => {
     for (const id of DEV_CASES) for (const c of ["A", "B", "C"] as const) assert.deepEqual(run(id, c).boundary_violations, [], `${id} ${c}`);
   });

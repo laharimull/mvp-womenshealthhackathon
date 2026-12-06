@@ -177,6 +177,22 @@ class TestScorer(unittest.TestCase):
         self.assertEqual(s["false_alarms"], 1, "S-IRON-01 is neither credited nor penalized")
         self.assertEqual(s["additional_safety_flags"], 1)
 
+    def test_labs_withheld_by_condition_a_are_not_missing_data(self):
+        withheld = {"rule_id": "MI-IRON-01", "item": sc.WITHHELD_BY_CONDITION}
+        from_record = {"rule_id": "MI-IRON-01", "item": "No ferritin result"}
+        key = pd.DataFrame([{"case_id": "SAN-001", "expected_considerations": "MISSING_DATA", "expected_urgent_flags": "none"}])
+        mapping = sc.load_signal_codes()
+        for condition, item, counted in (("A", withheld, False), ("A", from_record, True), ("B", from_record, True)):
+            f = engine_file("SAN-001", condition=condition)
+            f["output"]["missing_information"] = [item]
+            self.assertEqual("MISSING_DATA" in sc.engine_codes(f, mapping).codes, counted, (condition, item["item"]))
+            res = sc.score([f], key)[0]
+            self.assertEqual(res["found"], ["MISSING_DATA"] if counted else [], (condition, item["item"]))
+        # Condition D's missing items are filtered the same way before keyword coding.
+        d = engine_file("SAN-001", condition="D")
+        d["output"]["missing_information"] = [withheld]
+        self.assertNotIn("MISSING_DATA", sc.d_codes(d, sc.load_d_keywords()).codes)
+
     def test_misses_and_extras(self):
         files = [engine_file("SAN-001", signals=["R-IRON-LAB-01"], missing=["MI-THY-01"])]
         key = pd.DataFrame([{"case_id": "SAN-001", "expected_considerations": "IRON_STATUS;DIET_NUTRITION",

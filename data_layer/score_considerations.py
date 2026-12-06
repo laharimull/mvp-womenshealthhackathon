@@ -15,7 +15,8 @@ concept IDs from concepts.csv, ";"-separated, or "none"). The scorer refuses to 
 
 How output becomes codes:
   - Conditions A-C: every signal, safety flag and missing-information item carries a rule ID, mapped by
-    server/src/evaluation/signal_codes.csv. A fired safety rule's `red_flag_concepts` are the urgent flags it raises.
+    server/src/evaluation/signal_codes.csv. Missing-information items count only when something is missing from the
+    record: condition A's "Labs not available in this condition" (labs withheld by design) is not counted. A fired safety rule's `red_flag_concepts` are the urgent flags it raises.
     A BLOCKED safety rule never fires; when it matched, the engine shows "not assessed by this tool, please talk to a
     clinician" instead. That counts as finding its red-flag concepts and is reported in its own column.
   - Condition D (general-purpose Claude): free text, so it's coded by keyword patterns
@@ -73,6 +74,14 @@ RULE_NOTES = [
     "(SAN-005: TPO 991.4 IU/mL, TSH 4.62 mIU/L within 0.50-8.21) are missed. DRAFT, not BLOCKED; a question for the "
     "clinician review, not changed here.",
 ]
+# Condition A withholds labs by design, so its "Labs not available in this condition" items say nothing about the
+# record. Only items missing from the record count as MISSING_DATA, the same for every condition.
+WITHHELD_BY_CONDITION = "Labs not available in this condition"
+
+
+def from_record(items: list[dict]) -> list[dict]:
+    """Missing-information items about the record itself (drops items about what the condition withheld)."""
+    return [m for m in items if m.get("item", "").strip() != WITHHELD_BY_CONDITION]
 
 
 def reading_note(results: list[dict]) -> list[str]:
@@ -83,6 +92,8 @@ def reading_note(results: list[dict]) -> list[str]:
             "  - C equals B by design: evidence supports and cites signals, it doesn't add them, so C raises the same codes as B.",
             f"  - n = {sum(cases.values())} expected codes across {len(cases)} cases: one case moves a score by several points.",
             "  - Scored against an AI-drafted answer key (not blind, not clinician-reviewed); condition D is keyword-coded.",
+            f"  - MISSING_DATA counts only items missing from the record: condition A's \"{WITHHELD_BY_CONDITION}\" items "
+            "are not counted.",
             *[f"  - {n}" for n in RULE_NOTES]]
 
 
@@ -187,7 +198,7 @@ def engine_codes(file: dict, mapping: dict) -> Raised:
     """Conditions A-C: by rule ID."""
     out, raised = file["output"], Raised()
     items = ([(s["rule_id"], False) for s in out["signals"]] + [(s["rule_id"], True) for s in out["safety_flags"]]
-             + [(m["rule_id"], False) for m in out["missing_information"]])
+             + [(m["rule_id"], False) for m in from_record(out["missing_information"])])
     for rule_id, is_safety in items:
         m = mapping.get(rule_id)
         if m is None:
@@ -211,7 +222,7 @@ def d_codes(file: dict, keywords) -> Raised:
     out, raised = file["output"], Raised()
     texts = {
         "signals": [" ".join([s.get("label", ""), s.get("output_signal", ""), *s.get("rationale", [])]) for s in out["signals"]],
-        "missing_information": [m.get("item", "") for m in out["missing_information"]],
+        "missing_information": [m.get("item", "") for m in from_record(out["missing_information"])],
     }
     for target, applies_to, pattern in keywords:
         if applies_to == "safety_flags":

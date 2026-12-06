@@ -172,6 +172,12 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     if (!b || b.status !== "present" || !Number.isFinite(num(b.value)) || num(b.value) < 0) return undefined;
     return b as Lab & { value: number };
   };
+  // No result at all: the record has no entry, or an entry marked missing / not_collected. A result with an
+  // unclear unit is not "no result" (VAL-UNIT-01 and MI-THY-02 cover it).
+  const noResult = (test: string): boolean => {
+    const b = labs.get(test);
+    return !b || b.status === "missing" || b.status === "not_collected";
+  };
   for (const b of labs.values()) {
     if (b.status === "unit_unclear") validation.push(`${b.test}: unit unclear (${b.unit_reported ?? "?"}); value not interpreted`);
     else if (b.status === "present" && (!Number.isFinite(num(b.value)) || num(b.value) < 0)) validation.push(`${b.test}: implausible value; not interpreted`);
@@ -214,7 +220,7 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     if (age >= 50) fire("UNC-AGE-01", `Age ${age}: ferritin thresholds were studied in women up to 49`);
   }
   if (did("R-IRON-LAB-01") || did("R-IRON-LAB-02") || did("S-IRON-01")) fire("MI-IRON-02", "No complete blood count in the record");
-  if (hair && condition !== "A" && !labs.has("Ferritin")) fire("MI-IRON-01", "No ferritin result");
+  if (hair && condition !== "A" && noResult("Ferritin")) fire("MI-IRON-01", "No ferritin result");
   if (hair && condition === "A") fire("MI-IRON-01", "Labs not available in this condition");
 
   // ---- thyroid ----
@@ -234,7 +240,7 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
   fill("R-THY-COMB-01", { symptom: thySymptom, value: tsh?.value });
   const ft4 = labs.get("Free T4");
   if ((tshHigh || tshLow) && (!ft4 || ft4.status !== "present")) fire("MI-THY-02", "Free T4 missing or unit unclear");
-  if ((did("R-THY-SYM-01") || hair) && condition !== "A" && !labs.has("TSH")) fire("MI-THY-01", "No TSH result");
+  if ((did("R-THY-SYM-01") || hair) && condition !== "A" && noResult("TSH")) fire("MI-THY-01", "No TSH result");
   if ((did("R-THY-SYM-01") || hair) && condition === "A") fire("MI-THY-01", "Labs not available in this condition");
   if (has("BIOTIN") && (labs.has("TSH") || labs.has("Free T4"))) fire("MI-THY-03", "Reported a biotin-containing supplement");
   const ft4u = usable("Free T4");
