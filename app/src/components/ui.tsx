@@ -23,8 +23,8 @@ export function Heading({ children }: { children: ReactNode }) {
   return <Text accessibilityRole="header" style={type.heading}>{children}</Text>;
 }
 
-export function Body({ children, muted }: { children: ReactNode; muted?: boolean }) {
-  return <Text style={muted ? type.small : type.body}>{children}</Text>;
+export function Body({ children, muted, testID }: { children: ReactNode; muted?: boolean; testID?: string }) {
+  return <Text style={muted ? type.small : type.body} testID={testID}>{children}</Text>;
 }
 
 type ButtonProps = {
@@ -127,11 +127,13 @@ const styles = StyleSheet.create({
 });
 
 /** An on/off row (accessible switch): a label, an explanation, and its state in words. */
-export function Toggle({ label, explain, on, onChange, testID, disabled }: {
+export function Toggle({ label, explain, on, onChange, testID, disabled, onText = 'Shared', offText = 'Off', role = 'switch' }: {
   label: string; explain?: string; on: boolean; onChange: (on: boolean) => void; testID?: string; disabled?: boolean;
+  /** Words for the state (default "Shared" / "Off"). */ onText?: string; offText?: string;
+  /** 'radio' for choosing one of several. */ role?: 'switch' | 'radio';
 }) {
   return (
-    <Pressable accessibilityRole="switch" accessibilityLabel={label} accessibilityHint={explain}
+    <Pressable accessibilityRole={role} accessibilityLabel={label} accessibilityHint={explain}
       accessibilityState={{ checked: on, disabled: !!disabled }} disabled={disabled} testID={testID}
       onPress={() => onChange(!on)}
       style={({ pressed }) => [styles.toggle, on && { borderColor: colors.primary, backgroundColor: colors.selected }, pressed && { opacity: 0.8 }, disabled && { opacity: 0.5 }]}>
@@ -139,7 +141,7 @@ export function Toggle({ label, explain, on, onChange, testID, disabled }: {
         <Text style={[type.body, { fontFamily: fonts.bold }]}>{label}</Text>
         {explain ? <Text style={type.small}>{explain}</Text> : null}
       </View>
-      <Text style={[type.body, { fontFamily: fonts.bold, color: on ? colors.primary : colors.textMuted }]}>{on ? 'Shared' : 'Off'}</Text>
+      <Text style={[type.body, { fontFamily: fonts.bold, color: on ? colors.primary : colors.textMuted }]}>{on ? onText : offText}</Text>
     </Pressable>
   );
 }

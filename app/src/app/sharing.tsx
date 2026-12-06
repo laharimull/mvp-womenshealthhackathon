@@ -14,6 +14,7 @@ import { deleteMyData, getUser } from '@/lib/storage';
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
 export function describeEvent(e: ConsentEvent): string {
+  if (e.what === 'lab_request') return `${when(e.at)} · ${e.pro_name}: Lab request sent`;
   const what = e.what === 'connection' ? 'Connection' : e.what === 'photo' ? 'A photo' : categoryLabel(e.what as Category);
   const action = e.what === 'connection'
     ? (e.action === 'granted' ? 'connected' : 'consent withdrawn')

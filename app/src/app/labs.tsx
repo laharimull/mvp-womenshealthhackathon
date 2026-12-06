@@ -8,8 +8,12 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 
+import { RequestLabs } from '@/components/CareNext';
 import { Body, Button, Card, Notice, Screen } from '@/components/ui';
+import { labsMissing } from '@/lib/care';
+import type { EngineOutput } from '@/lib/engine';
 import { addLab, getLabs, type LabUpload, type PickedFile, removeLab } from '@/lib/labs';
+import { getAssessments } from '@/lib/storage';
 import { colors, fonts, space, type } from '@/lib/theme';
 
 const isWeb = Platform.OS === 'web';
@@ -19,10 +23,12 @@ export default function LabsScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [confirmId, setConfirmId] = useState<string | null>(null);
+  const [output, setOutput] = useState<EngineOutput | null | undefined>(undefined);
 
   useFocusEffect(
     useCallback(() => {
       getLabs().then(setLabs);
+      getAssessments().then((all) => setOutput(all.find((a) => a.engine)?.engine?.output ?? null));
     }, []),
   );
 
@@ -93,6 +99,7 @@ export default function LabsScreen() {
         Add photos or PDFs of your blood test results, for example iron (ferritin), thyroid (TSH) or vitamin D. Keep
         them together here to show your healthcare provider.
       </Body>
+      {output !== undefined ? <RequestLabs output={output} show={labsMissing(output, labs.length > 0)} /> : null}
       <Notice testID="labs-privacy">
         Your files stay on this phone. The app keeps them for you but does not read the numbers in them yet.
       </Notice>

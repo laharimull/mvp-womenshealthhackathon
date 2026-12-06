@@ -62,3 +62,11 @@ export function checkStylistText(text: string): StylistFlag[] {
   }
   return out;
 }
+
+export type ProviderFlag = { text: string; kind: BoundaryViolation['kind'] };
+
+/** Diagnosis, medication, dose or treatment wording in a provider's message to a client (the engine's patterns). */
+export function checkProviderText(text: string): ProviderFlag[] {
+  return checkStylistText(text).filter((f): f is ProviderFlag => f.kind in KIND_IS_ENGINE);
+}
+const KIND_IS_ENGINE: Record<BoundaryViolation['kind'], true> = { diagnosis: true, medication: true, dose: true, treatment: true };

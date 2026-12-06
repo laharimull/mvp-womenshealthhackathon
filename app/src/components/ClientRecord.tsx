@@ -27,7 +27,7 @@ export function ClientRecord({ view, audience }: { view: ClientView; audience: '
         <Card title="Survey answers" testID="shared-survey">
           {view.survey.about ? <Body muted>{view.survey.about}</Body> : null}
           {view.survey.lines.length === 0 ? <Body muted>No answers yet.</Body> : view.survey.lines.map((l, i) => (
-            <Body key={i}>{l.question}: {l.answer}</Body>
+            <Body key={i}>{l.question}{/[?:.]$/.test(l.question) ? ' ' : ': '}{l.answer}</Body>
           ))}
         </Card>
       ) : null}

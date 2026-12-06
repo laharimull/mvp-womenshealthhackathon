@@ -101,6 +101,16 @@ export default function PatientBrief({ load }: { load?: Load } = {}) {
           ) : null}
         </>
       )}
+      {view.requests?.length ? (
+        <Card title="Lab requests" testID="brief-requests">
+          {view.requests.map((r) => (
+            <Body key={r.id}>
+              {new Date(r.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' })} · {r.status === 'sent' ? 'Pending' : r.status === 'accepted' ? 'Accepted' : 'Declined'}
+              {r.note ? ` · Her note: ${r.note}` : ''}{r.response ? ` · Your reply: ${r.response}` : ''}
+            </Body>
+          ))}
+        </Card>
+      ) : null}
       <Disclaimer />
     </Screen>
   );

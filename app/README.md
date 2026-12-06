@@ -175,6 +175,13 @@ engine cites it (title, journal, year and link come from the citation). Its summ
 - **Photos** need *photos* shared, plus her yes on the stylist's phone each time (logged, including a no). They use `expo-image-picker`, already installed.
 - **Demo on one device.** Sign out keeps her data; *Delete my data* on Sharing erases it. To see the other side, sign up as `rosa.stylist@example.com` (stylist) or `dr.lee@example.com` (provider). SAN-001…005 are synthetic patients with labelled demo consents.
 
+## Lab requests and "Which specialist might help"
+
+- **Request labs** (her side) shows on the signal profile and the labs screen when a lab is missing or unclear in her latest output (or she has no lab results). It asks a connected provider to talk about whether testing makes sense; the provider decides which tests. "Tests you might ask about" are the engine's `tests_to_ask`, unchanged. The request (her name, the date, her note) is always shared with that provider; anything else uses the same sharing switches and consent log as *Sharing*, off by default. Her side shows Sent, then Accepted or Declined with the provider's message.
+- **Provider inbox** (*Lab requests* on the provider home) lists pending requests from connected patients with only what each shares (`requestsFor` and `respondToRequest` in `src/lib/access.ts`). Accepting pre-fills the agreed message; every reply is checked for diagnosis, medicine, dose or treatment wording first (`checkProviderText`). *Book a time* is a placeholder. Requests appear in the patient's clinician brief.
+- **Which specialist might help** turns the engine's specialty values into plain words (`src/lib/care.ts`). Anything it can't map is shown as the engine wrote it; a test checks that every specialty in `rules.csv` maps.
+- **Safety first:** when the output has a safety flag, "Contact a clinician promptly" appears above the request and the specialist card, and the request becomes a secondary button.
+
 ## Still drafts
 
 - Rules and evidence are DRAFT (`drafts/rules_evidence/REVIEW_NOTES.md`); the app marks evidence "DRAFT".

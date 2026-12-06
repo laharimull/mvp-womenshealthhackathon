@@ -6,6 +6,7 @@ import { type EngineOutput, type EngineResponse, type TimelineRow, caseOutput } 
 import { getLabs, type LabUpload } from '@/lib/labs';
 import { type Answer, questionById } from '@/lib/questionnaire';
 import { getPatient, patients } from '@/lib/records';
+import { allRequests, type LabRequest, setResponse } from '@/lib/requests';
 import {
   addMessage, addObservationRecord, addPhotoRecord, type Area, type Finding, getMessages, getObservations, getPhotos,
   type Message, newId, type Observation, type Photo,
@@ -56,6 +57,8 @@ export interface ClientView {
   timeline?: TimelineRow[];
   observations?: Observation[];
   photos?: Photo[];
+  /** Her lab requests to this provider. Always visible to that provider: the request itself is always shared. */
+  requests?: LabRequest[];
   source?: EngineResponse['source'];
   error?: string;
 }
@@ -122,6 +125,7 @@ export async function clientView(
   }
   if (has('observations')) view.observations = await getObservations(clientId);
   if (has('photos')) view.photos = await getPhotos(clientId);
+  if (viewer.kind === 'provider') view.requests = await requestsFromClient(viewer, clientId);
   return view;
 }
 
@@ -166,4 +170,42 @@ export async function recordPhoto(
   const uri = await keep(); // takes the photo; null if the camera was cancelled
   if (!uri) return null;
   return addPhotoRecord({ id: newId('photo'), client_id: clientId, pro_id: viewer.id, pro_name: viewer.name, uri, at: now.toISOString() });
+}
+
+// ---------- lab requests (providers) ----------
+
+async function requestsFromClient(viewer: Viewer, clientId: string): Promise<LabRequest[]> {
+  return (await allRequests())
+    .filter((r) => r.client_id === clientId && r.pro_id === viewer.id)
+    .sort((a, b) => b.created_at.localeCompare(a.created_at));
+}
+
+export interface InboxItem { request: LabRequest; client: ClientView }
+
+/**
+ * Lab requests sent to this provider by clients who are still connected with them (newest first), each with only
+ * what that client shares. Withdrawing consent removes her requests from the inbox.
+ */
+export async function requestsFor(viewer: Viewer, status: LabRequest['status'] | 'all' = 'sent'): Promise<InboxItem[]> {
+  if (viewer.kind !== 'provider') return [];
+  const mine = (await allRequests()).filter((r) => r.pro_id === viewer.id && (status === 'all' || r.status === status));
+  const out: InboxItem[] = [];
+  for (const request of mine.sort((a, b) => b.created_at.localeCompare(a.created_at))) {
+    const client = await clientView(viewer, request.client_id);
+    if (client.connected) out.push({ request, client });
+  }
+  return out;
+}
+
+/** Accepts or declines one of this provider's pending requests, and sends her the message (same thread store as chat). */
+export async function respondToRequest(
+  viewer: Viewer, requestId: string, accept: boolean, message: string, now = new Date(),
+): Promise<LabRequest> {
+  const r = (await allRequests()).find((x) => x.id === requestId);
+  if (!r || r.pro_id !== viewer.id || viewer.kind !== 'provider') throw new NotAllowed('This request was not sent to you.');
+  await ensureAccess(viewer, r.client_id);
+  if (r.status !== 'sent') throw new NotAllowed('This request was already answered.');
+  const updated = await setResponse(r.id, accept ? 'accepted' : 'declined', message, now);
+  if (message.trim()) await sendAsPro(viewer, r.client_id, message, now);
+  return updated;
 }
