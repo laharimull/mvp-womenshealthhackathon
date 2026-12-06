@@ -1,0 +1,364 @@
+pub_id,alias_id,source_round,id_system,classification,role_in_round,domains_in_round,source_file,matched_on
+PUB-0001,IRON-R1-001,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0002,IRON-R1-002,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0003,IRON-R1-003,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0004,IRON-R1-004,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0005,IRON-R1-005,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,code
+PUB-0006,IRON-R1-006,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0007,IRON-R1-007,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0008,IRON-R1-008,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0009,IRON-R1-009,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0010,IRON-R1-010,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0011,IRON-R1-011,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0012,IRON-R1-012,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0013,IRON-R1-013,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0014,IRON-R1-014,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0015,IRON-R1-015,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0016,IRON-R1-016,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0017,IRON-R1-017,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0018,IRON-R1-019,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0019,IRON-R1-020,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0020,IRON-R1-021,R1,verification file (R1),Core,verified core publication,Iron,83a944ed-02_Publication_References.csv,pmid
+PUB-0021,T-001,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0022,T-002,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,code
+PUB-0023,T-003,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0024,T-004,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0025,T-005,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0026,T-006,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0027,T-007,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0028,T-008,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0029,T-009,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0030,T-010,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0031,T-011,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0032,T-012,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0033,T-013,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0034,T-014,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0016,T-015,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0035,T-016,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0036,T-017,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0037,T-018,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0038,T-019,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0039,T-026,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0040,T-043,R2,verification file (R2),Core,verified core publication,Thyroid,08afac7c-2_Publication_References.csv,pmid
+PUB-0041,H-001,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0042,H-002,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0043,H-003,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0044,H-004,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,code
+PUB-0045,H-005,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0046,H-006,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0047,H-007,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0048,H-008,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0049,H-009,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0050,H-010,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0051,H-011,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0052,H-012,R3,verification file (R3),Supplementary,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0053,H-013,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0054,H-014,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0055,H-015,R3,verification file (R3),Supplementary,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0056,H-016,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0057,H-017,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0058,H-018,R3,verification file (R3),Supplementary,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0059,H-019,R3,verification file (R3),Supplementary,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0060,H-020,R3,verification file (R3),Core,Verified (Full text examined in Round 3),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0061,H-021,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0062,H-022,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0063,H-023,R3,verification file (R3),Core,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0064,H-024,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0065,H-025,R3,verification file (R3),Core,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0066,H-026,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0067,H-027,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0068,H-028,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0069,H-029,R3,verification file (R3),Core,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0070,H-030,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0071,H-031,R3,verification file (R3),Core,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0072,H-032,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0073,H-033,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0074,H-034,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0075,H-035,R3,verification file (R3),Core,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0076,H-036,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0077,H-037,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0078,H-038,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0079,H-039,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0080,H-040,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0081,H-041,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0082,H-042,R3,verification file (R3),Core,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0083,H-043,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0084,H-044,R3,verification file (R3),Core,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0085,H-045,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0086,H-046,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0087,H-047,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0088,H-048,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0089,H-049,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0090,H-050,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0091,H-051,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0092,H-052,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0093,H-053,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0094,H-054,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0095,H-055,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0096,H-056,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0097,H-057,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0098,H-058,R3,verification file (R3),Pending,PubMed free-article label; publisher text not retrieved; no abstract,Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0099,H-059,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0100,H-060,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0101,H-061,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0102,H-062,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0103,H-063,R3,verification file (R3),Supplementary,Unverified (Preserved for subsequent review),Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0104,H-064,R3,verification file (R3),Supplementary,Publisher locator; full-text access not established,Midlife,2d4cda88-Round3_01_Publication_List.xlsx,pmid
+PUB-0105,X-001,R4,verification file (R4),Core,Domain: Iron (Hb/anemia) x Thyroid (MR & observational). Contrasts with X-002 (IPD meta-analysis) and X-003 (EPIC-Norfolk) on thyroid dysfunction -> anemia.,Domain: Iron (Hb/anemia) x Thyroid (MR & observational),aaafb5c1-02_Publication_References.csv,pmid
+PUB-0106,X-002,R4,verification file (R4),Core,Domain: Iron (Hb/anemia) x Thyroid. Overlaps with X-003 (EPIC-Norfolk is 1 of the 16 cohorts pooled in X-002). Contrasts with X-001 (euthyroid-range MR).,Domain: Iron (Hb/anemia) x Thyroid,aaafb5c1-02_Publication_References.csv,pmid
+PUB-0107,X-003,R4,verification file (R4),Core,Domain: Iron (Hb/anemia) x Thyroid. Overlaps with X-002 (EPIC-Norfolk cohort is included in X-002 IPD meta-analysis). Abstract only.,Domain: Iron (Hb/anemia) x Thyroid,aaafb5c1-02_Publication_References.csv,pmid
+PUB-0108,X-004,R4,verification file (R4),Core,Domain: Iron deficiency x Thyroid function. Overlaps with D2 T-033 (Garofalo et al. 2023 systematic review includes X-004 Di@bet.es as a primary study).,Domain: Iron deficiency x Thyroid function,aaafb5c1-02_Publication_References.csv,pmid
+PUB-0109,X-005,R4,verification file (R4),Core,Domain: Iron supplement x Thyroid treatment (pharmacokinetic LT4 interaction). Abstract only.,Domain: Iron supplement x Thyroid treatment (pharmacokinetic LT4 interaction),aaafb5c1-02_Publication_References.csv,pmid
+PUB-0110,X-006,R4,verification file (R4),Core,Domain: Thyroid x Menopausal transition (longitudinal trajectories). Independent primary cohort.,Domain: Thyroid x Menopausal transition (longitudinal trajectories),aaafb5c1-02_Publication_References.csv,pmid
+PUB-0111,X-007,R4,verification file (R4),Core,Domain: Thyroid x Menstrual bleeding (reproductive-age). Indirectly linked to iron domain via unmeasured bleeding -> iron inference.,Domain: Thyroid x Menstrual bleeding (reproductive-age),aaafb5c1-02_Publication_References.csv,pmid
+PUB-0112,X-008,R4,verification file (R4),Core,"Domain: Reproductive endocrinology / Amenorrhea work-up (ASRM 2024 guideline; includes TSH, prolactin, FSH, hCG).","Domain: Reproductive endocrinology / Amenorrhea work-up (ASRM 2024 guideline; includes TSH, prolactin, FSH, hCG)",aaafb5c1-02_Publication_References.csv,pmid
+PUB-0113,X-009,R4,verification file (R4),Core,Domain: Menopausal hormone therapy (oral vs transdermal E2 + micronized progesterone) x Thyroid function. Complements X-010 (oral CEE); differs on progestogen effect (MP vs MPA).,Domain: Menopausal hormone therapy (oral vs transdermal E2 + micronized progesterone) x Thyroid function,aaafb5c1-02_Publication_References.csv,pmid
+PUB-0114,X-010,R4,verification file (R4),Core,Domain: Oral estrogen therapy (CEE) x Thyroid hormone requirement. Complements X-009 (oral vs transdermal E2).,Domain: Oral estrogen therapy (CEE) x Thyroid hormone requirement,aaafb5c1-02_Publication_References.csv,pmid
+PUB-0115,X-011,R4,verification file (R4),Core,Domain: Iron biomarkers (ferritin) x Menopausal transition x Metabolic health. Complements X-012 (postmenopausal iron stores).,Domain: Iron biomarkers (ferritin) x Menopausal transition x Metabolic health,aaafb5c1-02_Publication_References.csv,pmid
+PUB-0116,X-012,R4,verification file (R4),Core,Domain: Iron biomarkers x Menopausal status (CoLaus & PREVEND). Complements X-011 (longitudinal ferritin trajectory).,Domain: Iron biomarkers x Menopausal status (CoLaus & PREVEND),aaafb5c1-02_Publication_References.csv,pmid
+PUB-0117,X-013,R4,verification file (R4),Core,Domain: Menopausal hormone therapy x Iron stores (NHANES). Contrasts with/complements X-011 & X-012 on estrogen/menopause iron regulation.,Domain: Menopausal hormone therapy x Iron stores (NHANES),aaafb5c1-02_Publication_References.csv,pmid
+PUB-0118,X-014,R4,verification file (R4),Core,Domain: Multi-biomarker testing utility in Telogen Effluvium (TriNetX). Contrasts with broad-panel assumption across hair/iron/thyroid.,Domain: Multi-biomarker testing utility in Telogen Effluvium (TriNetX),aaafb5c1-02_Publication_References.csv,pmid
+PUB-0119,X-015,R4,verification file (R4),Core,Domain: Iron x Thyroid x Sex hormones x FPHL severity + trichoscopy. Complements X-014 (null severity/lab link) and contrasts with X-016 (non-menopausal hair loss).,Domain: Iron x Thyroid x Sex hormones x FPHL severity + trichoscopy,aaafb5c1-02_Publication_References.csv,pmid
+PUB-0120,X-016,R4,verification file (R4),Core,Domain: Iron stores (ferritin <40 ug/L) x Excessive hair loss x Menopausal status. Abstract only; contrasts with X-014/X-015.,Domain: Iron stores (ferritin <40 ug/L) x Excessive hair loss x Menopausal status,aaafb5c1-02_Publication_References.csv,pmid
+PUB-0121,D2 T-033,R4,verification file (R4),cross-domain core reference,Prior-round shared reference (Domain 2 + Round 4): Iron Deficiency x Thyroid Function systematic review/meta-analysis. Includes X-004 (Di@bet.es) as a primary study; must be de-duplicated.,Prior-round shared reference (Domain 2 + Round 4): Iron Deficiency x Thyroid Function systematic review/meta-analysis,aaafb5c1-02_Publication_References.csv,pmid
+PUB-0017,draft:EV-IRON-01,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-IRON-01,iron,drafts/rules_evidence/evidence.csv,pmid
+PUB-0017,draft:EV-IRON-02,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-IRON-02,iron,drafts/rules_evidence/evidence.csv,pmid
+PUB-0008,draft:EV-IRON-03,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-IRON-03,iron,drafts/rules_evidence/evidence.csv,pmid
+PUB-0122,draft:EV-IRON-04,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-IRON-04,iron,drafts/rules_evidence/evidence.csv,pmid
+PUB-0123,draft:EV-IRON-05,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-IRON-05,iron,drafts/rules_evidence/evidence.csv,pmid
+PUB-0124,draft:EV-IRON-06,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-IRON-06,iron,drafts/rules_evidence/evidence.csv,pmid
+PUB-0103,draft:EV-IRON-07,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-IRON-07,iron,drafts/rules_evidence/evidence.csv,pmid
+PUB-0125,draft:EV-IRON-08,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-IRON-08,iron,drafts/rules_evidence/evidence.csv,pmid
+PUB-0009,draft:EV-IRON-09,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-IRON-09,iron,drafts/rules_evidence/evidence.csv,pmid
+PUB-0126,draft:EV-THY-01,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-THY-01,thyroid,drafts/rules_evidence/evidence.csv,pmid
+PUB-0126,draft:EV-THY-02,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-THY-02,thyroid,drafts/rules_evidence/evidence.csv,pmid
+PUB-0126,draft:EV-THY-03,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-THY-03,thyroid,drafts/rules_evidence/evidence.csv,pmid
+PUB-0126,draft:EV-THY-04,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-THY-04,thyroid,drafts/rules_evidence/evidence.csv,pmid
+PUB-0126,draft:EV-THY-05,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-THY-05,thyroid,drafts/rules_evidence/evidence.csv,pmid
+PUB-0126,draft:EV-THY-06,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-THY-06,thyroid,drafts/rules_evidence/evidence.csv,pmid
+PUB-0127,draft:EV-THY-07,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-THY-07,thyroid,drafts/rules_evidence/evidence.csv,pmid
+PUB-0025,draft:EV-THY-08,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-THY-08,thyroid,drafts/rules_evidence/evidence.csv,pmid
+PUB-0045,draft:EV-MID-01,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-MID-01,midlife,drafts/rules_evidence/evidence.csv,pmid
+PUB-0085,draft:EV-MID-02,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-MID-02,midlife,drafts/rules_evidence/evidence.csv,pmid
+PUB-0085,draft:EV-MID-03,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-MID-03,midlife,drafts/rules_evidence/evidence.csv,pmid
+PUB-0085,draft:EV-MID-04,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-MID-04,midlife,drafts/rules_evidence/evidence.csv,pmid
+PUB-0082,draft:EV-MID-05,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-MID-05,midlife,drafts/rules_evidence/evidence.csv,pmid
+PUB-0128,draft:EV-TIME-01,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-TIME-01,timing,drafts/rules_evidence/evidence.csv,pmid
+PUB-0128,draft:EV-TIME-02,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-TIME-02,timing,drafts/rules_evidence/evidence.csv,pmid
+PUB-0129,draft:EV-SAFE-01,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-SAFE-01,safety,drafts/rules_evidence/evidence.csv,pmid
+PUB-0085,draft:EV-SAFE-02,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-SAFE-02,safety,drafts/rules_evidence/evidence.csv,pmid
+PUB-0130,draft:EV-SAFE-03,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-SAFE-03,safety,drafts/rules_evidence/evidence.csv,pmid
+PUB-0131,draft:EV-SAFE-04,draft,team draft evidence.csv (AM-UW),draft,cited by draft entry EV-SAFE-04,safety,drafts/rules_evidence/evidence.csv,pmid
+PUB-0004,IR-001,R1,Claude candidate workbook (PROVISIONAL),,1A Guideline: biomarker interpretation,1A Guideline: biomarker interpretation,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,title
+PUB-0001,IR-002,R1,Claude candidate workbook (PROVISIONAL),,1A Guideline: biomarker interpretation,1A Guideline: biomarker interpretation,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0132,IR-003,R1,Claude candidate workbook (PROVISIONAL),,1A Guideline: biomarker interpretation,1A Guideline: biomarker interpretation,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0133,IR-004,R1,Claude candidate workbook (PROVISIONAL),,1A Guideline/consensus: management,1A Guideline/consensus: management,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0134,IR-005,R1,Claude candidate workbook (PROVISIONAL),,1A Guideline/recommendations,1A Guideline/recommendations,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0135,IR-006,R1,Claude candidate workbook (PROVISIONAL),,1A Guideline: cause work-up,1A Guideline: cause work-up,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0136,IR-007,R1,Claude candidate workbook (PROVISIONAL),,1A Guideline: cause work-up / thresholds,1A Guideline: cause work-up / thresholds,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0137,IR-008,R1,Claude candidate workbook (PROVISIONAL),,1A Guidelines review: HMB,1A Guidelines review: HMB,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0138,IR-009,R1,Claude candidate workbook (PROVISIONAL),,1A Consensus: women,1A Consensus: women,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0122,IR-010,R1,Claude candidate workbook (PROVISIONAL),,1A Clinical review,1A Clinical review,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0139,IR-011,R1,Claude candidate workbook (PROVISIONAL),,1A Clinical interpretation,1A Clinical interpretation,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0003,IR-012,R1,Claude candidate workbook (PROVISIONAL),,1B Diagnostic accuracy: ferritin,1B Diagnostic accuracy: ferritin,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0008,IR-013,R1,Claude candidate workbook (PROVISIONAL),,1B Physiological thresholds,1B Physiological thresholds,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0006,IR-014,R1,Claude candidate workbook (PROVISIONAL),,1B Physiological thresholds,1B Physiological thresholds,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0140,IR-015,R1,Claude candidate workbook (PROVISIONAL),,1B Thresholds in practice,1B Thresholds in practice,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0141,IR-016,R1,Claude candidate workbook (PROVISIONAL),,1B Thresholds: prevalence impact,1B Thresholds: prevalence impact,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0142,IR-017,R1,Claude candidate workbook (PROVISIONAL),,1B Thresholds: reference ranges,1B Thresholds: reference ranges,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0143,IR-018,R1,Claude candidate workbook (PROVISIONAL),,1B Thresholds: screening economics,1B Thresholds: screening economics,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0144,IR-019,R1,Claude candidate workbook (PROVISIONAL),,1B Thresholds: evidence gaps,1B Thresholds: evidence gaps,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0145,IR-020,R1,Claude candidate workbook (PROVISIONAL),,1C Inflammation adjustment,1C Inflammation adjustment,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0146,IR-021,R1,Claude candidate workbook (PROVISIONAL),,1C Inflammation adjustment,1C Inflammation adjustment,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0147,IR-022,R1,Claude candidate workbook (PROVISIONAL),,1C Inflammation + prevalence,1C Inflammation + prevalence,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0148,IR-023,R1,Claude candidate workbook (PROVISIONAL),,1D NAID: systematic review,1D NAID: systematic review,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0012,IR-024,R1,Claude candidate workbook (PROVISIONAL),,1D NAID: fatigue,1D NAID: fatigue,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0149,IR-025,R1,Claude candidate workbook (PROVISIONAL),,1D NAID: IV iron,1D NAID: IV iron,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0010,IR-026,R1,Claude candidate workbook (PROVISIONAL),,1D NAID symptoms incl. hair,1D NAID symptoms incl. hair,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0150,IR-027,R1,Claude candidate workbook (PROVISIONAL),,1D Symptoms incl. hair (ID with/without anemia),1D Symptoms incl. hair (ID with/without anemia),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0009,IR-028,R1,Claude candidate workbook (PROVISIONAL),,1D NAID: systematic review (women),1D NAID: systematic review (women),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0151,IR-029,R1,Claude candidate workbook (PROVISIONAL),,1D NAID: RCT,1D NAID: RCT,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0152,IR-030,R1,Claude candidate workbook (PROVISIONAL),,1D NAID: review,1D NAID: review,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0153,IR-031,R1,Claude candidate workbook (PROVISIONAL),,1D IDA symptoms incl. hair; treatment response,1D IDA symptoms incl. hair; treatment response,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0154,IR-032,R1,Claude candidate workbook (PROVISIONAL),,1E Prevalence (young females),1E Prevalence (young females),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0155,IR-033,R1,Claude candidate workbook (PROVISIONAL),,1E Prevalence (reproductive-age women),1E Prevalence (reproductive-age women),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0156,IR-034,R1,Claude candidate workbook (PROVISIONAL),,1F Menstrual bleeding definitions,1F Menstrual bleeding definitions,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0123,IR-035,R1,Claude candidate workbook (PROVISIONAL),,1F HMB-ID relationship,1F HMB-ID relationship,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0007,IR-036,R1,Claude candidate workbook (PROVISIONAL),,1F Menstrual blood loss quantified,1F Menstrual blood loss quantified,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0157,IR-037,R1,Claude candidate workbook (PROVISIONAL),,1F HMB screening,1F HMB screening,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0158,IR-038,R1,Claude candidate workbook (PROVISIONAL),,1F HMB screening,1F HMB screening,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0159,IR-039,R1,Claude candidate workbook (PROVISIONAL),,1F Women iron metabolism (review),1F Women iron metabolism (review),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0017,IR-040,R1,Claude candidate workbook (PROVISIONAL),,1G Iron & hair: meta-analysis,1G Iron & hair: meta-analysis,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0014,IR-041,R1,Claude candidate workbook (PROVISIONAL),,1G Iron & hair: meta-analysis (TE),1G Iron & hair: meta-analysis (TE),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0160,IR-042,R1,Claude candidate workbook (PROVISIONAL),,1G Iron & hair: SR (AGA),1G Iron & hair: SR (AGA),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0161,IR-043,R1,Claude candidate workbook (PROVISIONAL),,1G Iron & hair: clinical guide,1G Iron & hair: clinical guide,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0162,IR-044,R1,Claude candidate workbook (PROVISIONAL),,1G Iron & hair: landmark review,1G Iron & hair: landmark review,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0163,IR-045,R1,Claude candidate workbook (PROVISIONAL),,1G Iron & hair: landmark review,1G Iron & hair: landmark review,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0019,IR-046,R1,Claude candidate workbook (PROVISIONAL),,1H Iron & hair: case-control (NEGATIVE),1H Iron & hair: case-control (NEGATIVE),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0020,IR-047,R1,Claude candidate workbook (PROVISIONAL),,1H Iron & hair: case series (NEGATIVE),1H Iron & hair: case series (NEGATIVE),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0164,IR-048,R1,Claude candidate workbook (PROVISIONAL),,1H Iron & hair: cross-sectional (POSITIVE),1H Iron & hair: cross-sectional (POSITIVE),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0018,IR-049,R1,Claude candidate workbook (PROVISIONAL),,1H Iron & hair: diagnostic value (TE),1H Iron & hair: diagnostic value (TE),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0016,IR-050,R1,Claude candidate workbook (PROVISIONAL),,1H Iron & hair: case-control (NEGATIVE for ferritin),1H Iron & hair: case-control (NEGATIVE for ferritin),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0165,IR-051,R1,Claude candidate workbook (PROVISIONAL),,1H Iron & hair: lab yield,1H Iron & hair: lab yield,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0040,IR-052,R1,Claude candidate workbook (PROVISIONAL),,1H Iron & hair: TE cohort,1H Iron & hair: TE cohort,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0103,IR-053,R1,Claude candidate workbook (PROVISIONAL),,1H Iron & hair: female TE cohort,1H Iron & hair: female TE cohort,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0166,IR-054,R1,Claude candidate workbook (PROVISIONAL),,1H Iron & hair: lab yield (TE),1H Iron & hair: lab yield (TE),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0167,IR-055,R1,Claude candidate workbook (PROVISIONAL),,1H Iron & hair: letter,1H Iron & hair: letter,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0015,IR-056,R1,Claude candidate workbook (PROVISIONAL),,1I Iron & hair: ferritin correction (FPHL),1I Iron & hair: ferritin correction (FPHL),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0168,IR-057,R1,Claude candidate workbook (PROVISIONAL),,1I Iron & hair: supplementation (NEGATIVE/NS),1I Iron & hair: supplementation (NEGATIVE/NS),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0169,IR-058,R1,Claude candidate workbook (PROVISIONAL),,1I Iron & hair: supplementation (TE),1I Iron & hair: supplementation (TE),Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0170,IR-059,R1,Claude candidate workbook (PROVISIONAL),,1I Multi-ingredient supplement RCT,1I Multi-ingredient supplement RCT,Iron_Status_Round1_Candidates_and_Search_Log.xlsx,pmid
+PUB-0025,TH-001,R2,Claude candidate workbook (PROVISIONAL),,2A Guideline: hypothyroidism diagnosis,2A Guideline: hypothyroidism diagnosis,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0171,TH-002,R2,Claude candidate workbook (PROVISIONAL),,2A Guideline: hypothyroidism treatment,2A Guideline: hypothyroidism treatment,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0024,TH-003,R2,Claude candidate workbook (PROVISIONAL),,2A Guideline: hyperthyroidism,2A Guideline: hyperthyroidism,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0172,TH-004,R2,Claude candidate workbook (PROVISIONAL),,2A Guideline: Graves,2A Guideline: Graves,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0173,TH-005,R2,Claude candidate workbook (PROVISIONAL),,2A Guideline: subclinical hypothyroidism,2A Guideline: subclinical hypothyroidism,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0039,TH-006,R2,Claude candidate workbook (PROVISIONAL),,2A Guideline: subclinical hypothyroidism,2A Guideline: subclinical hypothyroidism,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0174,TH-007,R2,Claude candidate workbook (PROVISIONAL),,2A Guideline: thyroid disease (NICE),2A Guideline: thyroid disease (NICE),Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0175,TH-008,R2,Claude candidate workbook (PROVISIONAL),,2A Guidelines review: subclinical hyperthyroidism,2A Guidelines review: subclinical hyperthyroidism,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0126,TH-009,R2,Claude candidate workbook (PROVISIONAL),,2A Clinical review: hypothyroidism,2A Clinical review: hypothyroidism,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0176,TH-010,R2,Claude candidate workbook (PROVISIONAL),,2A Clinical review: hypothyroidism,2A Clinical review: hypothyroidism,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0177,TH-011,R2,Claude candidate workbook (PROVISIONAL),,2A Clinical review: hyperthyroidism,2A Clinical review: hyperthyroidism,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0178,TH-012,R2,Claude candidate workbook (PROVISIONAL),,2A Clinical review: hyperthyroidism,2A Clinical review: hyperthyroidism,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0179,TH-013,R2,Claude candidate workbook (PROVISIONAL),,2A Clinical review: subclinical hypothyroidism,2A Clinical review: subclinical hypothyroidism,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0180,TH-014,R2,Claude candidate workbook (PROVISIONAL),,2A Clinical review: women,2A Clinical review: women,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0026,TH-015,R2,Claude candidate workbook (PROVISIONAL),,2B Guideline: assay interference,2B Guideline: assay interference,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0027,TH-016,R2,Claude candidate workbook (PROVISIONAL),,2B Reference intervals,2B Reference intervals,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0181,TH-017,R2,Claude candidate workbook (PROVISIONAL),,2B Outcome-based ranges,2B Outcome-based ranges,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0182,TH-018,R2,Claude candidate workbook (PROVISIONAL),,2B Age effects,2B Age effects,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0183,TH-019,R2,Claude candidate workbook (PROVISIONAL),,2B Assay interference,2B Assay interference,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0029,TH-020,R2,Claude candidate workbook (PROVISIONAL),,2B Biotin interference,2B Biotin interference,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0030,TH-021,R2,Claude candidate workbook (PROVISIONAL),,2C Symptoms: subclinical hypothyroidism (incl. hair loss),2C Symptoms: subclinical hypothyroidism (incl. hair loss),Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0032,TH-022,R2,Claude candidate workbook (PROVISIONAL),,2C Symptoms: overt hypothyroidism by sex,2C Symptoms: overt hypothyroidism by sex,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0184,TH-023,R2,Claude candidate workbook (PROVISIONAL),,2C Symptoms: attribution,2C Symptoms: attribution,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0031,TH-024,R2,Claude candidate workbook (PROVISIONAL),,2C Treatment: SCH meta-analysis,2C Treatment: SCH meta-analysis,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0185,TH-025,R2,Claude candidate workbook (PROVISIONAL),,2C Treatment: SCH RCT (TRUST),2C Treatment: SCH RCT (TRUST),Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0121,TH-026,R2,Claude candidate workbook (PROVISIONAL),,2D Confounder: iron deficiency ↔ thyroid,2D Confounder: iron deficiency ↔ thyroid,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0186,TH-027,R2,Claude candidate workbook (PROVISIONAL),,2D Confounder: iron in hypothyroid women,2D Confounder: iron in hypothyroid women,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0187,TH-028,R2,Claude candidate workbook (PROVISIONAL),,2D Confounder: biotin supplements,2D Confounder: biotin supplements,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0188,TH-029,R2,Claude candidate workbook (PROVISIONAL),,2E Thyroid & hair: review,2E Thyroid & hair: review,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0189,TH-030,R2,Claude candidate workbook (PROVISIONAL),,2E Thyroid & hair: AITD review,2E Thyroid & hair: AITD review,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0190,TH-031,R2,Claude candidate workbook (PROVISIONAL),,2E Thyroid & hair: review by alopecia type,2E Thyroid & hair: review by alopecia type,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0037,TH-032,R2,Claude candidate workbook (PROVISIONAL),,2E Thyroid & hair: AA meta-analysis,2E Thyroid & hair: AA meta-analysis,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0191,TH-033,R2,Claude candidate workbook (PROVISIONAL),,2E Thyroid & hair: AA meta-analysis,2E Thyroid & hair: AA meta-analysis,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0038,TH-034,R2,Claude candidate workbook (PROVISIONAL),,2E Thyroid & hair: AA meta-analysis (MIXED),2E Thyroid & hair: AA meta-analysis (MIXED),Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0192,TH-035,R2,Claude candidate workbook (PROVISIONAL),,2E Thyroid & hair: AA comorbidity meta-analysis,2E Thyroid & hair: AA comorbidity meta-analysis,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0034,TH-036,R2,Claude candidate workbook (PROVISIONAL),,2F Thyroid & TE: retrospective,2F Thyroid & TE: retrospective,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0035,TH-037,R2,Claude candidate workbook (PROVISIONAL),,2F Thyroid & TE: phototrichogram (NEGATIVE for TSH),2F Thyroid & TE: phototrichogram (NEGATIVE for TSH),Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0036,TH-038,R2,Claude candidate workbook (PROVISIONAL),,2F Thyroid & hair: dermoscopy,2F Thyroid & hair: dermoscopy,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0193,TH-039,R2,Claude candidate workbook (PROVISIONAL),,2F Thyroid & hair: female alopecia (NEGATIVE),2F Thyroid & hair: female alopecia (NEGATIVE),Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0194,TH-040,R2,Claude candidate workbook (PROVISIONAL),,2F Thyroid & hair: diffuse hair loss in women,2F Thyroid & hair: diffuse hair loss in women,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0195,TH-041,R2,Claude candidate workbook (PROVISIONAL),,2F Thyroid & hair: FPHL hormone testing,2F Thyroid & hair: FPHL hormone testing,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0016,TH-042,R2,Claude candidate workbook (PROVISIONAL),,2F Thyroid & TE: case-control (NEGATIVE),2F Thyroid & TE: case-control (NEGATIVE),Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0040,TH-043,R2,Claude candidate workbook (PROVISIONAL),,2F Thyroid & TE: large cohort,2F Thyroid & TE: large cohort,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0196,TH-044,R2,Claude candidate workbook (PROVISIONAL),,2F Thyroid & AA: nationwide,2F Thyroid & AA: nationwide,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0197,TH-045,R2,Claude candidate workbook (PROVISIONAL),,2F Thyroid & AA: nationwide case-control,2F Thyroid & AA: nationwide case-control,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0198,TH-046,R2,Claude candidate workbook (PROVISIONAL),,2G Mendelian randomization (thyroid ↔ alopecia),2G Mendelian randomization (thyroid ↔ alopecia),Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0199,TH-047,R2,Claude candidate workbook (PROVISIONAL),,2G Mendelian randomization (thyroid ↔ alopecia),2G Mendelian randomization (thyroid ↔ alopecia),Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0200,TH-048,R2,Claude candidate workbook (PROVISIONAL),,2G Mendelian randomization (thyroid ↔ alopecia),2G Mendelian randomization (thyroid ↔ alopecia),Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0201,TH-049,R2,Claude candidate workbook (PROVISIONAL),,2G Mendelian randomization (thyroid ↔ alopecia),2G Mendelian randomization (thyroid ↔ alopecia),Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0202,TH-050,R2,Claude candidate workbook (PROVISIONAL),,2H Mechanism: human hair follicle ex vivo,2H Mechanism: human hair follicle ex vivo,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0203,TH-051,R2,Claude candidate workbook (PROVISIONAL),,2H Mechanism: TSH receptor in female hair follicles,2H Mechanism: TSH receptor in female hair follicles,Thyroid_Round2_Candidates_and_Search_Log.xlsx,pmid
+PUB-0044,MH-001,R3,Claude candidate workbook (PROVISIONAL),Core,3A Guideline: diagnosis of perimenopause/menopause,3A Guideline: diagnosis of perimenopause/menopause,Midlife_Round3_Candidates_and_Search_Log.xlsx,code
+PUB-0042,MH-002,R3,Claude candidate workbook (PROVISIONAL),Core,3A Guideline: evaluation & management of (peri)menopause,3A Guideline: evaluation & management of (peri)menopause,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0065,MH-003,R3,Claude candidate workbook (PROVISIONAL),Core,3A Position statement: hormone therapy,3A Position statement: hormone therapy,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0063,MH-004,R3,Claude candidate workbook (PROVISIONAL),Core,3A Guideline: IMS recommendations 2025,3A Guideline: IMS recommendations 2025,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0066,MH-005,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3A Guideline: treatment of menopausal symptoms,3A Guideline: treatment of menopausal symptoms,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0061,MH-006,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3A Guideline: ACOG 2026 VMS/sleep/mood,3A Guideline: ACOG 2026 VMS/sleep/mood,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0062,MH-007,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3A Clinical guidance: perimenopause,3A Clinical guidance: perimenopause,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0064,MH-008,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3A Evidence map: quality of menopause guidelines,3A Evidence map: quality of menopause guidelines,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0096,MH-009,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3A Guideline commentary: NICE NG23,3A Guideline commentary: NICE NG23,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0045,MH-010,R3,Claude candidate workbook (PROVISIONAL),Core,3B Staging: STRAW+10,3B Staging: STRAW+10,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0048,MH-011,R3,Claude candidate workbook (PROVISIONAL),Core,3B Biomarker trajectories: FSH & estradiol (SWAN),3B Biomarker trajectories: FSH & estradiol (SWAN),Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0046,MH-012,R3,Claude candidate workbook (PROVISIONAL),Core,3B Biomarker: AMH for diagnosis/prediction of menopause,3B Biomarker: AMH for diagnosis/prediction of menopause,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0069,MH-013,R3,Claude candidate workbook (PROVISIONAL),Core,3B/3C Cohort synthesis: SWAN progress report,3B/3C Cohort synthesis: SWAN progress report,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0067,MH-014,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3B Biomarker: prediction models for menopause onset,3B Biomarker: prediction models for menopause onset,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0068,MH-015,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3B Biomarker-symptom discordance (SWAN),3B Biomarker-symptom discordance (SWAN),Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0075,MH-016,R3,Claude candidate workbook (PROVISIONAL),Core,3C Menstrual cycle changes approaching final menses,3C Menstrual cycle changes approaching final menses,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0049,MH-017,R3,Claude candidate workbook (PROVISIONAL),Core,3C Symptom prevalence across STRAW stages (AMY),3C Symptom prevalence across STRAW stages (AMY),Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0071,MH-018,R3,Claude candidate workbook (PROVISIONAL),Core,3C Global prevalence of menopausal symptoms,3C Global prevalence of menopausal symptoms,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0072,MH-019,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3C Perimenopausal abnormal uterine bleeding,3C Perimenopausal abnormal uterine bleeding,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0097,MH-020,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3C Heavy/prolonged bleeding in transition (SWAN),3C Heavy/prolonged bleeding in transition (SWAN),Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0076,MH-021,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3C VMS trajectories (SWAN),3C VMS trajectories (SWAN),Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0074,MH-022,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3C Symptom instrument: hair items in extended MRS II,3C Symptom instrument: hair items in extended MRS II,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0051,MH-023,R3,Claude candidate workbook (PROVISIONAL),Core,"3D Systematic review: menopause, MHT and dermatoses incl. alopecia","3D Systematic review: menopause, MHT and dermatoses incl. alopecia",Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0082,MH-024,R3,Claude candidate workbook (PROVISIONAL),Core,3D Review: menopause and hair loss,3D Review: menopause and hair loss,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0055,MH-025,R3,Claude candidate workbook (PROVISIONAL),Core,3D Review with primary data: 'midlife hair crisis',3D Review with primary data: 'midlife hair crisis',Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0085,MH-026,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3D Review: menopause and hair disorders,3D Review: menopause and hair disorders,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0086,MH-027,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3D Expert review: skin and hair in menopause,3D Expert review: skin and hair in menopause,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0078,MH-028,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3D Review: hormones in female AGA at menopause,3D Review: hormones in female AGA at menopause,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0102,MH-029,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3D Review: managing hair loss in midlife women,3D Review: managing hair loss in midlife women,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0053,MH-030,R3,Claude candidate workbook (PROVISIONAL),Core,3E Prevalence of FPHL in postmenopausal women,3E Prevalence of FPHL in postmenopausal women,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0056,MH-031,R3,Claude candidate workbook (PROVISIONAL),Core,3E Population survey: hair changes after menopause,3E Population survey: hair changes after menopause,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0057,MH-032,R3,Claude candidate workbook (PROVISIONAL),Core,3E Landmark: hair density and FPHL prevalence by age,3E Landmark: hair density and FPHL prevalence by age,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0091,MH-033,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3E Population prevalence of FPHL by age (Australia),3E Population prevalence of FPHL by age (Australia),Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0090,MH-034,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3E Community survey: FPHL risk factors (Taiwan),3E Community survey: FPHL risk factors (Taiwan),Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0083,MH-035,R3,Claude candidate workbook (PROVISIONAL),Supplementary,"3E Epidemiology of AGA (All of Us, US)","3E Epidemiology of AGA (All of Us, US)",Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0054,MH-036,R3,Claude candidate workbook (PROVISIONAL),Core,3F Consensus/SR: FPHL and androgen excess,3F Consensus/SR: FPHL and androgen excess,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0059,MH-037,R3,Claude candidate workbook (PROVISIONAL),Core,3F Approach: hyperandrogenism in postmenopausal women,3F Approach: hyperandrogenism in postmenopausal women,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0084,MH-038,R3,Claude candidate workbook (PROVISIONAL),Core,3F Disease primer: androgenetic alopecia,3F Disease primer: androgenetic alopecia,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0093,MH-039,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3F Guidance: diagnostic evaluation of postmenopausal hyperandrogenism,3F Guidance: diagnostic evaluation of postmenopausal hyperandrogenism,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0094,MH-040,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3F Guideline: PCOS 2023 (androgen assessment),3F Guideline: PCOS 2023 (androgen assessment),Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0081,MH-041,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3G Review: HRT and hair,3G Review: HRT and hair,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0098,MH-042,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3G Systematic review (letter): estrogen therapy for menopausal hair loss,3G Systematic review (letter): estrogen therapy for menopausal hair loss,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0052,MH-043,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3G Pilot study: estradiol replacement and hair in postmenopausal FPHL,3G Pilot study: estradiol replacement and hair in postmenopausal FPHL,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0088,MH-044,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3G Consensus: testosterone therapy for women,3G Consensus: testosterone therapy for women,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0100,MH-045,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3G Meta-analysis: testosterone RCTs in women,3G Meta-analysis: testosterone RCTs in women,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0089,MH-046,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3G Cohort: endocrine-therapy-induced alopecia (breast cancer),3G Cohort: endocrine-therapy-induced alopecia (breast cancer),Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0101,MH-047,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3G Cochrane review: interventions for FPHL,3G Cochrane review: interventions for FPHL,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0099,MH-048,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3G Consensus: AGA management (Canada 2025),3G Consensus: AGA management (Canada 2025),Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0058,MH-049,R3,Claude candidate workbook (PROVISIONAL),Core,3H Differential: frontal fibrosing alopecia (diagnosis),3H Differential: frontal fibrosing alopecia (diagnosis),Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0060,MH-050,R3,Claude candidate workbook (PROVISIONAL),Core,3H Differential: chronic telogen effluvium vs early FPHL,3H Differential: chronic telogen effluvium vs early FPHL,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0092,MH-051,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3H Systematic review: hormonal associations in FFA,3H Systematic review: hormonal associations in FFA,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0103,MH-052,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3H Confounders: labs in female telogen effluvium,3H Confounders: labs in female telogen effluvium,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0095,MH-053,R3,Claude candidate workbook (PROVISIONAL),Supplementary,3H Confounder: metabolic syndrome and AGA,3H Confounder: metabolic syndrome and AGA,Midlife_Round3_Candidates_and_Search_Log.xlsx,pmid
+PUB-0106,CD-001,R4,Claude candidate workbook (PROVISIONAL),Core,4A Iron x Thyroid: anaemia and thyroid status (IPD MA),Iron (Hb/anaemia) x Thyroid,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0107,CD-002,R4,Claude candidate workbook (PROVISIONAL),Core,4A Iron x Thyroid: prospective cohort + SR (largely NULL),Iron (Hb/anaemia) x Thyroid,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0105,CD-003,R4,Claude candidate workbook (PROVISIONAL),Core,4A Iron x Thyroid: Mendelian randomization (UK Biobank),Iron (Hb/anaemia) x Thyroid,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0204,CD-004,R4,Claude candidate workbook (PROVISIONAL),Core,4A Iron x Thyroid: treatment interaction RCT,Iron (IDA) x Thyroid (SCH),CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0109,CD-005,R4,Claude candidate workbook (PROVISIONAL),Core,4A Iron x Thyroid: drug interaction (ferrous sulfate-levothyroxine),Iron supplement x Thyroid treatment,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0205,CD-006,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4A Iron x Thyroid: liquid LT4 overcomes iron/calcium sequestration,Iron supplement x Thyroid treatment,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0206,CD-007,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4A Iron x Thyroid: review of iron salt and LT4 formulations,Iron supplement x Thyroid treatment,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0207,CD-008,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4A Iron x Thyroid: concurrent deficiencies in hypothyroid women,Iron x Thyroid (x vitamin D),CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0110,CD-009,R4,Claude candidate workbook (PROVISIONAL),Core,4B Thyroid x Menopause: thyroid trajectories across the transition,Thyroid x Menopausal transition,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0208,CD-010,R4,Claude candidate workbook (PROVISIONAL),Core,4B Thyroid x Menopause: TSH and menopausal status (SWAN baseline),Thyroid x Menopausal transition x Menstrual bleeding,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0209,CD-011,R4,Claude candidate workbook (PROVISIONAL),Core,4B Thyroid x Menopause: climacteric by 46 y and thyroid,Thyroid x Menopausal transition,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0210,CD-012,R4,Claude candidate workbook (PROVISIONAL),Core,4B Thyroid x Menopause: review of cumulative risks and symptom overlap,"Thyroid x Menopause (symptoms, bone, CVD)",CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0114,CD-013,R4,Claude candidate workbook (PROVISIONAL),Core,4B Thyroid x Midlife hormones: oestrogen therapy raises T4 need,Menopausal hormone therapy x Thyroid treatment,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0111,CD-014,R4,Claude candidate workbook (PROVISIONAL),Core,4B/4C Thyroid x Menstrual bleeding (-> iron),Thyroid x Menstrual bleeding (x Iron),CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0211,CD-015,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid x Menopause: review,Thyroid x Menopause,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0212,CD-016,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid x Menopause symptoms in euthyroid women,Thyroid (within range) x Menopausal symptoms,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0213,CD-017,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid x MHT: route-dependent interaction review,Menopausal hormone therapy x Thyroid treatment,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0214,CD-018,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid x Oestrogen: HRT raises TSH (IVF setting),Oestrogen therapy x Thyroid tests,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0215,CD-019,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid x Life stages: SCH from pre- to post-menopause,Thyroid (SCH) x Reproductive stages,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0216,CD-020,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid x Menopause timing: SCH and early menopause,Thyroid (SCH) x Age at menopause,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0217,CD-021,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid autoimmunity x Ovarian ageing: POI risk,Thyroid autoimmunity x Reproductive ageing,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0218,CD-022,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid autoimmunity x Ovarian reserve (NULL),Thyroid autoimmunity x AMH,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0219,CD-023,R4,Claude candidate workbook (PROVISIONAL),Supplementary,"4B Thyroid autoimmunity x Ovarian reserve (NULL, 2025)",Thyroid autoimmunity x AMH/FSH/E2,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0220,CD-024,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid x AMH: Mendelian randomization (NULL),Thyroid function x AMH,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0221,CD-025,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid autoimmunity x Ovarian reserve/ART (SR/MA),Thyroid autoimmunity x Ovarian reserve,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0222,CD-026,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid x Androgens: hypothyroid Hashimoto's and testosterone after menopause,Thyroid x Androgens (postmenopause),CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0223,CD-027,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4B Thyroid x Reproductive axis: review,Thyroid x HPG axis,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0116,CD-028,R4,Claude candidate workbook (PROVISIONAL),Core,4C Iron x Menopause: iron biomarkers by menopausal status,Iron x Menopausal status,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0115,CD-029,R4,Claude candidate workbook (PROVISIONAL),Core,4C Iron x Menopause: ferritin trajectory around FMP,Iron x Menopausal transition x Metabolic health,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0117,CD-030,R4,Claude candidate workbook (PROVISIONAL),Core,4C Iron x Oestrogen: HRT use and ferritin (NHANES),Iron x Menopausal hormone therapy,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0224,CD-031,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4C Iron x Menopause: determinants of iron stores (NHS),Iron x Postmenopause x HRT,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0225,CD-032,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4C Iron x Oestrogen: oestrogen-hepcidin link,Iron x Oestrogen,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0226,CD-033,R4,Claude candidate workbook (PROVISIONAL),Supplementary,"4C Iron x Perimenopause: HMB, IDA and MHT (haematology view)",Iron x Perimenopause x Bleeding,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0227,CD-034,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4C Iron x Menstruation: HMB and ID framing (FIGO supplement),Iron x Menstrual bleeding (menarche to menopause),CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0228,CD-035,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4C Iron x Reproductive transitions: haematology review,Iron x Menopause x Anticoagulation,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0120,CD-036,R4,Claude candidate workbook (PROVISIONAL),Core,4D Iron x Hair x Menopausal status (SU.VI.MAX),Iron x Hair x Menopausal status,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0229,CD-037,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4D Multi-biomarker case-control: women with hair loss,Iron x Thyroid x Micronutrients x Hair,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0119,CD-038,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4D FPHL severity vs anaemia and gonadal hormones (NULL),Iron x Sex hormones x FPHL,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0230,CD-039,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4D Nutritional labs in non-cicatricial alopecia (NULL),Nutrition x Hair,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0231,CD-040,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4D Vitamin D and alopecias (SR/MA),Vitamin D (co-variable) x Hair,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0232,CD-041,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4D Vitamin D in non-scarring alopecia (SR/MA),Vitamin D x Hair,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0233,CD-042,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4D Multi-deficiency model: hair loss after bariatric surgery,Iron x Zinc x Folate x Hair,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0234,CD-043,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4D Supplements for hair loss without deficiency (SR),Supplements (multi-ingredient) x Hair,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0235,CD-044,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4E Co-occurrence: autoimmune diseases (UK 22 million),Thyroid autoimmunity x Autoimmune anaemias/coeliac (x AA),CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0236,CD-045,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4E Symptom overlap: fatigue in treated hypothyroidism,Thyroid x Overlapping symptoms (fatigue),CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0237,CD-046,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4F Lab testing yield in FPHL,Multi-biomarker testing x FPHL,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0238,CD-047,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4F Guideline: diagnostic evaluation of AGA (European S1),Integrated assessment x FPHL,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0239,CD-048,R4,Claude candidate workbook (PROVISIONAL),Supplementary,4F Clinical evaluation of female AGA (2026 review),Integrated assessment x FPHL,CrossDomain_Round4_Candidates_and_Search_Log.xlsx,pmid
+PUB-0121,THY-026,R2,reconciliation ID (confirmed by user 2026-12-06),Supplementary (R2); Core reference (R4),supplementary in R2; prioritised as cross-domain core reference in R4,Iron x Thyroid,not in uploaded files; recorded from review discussion,manual
+PUB-0121,A01,R4,reconciliation ID (confirmed by user 2026-12-06),Supplementary (R2); Core reference (R4),supplementary in R2; prioritised as cross-domain core reference in R4,Iron x Thyroid,not in uploaded files; recorded from review discussion,manual

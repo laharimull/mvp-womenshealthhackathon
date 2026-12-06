@@ -1,0 +1,49 @@
+from_id,to_id,relation,note
+EV-IRON-44,EV-IRON-01,contradicts,"Prevalence of iron deficiency vs controls is null, while mean ferritin is lower in the meta-analysis"
+EV-IRON-40,EV-IRON-01,contradicts,Chronic TE case-control null for ferritin
+EV-IRON-42,EV-IRON-41,qualifies,Lower ferritin in TE but not in FPHL
+EV-IRON-30,EV-IRON-29,qualifies,Association at <=15/20 but not at <=50 ug/L
+EV-IRON-30,EV-IRON-11,qualifies,Hair loss not associated at <=50 in non-anaemic women
+EV-IRON-36,EV-IRON-35,qualifies,Observational null vs RCT benefit for fatigue
+EV-IRON-31,EV-IRON-35,qualifies,Fatigue not associated with ferritin cross-sectionally
+EV-IRON-45,EV-IRON-39,contradicts,Hair loss did not resolve with iron in n=5 (abstract only)
+EV-IRON-03,EV-IRON-20,qualifies,Physiological threshold ~25 ug/L above WHO 15 ug/L
+EV-IRON-25,EV-IRON-03,supports,Multi-country replication (numbers pending)
+EV-IRON-10,EV-IRON-20,diverges_from,ASH <=30 ng/mL vs WHO <15 ug/L in healthy adults
+EV-IRON-19,EV-IRON-10,qualifies,No single ferritin cut-off works across all groups
+EV-IRON-46,EV-IRON-29,supports,Ferritin <40 linked to higher telogen ratio
+EV-XD-24,EV-IRON-01,qualifies,Ferritin does not track FPHL severity
+EV-XD-23,EV-IRON-41,contradicts,Abnormal ferritin less common in TE in a large matched dataset
+EV-THY-30,EV-THY-33,qualifies,Excess hair loss in overt but not subclinical hypothyroidism
+EV-THY-36,EV-THY-35,contradicts,No TSH/FT4 difference in chronic TE vs controls
+EV-THY-37,EV-THY-35,contradicts,TSH does not track hair parameters
+EV-THY-41,EV-THY-39,qualifies,Second meta-analysis reportedly antibody-only (unverified)
+EV-THY-42,EV-THY-15,diverges_from,BMJ strong against vs NICE conditional LT4 in SCH (ISS-R2-HR-05)
+EV-THY-31,EV-THY-42,supports,Evidence base for BMJ recommendation
+EV-THY-26,EV-XD-09,supports,TSH rises with age in women
+EV-THY-27,EV-THY-14,supports,Biotin interference evidence behind NICE advice
+EV-THY-22,EV-THY-27,supports,Guideline on interference
+EV-MID-18,EV-MID-23,diverges_from,ESHRE/ASRM single FSH vs NICE two FSH samples for POI (ISS-R3-HR-01)
+EV-MID-16,EV-MID-23,supports,ESE also tests for POI <40
+EV-MID-15,EV-MID-19,supports,ESE and NICE: no labs at >45/>=45
+EV-MID-29,EV-MID-30,same_cohort,SWAN
+EV-MID-34,EV-MID-29,same_cohort,SWAN
+EV-MID-41,EV-MID-36,qualifies,Time since menopause not significant after adjustment
+EV-MID-49,EV-MID-36,qualifies,FPHL rises with age; menopause not separable
+EV-MID-43,EV-SAFE-14,qualifies,Isolated FPHL is not hyperandrogenism; virilisation is
+EV-MID-53,EV-MID-52,supports,Same review
+EV-XD-01,EV-XD-02,qualifies,Observational association vs null MR (ISS-R4-HR-001)
+EV-XD-04,EV-XD-02,diverges_from,Cross-sectional co-occurrence vs no causal effect in normal range
+EV-XD-06,EV-XD-04,contradicts,EPIC-Norfolk prospective null (abstract only; included in X-002)
+EV-XD-10,EV-IRON-27,cross_domain_link,Thyroid -> heavier periods -> anaemia pathway (inferred; iron not measured)
+EV-XD-10,EV-IRON-23,cross_domain_link,Heavy bleeding assessment
+EV-XD-12,EV-XD-16,supports,Oral oestrogen raises TBG/TT4 in two studies
+EV-XD-13,EV-XD-12,qualifies,Route matters: transdermal no effect
+EV-XD-18,EV-XD-20,supports,Ferritin higher after menopause
+EV-XD-19,EV-IRON-10,qualifies,"After menopause, ferritin may reflect metabolic factors"
+EV-XD-22,EV-XD-20,qualifies,Hormone therapy linked to lower ferritin
+EV-XD-25,EV-IRON-44,cross_domain_link,Ferritin-hair link possibly premenopausal only (abstract)
+EV-XD-07,EV-THY-12,cross_domain_link,"Low ferritin associated with low FT4/FT3, not TSH"
+EV-MID-34,EV-IRON-13,cross_domain_link,"Transition bleeding relevant to iron assessment (synthesis note, not measured in H-010)"
+EV-SAFE-12,EV-SAFE-10,supports,FFA mainly postmenopausal
+EV-SAFE-13,EV-SAFE-10,cross_domain_link,MHT exposure associated with FFA/LPP
