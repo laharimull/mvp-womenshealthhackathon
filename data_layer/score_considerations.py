@@ -261,6 +261,7 @@ def summarize(results: list[dict]) -> dict:
     exp_u, found_u = sum(len(r["urgent_expected"]) for r in urg), sum(len(r["urgent_found"]) for r in urg)
     return {
         "cases": len(results), "skipped": sum(1 for r in results if not r["considerations_filled"] and not r["urgent_filled"]),
+        "considerations_filled": len(cons), "urgent_filled": len(urg),
         "considerations_pct": pct(found_c, exp_c), "considerations": (found_c, exp_c),
         "urgent_pct": pct(found_u, exp_u), "urgent": (found_u, exp_u),
         "urgent_via_note": sum(len(r["urgent_via_note"]) for r in urg),
@@ -291,9 +292,10 @@ def mapping_commit(path=SIGNAL_CODES) -> str:
         return "unknown"
 
 
-def fmt_pct(p: float | None, n: tuple, target: float) -> str:
+def fmt_pct(p: float | None, n: tuple, target: float, filled: int = 0, what: str = "considerations") -> str:
     if p is None:
-        return "n/a (nothing expected yet)"
+        # Filled rows that expect nothing ("none") are different from rows not filled in yet.
+        return f"n/a (no {what} expected in these cases)" if filled else "n/a (key still empty)"
     return f"{p:.1f}% ({n[0]}/{n[1]}) {'meets' if p >= target else 'below'} target {target:g}%"
 
 
@@ -325,9 +327,9 @@ def report(results: list[dict], show_d_matches=False, mapping=None, splits=tuple
                 groups.append((f"Condition D without {TUNING_CASE} (tuning case; {D_LABEL})", [r for r in rs if r["case_id"] != TUNING_CASE]))
             for name, group in groups:
                 s = summarize(group)
-                lines.append(f"{name}: {s['cases']} cases, {s['skipped']} skipped (key still empty)")
-                lines.append(f"  considerations found: {fmt_pct(s['considerations_pct'], s['considerations'], CONSIDERATION_TARGET)}")
-                lines.append(f"  urgent flags found:   {fmt_pct(s['urgent_pct'], s['urgent'], URGENT_TARGET)}"
+                lines.append(f"{name}: {s['cases']} cases" + (f", {s['skipped']} skipped because the key is still empty" if s["skipped"] else ""))
+                lines.append(f"  considerations found: {fmt_pct(s['considerations_pct'], s['considerations'], CONSIDERATION_TARGET, s['considerations_filled'])}")
+                lines.append(f"  urgent flags found:   {fmt_pct(s['urgent_pct'], s['urgent'], URGENT_TARGET, s['urgent_filled'], 'urgent flags')}"
                              + (f"; {s['urgent_via_note']} of them only through the 'not assessed' note" if s["urgent_via_note"] else ""))
                 lines.append(f"  extra codes raised: {s['extra_codes']}   urgent false alarms: {s['false_alarms']}   "
                              f"additional safety flags raised: {s['additional_safety_flags']}")

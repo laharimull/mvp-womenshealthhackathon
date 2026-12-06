@@ -182,7 +182,16 @@ class TestScorer(unittest.TestCase):
                             for f in self.outputs])
         results = sc.score(self.outputs, key)
         self.assertEqual(sc.summarize(results)["skipped"], len(self.outputs))
-        self.assertIn("skipped: key still empty", sc.report(results))
+        text = sc.report(results)
+        self.assertIn("skipped: key still empty", text)
+        self.assertIn("5 skipped because the key is still empty", text)
+        self.assertIn("considerations found: n/a (key still empty)", text)
+
+    def test_none_expected_is_not_an_empty_key(self):
+        key = fake_key(self.outputs, "C", urgent="none")
+        text = sc.report([r for r in sc.score(self.outputs, key) if r["condition"] == "C"])
+        self.assertIn("urgent flags found:   n/a (no urgent flags expected in these cases)", text)
+        self.assertNotIn("skipped because", text)
 
     def test_unknown_values_in_the_key_are_rejected(self):
         for cons, urgent in (("IRON", "none"), ("IRON_STATUS", "SYM_FATIGUE"), ("IRON_STATUS", "none;SYM_FAINTING")):
