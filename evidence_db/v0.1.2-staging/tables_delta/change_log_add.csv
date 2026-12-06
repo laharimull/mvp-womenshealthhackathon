@@ -141,3 +141,21 @@ CHG-0423,publications,PUB-0288,1,add,,Round 5B source,"Claude (evidence build), 
 CHG-0424,publications,PUB-0289,1,add,,Round 5B source,"Claude (evidence build), pending human review",2026-12-06
 CHG-0425,publications,PUB-0124,1,update,,verification_tier: draft_only -> abstract_only,"Claude (evidence build), pending human review",2026-12-06
 CHG-0426,publications,PUB-0124,1,update,,retraction_checked_on:  -> 2026-12-06,"Claude (evidence build), pending human review",2026-12-06
+CHG-0427,claims,EV-IRON-04,3,update,population,Metadata aligned with v2 primary source (reconciliation),"Claude (evidence build), pending human review",2026-12-06
+CHG-0428,claims,EV-IRON-05,2,update,population,Metadata aligned with v2 primary source (reconciliation),"Claude (evidence build), pending human review",2026-12-06
+CHG-0429,claims,EV-MID-02,2,update,population,Metadata aligned with v2 primary source (reconciliation),"Claude (evidence build), pending human review",2026-12-06
+CHG-0430,claims,EV-MID-03,2,update,population,Metadata aligned with v2 primary source (reconciliation),"Claude (evidence build), pending human review",2026-12-06
+CHG-0431,claims,EV-SAFE-03,2,update,population,Metadata aligned with v2 primary source (reconciliation),"Claude (evidence build), pending human review",2026-12-06
+CHG-0432,claims,EV-SAFE-03,2,update,limitations,Metadata aligned with v2 primary source (reconciliation),"Claude (evidence build), pending human review",2026-12-06
+CHG-0433,claims,EV-THY-01,2,update,population,Metadata aligned with v2 primary source (reconciliation),"Claude (evidence build), pending human review",2026-12-06
+CHG-0434,publications,PUB-0126,,update,year,Round 5 DB_Corrections: Lancet 2017;390(10101):1550-1562,"Claude (evidence build), pending human review",2026-12-06
+CHG-0435,publications,PUB-0126,,update,source_url,"Old URL pointed to a different paper (Taylor 2024, PMID 39368843)","Claude (evidence build), pending human review",2026-12-06
+CHG-0436,publications,PUB-0126,,update,display_citation,Year corrected,"Claude (evidence build), pending human review",2026-12-06
+CHG-0437,publications,PUB-0126,,update,pmcid,Full text read in Round 5,"Claude (evidence build), pending human review",2026-12-06
+CHG-0438,publications,PUB-0126,,update,verification_tier,Round 5: EV-THY-04 passage found verbatim in PMC6619426,"Claude (evidence build), pending human review",2026-12-06
+CHG-0439,publications,PUB-0122,,update,journal,Round 5 DB_Corrections (PubMed),"Claude (evidence build), pending human review",2026-12-06
+CHG-0440,publications,PUB-0122,,update,verification_tier,Abstract verified via PubMed (Round 5); full text bot-blocked,"Claude (evidence build), pending human review",2026-12-06
+CHG-0441,publications,PUB-0123,,update,journal,Round 5 DB_Corrections (PubMed),"Claude (evidence build), pending human review",2026-12-06
+CHG-0442,publications,PUB-0123,,update,verification_tier,Abstract verified via PubMed (Round 5); full text bot-blocked,"Claude (evidence build), pending human review",2026-12-06
+CHG-0443,publications,PUB-0124,,update,year,Round 5 DB_Corrections,"Claude (evidence build), pending human review",2026-12-06
+CHG-0444,publications,PUB-0124,,update,journal,Round 5 DB_Corrections,"Claude (evidence build), pending human review",2026-12-06
