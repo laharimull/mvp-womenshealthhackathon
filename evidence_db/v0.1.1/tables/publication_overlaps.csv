@@ -1,0 +1,17 @@
+pub_id_a,alias_a,pub_id_b,alias_b,relation,issue_id,note
+PUB-0011,IRON-R1-011,PUB-0013,IRON-R1-013,includes_primary_study,ISS-R1-HR-011,Houston 2018 pools Vaucher 2012 (negative SMD = improvement)
+PUB-0012,IRON-R1-012,PUB-0013,IRON-R1-013,includes_primary_study,ISS-R1-HR-011,Yokoi 2017 pools Vaucher 2012 (positive ES = improvement); opposite sign convention to Houston
+PUB-0009,IRON-R1-009,PUB-0010,IRON-R1-010,includes_primary_study,ISS-R1-HR-011,Shamiya 2026 includes Beatrix 2022
+PUB-0009,IRON-R1-009,PUB-0019,IRON-R1-020,includes_primary_study,ISS-R1-HR-011,Shamiya 2026 includes Olsen 2010
+PUB-0017,IRON-R1-017,PUB-0019,IRON-R1-020,includes_primary_study,ISS-R1-HR-011,Treister-Goltzman 2022 includes Olsen 2010
+PUB-0106,X-002,PUB-0107,X-003,includes_primary_study,ISS-R4-HR-001,EPIC-Norfolk is one of the 16 cohorts in the IPD meta-analysis
+PUB-0121,D2 T-033,PUB-0108,X-004,includes_primary_study,ISS-R4-HR-002,"Garofalo 2023 meta-analysis includes Di@bet.es (Maldonado-Araque 2018); separate publications, do not count twice"
+PUB-0051,H-011,PUB-0052,H-012,includes_primary_study,ISS-R3-HR-06,Roster 2026 SR includes Endo 2023
+PUB-0051,H-011,PUB-0053,H-013,includes_primary_study,ISS-R3-HR-06,Roster 2026 SR includes Chaikittisilpa 2022
+PUB-0051,H-011,PUB-0056,H-016,includes_primary_study,ISS-R3-HR-06,Roster 2026 SR includes Ali 2011
+PUB-0048,H-008,PUB-0050,H-010,same_cohort,ISS-R3-HR-06,Both SWAN
+PUB-0048,H-008,PUB-0046,H-006,same_cohort,ISS-R3-HR-06,H-006 AMH review includes SWAN AMH sub-study
+PUB-0030,T-010,PUB-0033,T-013,same_cohort,ISS-R2-HR-07,Both DanThyr
+PUB-0032,T-012,PUB-0033,T-013,same_cohort,ISS-R2-HR-07,Same DanThyr overt hypothyroidism case-control cohort (140 vs 560); one evidence unit
+PUB-0045,H-005,PUB-0045,draft:EV-MID-01,parallel_publication,ISS-R3-HR-06,STRAW+10 JCEM (canonical) and Menopause 2012 (PMID 22343510) publish the same consensus; also Fertil Steril (22341880) and Climacteric (22338612)
+PUB-0016,IRON-R1-016,PUB-0016,T-015,same_publication,,Durusu Turkoglu 2024 verified in both R1 and R2 (one pub_id)

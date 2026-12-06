@@ -1,0 +1,285 @@
+change_id,table,record_id,version,change_type,field,summary,changed_by,changed_on
+CHG-0001,claims,EV-IRON-10,1,created,*,Created from R1-C001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0002,claims,EV-IRON-11,1,created,*,Created from R1-C001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0003,claims,EV-IRON-12,1,created,*,Created from R1-C001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0004,claims,EV-IRON-13,1,created,*,Created from R1-C001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0005,claims,EV-IRON-14,1,created,*,Created from R1-C001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0006,claims,EV-IRON-15,1,created,*,Created from R1-C001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0007,claims,EV-IRON-16,1,created,*,Created from R1-C001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0008,claims,EV-IRON-17,1,created,*,Created from R1-C002,"Claude (evidence build), pending human review",2026-12-06
+CHG-0009,claims,EV-IRON-18,1,created,*,Created from R1-C002,"Claude (evidence build), pending human review",2026-12-06
+CHG-0010,claims,EV-IRON-19,1,created,*,Created from R1-C003,"Claude (evidence build), pending human review",2026-12-06
+CHG-0011,claims,EV-IRON-20,1,created,*,Created from R1-C004,"Claude (evidence build), pending human review",2026-12-06
+CHG-0012,claims,EV-IRON-21,1,created,*,Created from R1-C004,"Claude (evidence build), pending human review",2026-12-06
+CHG-0013,claims,EV-IRON-22,1,created,*,Created from R1-C004,"Claude (evidence build), pending human review",2026-12-06
+CHG-0014,claims,EV-IRON-23,1,created,*,Created from R1-C005,"Claude (evidence build), pending human review",2026-12-06
+CHG-0015,claims,EV-IRON-24,1,created,*,Created from R1-C005,"Claude (evidence build), pending human review",2026-12-06
+CHG-0016,claims,EV-IRON-25,1,created,*,Created from R1-C006,"Claude (evidence build), pending human review",2026-12-06
+CHG-0017,claims,EV-IRON-26,1,created,*,Created from R1-C007,"Claude (evidence build), pending human review",2026-12-06
+CHG-0018,claims,EV-IRON-27,1,created,*,Created from R1-C007,"Claude (evidence build), pending human review",2026-12-06
+CHG-0019,claims,EV-IRON-28,1,created,*,Created from R1-C007,"Claude (evidence build), pending human review",2026-12-06
+CHG-0020,claims,EV-IRON-29,1,created,*,Created from R1-C010,"Claude (evidence build), pending human review",2026-12-06
+CHG-0021,claims,EV-IRON-30,1,created,*,Created from R1-C010,"Claude (evidence build), pending human review",2026-12-06
+CHG-0022,claims,EV-IRON-31,1,created,*,Created from R1-C010,"Claude (evidence build), pending human review",2026-12-06
+CHG-0023,claims,EV-IRON-32,1,created,*,Created from R1-C010,"Claude (evidence build), pending human review",2026-12-06
+CHG-0024,claims,EV-IRON-33,1,created,*,Created from R1-C011,"Claude (evidence build), pending human review",2026-12-06
+CHG-0025,claims,EV-IRON-34,1,created,*,Created from R1-C011,"Claude (evidence build), pending human review",2026-12-06
+CHG-0026,claims,EV-IRON-35,1,created,*,Created from R1-C012,"Claude (evidence build), pending human review",2026-12-06
+CHG-0027,claims,EV-IRON-36,1,created,*,Created from R1-C012,"Claude (evidence build), pending human review",2026-12-06
+CHG-0028,claims,EV-IRON-37,1,created,*,Created from R1-C013,"Claude (evidence build), pending human review",2026-12-06
+CHG-0029,claims,EV-IRON-38,1,created,*,Created from R1-C014,"Claude (evidence build), pending human review",2026-12-06
+CHG-0030,claims,EV-IRON-39,1,created,*,Created from R1-C015,"Claude (evidence build), pending human review",2026-12-06
+CHG-0031,claims,EV-IRON-40,1,created,*,Created from R1-C016,"Claude (evidence build), pending human review",2026-12-06
+CHG-0032,claims,EV-IRON-41,1,created,*,Created from R1-C019,"Claude (evidence build), pending human review",2026-12-06
+CHG-0033,claims,EV-IRON-42,1,created,*,Created from R1-C019,"Claude (evidence build), pending human review",2026-12-06
+CHG-0034,claims,EV-IRON-43,1,created,*,Created from R1-C019,"Claude (evidence build), pending human review",2026-12-06
+CHG-0035,claims,EV-IRON-44,1,created,*,Created from R1-C020,"Claude (evidence build), pending human review",2026-12-06
+CHG-0036,claims,EV-IRON-45,1,created,*,Created from R1-C021,"Claude (evidence build), pending human review",2026-12-06
+CHG-0037,claims,EV-IRON-46,1,created,*,Created from R2-C024,"Claude (evidence build), pending human review",2026-12-06
+CHG-0038,claims,EV-IRON-01,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0039,claims,EV-IRON-01,2,revised,claim_text;claim_one_line;sources,"v2: pooled MD (-18.5, printed ng/dL) removed pending unit reconciliation (ISS-R1-HR-001); now sourced to verified full text R1-C017","Claude (evidence build), pending human review",2026-12-06
+CHG-0040,claims,EV-IRON-02,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0041,claims,EV-IRON-02,2,revised,claim_text;claim_one_line;sources,v2: sourced to verified full text; held from MVP until the unit error is resolved,"Claude (evidence build), pending human review",2026-12-06
+CHG-0042,claims,EV-IRON-03,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0043,claims,EV-IRON-03,2,revised,claim_text;claim_one_line;sources,v2: verified against full text (R1-C008); exclusions added,"Claude (evidence build), pending human review",2026-12-06
+CHG-0044,claims,EV-IRON-04,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0045,claims,EV-IRON-04,2,revised,claim_text;claim_one_line;sources,v2: re-sourced to ASH 2026 (verified); diet clause dropped (no verified source). Kept as legacy bundle until rules re-cite EV-IRON-10/14,"Claude (evidence build), pending human review",2026-12-06
+CHG-0046,claims,EV-IRON-05,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0047,claims,EV-IRON-05,2,revised,claim_text;claim_one_line;sources,"v2: re-sourced to Ekroos 2024 (verified); ""major contributor / under-recognised"" wording not carried over","Claude (evidence build), pending human review",2026-12-06
+CHG-0048,claims,EV-IRON-06,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0049,claims,EV-IRON-07,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0050,claims,EV-IRON-08,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0051,claims,EV-IRON-09,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0052,claims,EV-IRON-09,2,revised,claim_text;claim_one_line;sources,v2: verified against full text (R1-C009); hair-loss study count added,"Claude (evidence build), pending human review",2026-12-06
+CHG-0053,claims,EV-THY-10,1,created,*,Created from R2-C001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0054,claims,EV-THY-11,1,created,*,Created from R2-C079,"Claude (evidence build), pending human review",2026-12-06
+CHG-0055,claims,EV-THY-12,1,created,*,"Created from R2-C002, R2-C080","Claude (evidence build), pending human review",2026-12-06
+CHG-0056,claims,EV-THY-13,1,created,*,Created from R2-C002,"Claude (evidence build), pending human review",2026-12-06
+CHG-0057,claims,EV-THY-14,1,created,*,Created from R2-C080,"Claude (evidence build), pending human review",2026-12-06
+CHG-0058,claims,EV-THY-15,1,created,*,Created from R2-C080,"Claude (evidence build), pending human review",2026-12-06
+CHG-0059,claims,EV-THY-16,1,created,*,Created from R2-C003,"Claude (evidence build), pending human review",2026-12-06
+CHG-0060,claims,EV-THY-17,1,created,*,Created from R2-C004,"Claude (evidence build), pending human review",2026-12-06
+CHG-0061,claims,EV-THY-18,1,created,*,Created from R2-C004,"Claude (evidence build), pending human review",2026-12-06
+CHG-0062,claims,EV-THY-19,1,created,*,Created from R2-C005,"Claude (evidence build), pending human review",2026-12-06
+CHG-0063,claims,EV-THY-20,1,created,*,Created from R2-C006,"Claude (evidence build), pending human review",2026-12-06
+CHG-0064,claims,EV-THY-21,1,created,*,Created from R2-C006,"Claude (evidence build), pending human review",2026-12-06
+CHG-0065,claims,EV-THY-22,1,created,*,Created from R2-C007,"Claude (evidence build), pending human review",2026-12-06
+CHG-0066,claims,EV-THY-23,1,created,*,Created from R2-C008,"Claude (evidence build), pending human review",2026-12-06
+CHG-0067,claims,EV-THY-24,1,created,*,Created from R2-C009,"Claude (evidence build), pending human review",2026-12-06
+CHG-0068,claims,EV-THY-25,1,created,*,Created from R2-C010,"Claude (evidence build), pending human review",2026-12-06
+CHG-0069,claims,EV-THY-26,1,created,*,Created from R2-C011,"Claude (evidence build), pending human review",2026-12-06
+CHG-0070,claims,EV-THY-27,1,created,*,Created from R2-C012,"Claude (evidence build), pending human review",2026-12-06
+CHG-0071,claims,EV-THY-28,1,created,*,Created from R2-C013,"Claude (evidence build), pending human review",2026-12-06
+CHG-0072,claims,EV-THY-29,1,created,*,Created from R2-C081,"Claude (evidence build), pending human review",2026-12-06
+CHG-0073,claims,EV-THY-30,1,created,*,"Created from R2-C014, R2-C015","Claude (evidence build), pending human review",2026-12-06
+CHG-0074,claims,EV-THY-31,1,created,*,"Created from R2-C016, R2-C017","Claude (evidence build), pending human review",2026-12-06
+CHG-0075,claims,EV-THY-32,1,created,*,Created from R2-C018,"Claude (evidence build), pending human review",2026-12-06
+CHG-0076,claims,EV-THY-33,1,created,*,Created from R2-C019,"Claude (evidence build), pending human review",2026-12-06
+CHG-0077,claims,EV-THY-34,1,created,*,Created from R2-C019,"Claude (evidence build), pending human review",2026-12-06
+CHG-0078,claims,EV-THY-35,1,created,*,"Created from R2-C020, R2-C021, R2-C082","Claude (evidence build), pending human review",2026-12-06
+CHG-0079,claims,EV-THY-36,1,created,*,"Created from R2-C022, R2-C023","Claude (evidence build), pending human review",2026-12-06
+CHG-0080,claims,EV-THY-37,1,created,*,Created from R2-C024,"Claude (evidence build), pending human review",2026-12-06
+CHG-0081,claims,EV-THY-38,1,created,*,Created from R2-C025,"Claude (evidence build), pending human review",2026-12-06
+CHG-0082,claims,EV-THY-39,1,created,*,Created from R2-C026,"Claude (evidence build), pending human review",2026-12-06
+CHG-0083,claims,EV-THY-40,1,created,*,Created from R2-C027,"Claude (evidence build), pending human review",2026-12-06
+CHG-0084,claims,EV-THY-41,1,created,*,"Created from R2-C028, R2-C029","Claude (evidence build), pending human review",2026-12-06
+CHG-0085,claims,EV-THY-42,1,created,*,Created from R2-C037,"Claude (evidence build), pending human review",2026-12-06
+CHG-0086,claims,EV-THY-43,1,created,*,"Created from R2-C055, R2-C084","Claude (evidence build), pending human review",2026-12-06
+CHG-0087,claims,EV-THY-01,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0088,claims,EV-THY-01,2,revised,claim_text;claim_one_line;sources,v2: restricted to overt hypothyroidism; re-sourced to Carle 2014 (verified),"Claude (evidence build), pending human review",2026-12-06
+CHG-0089,claims,EV-THY-02,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0090,claims,EV-THY-02,2,revised,claim_text;claim_one_line;sources,v2: re-sourced to DanThyr (verified); unverified 15%/70% figures dropped,"Claude (evidence build), pending human review",2026-12-06
+CHG-0091,claims,EV-THY-03,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0092,claims,EV-THY-03,2,revised,claim_text;claim_one_line;sources,v2: re-sourced to Jansen 2024 (verified),"Claude (evidence build), pending human review",2026-12-06
+CHG-0093,claims,EV-THY-04,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0094,claims,EV-THY-05,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0095,claims,EV-THY-05,2,revised,claim_text;claim_one_line;sources,v2: biotin part re-sourced to Ylli 2021 (verified); diurnal/seasonal part has no verified source and is not exported,"Claude (evidence build), pending human review",2026-12-06
+CHG-0096,claims,EV-THY-06,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0097,claims,EV-THY-07,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0098,claims,EV-THY-07,2,revised,claim_text;claim_one_line;sources,"v2: exported wording limited to the alopecia areata part (Lee 2019, verified); diffuse-loss part contradicted or null","Claude (evidence build), pending human review",2026-12-06
+CHG-0099,claims,EV-THY-08,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0100,claims,EV-THY-08,2,revised,claim_text;claim_one_line;sources,v2: verified against full text (R2-C006); qualification added,"Claude (evidence build), pending human review",2026-12-06
+CHG-0101,claims,EV-MID-10,1,created,*,Created from MC-001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0102,claims,EV-MID-11,1,created,*,Created from MC-001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0103,claims,EV-MID-12,1,created,*,Created from MC-001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0104,claims,EV-MID-13,1,created,*,Created from MC-001,"Claude (evidence build), pending human review",2026-12-06
+CHG-0105,claims,EV-MID-14,1,created,*,Created from MC-002,"Claude (evidence build), pending human review",2026-12-06
+CHG-0106,claims,EV-MID-15,1,created,*,Created from MC-003,"Claude (evidence build), pending human review",2026-12-06
+CHG-0107,claims,EV-MID-16,1,created,*,Created from MC-003,"Claude (evidence build), pending human review",2026-12-06
+CHG-0108,claims,EV-MID-17,1,created,*,"Created from MC-003, MC-004","Claude (evidence build), pending human review",2026-12-06
+CHG-0109,claims,EV-MID-18,1,created,*,"Created from MC-005, MC-006","Claude (evidence build), pending human review",2026-12-06
+CHG-0110,claims,EV-MID-19,1,created,*,"Created from MC-007, MC-009","Claude (evidence build), pending human review",2026-12-06
+CHG-0111,claims,EV-MID-20,1,created,*,"Created from MC-007, MC-008","Claude (evidence build), pending human review",2026-12-06
+CHG-0112,claims,EV-MID-21,1,created,*,"Created from MC-007, MC-008","Claude (evidence build), pending human review",2026-12-06
+CHG-0113,claims,EV-MID-22,1,created,*,"Created from MC-007, MC-008, MC-009","Claude (evidence build), pending human review",2026-12-06
+CHG-0114,claims,EV-MID-23,1,created,*,"Created from MC-007, MC-008, MC-009","Claude (evidence build), pending human review",2026-12-06
+CHG-0115,claims,EV-MID-24,1,created,*,Created from MC-010,"Claude (evidence build), pending human review",2026-12-06
+CHG-0116,claims,EV-MID-25,1,created,*,Created from MC-010,"Claude (evidence build), pending human review",2026-12-06
+CHG-0117,claims,EV-MID-26,1,created,*,"Created from MC-013, MC-014","Claude (evidence build), pending human review",2026-12-06
+CHG-0118,claims,EV-MID-27,1,created,*,Created from MC-013,"Claude (evidence build), pending human review",2026-12-06
+CHG-0119,claims,EV-MID-28,1,created,*,Created from MC-015,"Claude (evidence build), pending human review",2026-12-06
+CHG-0120,claims,EV-MID-29,1,created,*,"Created from MC-016, MC-017","Claude (evidence build), pending human review",2026-12-06
+CHG-0121,claims,EV-MID-30,1,created,*,"Created from MC-016, MC-017","Claude (evidence build), pending human review",2026-12-06
+CHG-0122,claims,EV-MID-31,1,created,*,Created from MC-016,"Claude (evidence build), pending human review",2026-12-06
+CHG-0123,claims,EV-MID-32,1,created,*,"Created from MC-018, MC-019","Claude (evidence build), pending human review",2026-12-06
+CHG-0124,claims,EV-MID-33,1,created,*,"Created from MC-018, MC-019","Claude (evidence build), pending human review",2026-12-06
+CHG-0125,claims,EV-MID-34,1,created,*,"Created from MC-020, MC-021","Claude (evidence build), pending human review",2026-12-06
+CHG-0126,claims,EV-MID-35,1,created,*,Created from MC-021,"Claude (evidence build), pending human review",2026-12-06
+CHG-0127,claims,EV-MID-36,1,created,*,Created from MC-022,"Claude (evidence build), pending human review",2026-12-06
+CHG-0128,claims,EV-MID-37,1,created,*,Created from MC-022,"Claude (evidence build), pending human review",2026-12-06
+CHG-0129,claims,EV-MID-38,1,created,*,"Created from MC-024, MC-025","Claude (evidence build), pending human review",2026-12-06
+CHG-0130,claims,EV-MID-39,1,created,*,"Created from MC-026, MC-027","Claude (evidence build), pending human review",2026-12-06
+CHG-0131,claims,EV-MID-40,1,created,*,Created from MC-026,"Claude (evidence build), pending human review",2026-12-06
+CHG-0132,claims,EV-MID-41,1,created,*,"Created from MC-026, MC-027","Claude (evidence build), pending human review",2026-12-06
+CHG-0133,claims,EV-MID-42,1,created,*,Created from MC-026,"Claude (evidence build), pending human review",2026-12-06
+CHG-0134,claims,EV-MID-43,1,created,*,"Created from MC-028, MC-029","Claude (evidence build), pending human review",2026-12-06
+CHG-0135,claims,EV-MID-44,1,created,*,Created from MC-028,"Claude (evidence build), pending human review",2026-12-06
+CHG-0136,claims,EV-MID-45,1,created,*,Created from MC-028,"Claude (evidence build), pending human review",2026-12-06
+CHG-0137,claims,EV-MID-46,1,created,*,"Created from MC-030, MC-031","Claude (evidence build), pending human review",2026-12-06
+CHG-0138,claims,EV-MID-47,1,created,*,"Created from MC-032, MC-033","Claude (evidence build), pending human review",2026-12-06
+CHG-0139,claims,EV-MID-48,1,created,*,Created from MC-032,"Claude (evidence build), pending human review",2026-12-06
+CHG-0140,claims,EV-MID-49,1,created,*,"Created from MC-034, MC-036","Claude (evidence build), pending human review",2026-12-06
+CHG-0141,claims,EV-MID-50,1,created,*,Created from MC-034,"Claude (evidence build), pending human review",2026-12-06
+CHG-0142,claims,EV-MID-51,1,created,*,"Created from MC-035, MC-034","Claude (evidence build), pending human review",2026-12-06
+CHG-0143,claims,EV-MID-52,1,created,*,"Created from MC-041, MC-043","Claude (evidence build), pending human review",2026-12-06
+CHG-0144,claims,EV-MID-53,1,created,*,Created from MC-042,"Claude (evidence build), pending human review",2026-12-06
+CHG-0145,claims,EV-SAFE-10,1,created,*,Created from MC-037,"Claude (evidence build), pending human review",2026-12-06
+CHG-0146,claims,EV-SAFE-11,1,created,*,Created from MC-038,"Claude (evidence build), pending human review",2026-12-06
+CHG-0147,claims,EV-SAFE-12,1,created,*,Created from MC-022,"Claude (evidence build), pending human review",2026-12-06
+CHG-0148,claims,EV-SAFE-13,1,created,*,Created from MC-022,"Claude (evidence build), pending human review",2026-12-06
+CHG-0149,claims,EV-SAFE-14,1,created,*,Created from MC-039,"Claude (evidence build), pending human review",2026-12-06
+CHG-0150,claims,EV-SAFE-15,1,created,*,"Created from MC-039, MC-040","Claude (evidence build), pending human review",2026-12-06
+CHG-0151,claims,EV-SAFE-16,1,created,*,Created from MC-039,"Claude (evidence build), pending human review",2026-12-06
+CHG-0152,claims,EV-MID-01,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0153,claims,EV-MID-01,2,revised,claim_text;claim_one_line;sources,v2: verified against the canonical JCEM full text (H-005); draft cited the Menopause parallel publication,"Claude (evidence build), pending human review",2026-12-06
+CHG-0154,claims,EV-MID-02,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0155,claims,EV-MID-02,2,revised,claim_text;claim_one_line;sources,v2: re-sourced to NICE NG23 directly (verified),"Claude (evidence build), pending human review",2026-12-06
+CHG-0156,claims,EV-MID-03,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0157,claims,EV-MID-03,2,revised,claim_text;claim_one_line;sources,"v2: exported wording limited to the androgen part (AE-PCOS, verified); ""around menopause"" timing not exported","Claude (evidence build), pending human review",2026-12-06
+CHG-0158,claims,EV-MID-04,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0159,claims,EV-MID-05,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0160,claims,EV-TIME-01,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0161,claims,EV-TIME-02,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0162,claims,EV-SAFE-01,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0163,claims,EV-SAFE-01,2,revised,claim_text;claim_one_line;sources,"v2: exported wording limited to FFA (verified, H-018); LPP symptom part unverified","Claude (evidence build), pending human review",2026-12-06
+CHG-0164,claims,EV-SAFE-02,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0165,claims,EV-SAFE-02,2,revised,claim_text;claim_one_line;sources,v2: perimenopausal corrected to postmenopausal per verified source,"Claude (evidence build), pending human review",2026-12-06
+CHG-0166,claims,EV-SAFE-03,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0167,claims,EV-SAFE-03,2,revised,claim_text;claim_one_line;sources,v2: re-sourced to Hirschberg 2023 for postmenopausal women; premenopausal scope not exported,"Claude (evidence build), pending human review",2026-12-06
+CHG-0168,claims,EV-SAFE-04,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
+CHG-0169,claims,EV-SAFE-04,2,revised,claim_text;claim_one_line;sources,v2: re-sourced to Lee 2019 meta-analysis (verified),"Claude (evidence build), pending human review",2026-12-06
+CHG-0170,claims,EV-XD-01,1,created,*,Created from X-001-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0171,claims,EV-XD-02,1,created,*,Created from X-001-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0172,claims,EV-XD-03,1,created,*,Created from X-001-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0173,claims,EV-XD-04,1,created,*,"Created from X-002-CL, X-002-CG","Claude (evidence build), pending human review",2026-12-06
+CHG-0174,claims,EV-XD-05,1,created,*,Created from X-002-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0175,claims,EV-XD-06,1,created,*,Created from X-003-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0176,claims,EV-XD-07,1,created,*,Created from X-004-CG,"Claude (evidence build), pending human review",2026-12-06
+CHG-0177,claims,EV-XD-08,1,created,*,"Created from X-005-CL, X-005-CG","Claude (evidence build), pending human review",2026-12-06
+CHG-0178,claims,EV-XD-09,1,created,*,"Created from X-006-CL, X-006-CG","Claude (evidence build), pending human review",2026-12-06
+CHG-0179,claims,EV-XD-10,1,created,*,"Created from X-007-CL, X-007-CG","Claude (evidence build), pending human review",2026-12-06
+CHG-0180,claims,EV-XD-11,1,created,*,Created from X-008-CG,"Claude (evidence build), pending human review",2026-12-06
+CHG-0181,claims,EV-XD-12,1,created,*,Created from X-009-CG,"Claude (evidence build), pending human review",2026-12-06
+CHG-0182,claims,EV-XD-13,1,created,*,Created from X-009-CG,"Claude (evidence build), pending human review",2026-12-06
+CHG-0183,claims,EV-XD-14,1,created,*,Created from X-009-CG,"Claude (evidence build), pending human review",2026-12-06
+CHG-0184,claims,EV-XD-15,1,created,*,Created from X-009-CG,"Claude (evidence build), pending human review",2026-12-06
+CHG-0185,claims,EV-XD-16,1,created,*,Created from X-010-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0186,claims,EV-XD-17,1,created,*,Created from X-010-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0187,claims,EV-XD-18,1,created,*,"Created from X-011-CL, X-011-CG","Claude (evidence build), pending human review",2026-12-06
+CHG-0188,claims,EV-XD-19,1,created,*,"Created from X-011-CL, X-011-CG","Claude (evidence build), pending human review",2026-12-06
+CHG-0189,claims,EV-XD-20,1,created,*,Created from X-012-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0190,claims,EV-XD-21,1,created,*,Created from X-012-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0191,claims,EV-XD-22,1,created,*,Created from X-013-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0192,claims,EV-XD-23,1,created,*,Created from X-014-CG,"Claude (evidence build), pending human review",2026-12-06
+CHG-0193,claims,EV-XD-24,1,created,*,Created from X-015-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0194,claims,EV-XD-25,1,created,*,Created from X-016-CL,"Claude (evidence build), pending human review",2026-12-06
+CHG-0195,claims,EV-MID-54,1,created,*,Created from MC-044,"Claude (evidence build), pending human review",2026-12-06
+CHG-0196,claims,EV-MID-55,1,created,*,Created from MC-045,"Claude (evidence build), pending human review",2026-12-06
+CHG-0197,claims,EV-MID-56,1,created,*,Created from MC-046,"Claude (evidence build), pending human review",2026-12-06
+CHG-0198,claims,EV-MID-57,1,created,*,Created from MC-047,"Claude (evidence build), pending human review",2026-12-06
+CHG-0199,claims,EV-MID-58,1,created,*,Created from MC-048,"Claude (evidence build), pending human review",2026-12-06
+CHG-0200,claims,EV-MID-59,1,created,*,Created from MC-049,"Claude (evidence build), pending human review",2026-12-06
+CHG-0201,claims,EV-MID-60,1,created,*,Created from MC-050,"Claude (evidence build), pending human review",2026-12-06
+CHG-0202,claims,EV-MID-61,1,created,*,Created from MC-051,"Claude (evidence build), pending human review",2026-12-06
+CHG-0203,claims,EV-MID-62,1,created,*,Created from MC-052,"Claude (evidence build), pending human review",2026-12-06
+CHG-0204,claims,EV-MID-63,1,created,*,Created from MC-053,"Claude (evidence build), pending human review",2026-12-06
+CHG-0205,claims,EV-MID-64,1,created,*,Created from MC-054,"Claude (evidence build), pending human review",2026-12-06
+CHG-0206,claims,EV-MID-65,1,created,*,Created from MC-055,"Claude (evidence build), pending human review",2026-12-06
+CHG-0207,claims,EV-MID-66,1,created,*,Created from MC-056,"Claude (evidence build), pending human review",2026-12-06
+CHG-0208,claims,EV-MID-67,1,created,*,Created from MC-057,"Claude (evidence build), pending human review",2026-12-06
+CHG-0209,claims,EV-MID-68,1,created,*,Created from MC-058,"Claude (evidence build), pending human review",2026-12-06
+CHG-0210,claims,EV-MID-69,1,created,*,Created from MC-059,"Claude (evidence build), pending human review",2026-12-06
+CHG-0211,claims,EV-MID-70,1,created,*,Created from MC-060,"Claude (evidence build), pending human review",2026-12-06
+CHG-0212,claims,EV-MID-71,1,created,*,Created from MC-061,"Claude (evidence build), pending human review",2026-12-06
+CHG-0213,claims,EV-MID-72,1,created,*,Created from MC-062,"Claude (evidence build), pending human review",2026-12-06
+CHG-0214,claims,EV-MID-73,1,created,*,Created from MC-063,"Claude (evidence build), pending human review",2026-12-06
+CHG-0215,claims,EV-MID-74,1,created,*,Created from MC-064,"Claude (evidence build), pending human review",2026-12-06
+CHG-0216,claims,EV-MID-75,1,created,*,Created from MC-065,"Claude (evidence build), pending human review",2026-12-06
+CHG-0217,claims,EV-MID-76,1,created,*,Created from MC-066,"Claude (evidence build), pending human review",2026-12-06
+CHG-0218,claims,EV-MID-77,1,created,*,Created from MC-067,"Claude (evidence build), pending human review",2026-12-06
+CHG-0219,claims,EV-MID-78,1,created,*,Created from MC-068,"Claude (evidence build), pending human review",2026-12-06
+CHG-0220,claims,EV-MID-79,1,created,*,Created from MC-069,"Claude (evidence build), pending human review",2026-12-06
+CHG-0221,claims,EV-MID-80,1,created,*,Created from MC-070,"Claude (evidence build), pending human review",2026-12-06
+CHG-0222,claims,EV-MID-81,1,created,*,Created from MC-071,"Claude (evidence build), pending human review",2026-12-06
+CHG-0223,claims,EV-MID-82,1,created,*,Created from MC-072,"Claude (evidence build), pending human review",2026-12-06
+CHG-0224,claims,EV-MID-83,1,created,*,Created from MC-073,"Claude (evidence build), pending human review",2026-12-06
+CHG-0225,claims,EV-MID-84,1,created,*,Created from MC-074,"Claude (evidence build), pending human review",2026-12-06
+CHG-0226,claims,EV-MID-85,1,created,*,Created from MC-075,"Claude (evidence build), pending human review",2026-12-06
+CHG-0227,claims,EV-MID-86,1,created,*,Created from MC-076,"Claude (evidence build), pending human review",2026-12-06
+CHG-0228,claims,EV-MID-87,1,created,*,Created from MC-077,"Claude (evidence build), pending human review",2026-12-06
+CHG-0229,claims,EV-MID-88,1,created,*,Created from MC-078,"Claude (evidence build), pending human review",2026-12-06
+CHG-0230,claims,EV-MID-89,1,created,*,Created from MC-079,"Claude (evidence build), pending human review",2026-12-06
+CHG-0231,claims,EV-MID-90,1,created,*,Created from MC-080,"Claude (evidence build), pending human review",2026-12-06
+CHG-0232,claims,EV-MID-91,1,created,*,Created from MC-081,"Claude (evidence build), pending human review",2026-12-06
+CHG-0233,claims,EV-MID-92,1,created,*,Created from MC-082,"Claude (evidence build), pending human review",2026-12-06
+CHG-0234,claims,EV-MID-93,1,created,*,Created from MC-083,"Claude (evidence build), pending human review",2026-12-06
+CHG-0235,claims,EV-MID-94,1,created,*,Created from MC-084,"Claude (evidence build), pending human review",2026-12-06
+CHG-0236,claims,EV-MID-95,1,created,*,Created from MC-085,"Claude (evidence build), pending human review",2026-12-06
+CHG-0237,claims,EV-MID-96,1,created,*,Created from MC-086,"Claude (evidence build), pending human review",2026-12-06
+CHG-0238,claims,EV-MID-97,1,created,*,Created from MC-087,"Claude (evidence build), pending human review",2026-12-06
+CHG-0239,claims,EV-MID-98,1,created,*,Created from MC-088,"Claude (evidence build), pending human review",2026-12-06
+CHG-0240,claims,EV-MID-99,1,created,*,Created from MC-089,"Claude (evidence build), pending human review",2026-12-06
+CHG-0241,claims,EV-MID-100,1,created,*,Created from MC-090,"Claude (evidence build), pending human review",2026-12-06
+CHG-0242,claims,EV-MID-101,1,created,*,Created from MC-091,"Claude (evidence build), pending human review",2026-12-06
+CHG-0243,claims,EV-MID-102,1,created,*,Created from MC-092,"Claude (evidence build), pending human review",2026-12-06
+CHG-0244,claims,EV-MID-103,1,created,*,Created from MC-093,"Claude (evidence build), pending human review",2026-12-06
+CHG-0245,claims,EV-MID-104,1,created,*,Created from MC-094,"Claude (evidence build), pending human review",2026-12-06
+CHG-0246,claims,EV-MID-105,1,created,*,Created from MC-095,"Claude (evidence build), pending human review",2026-12-06
+CHG-0247,claims,EV-MID-106,1,created,*,Created from MC-096,"Claude (evidence build), pending human review",2026-12-06
+CHG-0248,claims,EV-MID-107,1,created,*,Created from MC-097,"Claude (evidence build), pending human review",2026-12-06
+CHG-0249,claims,EV-MID-108,1,created,*,Created from MC-098,"Claude (evidence build), pending human review",2026-12-06
+CHG-0250,claims,EV-MID-109,1,created,*,Created from MC-099,"Claude (evidence build), pending human review",2026-12-06
+CHG-0251,claims,EV-MID-110,1,created,*,Created from MC-100,"Claude (evidence build), pending human review",2026-12-06
+CHG-0252,claims,EV-MID-111,1,created,*,Created from MC-101,"Claude (evidence build), pending human review",2026-12-06
+CHG-0253,claims,EV-MID-112,1,created,*,Created from MC-102,"Claude (evidence build), pending human review",2026-12-06
+CHG-0254,claims,EV-MID-113,1,created,*,Created from MC-103,"Claude (evidence build), pending human review",2026-12-06
+CHG-0255,claims,EV-MID-114,1,created,*,Created from MC-104,"Claude (evidence build), pending human review",2026-12-06
+CHG-0256,claims,EV-MID-115,1,created,*,Created from MC-105,"Claude (evidence build), pending human review",2026-12-06
+CHG-0257,claims,EV-MID-116,1,created,*,Created from MC-106,"Claude (evidence build), pending human review",2026-12-06
+CHG-0258,claims,EV-MID-117,1,created,*,Created from MC-107,"Claude (evidence build), pending human review",2026-12-06
+CHG-0259,claims,EV-MID-118,1,created,*,Created from MC-108,"Claude (evidence build), pending human review",2026-12-06
+CHG-0260,claims,EV-MID-119,1,created,*,Created from MC-109,"Claude (evidence build), pending human review",2026-12-06
+CHG-0261,claims,EV-MID-120,1,created,*,Created from MC-110,"Claude (evidence build), pending human review",2026-12-06
+CHG-0262,claims,EV-MID-121,1,created,*,Created from MC-111,"Claude (evidence build), pending human review",2026-12-06
+CHG-0263,claims,EV-MID-122,1,created,*,Created from MC-112,"Claude (evidence build), pending human review",2026-12-06
+CHG-0264,claims,EV-MID-123,1,created,*,Created from MC-113,"Claude (evidence build), pending human review",2026-12-06
+CHG-0265,claims,EV-MID-124,1,created,*,Created from MC-114,"Claude (evidence build), pending human review",2026-12-06
+CHG-0266,claims,EV-MID-125,1,created,*,Created from MC-115,"Claude (evidence build), pending human review",2026-12-06
+CHG-0267,claims,EV-MID-126,1,created,*,Created from MC-116,"Claude (evidence build), pending human review",2026-12-06
+CHG-0268,claims,EV-MID-127,1,created,*,Created from MC-117,"Claude (evidence build), pending human review",2026-12-06
+CHG-0269,claims,EV-MID-128,1,created,*,Created from MC-118,"Claude (evidence build), pending human review",2026-12-06
+CHG-0270,claims,EV-MID-129,1,created,*,Created from MC-119,"Claude (evidence build), pending human review",2026-12-06
+CHG-0271,claims,EV-MID-130,1,created,*,Created from MC-120,"Claude (evidence build), pending human review",2026-12-06
+CHG-0272,claims,EV-MID-131,1,created,*,Created from MC-121,"Claude (evidence build), pending human review",2026-12-06
+CHG-0273,claims,EV-MID-132,1,created,*,Created from MC-122,"Claude (evidence build), pending human review",2026-12-06
+CHG-0274,claims,EV-MID-133,1,created,*,Created from MC-123,"Claude (evidence build), pending human review",2026-12-06
+CHG-0275,claims,EV-MID-134,1,created,*,Created from MC-124,"Claude (evidence build), pending human review",2026-12-06
+CHG-0276,claims,EV-MID-135,1,created,*,Created from MC-125,"Claude (evidence build), pending human review",2026-12-06
+CHG-0277,claims,EV-MID-136,1,created,*,Created from MC-126,"Claude (evidence build), pending human review",2026-12-06
+CHG-0278,publications,*,1,created,*,"239 canonical publications from round files, draft and candidate workbooks",Claude (evidence build),2026-12-06
+CHG-0279,claims,EV-IRON-14,2,revised,claim_text;claim_one_line;applies_when;unsupported_conclusions;concept_ids;biomarkers;reviewer_notes,"v0.1.1: ASH Rec 5 population corrected from ""adults with inflammatory conditions"" to ""adults with anaemia of inflammation""; LAB_HB added","Claude, on reviewer correction by Xiaoyang (2026-12-06)",2026-12-06
+CHG-0280,claims,EV-IRON-04,3,revised,claim_text;claim_one_line;concept_ids;biomarkers,v0.1.1: ASH Rec 5 population corrected to adults with anaemia of inflammation; LAB_HB added,"Claude, on reviewer correction by Xiaoyang (2026-12-06)",2026-12-06
+CHG-0281,claim_thresholds,TH-003,2,revised,applies_when,v0.1.1: ferritin <100 ng/mL limited to adults with anaemia of inflammation (ASH Rec 5),"Claude, on reviewer correction by Xiaoyang (2026-12-06)",2026-12-06
+CHG-0282,claim_thresholds,TH-004,2,revised,applies_when,v0.1.1: TSAT <20% limited to adults with anaemia of inflammation (ASH Rec 5),"Claude, on reviewer correction by Xiaoyang (2026-12-06)",2026-12-06
+CHG-0283,concepts_proposed,LAB_TSAT,2,revised,scientific_relevance;note;needs_clinician_review;rules_affected,v0.1.1: threshold use limited to adults with anaemia of inflammation,"Claude, on reviewer correction by Xiaoyang (2026-12-06)",2026-12-06
+CHG-0284,mvp_export,*,2,added,evidence_mvp_patient.csv;evidence_mvp_clinician_only.csv;evidence_mvp_manifest.csv,"v0.1.1: audience split files (same six columns) and manifest with output_scope, proposed-concept dependency and approval status","Claude, on reviewer correction by Xiaoyang (2026-12-06)",2026-12-06

@@ -1,0 +1,26 @@
+threshold_id,evidence_id,pub_id,biomarker,operator,value,value_high,unit,unit_canonical,value_canonical,threshold_role,applies_when,source_strength,exact_location
+TH-001,EV-IRON-10,PUB-0001,Ferritin,<=,30,,ng/mL,ug/L,30,diagnostic,Adults incl. menstruating; no inflammation,Conditional; low certainty,Rec 2-3
+TH-002,EV-IRON-11,PUB-0001,Ferritin,<=,50,,ng/mL,ug/L,50,diagnostic,Symptoms of iron deficiency or ongoing risk factors,Remark; low certainty,Rec 2-3 remarks; Table 1
+TH-003,EV-IRON-14,PUB-0001,Ferritin,<,100,,ng/mL,ug/L,100,diagnostic,Adults with anaemia of inflammation (ASH Rec 5); with TSAT,Conditional; very low certainty,Rec 5
+TH-004,EV-IRON-14,PUB-0001,TSAT,<,20,,%,%,20,diagnostic,Adults with anaemia of inflammation (ASH Rec 5); with ferritin,Conditional; very low certainty,Rec 5
+TH-005,EV-IRON-17,PUB-0002,Hb,<,120,,g/L,g/L,120,diagnostic,Non-pregnant women 15-65 y,WHO guideline,Table 2
+TH-006,EV-IRON-20,PUB-0004,Ferritin,<,15,,ug/L,ug/L,15,diagnostic,"Apparently healthy, age >=5 y",Strong; low certainty,Rec 1.1; Table 1
+TH-007,EV-IRON-21,PUB-0004,Ferritin,<,70,,ug/L,ug/L,70,diagnostic,Adults with infection or inflammation,Conditional; low certainty,Rec 1.2; Table 1
+TH-008,EV-IRON-21,PUB-0004,CRP,>,5,,mg/L,mg/L,5,definition_of_inflammation,Used with AGP to flag inflammation,WHO guideline,Rec 4
+TH-009,EV-IRON-03,PUB-0008,Ferritin,<,25.2,,ug/L,ug/L,25.2,population_percentile,Healthy non-pregnant women 15-49; CRP <=5 mg/L (Hb plateau),Population analysis,Results
+TH-010,EV-IRON-03,PUB-0008,Ferritin,<,24.0,,ug/L,ug/L,24.0,population_percentile,As above (sTfR minimum),Population analysis,Results
+TH-011,EV-IRON-29,PUB-0010,Ferritin,<=,20,,ug/L,ug/L,20,hair_study_cutoff,Non-anaemic menstruating women 18-50,Single cross-sectional study,Multivariate analysis
+TH-012,EV-IRON-30,PUB-0010,Ferritin,<=,50,,ug/L,ug/L,50,hair_study_cutoff,Same study; null for hair loss,Single cross-sectional study,Multivariate analysis
+TH-013,EV-IRON-43,PUB-0018,Ferritin,<,24.45,,ng/mL,ug/L,24.45,research_only,"TE vs healthy controls, Chinese women 15-40",ROC in one cohort; not validated,ROC analysis
+TH-014,EV-IRON-46,PUB-0035,Ferritin,<,40,,ng/mL,ug/L,40,hair_study_cutoff,Women with diffuse hair loss,Single study,Results
+TH-015,EV-XD-07,PUB-0108,Ferritin,<,30,,ug/L,ug/L,30,research_only,Adults without thyroid disease (association with low FT4/FT3),Cross-sectional,Results
+TH-016,EV-MID-01,PUB-0045,Cycle length difference,>=,7,,days,days,7,staging_criterion,Persistent; stage -2,Consensus,Fig. 2
+TH-017,EV-MID-01,PUB-0045,Amenorrhoea interval,>=,60,,days,days,60,staging_criterion,Stage -1,Consensus,Fig. 2
+TH-018,EV-MID-24,PUB-0045,FSH,>,25,,IU/L,IU/L,25,supportive_criterion,Random draw; stage -1; supportive only,Consensus,Fig. 2
+TH-019,EV-MID-17,PUB-0042,FSH,>,25,,IU/L,IU/L,25,diagnostic,Suggestive of perimenopause when testing is indicated; not definitive,Good clinical practice,R1.6
+TH-020,EV-MID-18,PUB-0043,FSH,>,25,,IU/L,IU/L,25,diagnostic,POI <40 y with >=4 months disordered cycles; repeat if uncertain,Strong; moderate-low certainty,Diagnosis PICO
+TH-021,EV-MID-19,PUB-0044,Age,>=,45,,years,years,45,testing_eligibility,No laboratory tests needed to identify (peri)menopause,NICE recommendation,1.3.1
+TH-022,EV-MID-22,PUB-0044,Age,range,40,45,years,years,40,testing_eligibility,Consider FSH with symptoms and cycle change,NICE recommendation,1.3.6
+TH-023,EV-SAFE-15,PUB-0059,Testosterone,>,5,,nmol/L,nmol/L,5,red_flag,Postmenopausal women; prompt imaging,Expert review,Endocrine evaluation; Fig. 3
+TH-024,EV-THY-15,PUB-0022,TSH,>=,10,,mIU/L,mIU/L,10,research_only,SCH treatment threshold (clinician only; diverges from BMJ),NICE recommendation,1.5.3
+TH-025,EV-IRON-27,PUB-0007,PBAC score,>=,150,,points,points,150,research_only,Study definition of heavy menstrual bleeding,Single study,Methods
