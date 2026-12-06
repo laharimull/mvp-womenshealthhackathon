@@ -67,8 +67,10 @@ test('the profile shows the TL;DR above the safety flags', async () => {
   params.mockReturnValue({ example: 'SAN-001' });
   await render(<SignalProfile />);
   await waitFor(() => expect(screen.getByTestId('tldr')).toBeTruthy());
-  expect(screen.getByText('TL;DR')).toBeTruthy();
-  expect(screen.getByTestId('tldr-text').props.children).toBe(tldr(out('SAN-001')).join(' '));
+  expect(screen.getByText('In short')).toBeTruthy();
+  // One line per sentence, in order; screen readers hear the whole summary at once.
+  expect(screen.getByTestId('tldr-text').props.accessibilityLabel).toBe(tldr(out('SAN-001')).join(' '));
+  for (const line of tldr(out('SAN-001'))) expect(screen.getByText(line)).toBeTruthy();
   const json = JSON.stringify(screen.toJSON());
   expect(json.indexOf('"tldr"')).toBeLessThan(json.indexOf('"safety-flags"'));
 });

@@ -3,9 +3,8 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 
-import {
-  EngineDisclaimer, Evidence, Labs, Missing, Questions, SafetyFlags, Signals, TlDr,
-} from '@/components/EngineOutput';
+import { EngineDisclaimer, TlDr } from '@/components/EngineOutput';
+import { Evidence, Labs, Missing, Questions, SafetyFlags, Signals } from '@/components/ProfileView';
 import { RequestLabs, SpecialistCard } from '@/components/CareNext';
 import { Body, Button, Card, Disclaimer, Notice, Screen, Title } from '@/components/ui';
 import { labsMissing } from '@/lib/care';
@@ -59,14 +58,14 @@ export default function SignalProfile() {
       )}
       <TlDr output={output} />
       <EngineDisclaimer output={output} />
-      <SafetyFlags output={output} audience="patient" />
-      <Signals output={output} audience="patient" />
-      <Labs output={output} audience="patient" />
+      <SafetyFlags output={output} />
+      <Signals output={output} />
+      <Labs output={output} />
       <RequestLabs output={output} show={!saved && labsMissing(output)} />
       <Questions output={output} />
       <SpecialistCard output={output} />
-      <Missing output={output} audience="patient" />
-      <Evidence output={output} audience="patient" />
+      <Missing output={output} />
+      <Evidence output={output} />
       {output.out_of_scope.length ? <Notice>{output.out_of_scope[0]}</Notice> : null}
       <Disclaimer />
     </Screen>

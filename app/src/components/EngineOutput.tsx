@@ -36,11 +36,21 @@ function Line({ label, children }: { label: string; children: string }) {
 
 const unique = (xs: string[]) => [...new Set(xs.filter(Boolean))];
 
-/** TL;DR at the top of her profile: a short narrative built from the output (templates, no LLM; see lib/tldr.ts). */
+/** "In short" at the top of her profile: the TL;DR sentences (templates, no LLM; see lib/tldr.ts), one per line. */
 export function TlDr({ output }: { output: EngineOutput }) {
+  const lines = tldr(output);
+  const closing = lines.at(-1);
   return (
-    <Card title="TL;DR" testID="tldr">
-      <Body testID="tldr-text">{tldr(output).join(' ')}</Body>
+    <Card title="In short" testID="tldr">
+      <View style={{ gap: space.sm }} testID="tldr-text" accessible accessibilityLabel={lines.join(' ')}>
+        {lines.slice(0, -1).map((l) => (
+          <View key={l} style={styles.tldrRow}>
+            <View style={styles.tldrDot} />
+            <Text style={[type.body, { flex: 1 }]}>{l}</Text>
+          </View>
+        ))}
+        {closing ? <Text style={type.small}>{closing}</Text> : null}
+      </View>
     </Card>
   );
 }
@@ -230,4 +240,6 @@ const styles = StyleSheet.create({
   tagAlert: { backgroundColor: colors.alert, color: colors.alertText },
   point: { ...type.small, color: colors.text, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: space.sm },
   pointUnclear: { borderStyle: 'dashed' },
+  tldrRow: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
+  tldrDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.rose, marginTop: 9 },
 });

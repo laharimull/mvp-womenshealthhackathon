@@ -43,16 +43,17 @@ export function SpecialistCard({ output }: { output: EngineOutput | null | undef
   return (
     <Card title="Which specialist might help" testID="specialists">
       <SafetyFirst output={output} />
-      <Body muted>Suggestions for who to talk to, not a referral.</Body>
       {suggestions.map((s) => (
         <View key={s.id} testID={`specialist-${s.id}`} style={{ gap: 2 }}>
           <Body>{s.label}</Body>
-          <Body muted>Related to: {s.relatedTo.join('; ')}</Body>
-          <Body muted>From your results: {s.engineWording.join('; ')}</Body>
+          <Body muted>For: {s.relatedTo.join('; ')}</Body>
         </View>
       ))}
       {unmapped.length ? <Body muted testID="specialists-unmapped">Also mentioned: {unmapped.join('; ')}</Body> : null}
-      <Body>Start with your primary care provider if you&apos;re unsure.</Body>
+      <Body muted>
+        Suggestions, not a referral. If you&apos;re unsure, start with primary care. From your results:{' '}
+        {[...new Set(suggestions.flatMap((s) => s.engineWording))].join('; ')}.
+      </Body>
     </Card>
   );
 }

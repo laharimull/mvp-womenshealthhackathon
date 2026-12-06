@@ -44,17 +44,28 @@ describe('My signal profile', () => {
       expect(screen.getByTestId(`signal-${s.rule_id}`)).toBeTruthy();
       expect(screen.getByTestId(`confidence-${s.rule_id}`).props.children).toBe(`${s.confidence} confidence`);
     }
-    // Labs with the age-matched reference, and "unit unclear" not compared.
-    expect(screen.getByTestId('lab-TSH').props.children).toMatch(/4\.62 mIU\/L.*women aged 45-54.*0\.5 to 8\.21.*within that range/);
-    expect(screen.getByTestId('lab-Free T4').props.children).toMatch(/wasn't clear.*isn't compared/);
-    for (const q of out.advocacy_questions) expect(screen.getByText(`• ${q}`)).toBeTruthy();
+    // Labs: one short row each; the engine's full sentence is the row's spoken label and sits behind "Show details".
+    expect(screen.getByTestId('lab-TSH').props.accessibilityLabel).toMatch(/4\.62 mIU\/L.*women aged 45-54.*0\.5 to 8\.21.*within that range/);
+    expect(within(screen.getByTestId('lab-TSH')).getByText('Within usual range')).toBeTruthy();
+    expect(within(screen.getByTestId('lab-TPO antibodies')).getByText('Above usual range')).toBeTruthy();
+    expect(screen.getByTestId('lab-Free T4').props.accessibilityLabel).toMatch(/wasn't clear.*isn't compared/);
+    expect(within(screen.getByTestId('lab-Free T4')).getByText('Not compared')).toBeTruthy();
+    // Three questions shown, the rest one tap away.
+    const [q1, q2, q3, ...rest] = out.advocacy_questions;
+    for (const q of [q1, q2, q3]) expect(screen.getByText(q)).toBeTruthy();
+    for (const q of rest) expect(screen.queryByText(q)).toBeNull();
+    await fireEvent.press(screen.getByTestId('questions-more'));
+    for (const q of rest) expect(screen.getByText(q)).toBeTruthy();
     // care_navigation is shown as the specialist card, with the engine's own wording kept
     const card = within(screen.getByTestId('specialists'));
     for (const c of out.care_navigation) {
       expect(card.getAllByText(new RegExp(c.replace(/[()]/g, '\\$&')), { exact: false }).length).toBeGreaterThan(0);
     }
     expect(screen.getByText('• Free thyroxine unit unclear; confirm with the lab report')).toBeTruthy();
-    // Evidence is marked draft, item by item.
+    // Evidence is closed by default, says it is draft, and each source is marked draft once opened.
+    expect(screen.queryByTestId('evidence-draft')).toBeNull();
+    expect(within(screen.getByTestId('evidence')).getByText(new RegExp(`${out.cited_evidence.length} sources, still drafts`))).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('evidence-more'));
     expect(screen.getByTestId('evidence-draft')).toBeTruthy();
     expect(screen.getAllByText('DRAFT')).toHaveLength(out.cited_evidence.length);
     expect(screen.getByText(out.disclaimer)).toBeTruthy();
@@ -72,6 +83,11 @@ describe('My signal profile', () => {
     expect(screen.queryByTestId('profile-example-note')).toBeNull();
     expect(screen.getAllByText(/below common iron-deficiency cut-offs/i, { exact: false }).length).toBeGreaterThan(0);
     expect(screen.queryByTestId('not-assessed')).toBeNull();
+    // Ferritin is within the age-matched survey range but below iron-deficiency cut-offs (a safety flag):
+    // its row must not say "within", only point to the note.
+    const ferritin = within(screen.getByTestId('lab-Ferritin'));
+    expect(ferritin.getByText('See the note above')).toBeTruthy();
+    expect(ferritin.queryByText('Within usual range')).toBeNull();
   });
 
   test('a symptom the tool does not assess shows its note above the signals', async () => {
@@ -83,7 +99,7 @@ describe('My signal profile', () => {
     ]));
     await render(<SignalProfile />);
     await waitFor(() => expect(screen.getByTestId('not-assessed')).toBeTruthy());
-    expect(screen.getByText(note)).toBeTruthy();
+    expect(within(screen.getByTestId('not-assessed')).getByText(note)).toBeTruthy();
     expect(screen.getByTestId('signal-R-IRON-COMB-01')).toBeTruthy();
   });
 
