@@ -1,10 +1,12 @@
 // "Evidence matched to her record" for the clinician brief ONLY (never her own profile): evidence database v0.1.1
 // rows the engine retrieved for this patient in condition C, alongside the evidence.csv citations. Cross-domain
 // rows first; each shows her value against every threshold it met, the signals it supports, related rows, and a
-// DRAFT label. Clinician-only rows are labelled. The rules decide every signal; these rows never do.
+// DRAFT label. Clinician-only rows are labelled. Rows that support no signal in this output are listed under a
+// collapsed "Context (no matching signal)". The rules decide every signal; these rows never do.
+import { useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Notice } from '@/components/ui';
+import { Button, Notice } from '@/components/ui';
 import { type EngineOutput, plain, type RetrievedEvidence } from '@/lib/engine';
 import { colors, fonts, space, type } from '@/lib/theme';
 
@@ -46,8 +48,12 @@ function Row({ e }: { e: RetrievedEvidence }) {
 }
 
 export function MatchedEvidence({ output }: { output: EngineOutput }) {
-  const rows = output.retrieved_evidence ?? [];
-  if (!rows.length) return null;
+  const [showContext, setShowContext] = useState(false);
+  const all = output.retrieved_evidence ?? [];
+  if (!all.length) return null;
+  // Rows linked to a signal in this output go in the main section; the rest are context, collapsed by default.
+  const rows = all.filter((r) => r.supports.length);
+  const context = all.filter((r) => !r.supports.length);
   return (
     <View style={styles.section} testID="matched-evidence">
       <Text style={type.heading}>Evidence matched to her record</Text>
@@ -64,6 +70,13 @@ export function MatchedEvidence({ output }: { output: EngineOutput }) {
           </View>
         ) : null;
       })}
+      {context.length ? (
+        <View style={styles.group} testID="matched-context">
+          <Button label={`${showContext ? 'Hide' : 'Show'} context (no matching signal): ${context.length}`} variant="secondary"
+            onPress={() => setShowContext((v) => !v)} testID="matched-context-toggle" />
+          {showContext ? context.map((e) => <Row key={e.evidence_id} e={e} />) : null}
+        </View>
+      ) : null}
     </View>
   );
 }

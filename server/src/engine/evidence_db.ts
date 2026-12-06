@@ -157,6 +157,13 @@ const OPS: Record<string, (a: number, b: number) => boolean> = {
 const presentValue = (b: Lab | undefined): (Lab & { value: number }) | undefined =>
   b && b.status === "present" && typeof b.value === "number" && Number.isFinite(b.value) ? (b as Lab & { value: number }) : undefined;
 
+/** A present lab outside the age-band NHANES range in her record (below p2.5 or above p97.5). */
+const outsideRange = (b: Lab): boolean => {
+  const lab = presentValue(b);
+  const ref = lab?.reference;
+  return Boolean(lab && ref && (lab.value < ref["p2.5"] || lab.value > ref["p97.5"]));
+};
+
 /** Does her record meet this threshold? Labs: present, numeric, same unit (never converted). Age: her age. */
 export function meetsThreshold(t: DbThreshold, record: CaseRecord): ThresholdMatch | null {
   const v = Number(t.value_canonical);
@@ -212,9 +219,11 @@ export interface Retrieval {
 export function retrieveEvidence(record: CaseRecord, signals: SignalRef[], db: EvidenceDb): Retrieval {
   const mine = new Set(record.concepts ?? []);
   const labs = new Map((record.biological ?? []).map((b) => [b.test, b]));
+  // A domain is touched by a signal that fired in it, or by one of her labs outside her NHANES age-band range.
+  // A lab that was only measured does not touch a domain.
   const touched = new Set<string>([
     ...signals.map((s) => s.domain).filter((d) => (CORE as readonly string[]).includes(d)),
-    ...[...labs.values()].filter((b) => presentValue(b)).map((b) => LAB_DOMAIN[b.test]).filter(Boolean),
+    ...[...labs.values()].filter(outsideRange).map((b) => LAB_DOMAIN[b.test]).filter(Boolean),
   ]);
 
   const candidates: RetrievedEvidence[] = [];
@@ -239,8 +248,7 @@ export function retrieveEvidence(record: CaseRecord, signals: SignalRef[], db: E
       if (prefix === "LAB") {
         const lab = presentValue(labs.get(db.labConcepts.get(c) ?? ""));
         if (!lab) continue; // a LAB_* concept counts only when that lab is present
-        const ref = lab.reference;
-        const outside = ref != null && (lab.value < ref["p2.5"] || lab.value > ref["p97.5"]);
+        const outside = outsideRange(lab);
         score += outside ? WEIGHTS.lab_outside_range : WEIGHTS.lab_measured;
         if (outside) specific = true;
         matched.push(outside ? `${c} (outside her NHANES range)` : c);
