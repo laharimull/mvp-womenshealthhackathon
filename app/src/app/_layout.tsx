@@ -34,7 +34,10 @@ export default function RootLayout() {
         }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="sign-up" options={{ headerShown: false }} />
-        <Stack.Screen name="consumer" options={{ headerShown: false }} />
+        <Stack.Screen name="consumer" options={{ headerShown: false, animation: 'none' }} />
+        <Stack.Screen name="assessments" options={{ title: 'Assessment', headerBackVisible: false, animation: 'none' }} />
+        <Stack.Screen name="timeline" options={{ title: 'Timeline', headerBackVisible: false, animation: 'none' }} />
+        <Stack.Screen name="me" options={{ title: 'Profile', headerBackVisible: false, animation: 'none' }} />
         <Stack.Screen name="provider/index" options={{ title: 'Patients', headerBackVisible: false }} />
         <Stack.Screen name="provider/[id]" options={{ title: 'Clinical brief' }} />
         <Stack.Screen name="research" options={{ title: 'Research evaluation' }} />

@@ -1,7 +1,7 @@
 // Consumer assessment (modal). One step per questionnaire section (labs included), then "your own words",
 // then results. The completion ring jumps between sections; Finish needs the red-flag questions answered.
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { LabsStep } from '@/components/LabsStep';
@@ -18,8 +18,10 @@ import {
   type IntakeState, isShown, LABS_SECTION, questionnaire, questionsIn, RED_FLAG_SECTION, rankableSymptoms,
   ringSegments, triggeredFollowUps,
 } from '@/lib/questionnaire';
-import { analyseAnswers, type EngineResponse } from '@/lib/engine';
-import { addAssessment, setAssessmentEngine } from '@/lib/storage';
+import { clearDraft, type Draft, getDraft, hasContent, saveDraft } from '@/lib/draft';
+import { analyseAnswers, analyseCheckIn, EngineUnavailable, type EngineResponse, SERVER_HELP } from '@/lib/engine';
+import { day, reported } from '@/lib/history';
+import { addAssessment } from '@/lib/storage';
 import { space, type } from '@/lib/theme';
 
 type Props = {
@@ -46,6 +48,39 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
   const [analysis, setAnalysis] = useState<{ state: 'running' | 'ready' | 'failed'; message?: string }>({ state: 'running' });
   const [showFile, setShowFile] = useState(false);
   const [imported, setImported] = useState<LabImport | null>(null);
+  const [resumed, setResumed] = useState<Draft | null>(null);
+  const [confirmRestart, setConfirmRestart] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const loaded = useRef(false);
+
+  // Continue an unfinished assessment saved on this device.
+  useEffect(() => {
+    getDraft().then((d) => {
+      if (d) {
+        setState((s) => ({ ...d.state, labFiles: s.labFiles }));
+        setAccepted(d.accepted);
+        if (!params?.start) setStep(Math.min(d.step, sections.length));
+        setResumed(d);
+      }
+      loaded.current = true;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Save after every change, until she finishes.
+  useEffect(() => {
+    if (loaded.current && step < RESULTS && hasContent(state)) saveDraft({ state, step, accepted });
+  }, [state, step, accepted, RESULTS]);
+
+  async function startOver() {
+    if (!confirmRestart) return setConfirmRestart(true);
+    await clearDraft();
+    setState((s) => ({ ...emptyState(), labFiles: s.labFiles }));
+    setAccepted([]);
+    setStep(0);
+    setResumed(null);
+    setConfirmRestart(false);
+  }
 
   const update = (patch: (s: IntakeState) => Partial<IntakeState>) => setState((s) => ({ ...s, ...patch(s) }));
   const setAnswer = (id: string, v: Answer | undefined) =>
@@ -75,21 +110,28 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
   const section = sections[step];
 
   async function submit() {
+    if (submitting) return;
+    setSubmitting(true);
     const d = buildAnswersDoc(`INTAKE-${Date.now()}`, state);
+    await clearDraft();
     await addAssessment({
       record_id: d.record_id, created_at: new Date().toISOString(), answers: d.answers, accepted_suggestions: accepted,
-      lab_files: state.labFiles, labs_entered: Object.values(d.labs ?? {}).filter(Boolean).length,
+      lab_files: state.labFiles, labs_entered: Object.values(d.labs ?? {}).filter(Boolean).length, doc: d,
     });
     setDoc(d);
     setStep(RESULTS);
-    // The answers are already saved; the engine result is added when the server answers.
+    await runAnalysis(d);
+  }
+
+  // The answers are already saved; the engine result is added when the server answers (and can be retried).
+  async function runAnalysis(d: AnswersDoc) {
     setAnalysis({ state: 'running' });
     try {
-      const res = await analyse(d);
-      await setAssessmentEngine(d.record_id, { output: res.output, received_at: new Date().toISOString() });
+      await analyseCheckIn(d.record_id, d, analyse);
       setAnalysis({ state: 'ready' });
     } catch (e) {
-      setAnalysis({ state: 'failed', message: (e as Error).message });
+      const unreachable = e instanceof EngineUnavailable;
+      setAnalysis({ state: 'failed', message: unreachable ? `${(e as Error).message} ${SERVER_HELP}` : (e as Error).message });
     }
   }
 
@@ -102,7 +144,7 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
         {step < OWN_WORDS ? (
           <Button label="Next" onPress={() => setStep(step + 1)} testID="next" style={{ flex: 1 }} />
         ) : (
-          <Button label="Finish" onPress={submit} disabled={!finishable} testID="finish" style={{ flex: 1 }}
+          <Button label={submitting ? 'Saving…' : 'Finish'} onPress={submit} disabled={!finishable || submitting} testID="finish" style={{ flex: 1 }}
             hint={finishable ? undefined : 'Answer the important symptoms questions first'} />
         )}
       </>
@@ -141,6 +183,17 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
       {step < RESULTS ? (
         <ProgressRing segments={segments} current={step < OWN_WORDS ? section.section : undefined}
           onSelect={(id) => setStep(sections.findIndex((s) => s.section === id))} />
+      ) : null}
+
+      {resumed && step < RESULTS ? (
+        <Notice testID="resumed">
+          Welcome back. You&apos;re continuing the assessment you started on {day(resumed.updated_at)}. Your answers are
+          saved on this device as you go.
+        </Notice>
+      ) : null}
+      {resumed && step < RESULTS ? (
+        <Button label={confirmRestart ? 'Tap again to clear your answers and start over' : 'Start over'}
+          variant="secondary" onPress={startOver} testID="start-over" />
       ) : null}
 
       {step < OWN_WORDS ? (
@@ -210,12 +263,29 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
             {analysis.state === 'failed' ? (
               <>
                 <Notice testID="analysis-failed">
-                  {analysis.message} Your answers are saved; your profile will need the analysis service to be running.
+                  {analysis.message} Your answers are saved, so you won’t need to answer again.
                 </Notice>
-                <Button label="See an example profile (synthetic)" variant="secondary" testID="see-example"
+                <Button label="Try again" testID="retry-analysis" onPress={() => doc && runAnalysis(doc)} />
+                <Button label="See an example profile (not yours)" variant="secondary" testID="see-example"
                   onPress={() => { router.back(); router.push({ pathname: '/profile', params: { example: 'SAN-005' } }); }} />
               </>
             ) : null}
+          </Card>
+          <Card title="What you reported" testID="reported">
+            {(() => {
+              const r = reported(doc.answers);
+              return (
+                <>
+                  <Body>Hair changes: {r.hair.length ? r.hair.join(', ') : 'none selected'}{r.duration ? ` (for ${r.duration})` : ''}.</Body>
+                  <Body>Other symptoms: {r.symptoms.length ? r.symptoms.join(', ') : 'none selected'}.</Body>
+                  {r.lifeStage ? <Body>Periods: {r.lifeStage}.</Body> : null}
+                </>
+              );
+            })()}
+            <Button label="See it in my timeline" variant="secondary" testID="to-timeline"
+              onPress={() => { router.back(); router.replace('/timeline'); }} />
+            <Button label="Choose what to share" variant="secondary" testID="to-sharing"
+              onPress={() => { router.back(); router.push('/sharing'); }} />
           </Card>
           <Card title="Your answers">
             <Body>

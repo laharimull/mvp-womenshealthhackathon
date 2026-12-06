@@ -26,7 +26,7 @@ npm start                   # Expo Go on a phone: everything works except voice 
 npx expo run:ios            # development build: needed for voice on a phone (also run:android)
 ```
 
-On a phone, point the app at your computer's server: `EXPO_PUBLIC_CROSSCHECK_URL=http://<your-computer-ip>:8787 npm start`.
+On a phone, the app finds the server by itself when Expo runs in LAN mode (`npx expo start`, phone on the same Wi-Fi): it uses the computer Expo runs on, port 8787. With `--tunnel`, set the address yourself: `EXPO_PUBLIC_CROSSCHECK_URL=http://<your-computer-ip>:8787 npx expo start --tunnel`. If the server wasn't running when she finished, her answers are kept: "Try again" on the results screen, or "Get my results" on the timeline, runs the analysis later.
 
 **Sharing one key with the team (shared server)**
 

@@ -10,6 +10,7 @@ const ICONS: Record<string, (c: string) => React.ReactNode> = {
   care: (c) => (<><Path d="M12 20c-4-3-7-5.6-7-9.2A3.8 3.8 0 0 1 12 9a3.8 3.8 0 0 1 7 1.8c0 3.6-3 6.2-7 9.2Z" stroke={c} /></>),
   labs: (c) => (<><Path d="M10 3h4M11 3v6l-5 9.2A1.9 1.9 0 0 0 7.7 21h8.6a1.9 1.9 0 0 0 1.7-2.8L13 9V3" stroke={c} /><Path d="M8 15h8" stroke={c} /></>),
   red_flags: (c) => (<><Path d="M12 3l7 3v5.5c0 4.4-3 7.8-7 9.5-4-1.7-7-5.1-7-9.5V6z" stroke={c} /><Path d="M12 8v4.5M12 15.6v.2" stroke={c} /></>),
+  assessment: (c) => (<><Path d="M12 20c-4-3-7-5.6-7-9.2A3.8 3.8 0 0 1 12 9a3.8 3.8 0 0 1 7 1.8c0 3.6-3 6.2-7 9.2Z" stroke={c} /><Path d="M8 13h2l1-2 2 4 1-2h2" stroke={c} /></>),
   check: (c) => (<Path d="M5 12.5l4.5 4.5L19 7.5" stroke={c} />),
 };
 

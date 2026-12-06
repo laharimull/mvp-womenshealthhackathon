@@ -5,17 +5,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { PageBackdrop } from '@/components/Botanical';
 import { colors, fonts, space, TAP, type } from '@/lib/theme';
 
-type ScreenProps = { children: ReactNode; footer?: ReactNode; decorated?: boolean; transparent?: boolean };
+type ScreenProps = { children: ReactNode; footer?: ReactNode; decorated?: boolean; transparent?: boolean; tabs?: ReactNode };
 
-/** decorated: faint botanical backdrop behind the content. transparent: the parent draws the background. */
-export function Screen({ children, footer, decorated, transparent }: ScreenProps) {
+/**
+ * decorated: faint botanical backdrop behind the content. transparent: the parent draws the background.
+ * tabs: a bottom navigation bar (it handles the bottom safe area itself).
+ */
+export function Screen({ children, footer, decorated, transparent, tabs }: ScreenProps) {
   return (
-    <SafeAreaView style={[styles.safe, transparent && { backgroundColor: 'transparent' }]} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={[styles.safe, transparent && { backgroundColor: 'transparent' }]}
+      edges={tabs ? ['left', 'right'] : ['bottom', 'left', 'right']}>
       {decorated ? <PageBackdrop /> : null}
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
       {footer ? <View style={styles.footer}>{footer}</View> : null}
+      {tabs}
     </SafeAreaView>
   );
 }
