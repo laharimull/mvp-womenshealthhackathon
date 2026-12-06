@@ -105,7 +105,7 @@ These drafts were tested against the merged `data_layer` (development records on
 |---|---|---|
 | S-BLEED-01-PENDING | `VERY_HEAVY_BLEEDING` (soaking a pad every hour, clots…) | Without it, "very heavy periods soaking a pad every hour" matches only the routine `HEAVY_PERIODS` iron signal. When unblocked, it must take precedence. |
 | S-PMB-01-PENDING | `POSTMENOPAUSAL_BLEEDING` | Fires only if life_stage is Postmenopausal |
-| S-ANEMIA-01-PENDING | `ANEMIA_WARNING` (fainting, short of breath) | |
+| S-ANEMIA-01-PENDING | `ANEMIA_WARNING` (fainting, short of breath) | Breathlessness later removed (fix/safety-sources, below) |
 
 ### New decisions for the team lead
 9. **Evidence for the three BLOCKED safety rules.** Each needs a source, action wording and urgency.
@@ -128,3 +128,21 @@ Answered on the shared decision sheet before the demo evaluation run. The rules 
 | 7. Human rubric | Skipped for the hackathon; automatic checks only | None |
 
 R-IRON-SYM-01's question is also more direct: "Could I have my ferritin and a blood count checked?" Decisions 2, 3, 5, 6, 8 and 10 keep their defaults.
+
+## Safety sources fixed (fix/safety-sources, 2026-12-06)
+
+Follow-up to #40, after reading the evidence team's staged Round 5A (`evidence_db/v0.1.2-staging/`, #48). The rules stay **DRAFT, not clinician-reviewed**. This change came **after** both held-out runs, so the held-out results describe the rules before it.
+
+| Item | Decision | Change |
+|---|---|---|
+| Breathlessness on exertion | **Removed as a safety trigger** (team lead): no approved source says it needs prompt care. #48's check V05 agrees: its staged evidence puts exertional breathlessness at routine follow-up; only breathlessness at rest, with slight activity, new or severe is urgent (staged, not approved). Fainting and very heavy bleeding still trigger a flag. | S-ANEMIA-01 is fainting only: "SAFETY: fainting - contact a clinician promptly". The words moved to term group `BREATHLESSNESS`, which has no rule: she sees "This symptom isn't assessed by this tool. Please talk to a clinician soon, especially if it's getting worse." (`BREATHLESSNESS_NOTE` in the engine). The mapping's codes and red-flag concepts stay frozen (SYM_SOB_EXERTION stays listed). |
+| Bleeding after menopause at any age | **Team design choice**, more cautious than NICE NG12's UK suspected-cancer pathway, which starts at 55. NICE does not support firing at any age. #48's staged US sources (PMB-P1: any bleeding after menopause, at any age, even once) would support it once approved. | S-PMB-01 and EV-SAFE-08 notes reworded |
+| NICE NG12 (EV-SAFE-08) | Final published wording could not be checked (NICE site blocked access) | Described in general terms (section 1.5, 55 and over, unexplained postmenopausal bleeding); the consultation-draft quote and the "1.5.12, amended 2026" citation removed. UK context only. |
+| ACOG 557 (EV-SAFE-06) | Kept | Note: reaffirmed 2024 per Round 5A, not independently confirmed (ACOG page paywalled); no sign of withdrawal |
+| ESC 2018 (EV-SAFE-13) | Kept | Claim limited to sections 4.1.1-4.1.2 (Table 7: syncope during exertion is high risk; high-risk patients may need urgent treatment); read status `full_text_fetch`, the rest not read |
+| BSG 2021 (EV-SAFE-14) | Read in full (PMC8515119) | Read status `full_text`; draft summary for Xiaoyang in `data_layer/evidence/paper_summaries.csv` |
+| Clarke 2018 (EV-SAFE-11) | **Not read in full**: PubMed Central does not supply its full text (publisher restriction) | Stays `abstract_only`; no summary (papers are never summarised from the abstract) |
+
+**Evidence ID clash (not fixed here).** `evidence.csv` EV-SAFE-10…14 (bleeding after menopause and fainting sources) are different claims from the evidence database's EV-SAFE-10…14 (frontal fibrosing alopecia, virilisation). `evidence_db/v0.1.2-staging/safety/repo_evidence_crosswalk.csv` maps them. Renumbering is a team decision; it would also change the IDs the paper summaries are keyed by.
+
+**Answer-key search slip (2026-12-06).** While checking for other mentions of breathlessness, one repo-wide `git grep` printed matching lines from three files in `data_layer/answer_key/` (the AI-drafted key, the fill sheet and the synthetic key): EVAL-012's row, with its expected urgent flags and case details, already known from the held-out results. Nothing was scored or changed because of it; later searches exclude `answer_key/`.

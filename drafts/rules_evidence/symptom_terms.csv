@@ -89,9 +89,9 @@ POSTMENOPAUSAL_BLEEDING,vaginal bleeding
 ANEMIA_WARNING,fainted
 ANEMIA_WARNING,fainting
 ANEMIA_WARNING,passed out
-ANEMIA_WARNING,short of breath
-ANEMIA_WARNING,shortness of breath
-ANEMIA_WARNING,breathless
+BREATHLESSNESS,short of breath
+BREATHLESSNESS,shortness of breath
+BREATHLESSNESS,breathless
 OUT_OF_SCOPE,chemotherapy
 OUT_OF_SCOPE,cancer treatment
 OUT_OF_SCOPE,bariatric

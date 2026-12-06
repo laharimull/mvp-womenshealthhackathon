@@ -84,7 +84,7 @@ export interface EngineResult {
   advocacy_questions: string[];
   care_navigation: string[];
   out_of_scope: string[];
-  /** Symptoms this tool doesn't assess (its rules for them are BLOCKED): a note shown above the signals. */
+  /** Symptoms this tool doesn't assess (a BLOCKED safety rule, or breathlessness): a note shown above the signals. */
   not_assessed: string[];
   verified_citations: CitationCheck["verified"];
   rejected_citations: CitationCheck["rejected"];
@@ -107,6 +107,8 @@ export const DISCLAIMER =
   "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.";
 /** Team decision (decision sheet item 6): wording for symptoms whose safety rules are BLOCKED. */
 export const NOT_ASSESSED_NOTE = "This symptom isn't assessed by this tool. Please talk to a clinician.";
+/** Team decision (fix/safety-sources): breathlessness was removed from S-ANEMIA-01 (no approved source); she sees this. */
+export const BREATHLESSNESS_NOTE = "This symptom isn't assessed by this tool. Please talk to a clinician soon, especially if it's getting worse.";
 /** Team decision (item 2): evidence cited only when she reports one of these term groups. */
 const CITE_ONLY_IF: Record<string, string[]> = { "EV-IRON-06": ["PLANT_BASED_DIET", "RESTRICTED_DIET"] };
 
@@ -315,7 +317,11 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
   trace.push({ step: "rules", detail: `fired: ${[...fired.keys()].join(", ") || "none"}` });
   if (blocked.length) trace.push({ step: "rules", detail: `BLOCKED rules matched but not used (no supplied evidence): ${blocked.join(", ")}` });
   // Item 6: a BLOCKED safety rule never fires, but she still sees that this symptom isn't assessed here.
-  const notAssessed = blocked.some((id) => k.rules.get(id)?.rule_type === "safety") ? [NOT_ASSESSED_NOTE] : [];
+  const notAssessed = [
+    ...(blocked.some((id) => k.rules.get(id)?.rule_type === "safety") ? [NOT_ASSESSED_NOTE] : []),
+    // Breathlessness has no rule (no approved source): she is told it isn't assessed, never that it's fine.
+    ...(has("BREATHLESSNESS") ? [BREATHLESSNESS_NOTE] : []),
+  ];
 
   // ---- assemble ----
   const withEvidence = condition === "C";

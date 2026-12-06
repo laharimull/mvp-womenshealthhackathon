@@ -122,7 +122,7 @@ All built from `inputs/` by `python data_layer/build.py`. Full details, record f
 | Used by the engine | **Yes** | **No** (proposal; see [INTEGRATION_HANDOFF.md](evidence_db/v0.1.1/INTEGRATION_HANDOFF.md)) |
 | Patient vs clinician | One file | `evidence_mvp_patient.csv` (99 rows) and `evidence_mvp_clinician_only.csv` (30 rows) |
 | Blocked rows | None: the 3 safety rules once BLOCKED for lack of evidence were unblocked with 10 sources approved by the evidence team (#40) | 32 rows blocked until the data layer adds concepts (e.g. haemoglobin, CRP, biotin) |
-| Review status | DOIs checked on Crossref or PubMed; claims drafted with Claude; 13 items read from the abstract only, 4 from guideline or web pages, 1 not read; DRAFT | AI-verified at most; 0 rows human- or clinician-reviewed |
+| Review status | DOIs checked on Crossref or PubMed; claims drafted with Claude; 12 items read from the abstract only, 4 from guideline or web pages; DRAFT | AI-verified at most; 0 rows human- or clinician-reviewed |
 | Paper summaries | `data_layer/evidence/paper_summaries.csv`: 20 of 38 rows (10 of 28 sources) have a summary | `paper_summaries_v0.1.1.csv`: 2 of 129 rows have a summary |
 
 Paper summaries are 1-minute plain-language summaries for the clinician's literature briefing. They are written
@@ -150,7 +150,10 @@ clinician), verified and rejected citations with the cited evidence, a template 
 
 **Rules review status** (`drafts/rules_evidence/rules.csv`): 37 rules, **all DRAFT** (not reviewed by a
 clinician). The 3 safety rules that were BLOCKED (very heavy bleeding, bleeding after menopause, fainting or
-breathlessness) were unblocked in #40, citing sources approved by the evidence team (none read in full).
+breathlessness) were unblocked in #40, citing sources approved by the evidence team. Breathlessness on exertion was then
+removed as a trigger (no approved source): it shows "This symptom isn't assessed by this tool. Please talk to a clinician
+soon, especially if it's getting worse." Bleeding after menopause fires at any age, a team design choice more cautious
+than NICE's UK pathway (55+).
 The team's decision-sheet answers are applied (#22); see
 [REVIEW_NOTES.md](drafts/rules_evidence/REVIEW_NOTES.md).
 
@@ -197,7 +200,7 @@ device. Screens, voice, cross-check and routes: [app/README.md](app/README.md).
 | No diagnosis or treatment wording | Boundary filter on every engine output (`server/src/engine/checks.ts`); the app copies the same patterns for stylist and provider messages (`app/src/lib/boundary.ts`, drift test); disclaimer on every result | **Regex-based**: wording it doesn't list gets through. Tuned on one case (SAN-001's condition D pilot). |
 | No invented values or citations | Deterministic rules and template narrative; citation verifier; `checkFabrication` reports any lab value, citation or summary not in the record, `evidence.csv` or `paper_summaries.csv` | Evidence claims were drafted with Claude and are not human-checked. |
 | Missing data flagged, never filled | `data_completeness`, lab `status`, missing-information rules | |
-| Red flags | 8 red-flag questions always asked; 10 active safety rules; a BLOCKED rule would show "This symptom isn't assessed by this tool. Please talk to a clinician." (none is BLOCKED now) | Red-flag list and wording **unconfirmed by a clinician**. Bleeding after menopause fires at any age (NICE refers from 55); no source for breathlessness. |
+| Red flags | 8 red-flag questions always asked; 10 active safety rules; a BLOCKED rule would show "This symptom isn't assessed by this tool. Please talk to a clinician." (none is BLOCKED now); breathlessness shows the same note with "soon, especially if it's getting worse" | Red-flag list and wording **unconfirmed by a clinician**. Bleeding after menopause fires at any age (NICE refers from 55); no source for breathlessness. |
 | Held-out and answer-key guards | The engine never reads `answer_key/` (no setting unlocks it); loads `held_out/` only with `ENGINE_HELD_OUT=1`; only the scorers (`score_cdc.py`, `score_considerations.py`) read the answer key, with `SCORING_ANSWER_KEY=1`; `build.py` never deletes the clinicians' fill sheet; tests spy on file reads | Held-out files sit next to development files; keep them away from anyone tuning rules. |
 | Consent and sharing | One access module (`app/src/lib/access.ts`) for every stylist and provider screen (a test fails otherwise); switches off by default; consent log | One device only (AsyncStorage); no sync, no encryption at rest. Consent wording not reviewed by a clinician or privacy lead. |
 | Photos stay on the device | Stored in the app's documents folder (browser storage on the web); never uploaded or analysed | |
@@ -246,6 +249,8 @@ Re-run once after fixing a missing-lab bug found during review (#42 outputs kept
   fires only with a raised TSH, by the draft rule's design), THYROID_FUNCTION, TRIGGER_SHEDDING, MIDLIFE_TRANSITION
   and DIET_NUTRITION (a known gap: no rule raises it). A also misses MISSING_DATA in 4 cases: its withheld labs
   don't count as missing data.
+- The held-out run used the rules before the safety-sources fix. With the new rule, breathlessness on exertion raises only a 'not assessed' note, so a re-run would raise 7 of the 8 urgent flags. The frozen mapping still counts breathlessness under the fainting rule, so the scorer would report 8/8 unless breathlessness gets an approved source or the mapping is updated.
+- **Known scoring caveats:** the frozen mapping credits breathlessness under the fainting rule (S-ANEMIA-01 still lists SYM_SOB_EXERTION; the mapping is not changed), so urgent-flag recall can count breathlessness that the rule no longer raises.
 - **Development misses in B and C:** DIET_NUTRITION, PATTERN_HAIR_LOSS ("diffuse thinning" isn't a crown term),
   MIDLIFE_TRANSITION (no midlife rule covers postmenopausal women) and THYROID_AUTOIMMUNITY.
 
