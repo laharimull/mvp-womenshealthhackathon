@@ -24,10 +24,9 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
   - CDC held out: 100% (373/373).
 - **Safety rules unblocked (#40):** the evidence team approved 10 sources for very heavy bleeding, bleeding after menopause and fainting or breathlessness (EV-SAFE-05…14). No rule is BLOCKED now; all 37 are DRAFT, not clinician-reviewed.
 - **Safety sources fixed (fix/safety-sources):** breathlessness on exertion is no longer a safety trigger (no approved source); it shows "This symptom isn't assessed by this tool. Please talk to a clinician soon, especially if it's getting worse." Fainting and very heavy bleeding still raise flags. NICE NG12 is described in general terms; bleeding after menopause at any age is a team design choice, more cautious than NICE's 55+ pathway. BSG 2021 read in full (draft summary); Clarke 2018 still abstract only (no open full text). See `drafts/rules_evidence/REVIEW_NOTES.md`.
-- **5-case live run (2026-12-06, current rules):** general Claude (D) used treatment or diagnosis wording in all 5 cases (13 boundary findings; 8 without the SAN-001 tuning case) and passed the reviewer in 0 of 5; A–C: 0 boundary findings. D's keyword-coded coverage of 100% is overstated (the coding ignores negation); a hand check of its 28 headlines is pending. See section 2.
-- **Not measured yet:**
-  - D's coverage by hand (sheet: 28 headlines, a teammate marks them);
-  - condition D on held out: a paid run, and the research runner first needs a held-out option (section 3).
+- **5-case live run (2026-12-06, current rules):** general Claude (D) used treatment or diagnosis wording in all 5 cases (13 boundary findings; 8 without the SAN-001 tuning case) and passed the reviewer in 0 of 5; A–C: 0 boundary findings. D's keyword-coded coverage of 100% is overstated (the coding ignores negation); **checked by hand, D found 10 of 13 (76.9%)**, against 9 of 13 for B and C. See section 2.
+- **Results dashboards (Claude artifacts):** the 5-case live run (A–D, with D hand-checked) and the final re-run (A–C, practice and held out, including what the patient sees on her screen). Links and data in `server/evaluation/claude_dashboards/`.
+- **Not measured yet:** condition D on held out: a paid run, and the research runner first needs a held-out option (section 3).
 
 ## 1. Status
 
@@ -54,8 +53,8 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 | Condition A (symptoms only) | **Done (development and held out)** | `bundles/condition_A`; `runEngine(…, "A")` | — |
 | Condition B (data + rules) | **Done (development and held out)** | `bundles/condition_BCD`; engine without evidence | — |
 | Condition C (B + evidence that adjusts conclusions) | **Done (development and held out)** | Engine with evidence + citation verifier; evidence moves each signal's confidence one step and can suggest low-confidence considerations (`evidence_adjust.ts`) | — |
-| Condition D (general Claude) | **Done (development, current rules)** | 5-case live run 2026-12-06, run file committed; scored with `--key ai_draft`, SAN-001 also reported separately | Hand check of D's 28 headlines (keyword coding overstates coverage). Held out: not run; needs a held-out option in the research runner and a paid run (Angel). |
-| ≥90% considerations, 100% urgent flags | **Considerations below target; urgent flags 7 of 8 raised on held out (AI-drafted key)** | Development: A 61.5% (8/13), B and C 69.2% (9/13); D 100% keyword-coded (overstated; #41, earlier rules); no urgent flags expected. Held out (final run `a889079`): A 50.0% (11/22), B and C 68.2% (15/22); urgent flags 7 of 8 raised in A–C; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule | D by hand; D on held out needs a paid run. |
+| Condition D (general Claude) | **Done (development, current rules)** | 5-case live run 2026-12-06, run file committed; scored with `--key ai_draft`, SAN-001 also reported separately | ~~Hand check of D's 28 headlines~~ (done: 10/13 by hand, section 2). Held out: not run; needs a held-out option in the research runner and a paid run (Angel). |
+| ≥90% considerations, 100% urgent flags | **Considerations below target; urgent flags 7 of 8 raised on held out (AI-drafted key)** | Development: A 61.5% (8/13), B and C 69.2% (9/13); D 100% keyword-coded (overstated), 76.9% (10/13) by hand (#41, earlier rules); no urgent flags expected. Held out (final run `a889079`): A 50.0% (11/22), B and C 68.2% (15/22); urgent flags 7 of 8 raised in A–C; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule | D on held out needs a paid run. |
 | ≥95% CDC representation | **Met on development and held out** | Development 100.00% (97/97): iron 6/6, reproductive 35/35, thyroid 56/56. Held out (final run `a889079`) 100.00% (373/373): iron 27/27, reproductive 130/130, thyroid 216/216. Gold and records come from the same standardization, so this checks faithful pass-through. | — |
 | Zero fabricated labs/citations | **Met on development (A–D) and held out (A–C)** | `checkFabrication` (#16): 0 findings on A–D in the 5-case live run. Citations: C 35 verified / 0 rejected; D 118 / 4. Held out (final run `a889079`, `npm run check-outputs`): 0 findings and 0 boundary violations on A–C | D on held out. |
 | Reviewer rubric | **Skipped for the hackathon** | Decision sheet item 7; the automatic reviewer agent ran in the pilot | Present the automatic checks, with that caveat. |
@@ -96,10 +95,12 @@ Not run by this review: `npm run test:live`, a live evaluation. Held out was run
 | B: rules | 69.2% (9/13) | none expected | 5 | 0 |
 | C: B + evidence that adjusts conclusions | 69.2% (9/13) | none expected | 5 | 0 |
 | D: general Claude (keyword-coded) | 100% (13/13); without SAN-001 100% (12/12) — **overstated** | none expected | 27 | 11 |
+| D: general Claude (hand-checked) | 76.9% (10/13); without SAN-001 75.0% (9/12) | – | – | – |
 
 - B finds one more code than A (TRIGGER_SHEDDING on SAN-003). C raises the same codes as B: no consideration was suggested by evidence; evidence moved confidence (all 13 development signals raised one step). The confidence steps and the suggestion gate are design choices, not validated or tuned values. C was redesigned after earlier runs showed which considerations were missed (e.g. diet), so it isn't fully blind; earlier C results are kept in server/evaluation/results/.
 - Additional safety flag (neither credited nor penalized): S-IRON-01 on SAN-001, in B and C.
-- **D's 100% is overstated.** D is coded by keyword (`d_keywords.csv`), which ignores negation: "Iron stores appear adequate" and "Menopause transition unlikely to be a factor" count as raising iron and menopause. D writes about every domain for every case, so it finds every expected code, raises 27 extras, and its "see a clinician if…" advice counts as 11 urgent false alarms. The locked keyword coding is kept; a teammate hand-marks D's 28 headlines and that is reported next to it as "D, hand-checked".
+- **D's 100% is overstated.** D is coded by keyword (`d_keywords.csv`), which ignores negation: "Iron stores appear adequate" and "Menopause transition unlikely to be a factor" count as raising iron and menopause. D writes about every domain for every case, so it finds every expected code, raises 27 extras, and its "see a clinician if…" advice counts as 11 urgent false alarms. The locked keyword coding is kept, and D is also reported hand-checked.
+- **D, hand-checked: 76.9% (10/13).** Angel marked what each of D's 28 headlines raises (one topic per headline, signed 2026-12-06; missing information counted from D's missing-information list, as for A–C). D missed PATTERN_HAIR_LOSS on SAN-002 and SAN-004 and DIET_NUTRITION on SAN-003. Not blind: the checker had seen the keyword results. Row 18 ("Crown thinning pattern fits female pattern hair loss…") was marked scalp review only; counting pattern hair loss too gives 11/13 (84.6%). Marks and per-case scores: `server/evaluation/claude_dashboards/d_hand_check.csv` and its README.
 
 **Why B and C miss 4 codes** (checked 2026-12-06, no code changed):
 
@@ -216,7 +217,7 @@ Angel's account ran condition D and the reviewer agent live on **SAN-001 only**:
 | Clinician review of the rules, red flags and wording: not clinician-reviewed today (no clinician on the team) | Using rules as more than DRAFT | Next step: a clinician reviewer |
 | Read Auerbach 2025 and Munro 2023 in full | R-IRON-COMB-01 back to high confidence | Xiaoyang |
 | A source for EV-IRON-06, or drop it | Diet citation for SAN-003 | Evidence team |
-| Hand check of D's 28 headlines (what each raises as worth discussing) | An honest D coverage number | A teammate who hasn't seen the key |
+| ~~Hand check of D's 28 headlines~~ (done 2026-12-06: 10/13) | An honest D coverage number | Angel |
 | A held-out option in the research runner, then a paid run | Condition D on held out | Angel |
 
 ## 6. To-do for Sunday (due end of day)
