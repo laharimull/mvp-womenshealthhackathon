@@ -7,7 +7,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 
 import PatientBrief from '@/app/provider/[id]';
 import SignalProfile from '@/app/profile';
-import { caseOutput, SAVED } from '@/lib/engine';
+import { caseOutput, type EngineResponse, SAVED } from '@/lib/engine';
 import { getAssessments } from '@/lib/storage';
 
 const SERVER_OUTPUTS = path.join(__dirname, '../../server/engine_outputs');
@@ -158,11 +158,17 @@ describe('assessment -> engine', () => {
   });
 
   test('if the engine is unreachable, the answers are still saved and an example is offered', async () => {
-    const analyse = jest.fn(async () => { throw new Error("We couldn't reach the analysis service."); });
+    const analyse = jest.fn(async (): Promise<EngineResponse> => { throw new Error("We couldn't reach the analysis service."); });
     await finish(analyse);
     await waitFor(() => expect(screen.getByTestId('analysis-failed')).toBeTruthy());
     expect(screen.getByTestId('see-example')).toBeTruthy();
     const [saved] = await getAssessments();
     expect(saved.engine).toBeUndefined();
+    // Try again uses the same answers; once the server answers, her own result is saved.
+    analyse.mockImplementationOnce(async () => SAVED['SAN-005']);
+    await fireEvent.press(screen.getByTestId('retry-analysis'));
+    await waitFor(() => expect(screen.getByTestId('see-profile')).toBeTruthy());
+    expect(analyse.mock.calls[1]).toEqual(analyse.mock.calls[0]);
+    expect((await getAssessments())[0].engine?.output.case_id).toBe('SAN-005');
   });
 });

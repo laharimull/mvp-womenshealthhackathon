@@ -2,6 +2,7 @@
 // When the server can't be reached, saved condition C output for SAN-001…005 (server/engine_outputs) is used.
 import { SAVED_OUTPUTS } from '@/assets/data/engine';
 import { CROSSCHECK_URL } from '@/lib/crosscheck';
+import { setAssessmentEngine } from '@/lib/storage';
 import type { AnswersDoc } from '@/lib/questionnaire';
 
 export interface Signal {
@@ -121,6 +122,19 @@ export function analyseAnswers(doc: AnswersDoc): Promise<EngineResponse> {
     body: JSON.stringify(doc),
   });
 }
+
+/** Runs the engine on a saved check-in's answers and stores the result with it, on this device. */
+export async function analyseCheckIn(recordId: string, doc: AnswersDoc,
+  analyse: (doc: AnswersDoc) => Promise<EngineResponse> = analyseAnswers): Promise<EngineResponse> {
+  const res = await analyse(doc);
+  await setAssessmentEngine(recordId, { output: res.output, received_at: new Date().toISOString() });
+  return res;
+}
+
+/** Message shown when the analysis server can't be reached, with what to do about it. */
+export const SERVER_HELP =
+  "The analysis runs on a computer, not on the phone. Start the server on the same computer as Expo " +
+  "(cd server, then npm start), keep the phone on the same Wi-Fi, then tap Try again.";
 
 /** Engine output for a development patient: live from the server, or the saved output if it can't be reached. */
 export async function caseOutput(id: string): Promise<EngineResponse> {

@@ -19,9 +19,9 @@ import {
   ringSegments, triggeredFollowUps,
 } from '@/lib/questionnaire';
 import { clearDraft, type Draft, getDraft, hasContent, saveDraft } from '@/lib/draft';
-import { analyseAnswers, type EngineResponse } from '@/lib/engine';
+import { analyseAnswers, analyseCheckIn, EngineUnavailable, type EngineResponse, SERVER_HELP } from '@/lib/engine';
 import { day, reported } from '@/lib/history';
-import { addAssessment, setAssessmentEngine } from '@/lib/storage';
+import { addAssessment } from '@/lib/storage';
 import { space, type } from '@/lib/theme';
 
 type Props = {
@@ -116,18 +116,22 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
     await clearDraft();
     await addAssessment({
       record_id: d.record_id, created_at: new Date().toISOString(), answers: d.answers, accepted_suggestions: accepted,
-      lab_files: state.labFiles, labs_entered: Object.values(d.labs ?? {}).filter(Boolean).length,
+      lab_files: state.labFiles, labs_entered: Object.values(d.labs ?? {}).filter(Boolean).length, doc: d,
     });
     setDoc(d);
     setStep(RESULTS);
-    // The answers are already saved; the engine result is added when the server answers.
+    await runAnalysis(d);
+  }
+
+  // The answers are already saved; the engine result is added when the server answers (and can be retried).
+  async function runAnalysis(d: AnswersDoc) {
     setAnalysis({ state: 'running' });
     try {
-      const res = await analyse(d);
-      await setAssessmentEngine(d.record_id, { output: res.output, received_at: new Date().toISOString() });
+      await analyseCheckIn(d.record_id, d, analyse);
       setAnalysis({ state: 'ready' });
     } catch (e) {
-      setAnalysis({ state: 'failed', message: (e as Error).message });
+      const unreachable = e instanceof EngineUnavailable;
+      setAnalysis({ state: 'failed', message: unreachable ? `${(e as Error).message} ${SERVER_HELP}` : (e as Error).message });
     }
   }
 
@@ -259,9 +263,10 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
             {analysis.state === 'failed' ? (
               <>
                 <Notice testID="analysis-failed">
-                  {analysis.message} Your answers are saved; your profile will need the analysis service to be running.
+                  {analysis.message} Your answers are saved, so you won’t need to answer again.
                 </Notice>
-                <Button label="See an example profile (synthetic)" variant="secondary" testID="see-example"
+                <Button label="Try again" testID="retry-analysis" onPress={() => doc && runAnalysis(doc)} />
+                <Button label="See an example profile (not yours)" variant="secondary" testID="see-example"
                   onPress={() => { router.back(); router.push({ pathname: '/profile', params: { example: 'SAN-005' } }); }} />
               </>
             ) : null}

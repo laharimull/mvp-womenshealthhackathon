@@ -34,6 +34,8 @@ export interface Assessment {
   /** Names of lab report files saved on "My lab results" when she finished (the files stay on the device). */
   lab_files?: string[];
   labs_entered?: number;
+  /** The full answers sent to the engine, kept so the analysis can be run again if the server wasn't reachable. */
+  doc?: import('@/lib/questionnaire').AnswersDoc;
   /** Her own note about this check-in (optional). */
   note?: string;
   /** Engine output for these answers, when the server could be reached (rule-based; stays on the device). */

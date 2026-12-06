@@ -6,6 +6,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { TabBar } from '@/components/TabBar';
 import { Body, Button, Card, Notice, Screen } from '@/components/ui';
+import { analyseCheckIn, EngineUnavailable, SERVER_HELP } from '@/lib/engine';
 import { changesSince, day, reported } from '@/lib/history';
 import { type Assessment, getAssessments, setAssessmentNote } from '@/lib/storage';
 import { colors, fonts, space, TAP, type } from '@/lib/theme';
@@ -15,6 +16,8 @@ export default function Timeline() {
   const [editing, setEditing] = useState<string | null>(null);
   const [draftNote, setDraftNote] = useState('');
   const [saved, setSaved] = useState<string | null>(null);
+  const [running, setRunning] = useState<string | null>(null);
+  const [failed, setFailed] = useState<{ id: string; message: string } | null>(null);
 
   const reload = useCallback(() => { getAssessments().then(setItems); }, []);
   useFocusEffect(reload);
@@ -24,6 +27,21 @@ export default function Timeline() {
     setEditing(null);
     setSaved(id);
     reload();
+  }
+
+  async function getResults(a: Assessment) {
+    if (!a.doc || running) return;
+    setRunning(a.record_id);
+    setFailed(null);
+    try {
+      await analyseCheckIn(a.record_id, a.doc);
+      reload();
+    } catch (e) {
+      const msg = (e as Error).message;
+      setFailed({ id: a.record_id, message: e instanceof EngineUnavailable ? `${msg} ${SERVER_HELP}` : msg });
+    } finally {
+      setRunning(null);
+    }
   }
 
   return (
@@ -77,8 +95,13 @@ export default function Timeline() {
                     {a.engine ? (
                       <Button label="Results" variant="secondary" testID={`open-${a.record_id}`} style={{ flex: 1 }}
                         onPress={() => router.push({ pathname: '/profile', params: { record: a.record_id } })} />
+                    ) : a.doc ? (
+                      <Button label={running === a.record_id ? 'Getting results…' : 'Get my results'} variant="secondary"
+                        testID={`get-results-${a.record_id}`} style={{ flex: 1 }} disabled={running !== null}
+                        onPress={() => getResults(a)} />
                     ) : null}
                   </View>
+                  {failed?.id === a.record_id ? <Notice tone="alert" testID={`results-failed-${a.record_id}`}>{failed.message}</Notice> : null}
                 </>
               )}
             </View>
