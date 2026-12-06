@@ -1,12 +1,16 @@
-// Drafts 1-minute summaries for papers in the knowledge base (drafts/rules_evidence/evidence.csv) that don't have
-// one yet in data_layer/evidence/paper_summaries.csv. Full text comes from free open-access sources; papers
-// without open full text are skipped (never summarised from an abstract).
+// Drafts 1-minute summaries for papers in an evidence database that don't have one yet. Full text comes from free
+// open-access sources; papers without open full text are skipped (never summarised from an abstract).
+//   --source current (default): drafts/rules_evidence/evidence.csv -> data_layer/evidence/paper_summaries.csv
+//   --source v0.1.1:            evidence_db/v0.1.1/mvp/evidence_mvp.csv -> data_layer/evidence/paper_summaries_v0.1.1.csv
+// Papers are matched by DOI/PMID (see src/summaries/sources.ts); run `npm run save-outputs` afterwards so
+// sync_summaries.py copies a new summary to the same paper's rows in the other file too.
 //
 //   npm run draft-summaries                     dry run: lists papers without a summary and whether their full
 //                                               text is open. No Claude calls, no key needed.
 //   npm run draft-summaries -- --run            drafts ONE paper (paid Claude calls; needs ANTHROPIC_API_KEY in .env)
 //   npm run draft-summaries -- --run --limit 5  drafts up to 5 papers
-//   npm run draft-summaries -- --paper DOI:10.1159/000519952 [--run]   one paper by its first identifier
+//   npm run draft-summaries -- --source v0.1.1 [--run]                  the v0.1.1 evidence database
+//   npm run draft-summaries -- --paper doi:10.1159/000519952 [--run]    one paper (as listed by the dry run)
 //
 // Writes the summary to every row of that paper as status "draft" (a clinician verifies it later), and an audit
 // file per paper to server/summary_runs/ (gitignored): each statement with its quote, the checker's verdicts
@@ -17,25 +21,24 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 import { parseCsv } from "../src/data.ts";
-import { type EvidenceItem, loadKnowledge, SUMMARIES_FILE } from "../src/engine/load.ts";
 import { claudeModels, draftSummary, type PaperToSummarise } from "../src/summaries/draft.ts";
 import { type Fetch, fetchFullText } from "../src/summaries/fulltext.ts";
+import { identifierFor, type KbRow, loadRows, loadSummaryTexts, SOURCES, type Source } from "../src/summaries/sources.ts";
 
 export const RUNS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../summary_runs");
 
-export interface Paper extends PaperToSummarise { evidence_ids: string[]; identifier: string }
+export interface Paper extends PaperToSummarise { evidence_ids: string[] }
 
-/** Papers in the knowledge base whose rows all have an empty summary, in evidence.csv order. */
-export function papersWithoutSummary(evidence: Map<string, EvidenceItem>, summaries: Map<string, { summary_text: string }>): Paper[] {
+/** Papers whose rows all have an empty summary, grouped by paper, in database order. */
+export function papersWithoutSummary(rows: KbRow[], summaries: Map<string, string>): Paper[] {
   const byKey = new Map<string, Paper>();
-  for (const e of evidence.values()) {
-    const key = e.identifier.split(";")[0].trim();
-    const p = byKey.get(key) ?? { key, identifier: e.identifier, citation: e.citation, claims: [], evidence_ids: [] };
+  for (const e of rows) {
+    const p = byKey.get(e.key) ?? { key: e.key, citation: e.citation, claims: [], evidence_ids: [] };
     p.evidence_ids.push(e.evidence_id);
-    p.claims.push(e.claim_supported);
-    byKey.set(key, p);
+    p.claims.push(e.claim);
+    byKey.set(e.key, p);
   }
-  return [...byKey.values()].filter((p) => p.evidence_ids.every((id) => !summaries.get(id)?.summary_text));
+  return [...byKey.values()].filter((p) => p.evidence_ids.every((id) => !summaries.get(id)));
 }
 
 const csvField = (s: string) => (/[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
@@ -58,12 +61,16 @@ export function writeSummary(file: string, evidenceIds: string[], text: string):
 export async function main(argv: string[], fetchImpl: Fetch = fetch, models = () => claudeModels(), log = console.log) {
   const { values } = parseArgs({
     args: argv,
-    options: { run: { type: "boolean", default: false }, limit: { type: "string", default: "1" }, paper: { type: "string" } },
+    options: {
+      run: { type: "boolean", default: false }, limit: { type: "string", default: "1" }, paper: { type: "string" },
+      source: { type: "string", default: "current" },
+    },
   });
-  const k = loadKnowledge();
-  let todo = papersWithoutSummary(k.evidence, k.summaries);
-  if (values.paper) todo = todo.filter((p) => p.key === values.paper);
-  log(`${todo.length} paper(s) without a summary${values.paper ? ` matching ${values.paper}` : ""}.`);
+  const source: Source | undefined = SOURCES[values.source as Source["name"]];
+  if (!source) throw new Error(`--source must be one of: ${Object.keys(SOURCES).join(", ")}`);
+  let todo = papersWithoutSummary(loadRows(source), loadSummaryTexts(source.summaries));
+  if (values.paper) todo = todo.filter((p) => p.key === values.paper!.toLowerCase());
+  log(`${source.name}: ${todo.length} paper(s) without a summary${values.paper ? ` matching ${values.paper}` : ""}.`);
   if (values.run && !process.env.ANTHROPIC_API_KEY) {
     throw new Error("--run makes Claude calls and needs ANTHROPIC_API_KEY in server/.env. Without --run this is a dry run.");
   }
@@ -71,7 +78,9 @@ export async function main(argv: string[], fetchImpl: Fetch = fetch, models = ()
   let drafted = 0;
   const total = { input_tokens: 0, output_tokens: 0 };
   for (const p of todo) {
-    const ft = await fetchFullText(p.identifier, fetchImpl);
+    const id = identifierFor(p.key);
+    if (!id) { log(`- ${p.key} (${p.evidence_ids.join(", ")}): skipped, a web page rather than a journal article; summarise it by hand from the page`); continue; }
+    const ft = await fetchFullText(id, fetchImpl);
     if (!ft.ok) { log(`- ${p.key} (${p.evidence_ids.join(", ")}): skipped, ${ft.reason}`); continue; }
     const words = ft.text.split(/\s+/).length;
     if (!values.run) { log(`- ${p.key} (${p.evidence_ids.join(", ")}): full text open (${ft.source}, ${words} words); would draft with --run`); continue; }
@@ -85,14 +94,14 @@ export async function main(argv: string[], fetchImpl: Fetch = fetch, models = ()
       JSON.stringify({ paper: p, source: { pmcid: ft.pmcid, url: ft.url }, ...res }, null, 1) + "\n");
     const tokens = `${res.usage.input_tokens} input + ${res.usage.output_tokens} output tokens`;
     if (res.ok) {
-      const n = writeSummary(SUMMARIES_FILE, p.evidence_ids, res.summary_text);
+      const n = writeSummary(source.summaries, p.evidence_ids, res.summary_text);
       log(`- ${p.key}: drafted (${res.summary_text.split(/\s+/).length} words, ${res.rounds} round(s), ${tokens}); written to ${n} row(s) as draft`);
     } else {
       log(`- ${p.key}: NOT written after ${res.rounds} round(s) (${tokens}). Problems:\n    ${res.problems.join("\n    ")}`);
     }
   }
   if (values.run) log(`Total: ${total.input_tokens} input + ${total.output_tokens} output tokens. Audit files in summary_runs/.`);
-  if (drafted) log("Next: npm run save-outputs && (cd ../app && npm run sync-data); a clinician verifies each draft.");
+  if (drafted) log("Next: npm run save-outputs (copies new summaries to the same paper in the other file) && (cd ../app && npm run sync-data); a clinician verifies each draft.");
   return { drafted, total };
 }
 
