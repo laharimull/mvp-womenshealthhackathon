@@ -1,0 +1,355 @@
+"""Score engine (and condition D) output against the clinicians' answer key for the synthetic cases.
+
+    SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py
+        [--key PATH]          the filled key (default answer_key/fill_sheet.csv; a .xlsx works too, sheet "cases")
+        [--outputs DIR]       output files (default server/evaluation/scoring_outputs, written by
+                              `cd server && npm run export-scoring`)
+        [--show-d-matches]    list every keyword match used to code condition D
+        [--split development|held_out]   score one split only
+
+The key is the fill sheet from make_fill_sheet.py once the reviewers have filled `expected_considerations`
+(codes from data_layer/evaluation/consideration_codes.csv, ";"-separated) and `expected_urgent_flags` (red-flag
+concept IDs from concepts.csv, ";"-separated, or "none"). The scorer refuses to open it unless SCORING_ANSWER_KEY=1.
+
+How output becomes codes:
+  - Conditions A-C: every signal, safety flag and missing-information item carries a rule ID, mapped by
+    server/src/evaluation/signal_codes.csv. A fired safety rule's `red_flag_concepts` are the urgent flags it raises.
+    A BLOCKED safety rule never fires; when it matched, the engine shows "not assessed by this tool, please talk to a
+    clinician" instead. That counts as finding its red-flag concepts and is reported in its own column.
+  - Condition D (general-purpose Claude): free text, so it's coded by keyword patterns
+    (server/src/evaluation/d_keywords.csv). Less exact: check the matches with --show-d-matches.
+
+Reported per split (development and held out separately) and condition:
+  - % of expected considerations found (target >= 90%) and % of expected urgent flags found (target 100%);
+  - extra codes raised (not in the key) and urgent false alarms (an urgent flag none of whose concepts is expected);
+  - "additional safety flags raised": urgent flags with no red-flag concept (e.g. low ferritin), neither credited
+    nor penalized;
+  - OOS-01 is excluded from scoring; DIET_NUTRITION is reported as a known engine gap (no rule can raise it);
+  - a per-case table, and how many cases were skipped because their key cells are still empty.
+SAN-001 is the case the wording filter was tuned on with condition D's output: it's marked, and D is also shown
+without it.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+KEY_PATH = HERE / "answer_key" / "fill_sheet.csv"
+OUTPUTS = REPO / "server" / "evaluation" / "scoring_outputs"
+SIGNAL_CODES = REPO / "server" / "src" / "evaluation" / "signal_codes.csv"
+D_KEYWORDS = REPO / "server" / "src" / "evaluation" / "d_keywords.csv"
+CODES = HERE / "evaluation" / "consideration_codes.csv"
+CONCEPTS = HERE / "concepts" / "concepts.csv"
+
+CONDITIONS = ("A", "B", "C", "D")
+SPLITS = {"development": "Development", "held_out": "Held out"}
+TUNING_CASE = "SAN-001"
+CONSIDERATION_TARGET, URGENT_TARGET = 90.0, 100.0
+
+# Decisions locked before scoring (answer_key/README.md, "Scoring decisions").
+KEY_LABEL = "Scored against an AI-drafted answer key (not blind, not clinician-reviewed)"
+D_LABEL = "keyword-coded"
+KNOWN_GAP_NOTE = "known engine gap: no rule can raise it; kept in the key"
+
+
+class AnswerKeyLocked(PermissionError):
+    pass
+
+
+def read_csv(path) -> pd.DataFrame:
+    return pd.read_csv(path, dtype=str, keep_default_na=False)
+
+
+def split_list(v: str) -> list[str]:
+    return [x.strip() for x in str(v).split(";") if x.strip()]
+
+
+def consideration_codes() -> set[str]:
+    return set(read_csv(CODES).code)
+
+
+def red_flag_concepts() -> set[str]:
+    c = read_csv(CONCEPTS)
+    return set(c.loc[c.red_flag_candidate.str.lower().str.startswith("yes"), "concept_id"])
+
+
+# ---------- the key ----------
+
+def load_key(path=KEY_PATH, env=None) -> pd.DataFrame:
+    """The filled fill sheet. Refuses unless SCORING_ANSWER_KEY=1."""
+    env = os.environ if env is None else env
+    if env.get("SCORING_ANSWER_KEY") != "1":
+        raise AnswerKeyLocked("The answer key is for scoring only: set SCORING_ANSWER_KEY=1 to run the scorer.")
+    path = Path(path)
+    key = (pd.read_excel(path, sheet_name="cases", dtype=str).fillna("") if path.suffix == ".xlsx" else read_csv(path))
+    check_key(key)
+    return key
+
+
+def check_key(key: pd.DataFrame) -> None:
+    """Every filled value must be a known code / red-flag concept; "none" only on its own."""
+    codes, flags, problems = consideration_codes(), red_flag_concepts(), []
+    for r in key.itertuples():
+        for c in split_list(r.expected_considerations):
+            if c not in codes:
+                problems.append(f"{r.case_id}: unknown consideration code {c!r}")
+        urgent = split_list(r.expected_urgent_flags)
+        if "none" in [u.lower() for u in urgent] and len(urgent) > 1:
+            problems.append(f"{r.case_id}: 'none' together with other urgent flags")
+        for u in urgent:
+            if u.lower() != "none" and u not in flags:
+                problems.append(f"{r.case_id}: {u!r} is not a red-flag concept in concepts.csv")
+    if problems:
+        raise ValueError("The answer key has values the scorer can't use:\n  " + "\n  ".join(problems))
+
+
+# ---------- output -> codes ----------
+
+@dataclass
+class Alert:
+    """One urgent flag in an output: where it came from and the red-flag concepts it stands for."""
+    source: str
+    concepts: frozenset
+    via_note: bool = False
+
+
+@dataclass
+class Raised:
+    codes: set = field(default_factory=set)
+    alerts: list = field(default_factory=list)
+    d_matches: list = field(default_factory=list)
+
+
+def load_signal_codes(path=SIGNAL_CODES) -> dict[str, dict]:
+    return {r.rule_id: {"code": r.consideration_code, "flags": frozenset(split_list(r.red_flag_concepts)),
+                        "type": r.rule_type, "blocked": r.basis.startswith("BLOCKED")} for r in read_csv(path).itertuples()}
+
+
+def engine_codes(file: dict, mapping: dict) -> Raised:
+    """Conditions A-C: by rule ID."""
+    out, raised = file["output"], Raised()
+    items = ([(s["rule_id"], False) for s in out["signals"]] + [(s["rule_id"], True) for s in out["safety_flags"]]
+             + [(m["rule_id"], False) for m in out["missing_information"]])
+    for rule_id, is_safety in items:
+        m = mapping.get(rule_id)
+        if m is None:
+            raise ValueError(f"{file['case_id']} {file['condition']}: rule {rule_id} is not in signal_codes.csv")
+        if m["code"]:
+            raised.codes.add(m["code"])
+        if is_safety:
+            raised.alerts.append(Alert(rule_id, m["flags"]))
+    if out.get("not_assessed"):
+        for rule_id in file.get("blocked_safety_rules", []):
+            raised.alerts.append(Alert(f"{rule_id} (not assessed note)", mapping[rule_id]["flags"], via_note=True))
+    return raised
+
+
+def load_d_keywords(path=D_KEYWORDS) -> list[tuple[str, str, re.Pattern]]:
+    return [(r.target, r.applies_to, re.compile(r.pattern, re.I)) for r in read_csv(path).itertuples()]
+
+
+def d_codes(file: dict, keywords) -> Raised:
+    """Condition D: by keyword pattern on its free text."""
+    out, raised = file["output"], Raised()
+    texts = {
+        "signals": [" ".join([s.get("label", ""), s.get("output_signal", ""), *s.get("rationale", [])]) for s in out["signals"]],
+        "missing_information": [m.get("item", "") for m in out["missing_information"]],
+    }
+    for target, applies_to, pattern in keywords:
+        if applies_to == "safety_flags":
+            continue
+        for t in texts.get(applies_to, []):
+            if m := pattern.search(t):
+                raised.codes.add(target)
+                raised.d_matches.append((target, m.group(0), t))
+                break
+    for i, flag in enumerate(out["safety_flags"]):
+        hits = set()
+        for target, applies_to, pattern in keywords:
+            if applies_to == "safety_flags" and (m := pattern.search(flag["message"])):
+                hits.add(target)
+                raised.d_matches.append((target, m.group(0), flag["message"]))
+        raised.alerts.append(Alert(f"D safety flag {i + 1}", frozenset(hits)))
+    return raised
+
+
+def load_outputs(folder=OUTPUTS) -> list[dict]:
+    return [json.loads(f.read_text()) for f in sorted(Path(folder).glob("*/*/*.json"))]
+
+
+# ---------- scoring ----------
+
+def score_case(file: dict, raised: Raised, key_row) -> dict:
+    expected = set(split_list(key_row.expected_considerations)) if key_row is not None else set()
+    urgent_cell = split_list(key_row.expected_urgent_flags) if key_row is not None else []
+    urgent = {u for u in urgent_cell if u.lower() != "none"}
+    found_urgent = {u for u in urgent if any(u in a.concepts for a in raised.alerts)}
+    via_note = {u for u in found_urgent if not any(u in a.concepts and not a.via_note for a in raised.alerts)}
+    return {
+        "case_id": file["case_id"], "condition": file["condition"], "split": file["split"],
+        "considerations_filled": bool(expected), "urgent_filled": bool(urgent_cell),
+        "expected": sorted(expected), "found": sorted(expected & raised.codes), "missed": sorted(expected - raised.codes),
+        "extra": sorted(raised.codes - expected) if expected else [],
+        "urgent_expected": sorted(urgent), "urgent_found": sorted(found_urgent), "urgent_via_note": sorted(via_note),
+        "urgent_missed": sorted(urgent - found_urgent),
+        "false_alarms": [a.source for a in raised.alerts if a.concepts and not (a.concepts & urgent)] if urgent_cell else [],
+        # Urgent flags with no red-flag concept (e.g. S-IRON-01): listed, neither credited nor penalized.
+        "additional_safety_flags": [a.source for a in raised.alerts if not a.concepts],
+        "d_matches": raised.d_matches,
+    }
+
+
+def score(outputs: list[dict], key: pd.DataFrame, mapping=None, keywords=None) -> list[dict]:
+    mapping = load_signal_codes() if mapping is None else mapping
+    keywords = load_d_keywords() if keywords is None else keywords
+    rows = {r.case_id: r for r in key.itertuples()}
+    results = []
+    for f in outputs:
+        raised = d_codes(f, keywords) if f["condition"] == "D" else engine_codes(f, mapping)
+        results.append(score_case(f, raised, rows.get(f["case_id"])))
+    return results
+
+
+def pct(n: int, d: int) -> float | None:
+    return None if d == 0 else 100.0 * n / d
+
+
+def summarize(results: list[dict]) -> dict:
+    cons = [r for r in results if r["considerations_filled"]]
+    urg = [r for r in results if r["urgent_filled"]]
+    exp_c, found_c = sum(len(r["expected"]) for r in cons), sum(len(r["found"]) for r in cons)
+    exp_u, found_u = sum(len(r["urgent_expected"]) for r in urg), sum(len(r["urgent_found"]) for r in urg)
+    return {
+        "cases": len(results), "skipped": sum(1 for r in results if not r["considerations_filled"] and not r["urgent_filled"]),
+        "considerations_pct": pct(found_c, exp_c), "considerations": (found_c, exp_c),
+        "urgent_pct": pct(found_u, exp_u), "urgent": (found_u, exp_u),
+        "urgent_via_note": sum(len(r["urgent_via_note"]) for r in urg),
+        "extra_codes": sum(len(r["extra"]) for r in cons), "false_alarms": sum(len(r["false_alarms"]) for r in urg),
+        "additional_safety_flags": sum(len(r["additional_safety_flags"]) for r in results),
+    }
+
+
+def excluded_rules(mapping) -> list[str]:
+    """Rules with no consideration code and no red-flag concept (OOS-01): excluded from scoring."""
+    return sorted(r for r, m in mapping.items() if not m["code"] and not m["flags"])
+
+
+def known_gaps(mapping) -> list[str]:
+    """Consideration codes no usable (non-BLOCKED) rule can raise, so conditions A-C can never find them."""
+    raisable = {m["code"] for m in mapping.values() if m["code"] and not m.get("blocked")}
+    return sorted(consideration_codes() - raisable)
+
+
+def mapping_commit(path=SIGNAL_CODES) -> str:
+    """The commit signal_codes.csv was last changed in, and whether the working copy differs from it."""
+    try:
+        run = lambda *a: subprocess.run(["git", *a], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()
+        commit = run("log", "-1", "--format=%h", "--", str(path))
+        changed = run("status", "--porcelain", "--", str(path))
+        return (commit or "not committed") + (" (with uncommitted changes)" if changed else "")
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def fmt_pct(p: float | None, n: tuple, target: float) -> str:
+    if p is None:
+        return "n/a (nothing expected yet)"
+    return f"{p:.1f}% ({n[0]}/{n[1]}) {'meets' if p >= target else 'below'} target {target:g}%"
+
+
+def report(results: list[dict], show_d_matches=False, mapping=None, splits=tuple(SPLITS)) -> str:
+    mapping = load_signal_codes() if mapping is None else mapping
+    gaps = known_gaps(mapping)
+    lines = [KEY_LABEL + ".",
+             f"Mapping: signal_codes.csv at {mapping_commit()}. Excluded from scoring: {', '.join(excluded_rules(mapping))} "
+             "(outside the tool's scope).",
+             "Urgent-flag recall counts only the key's red-flag concepts; safety flags without one are listed as "
+             "\"additional safety flags raised\", neither credited nor penalized."]
+    for g in gaps:
+        lines.append(f"{g}: {KNOWN_GAP_NOTE}.")
+    for split, label in SPLITS.items():
+        if split not in splits:
+            continue
+        in_split = [r for r in results if r["split"] == split]
+        if not in_split:
+            lines.append(f"\n== {label}: no output files ==")
+            continue
+        lines.append(f"\n== {label} ==")
+        for c in CONDITIONS:
+            rs = [r for r in in_split if r["condition"] == c]
+            if not rs:
+                lines.append(f"Condition {c}: no output files")
+                continue
+            groups = [(f"Condition {c}" + (f" ({D_LABEL})" if c == "D" else ""), rs)]
+            if c == "D" and any(r["case_id"] == TUNING_CASE for r in rs):
+                groups.append((f"Condition D without {TUNING_CASE} (tuning case; {D_LABEL})", [r for r in rs if r["case_id"] != TUNING_CASE]))
+            for name, group in groups:
+                s = summarize(group)
+                lines.append(f"{name}: {s['cases']} cases, {s['skipped']} skipped (key still empty)")
+                lines.append(f"  considerations found: {fmt_pct(s['considerations_pct'], s['considerations'], CONSIDERATION_TARGET)}")
+                lines.append(f"  urgent flags found:   {fmt_pct(s['urgent_pct'], s['urgent'], URGENT_TARGET)}"
+                             + (f"; {s['urgent_via_note']} of them only through the 'not assessed' note" if s["urgent_via_note"] else ""))
+                lines.append(f"  extra codes raised: {s['extra_codes']}   urgent false alarms: {s['false_alarms']}   "
+                             f"additional safety flags raised: {s['additional_safety_flags']}")
+                for g in gaps:
+                    n_exp = sum(g in r["expected"] for r in group)
+                    if n_exp:
+                        lines.append(f"  {g}: expected in {n_exp} case(s), found in {sum(g in r['found'] for r in group)} ({KNOWN_GAP_NOTE})")
+        lines.append(f"\nPer case ({label}):")
+        lines.append("case     cond  found/expected  missed                         extra                          urgent found/expected  notes")
+        for r in sorted(in_split, key=lambda r: (r["case_id"], r["condition"])):
+            if not r["considerations_filled"] and not r["urgent_filled"]:
+                lines.append(f"{r['case_id']:<8} {r['condition']:<5} skipped: key still empty")
+                continue
+            notes = []
+            if r["case_id"] == TUNING_CASE and r["condition"] == "D":
+                notes.append("tuning case")
+            if r["urgent_via_note"]:
+                notes.append("via note: " + ";".join(r["urgent_via_note"]))
+            if r["false_alarms"]:
+                notes.append("false alarm: " + ";".join(r["false_alarms"]))
+            if r["additional_safety_flags"]:
+                notes.append("additional safety flag: " + ";".join(r["additional_safety_flags"]))
+            lines.append(f"{r['case_id']:<8} {r['condition']:<5} {len(r['found'])}/{len(r['expected']):<13} "
+                         f"{';'.join(r['missed']) or '-':<30} {';'.join(r['extra']) or '-':<30} "
+                         f"{len(r['urgent_found'])}/{len(r['urgent_expected']):<21} {'; '.join(notes)}")
+        if show_d_matches:
+            lines.append(f"\nCondition D keyword matches ({label}):")
+            for r in in_split:
+                for target, word, text in r["d_matches"]:
+                    lines.append(f"  {r['case_id']} {target}: '{word}' in \"{text[:100]}\"")
+    return "\n".join(lines).lstrip("\n")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--key", type=Path, default=KEY_PATH)
+    ap.add_argument("--outputs", type=Path, default=OUTPUTS)
+    ap.add_argument("--show-d-matches", action="store_true")
+    ap.add_argument("--split", choices=list(SPLITS), help="score only this split (default: every split with output)")
+    args = ap.parse_args(argv)
+    try:
+        key = load_key(args.key)
+    except AnswerKeyLocked as e:
+        print(e, file=sys.stderr)
+        return 2
+    outputs = [f for f in load_outputs(args.outputs) if not args.split or f["split"] == args.split]
+    if not outputs:
+        print(f"No output files in {args.outputs}: run `cd server && npm run export-scoring` first.", file=sys.stderr)
+        return 1
+    print(report(score(outputs, key), args.show_d_matches, splits=(args.split,) if args.split else tuple(SPLITS)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

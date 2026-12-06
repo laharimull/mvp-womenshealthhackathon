@@ -11,6 +11,8 @@
   - `python data_layer/build.py`: rebuild records/, bundles/, answer_key/ from `inputs/` (never edit `inputs/`)
   - `python -m unittest discover -s data_layer/tests -v`: run data layer tests
   - `SCORING_ANSWER_KEY=1 python data_layer/score_cdc.py engine_output.csv`: score engine output on the CDC gold standard (the scorer is the only code allowed to read `answer_key/`, and only with that setting)
+  - `python data_layer/make_fill_sheet.py`: make the clinicians' answer-key fill sheet (`answer_key/fill_sheet.csv`/`.xlsx`; refuses to overwrite without `--force`)
+  - `cd server && npm run export-scoring`, then `SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py`: score conditions A-D on the synthetic cases' expected considerations and urgent flags (only when the team decides to score; `-- --d-from <run.json>` adds condition D)
   - `python data_layer/intake/build_questionnaire.py`: regenerate the intake questionnaire
   - `python data_layer/intake/answers_to_record.py answers.json`: convert intake answers to a record
 - App (Expo) and cross-check server (Node), see `app/README.md`:
