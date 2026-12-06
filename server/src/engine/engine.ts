@@ -54,6 +54,28 @@ export const SYNTHETIC_LABEL = "Synthetic demonstration data";
 
 const num = (v: unknown) => (typeof v === "number" ? v : Number.NaN);
 
+/**
+ * Fills a rules.csv question template ("My ferritin is [value] ng/mL") with values from her own record.
+ * Returns null when any blank has no value: the question is left out rather than shown with a bracket
+ * or filled with an invented value.
+ */
+export function fillTemplate(template: string, slots: Record<string, string>): string | null {
+  const key = (raw: string) => {
+    const k = raw.trim().toLowerCase();
+    if (/heavy periods|diet|risk factor/.test(k)) return "risk";
+    if (/hot fl|night sweat/.test(k)) return "vasomotor";
+    if (/itch|burn|hurt/.test(k)) return "scalp";
+    return k;
+  };
+  let missing = false;
+  const out = template.replace(/\[([^\]]+)\]/g, (_, raw: string) => {
+    const v = slots[key(raw)];
+    if (!v) missing = true;
+    return v ?? "";
+  });
+  return missing ? null : out;
+}
+
 function durationMonths(d: string | null | undefined): number | null {
   const m = (d ?? "").match(/(\d+(?:\.\d+)?)\s*(week|month|year)/i);
   if (!m) return null;
@@ -69,6 +91,16 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
   const text = [pr.hair_concern, pr.duration, pr.prior_care, ...(pr.symptoms ?? []), ...(pr.history ?? [])]
     .filter(Boolean).join(" | ").toLowerCase();
   const has = (group: string) => (k.terms.get(group) ?? []).some((t) => text.includes(t));
+  /** Her own words: the first matching term of each group, e.g. "heavy periods". */
+  const DIET = new Set(["PLANT_BASED_DIET", "RESTRICTED_DIET"]);
+  const said = (...groups: string[]) => {
+    const words: string[] = [];
+    for (const g of groups) {
+      const t = (k.terms.get(g) ?? []).find((term) => text.includes(term));
+      if (t) words.push(DIET.has(g) ? `a ${t}${t.includes("diet") ? "" : " diet"}` : t);
+    }
+    return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words.at(-1)}` : (words[0] ?? "");
+  };
   const hair = Boolean(pr.hair_concern);
   const months = durationMonths(pr.duration);
 
@@ -88,6 +120,7 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
   trace.push({ step: "validate", detail: validation.length ? validation.join("; ") : "all inputs valid" });
 
   const fired = new Map<string, string[]>(); // rule_id -> rationale
+  const slots = new Map<string, Record<string, string>>(); // rule_id -> values for its question template
   const blocked: string[] = [];
   const fire = (id: string, ...why: string[]) => {
     const rule = k.rules.get(id);
@@ -97,17 +130,27 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     fired.set(id, why);
   };
   const did = (id: string) => fired.has(id);
+  const fill = (id: string, values: Record<string, string | number | undefined>) => {
+    if (!fired.has(id)) return;
+    const clean = Object.fromEntries(Object.entries(values).filter(([, v]) => v !== undefined && v !== "").map(([kk, v]) => [kk, String(v)]));
+    slots.set(id, { ...slots.get(id), ...clean });
+  };
 
   // ---- iron ----
   const ironRisk = has("HEAVY_PERIODS") || has("PLANT_BASED_DIET") || has("RESTRICTED_DIET");
-  if (hair && ironRisk) fire("R-IRON-SYM-01", "Reported: heavy periods or a plant-based/restricted diet, with hair concern");
+  const riskWords = said("HEAVY_PERIODS", "PLANT_BASED_DIET", "RESTRICTED_DIET");
+  if (hair && ironRisk) fire("R-IRON-SYM-01", `Reported: ${riskWords}, with hair concern`);
+  fill("R-IRON-SYM-01", { risk: riskWords });
   if (has("FATIGUE") && !ironRisk) fire("R-IRON-SYM-02", "Reported: fatigue (non-specific)");
   const fer = condition === "A" ? undefined : usable("Ferritin");
   if (fer) {
     if (fer.value < 15) fire("S-IRON-01", `Ferritin ${fer.value} ng/mL is below 15`);
     else if (fer.value < 25) fire("R-IRON-LAB-01", `Ferritin ${fer.value} ng/mL is in the 15–25 range`);
     else if (fer.value < 40 && hair) fire("R-IRON-LAB-02", `Ferritin ${fer.value} ng/mL is in the 25–40 range`);
-    if (fer.value < 25 && (ironRisk || has("FATIGUE"))) fire("R-IRON-COMB-01", `Ferritin ${fer.value} ng/mL together with a reported risk factor or fatigue`);
+    const combWords = said("HEAVY_PERIODS", "PLANT_BASED_DIET", "RESTRICTED_DIET", "FATIGUE");
+    if (fer.value < 25 && (ironRisk || has("FATIGUE"))) fire("R-IRON-COMB-01", `Ferritin ${fer.value} ng/mL together with reported ${combWords}`);
+    for (const id of ["S-IRON-01", "R-IRON-LAB-01", "R-IRON-LAB-02"]) fill(id, { value: fer.value });
+    fill("R-IRON-COMB-01", { value: fer.value, risk: combWords });
     if (age >= 50) fire("UNC-AGE-01", `Age ${age}: ferritin thresholds were studied in women up to 49`);
   }
   if (did("R-IRON-LAB-01") || did("R-IRON-LAB-02") || did("S-IRON-01")) fire("MI-IRON-02", "No complete blood count in the record");
@@ -115,7 +158,9 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
   if (hair && condition === "A") fire("MI-IRON-01", "Labs not available in this condition");
 
   // ---- thyroid ----
-  if (has("THYROID_SPECIFIC")) fire("R-THY-SYM-01", "Reported a thyroid-related symptom");
+  const thySymptom = said("THYROID_SPECIFIC");
+  if (has("THYROID_SPECIFIC")) fire("R-THY-SYM-01", `Reported: ${thySymptom}`);
+  fill("R-THY-SYM-01", { symptom: thySymptom });
   const tsh = condition === "A" ? undefined : usable("TSH");
   const tshHigh = tsh?.reference && tsh.value > tsh.reference["p97.5"];
   const tshLow = tsh?.reference && tsh.value < tsh.reference["p2.5"];
@@ -123,7 +168,10 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
   if (tshLow) fire("R-THY-LAB-02", `TSH ${tsh!.value} is below the NHANES ${tsh!.reference!.age_band} p2.5 (${tsh!.reference!["p2.5"]})`);
   const tpo = condition === "A" ? undefined : usable("TPO antibodies");
   if (tpo?.reference && tpo.value > tpo.reference["p97.5"] && did("R-THY-LAB-01")) fire("R-THY-LAB-03", `TPO antibodies ${tpo.value} above NHANES p97.5`);
-  if (did("R-THY-SYM-01") && (tshHigh || tshLow)) fire("R-THY-COMB-01", "Thyroid-related symptom together with TSH outside the population range");
+  fill("R-THY-LAB-01", { value: tsh?.value });
+  fill("R-THY-LAB-02", { value: tsh?.value });
+  if (did("R-THY-SYM-01") && (tshHigh || tshLow)) fire("R-THY-COMB-01", `Reported ${thySymptom}, with TSH ${tsh!.value} outside the population range`);
+  fill("R-THY-COMB-01", { symptom: thySymptom, value: tsh?.value });
   const ft4 = labs.get("Free T4");
   if ((tshHigh || tshLow) && (!ft4 || ft4.status !== "present")) fire("MI-THY-02", "Free T4 missing or unit unclear");
   if ((did("R-THY-SYM-01") || hair) && condition !== "A" && !labs.has("TSH")) fire("MI-THY-01", "No TSH result");
@@ -134,10 +182,13 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
 
   // ---- midlife ----
   const irregular = stage === "Irregular cycles" || has("IRREGULAR_CYCLES");
-  if (age >= 40 && irregular && has("VASOMOTOR")) fire("R-MID-SYM-01", `Age ${age}, irregular cycles and vasomotor symptoms`);
+  const vaso = said("VASOMOTOR");
+  if (age >= 40 && irregular && has("VASOMOTOR")) fire("R-MID-SYM-01", `Age ${age}, irregular cycles and ${vaso}`);
+  fill("R-MID-SYM-01", { age, vasomotor: vaso });
   if (age >= 40 && stage === "Irregular cycles" && !has("VASOMOTOR")) fire("R-MID-SYM-02", `Age ${age} with irregular cycles`);
   if ((stage === "Postmenopausal" || (age >= 45 && stage === "Irregular cycles")) && has("CROWN_GRADUAL") && (months ?? 0) >= 6) {
     fire("R-MID-PATTERN-01", `${stage}, gradual crown thinning for ${pr.duration}`);
+    fill("R-MID-PATTERN-01", { duration: pr.duration ?? undefined });
   }
   if (did("R-MID-SYM-01") || did("R-MID-SYM-02")) fire("MI-MID-01", "Current hormonal contraception and pregnancy status not recorded");
   if (hair && /no scalp exam/i.test(pr.prior_care ?? "")) fire("MI-MID-02", "Prior care: no scalp examination");
@@ -151,18 +202,24 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
   const ferS = series("Ferritin");
   if (ferS.length >= 2 && ferS.at(-1)!.value < 25 && ferS.at(-1)!.value < ferS[0].value) {
     fire("T-IRON-01", `Ferritin ${ferS[0].value} → ${ferS.at(-1)!.value} ng/mL over ${ferS.at(-1)!.month - ferS[0].month} months`);
+    fill("T-IRON-01", { first: ferS[0].value, latest: ferS.at(-1)!.value, months: ferS.at(-1)!.month - ferS[0].month });
   }
   const p975 = labs.get("TSH")?.reference?.["p97.5"];
   const tshS = series("TSH");
   if (p975 && tshS.length >= 2 && tshS.at(-1)!.value > p975 && tshS.slice(0, -1).some((r) => r.value <= p975)) {
     fire("T-THY-01", `TSH rose above ${p975} (latest ${tshS.at(-1)!.value})`);
+    fill("T-THY-01", { first: tshS[0].value, latest: tshS.at(-1)!.value });
   }
   const shed = series("Shedding severity (0-10, self-rated)");
   for (const ev of tl.filter((r) => r.category === "Event")) {
     const base = shed.find((s) => s.month === ev.month)?.value ?? shed.filter((s) => s.month < ev.month).at(-1)?.value;
     const later = shed.filter((s) => s.month >= ev.month + 2 && s.month <= ev.month + 4);
-    if (base !== undefined && later.some((s) => s.value - base >= 2)) {
+    const rise = base === undefined ? undefined : later.find((s) => s.value - base >= 2);
+    if (rise) {
       fire("T-TIME-01", `Shedding rose by 2+ points 2–4 months after "${ev.value}" (month ${ev.month})`);
+      // First clause of the event, in her voice: "Switched to vegan diet; no supplements" -> "I switched to vegan diet".
+      const clause = String(ev.value ?? "").split(/[;.]/)[0].trim().toLowerCase();
+      fill("T-TIME-01", { n: rise.month - ev.month, event: /^\w+ed\b/.test(clause) ? `I ${clause}` : clause });
       break;
     }
   }
@@ -173,13 +230,19 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     fire("VAL-UNIT-01", ...[...labs.values()].filter((b) => b.status === "unit_unclear").map((b) => `${b.test} unit unclear`));
   }
   if (has("PATCHY")) fire("S-PATCHY-01", "Reported patchy hair loss");
-  if (has("SCALP_INFLAMMATION") || has("HAIRLINE_EYEBROW")) fire("S-SCAR-01", "Reported scalp symptoms or a receding hairline/eyebrows");
+  if (has("SCALP_INFLAMMATION") || has("HAIRLINE_EYEBROW")) fire("S-SCAR-01", `Reported: ${said("SCALP_INFLAMMATION", "HAIRLINE_EYEBROW")}`);
+  const scalpVerbs = [/itch/.test(text) && "itches", /burn/.test(text) && "burns", /pain/.test(text) && "hurts"].filter(Boolean).join(" and ");
+  fill("S-SCAR-01", { scalp: scalpVerbs });
   if (has("RAPID_SEVERE")) fire("S-RAPID-01", "Reported rapid or severe hair loss");
-  if (has("VIRILIZATION") || has("SUDDEN_HAIR_GROWTH")) fire("S-VIRIL-01", "Reported signs of high male hormones");
+  const virilWords = said("VIRILIZATION", "SUDDEN_HAIR_GROWTH");
+  if (has("VIRILIZATION") || has("SUDDEN_HAIR_GROWTH")) fire("S-VIRIL-01", `Reported: ${virilWords}`);
+  fill("S-VIRIL-01", { symptom: virilWords });
   if (has("VERY_HEAVY_BLEEDING")) fire("S-BLEED-01-PENDING");
   if (stage === "Postmenopausal" && has("POSTMENOPAUSAL_BLEEDING")) fire("S-PMB-01-PENDING");
   if (has("ANEMIA_WARNING")) fire("S-ANEMIA-01-PENDING");
-  if (/pregnan/i.test(record.patient.pregnancy_status ?? "") || has("OUT_OF_SCOPE")) fire("OOS-01", "Reported a factor outside the three domains");
+  const oosWords = [/pregnan/i.test(record.patient.pregnancy_status ?? "") ? "a pregnancy" : "", said("OUT_OF_SCOPE")].filter(Boolean).join(" and ");
+  if (oosWords) fire("OOS-01", `Reported: ${oosWords}`);
+  fill("OOS-01", { factor: oosWords });
 
   trace.push({ step: "rules", detail: `fired: ${[...fired.keys()].join(", ") || "none"}` });
   if (blocked.length) trace.push({ step: "rules", detail: `BLOCKED rules matched but not used (no supplied evidence): ${blocked.join(", ")}` });
@@ -192,18 +255,25 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
   const safety: SafetyFlag[] = [];
   const missing: EngineResult["missing_information"] = [];
   const oos: string[] = [];
+  const unfilled: string[] = [];
+  const ask = (id: string, template: string): string => {
+    if (!template) return "";
+    const q = fillTemplate(template, slots.get(id) ?? {});
+    if (q === null) unfilled.push(id);
+    return q ?? "";
+  };
   for (const [id, why] of fired) {
     const r = rule(id);
     if (r.rule_type === "signal" || r.rule_type === "trend") {
       signals.push({
         rule_id: id, domain: r.domain, label: "worth discussing", output_signal: r.output_signal,
         confidence: r.confidence || "low", rationale: why, evidence_ids: ids(r), tests_to_ask: r.tests_to_ask,
-        specialty: r.specialty, advocacy_question: r.advocacy_question, uncertainty_note: r.uncertainty_note,
+        specialty: r.specialty, advocacy_question: ask(id, r.advocacy_question), uncertainty_note: r.uncertainty_note,
       });
     } else if (r.rule_type === "safety") {
       safety.push({ rule_id: id, message: r.output_signal, evidence_ids: ids(r), specialty: r.specialty, rationale: why });
     } else if (r.rule_type === "missing_info") {
-      missing.push({ rule_id: id, item: why.join("; "), question: r.advocacy_question });
+      missing.push({ rule_id: id, item: why.join("; "), question: ask(id, r.advocacy_question) });
     } else if (r.rule_type === "out_of_scope") {
       oos.push("Something you reported is outside the current scope (iron, thyroid, midlife transitions); please discuss it with a clinician.");
     }
@@ -226,7 +296,8 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     trace.push({ step: "citations", detail: `condition ${condition}: evidence withheld, no citations` });
   }
 
-  const advocacy = [...new Set([...safety.map((s) => rule(s.rule_id).advocacy_question), ...signals.map((s) => s.advocacy_question), ...missing.map((m) => m.question)].filter(Boolean))];
+  if (unfilled.length) trace.push({ step: "questions", detail: `left out (her record has no value for a blank): ${unfilled.join(", ")}` });
+  const advocacy = [...new Set([...safety.map((s) => ask(s.rule_id, rule(s.rule_id).advocacy_question)), ...signals.map((s) => s.advocacy_question), ...missing.map((m) => m.question)].filter(Boolean))];
   const care = [...new Set([...safety, ...signals].map((s) => s.specialty).filter(Boolean))];
   const narrative = narrate(signals, safety, missing);
   const boundary = checkBoundaries([
@@ -252,6 +323,6 @@ export function narrate(signals: Signal[], safety: SafetyFlag[], missing: Engine
   if (signals.length) {
     parts.push(`Possible areas worth discussing with a clinician: ${signals.map((s) => `${human(s.output_signal)} (${s.confidence} confidence)`).join("; ")}.`);
   } else parts.push("No signals in the current scope were found from the information available.");
-  if (missing.length) parts.push(`Information that would help: ${missing.map((m) => m.item).join("; ")}.`);
+  if (missing.length) parts.push(`Information that would help: ${[...new Set(missing.map((m) => m.item))].join("; ")}.`);
   return parts.join(" ");
 }
