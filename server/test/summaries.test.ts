@@ -6,14 +6,16 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, test } from "node:test";
 
-import { papersWithoutSummary, writeSummary } from "../scripts/draft-summaries.ts";
+import { main as draftMain, papersWithoutSummary, writeSummary } from "../scripts/draft-summaries.ts";
 import { parseCsv } from "../src/data.ts";
 import { SUMMARIES_FILE } from "../src/engine/load.ts";
 import { identifierFor, loadRows, loadSummaryTexts, paperKey, SOURCES } from "../src/summaries/sources.ts";
 import {
   type Check, CLOSING, copiedRuns, type Draft, draftSummary, localProblems, type Model,
 } from "../src/summaries/draft.ts";
-import { type Fetch, fetchFullText, htmlToText, MIN_FULL_TEXT_WORDS, parseIdentifier, xmlToText } from "../src/summaries/fulltext.ts";
+import {
+  type Fetch, fetchFullText, htmlToText, mapLimit, MIN_FULL_TEXT_WORDS, parseIdentifier, xmlToText,
+} from "../src/summaries/fulltext.ts";
 
 // A fake "paper": filler sentences plus a few facts the summary can cite.
 const FILLER = Array.from({ length: MIN_FULL_TEXT_WORDS / 5 }, (_, i) => `Filler sentence number ${i} about unrelated background material here.`).join(" ");
@@ -226,5 +228,48 @@ describe("knowledge base", () => {
     assert.equal(after.length, before.length);
     assert.deepEqual(after.find((r) => r.evidence_id === empty.evidence_id), { evidence_id: empty.evidence_id, summary_text: text, status: "draft", verified_by: "" });
     assert.deepEqual(after.find((r) => r.evidence_id === full.evidence_id), full);
+  });
+});
+
+describe("checking several papers at once", () => {
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  test("mapLimit keeps the order and never runs more than the limit at once", async () => {
+    let inFlight = 0, most = 0;
+    const out = await mapLimit([30, 5, 20, 1, 10, 2, 15], 3, async (ms, i) => {
+      inFlight++; most = Math.max(most, inFlight);
+      await sleep(ms);
+      inFlight--;
+      return i;
+    });
+    assert.deepEqual(out, [0, 1, 2, 3, 4, 5, 6]);
+    assert.equal(most, 3);
+    assert.deepEqual(await mapLimit([], 4, async () => 1), []);
+  });
+
+  test("dry run on v0.1.1 checks papers in parallel, counts each outcome and makes no Claude call", async () => {
+    let inFlight = 0, most = 0, calls = 0;
+    const fakeNet: Fetch = async (url) => {
+      calls++; inFlight++; most = Math.max(most, inFlight);
+      await sleep(5);
+      inFlight--;
+      // Every paper: found in Europe PMC; odd DOIs have open XML, the rest are refused.
+      if (url.includes("search?")) return new Response(JSON.stringify({ resultList: { result: [{ pmcid: url.length % 2 ? "PMC1" : "PMC2" }] } }));
+      if (url.includes("PMC1/fullTextXML")) return new Response(`<article><p>${PAPER}</p></article>`);
+      return new Response("", { status: 403 });
+    };
+    const lines: string[] = [];
+    const noModels = () => { throw new Error("no Claude call in a dry run"); };
+    const r = await draftMain(["--source", "v0.1.1", "--concurrency", "6"], fakeNet, noModels, (l: string) => lines.push(l));
+    const todo = papersWithoutSummary(loadRows(SOURCES["v0.1.1"]), loadSummaryTexts(SOURCES["v0.1.1"].summaries));
+    const web = todo.filter((p) => p.key.startsWith("url:")).length;
+    assert.equal(r.drafted, 0);
+    assert.equal(r.counts.open + r.counts.not_open + r.counts.bot_check + r.counts.web_page, todo.length);
+    assert.equal(r.counts.web_page, web);
+    assert.ok(r.counts.open > 0 && r.counts.not_open > 0);
+    assert.ok(most > 1 && most <= 6, `ran ${most} at once`);
+    assert.ok(calls > 0);
+    assert.equal(lines.filter((l) => /^\[\s*\d+\/\d+\]/.test(l)).length, todo.length, "one numbered line per paper");
+    assert.match(lines.at(-1)!, new RegExp(`Checked ${todo.length} paper\\(s\\), 6 at a time: ${r.counts.open} open`));
   });
 });
