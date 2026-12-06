@@ -2,7 +2,8 @@
 
     python data_layer/build.py
 
-Writes records/, bundles/ and answer_key/ (generated folders are wiped and rebuilt).
+Writes records/, bundles/ and the two generated answer-key files (records/ and bundles/ are wiped and rebuilt;
+in answer_key/ only GENERATED_KEY_FILES are replaced, so the clinicians' fill sheet and README survive a rebuild).
 Reads inputs/ and concepts/ (never writes to either).
 """
 from __future__ import annotations
@@ -24,6 +25,9 @@ INPUTS = HERE.parent / "inputs"
 RECORDS = HERE / "records"
 BUNDLES = HERE / "bundles"
 ANSWER_KEY = HERE / "answer_key"
+# The only files build.py writes in answer_key/. Everything else there (fill_sheet.*, README.md) is made by hand or by
+# make_fill_sheet.py and must survive a rebuild.
+GENERATED_KEY_FILES = ("synthetic_answer_key.csv", "cdc_gold_standard.csv")
 
 SYNTHETIC_TESTS = ["TSH", "Free T4", "TPO antibodies", "Tg antibodies", "Ferritin"]
 CDC_DOMAIN_TESTS = {
@@ -328,6 +332,13 @@ def check_all_synthetic_columns_used(columns) -> None:
         raise ValueError(f"Columns not handled: {unused}")
 
 
+def reset_answer_key(folder: Path = ANSWER_KEY) -> None:
+    """Remove only the files build.py generates in answer_key/ (never opens or deletes anything else)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in GENERATED_KEY_FILES:
+        (folder / name).unlink(missing_ok=True)
+
+
 def main() -> None:
     patients = read("synthetic_patients_wide.csv")
     timeline = read("synthetic_timeline_development.csv")
@@ -340,9 +351,9 @@ def main() -> None:
     if missing_cases:
         raise ValueError(f"No concepts in case_concepts.csv for: {sorted(missing_cases)}")
 
-    for folder in (RECORDS, BUNDLES, ANSWER_KEY):
+    for folder in (RECORDS, BUNDLES):
         shutil.rmtree(folder, ignore_errors=True)
-    ANSWER_KEY.mkdir(parents=True)
+    reset_answer_key()
 
     for _, r in patients.iterrows():
         rec = synthetic_record(r, timeline)

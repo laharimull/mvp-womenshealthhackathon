@@ -1,0 +1,209 @@
+{
+ "case_id": "SAN-005",
+ "condition": "B",
+ "split": "development",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "SAN-005",
+  "condition": "B",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-IRON-SYM-02",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_possible_nonspecific",
+    "confidence": "low",
+    "rationale": [
+     "Reported: fatigue (non-specific)"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Ferritin; complete blood count",
+    "specialty": "Primary care",
+    "advocacy_question": "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms."
+   },
+   {
+    "rule_id": "R-THY-SYM-01",
+    "domain": "thyroid",
+    "label": "worth discussing",
+    "output_signal": "thyroid_function_worth_discussing",
+    "confidence": "low",
+    "rationale": [
+     "Reported: cold intolerance"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "TSH",
+    "specialty": "Primary care",
+    "advocacy_question": "Along with hair loss I've noticed cold intolerance. Could my thyroid be checked with a TSH test?",
+    "uncertainty_note": "Thyroid symptoms are non-specific (about 70% of people with normal thyroid report some)."
+   },
+   {
+    "rule_id": "R-MID-SYM-02",
+    "domain": "midlife",
+    "label": "worth discussing",
+    "output_signal": "menopause_transition_possible",
+    "confidence": "low",
+    "rationale": [
+     "Age 46 with irregular cycles"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "",
+    "specialty": "Primary care or gynecology",
+    "advocacy_question": "My cycles have changed. Could I be in the menopause transition, and could that relate to my hair?",
+    "uncertainty_note": "Irregular cycles have other causes, including thyroid problems (EV-THY-01 lists menstrual disturbance; Chaker 2017, EV-THY-06, notes that perimenopause can mimic hypothyroid symptoms)."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-MID-01",
+    "item": "Current hormonal contraception and pregnancy status not recorded",
+    "question": "Could my contraception affect how my cycle changes are interpreted?"
+   },
+   {
+    "rule_id": "VAL-UNIT-01",
+    "item": "Free T4 unit unclear",
+    "question": "One of my results has an unclear unit. Could you confirm the unit from the original lab report?"
+   }
+  ],
+  "advocacy_questions": [
+   "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+   "Along with hair loss I've noticed cold intolerance. Could my thyroid be checked with a TSH test?",
+   "My cycles have changed. Could I be in the menopause transition, and could that relate to my hair?",
+   "Could my contraception affect how my cycle changes are interpreted?",
+   "One of my results has an unclear unit. Could you confirm the unit from the original lab report?"
+  ],
+  "care_navigation": [
+   "Primary care",
+   "Primary care or gynecology"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.5,
+    "p97_5": 8.21,
+    "value": 4.62,
+    "position": "within",
+    "text": "TSH: 4.62 mIU/L. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.5 to 8.21 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": null,
+    "status": "unit_unclear",
+    "age_band": "45-54",
+    "p2_5": 0.55,
+    "p97_5": 1.1,
+    "value": null,
+    "position": null,
+    "text": "The unit for Free T4 wasn't clear, so it isn't compared with anything. Your clinician can confirm the unit on the report."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.18,
+    "p97_5": 364.7,
+    "value": 991.4,
+    "position": "above",
+    "text": "TPO antibodies: 991.4 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 364.7 IU/mL; this result is above that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.6,
+    "p97_5": 19.46,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 19.46 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 6.02,
+    "p97_5": 401.92,
+    "value": 43.1,
+    "position": "within",
+    "text": "Ferritin: 43.1 ng/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 6.02 to 401.92 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [],
+  "data_gaps": [
+   {
+    "domain": "thyroid",
+    "item": "Free T4",
+    "status": "unit_unclear",
+    "line": "Free thyroxine unit unclear; confirm with the lab report"
+   }
+  ],
+  "validation_messages": [
+   "Free T4: unit unclear (unclear (ng/dL or pmol/L)); value not interpreted"
+  ],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: iron status possible nonspecific (low confidence); thyroid function worth discussing (low confidence); menopause transition possible (low confidence). Information that would help: Current hormonal contraception and pregnancy status not recorded; Free T4 unit unclear.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "Free T4: unit unclear (unclear (ng/dL or pmol/L)); value not interpreted"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-IRON-SYM-02, R-THY-SYM-01, R-MID-SYM-02, MI-MID-01, VAL-UNIT-01"
+   },
+   {
+    "step": "citations",
+    "detail": "condition B: evidence withheld, no citations"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}
