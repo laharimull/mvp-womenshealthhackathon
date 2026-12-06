@@ -6,7 +6,8 @@
 > All patient data in the app is synthetic; CDC/NHANES records are public survey data. Rules and evidence are
 > **drafts, not reviewed by a clinician** (the team has none).
 
-Contents: [Final results](#final-results) · [Project](#1-project) · [Scope](#2-scope) · [Architecture](#3-architecture) ·
+Contents: [Final results](#final-results) · [Example: input and output](#example-input-and-output) ·
+[Run the demo](#run-the-demo) · [Project](#1-project) · [Scope](#2-scope) · [Architecture](#3-architecture) ·
 [Repository map](#4-repository-map) · [Data layer](#5-data-layer) · [Evidence and rules](#6-evidence-and-rules) ·
 [Engine](#7-engine) · [Server](#8-server) · [App](#9-app) · [Safeguards](#10-safeguards) ·
 [Evaluation](#11-evaluation) · [Getting started](#12-getting-started) · [Status](#13-status-and-open-items) ·
@@ -28,14 +29,18 @@ held-out option yet). Logs and commands: [server/evaluation/results/final_c_adju
 | Dashboard | Where | What it shows | Data |
 | --- | --- | --- | --- |
 | **In the app** (no server, no key) | Provider → **Research evaluation** → "Final results" (steps below) | A–D on development and A–C on held out per condition; tap a SAN case for each condition side by side, then open her signal profile | [`server/evaluation/results/dashboard/results.json`](server/evaluation/results/dashboard/results.json) |
-| **Practice patients: what conditions A–D picked up** (Angel, claude.ai artifact) | https://claude.ai/artifact/A3UpfEmhhiopnNr9HPgvD8 | The 5-case live run: topics found per condition (D keyword-coded **and hand-checked**), treatment or diagnosis wording, the reviewer agent's verdict and every issue it flagged | [`claude_dashboards/practice_live_run/`](server/evaluation/claude_dashboards/README.md) |
-| **Final re-run: what conditions A–C picked up** (Angel, claude.ai artifact) | https://claude.ai/artifact/8NHm5dc7U4ahuDQ2vFQwDX | The final run on practice and held-out patients: topics found, urgent signs, what B and C missed, what C's evidence step changed, and **what the patient sees on her screen** for A, B, C (and D on practice patients) | [`claude_dashboards/final_rerun/`](server/evaluation/claude_dashboards/README.md) |
+| **Practice patients: what conditions A–D picked up** (Angel, claude.ai artifact; private to Angel until shared) | https://claude.ai/artifact/A3UpfEmhhiopnNr9HPgvD8 | The 5-case live run: topics found per condition (D keyword-coded **and hand-checked**), treatment or diagnosis wording, the reviewer agent's verdict and every issue it flagged | [`claude_dashboards/practice_live_run/`](server/evaluation/claude_dashboards/README.md) |
+| **Final re-run: what conditions A–C picked up** (Angel, claude.ai artifact; **public, opens in any browser**) | https://claude.ai/artifact/8NHm5dc7U4ahuDQ2vFQwDX | The final run on practice and held-out patients: topics found, urgent signs, what B and C missed, what C's evidence step changed, and **what the patient sees on her screen** for A, B, C (and D on practice patients) | [`claude_dashboards/final_rerun/`](server/evaluation/claude_dashboards/README.md) |
 
-The two claude.ai dashboards run only on claude.ai and are **private to Angel until shared**; the folder
-[`server/evaluation/claude_dashboards/`](server/evaluation/claude_dashboards/README.md) keeps their links and the
+**See the results without installing anything:** the final re-run dashboard is public and opens in any browser:
+https://claude.ai/artifact/8NHm5dc7U4ahuDQ2vFQwDX. The practice live run dashboard is still private to Angel until shared. The folder
+[`server/evaluation/claude_dashboards/`](server/evaluation/claude_dashboards/README.md) keeps both links and the
 exact data each shows, so the numbers can be checked without them.
 
-**See it in the app:**
+**Screenshots:** none yet. Screenshots of the claude.ai dashboards go in `docs/screenshots/` (Angel is adding
+them) and will be shown here with a one-line caption each.
+
+**See it in the app** (set-up: [Run the demo](#run-the-demo); the results screen itself needs no server):
 1. `cd app && npm install && npm run web`, and open http://localhost:8081.
 2. Sign up as a **Healthcare Provider** (any name and email; it stays on this device).
 3. Open **Research evaluation**. "Final results" loads from committed files: nothing is run.
@@ -115,6 +120,155 @@ development case expects an urgent flag, so there is no development interval.
 - **Stable:** the held-out per-case table is identical across the runs on `7a99600`, `9b18745` and `a889079`.
 
 How the numbers were made, every caveat and every earlier run: [section 11](#11-evaluation).
+
+## Example: input and output
+
+One synthetic woman (SAN-005, development set) from intake answers to the engine's condition C output. Every
+excerpt below is copied from a committed file; the request at the end returns the same output.
+**See the results without installing anything:** https://claude.ai/artifact/8NHm5dc7U4ahuDQ2vFQwDX (public, opens in any browser).
+
+**1. Input: her intake answers** (excerpt from
+[`data_layer/intake/examples/SAN-005_answers.json`](data_layer/intake/examples/SAN-005_answers.json); the full file
+also answers all 8 red-flag questions, all "No")
+
+```json
+{
+  "record_id": "INTAKE-EXAMPLE-SAN-005",
+  "answers": {
+    "age": 46,
+    "hair_pattern": ["Diffuse shedding"],
+    "hair_duration": {"value": 4, "unit": "months"},
+    "symptoms": ["Fatigue", "Cold intolerance"],
+    "life_stage": "My periods have become irregular",
+    "lab_results": ["The units on the lab report were unclear"]
+  },
+  "labs": {
+    "TSH": {"value": 4.62, "unit": "mIU/L", "date": null},
+    "Free T4": {"value": 0.61, "unit": "Not sure", "date": null},
+    "TPO antibodies": {"value": 991.4, "unit": "IU/mL", "date": null},
+    "Ferritin": {"value": 43.1, "unit": "ng/mL", "date": null}
+  }
+}
+```
+
+**2. The standardized record it becomes** (excerpt; built by `data_layer/intake/answers_to_record.py`, which the
+server calls). Each lab gets a status and the NHANES range for women her age; an unclear unit keeps the value and is
+never converted.
+
+```json
+{
+  "patient": {"age": 46, "age_band": "45-54", "life_stage": "Irregular cycles", "pregnancy_status": null},
+  "biological": [
+    {"test": "TSH", "value": 4.62, "unit": "mIU/L", "status": "present",
+     "reference": {"age_band": "45-54", "p2.5": 0.5, "median": 1.5, "p97.5": 8.21, "n": 137}},
+    {"test": "Free T4", "value": 0.61, "unit": null, "unit_reported": "unclear (not sure)", "status": "unit_unclear",
+     "reference": {"age_band": "45-54", "p2.5": 0.55, "median": 0.81, "p97.5": 1.1, "n": 137}},
+    {"test": "TPO antibodies", "value": 991.4, "unit": "IU/mL", "status": "present",
+     "reference": {"age_band": "45-54", "p2.5": 0.18, "median": 0.6, "p97.5": 364.7, "n": 136}}
+  ]
+}
+```
+
+Reference ranges are NHANES 2011–2012 percentiles for women in her age band (2.5th, median, 97.5th).
+
+**3. The engine's condition C output** (excerpt from the committed saved output
+[`server/engine_outputs/SAN-005.json`](server/engine_outputs/SAN-005.json))
+
+| Part | What it says |
+| --- | --- |
+| Signals (each raised one step by evidence, from low) | **Iron status, possible (non-specific)**, moderate. Based on: "Reported: fatigue (non-specific)". Reason: supported by a guideline or full-text review (EV-IRON-11, EV-IRON-09, EV-IRON-01, EV-IRON-36) |
+| | **Thyroid function worth discussing**, moderate. Based on: "Reported: cold intolerance". Reason: supported by a guideline or full-text review (EV-THY-01, EV-THY-02, EV-THY-07, EV-THY-21) |
+| | **Menopause transition possible**, moderate. Based on: "Age 46 with irregular cycles". Reason: supported by a guideline or full-text review (EV-MID-01, EV-MID-02, EV-MID-19) |
+| Safety flags | None |
+| Missing information | "Free T4 unit unclear" (asks her to confirm the unit from the original lab report); "Current hormonal contraception and pregnancy status not recorded" |
+| A verified citation | EV-THY-01, cited for the thyroid signal: Chaker L, Bianco AC, Jonklaas J, Peeters RP. Hypothyroidism. *Lancet* 2017;390(10101):1550–1562. [doi:10.1016/S0140-6736(17)30703-1](https://doi.org/10.1016/S0140-6736(17)30703-1) (7 citations verified, 0 rejected) |
+| Narrative | "Possible areas worth discussing with a clinician: iron status possible nonspecific (moderate confidence); thyroid function worth discussing (moderate confidence); menopause transition possible (moderate confidence). Information that would help: Current hormonal contraception and pregnancy status not recorded; Free T4 unit unclear." |
+| Disclaimer | "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional." |
+| Fabrication check | 0 findings |
+
+**Known miss, shown honestly:** her TPO antibodies (991.4 IU/mL) are above the range for her age band, but no
+thyroid-antibody signal fires: the draft rule needs a raised TSH as well (the THYROID_AUTOIMMUNITY miss in the
+results).
+
+**4. Reproduce it** (free: no API key, no Claude call). Start the server (see [Run the demo](#run-the-demo)), then
+from the repo root:
+
+```bash
+curl -X POST localhost:8787/engine/intake -H "Content-Type: application/json" \
+  -d @data_layer/intake/examples/SAN-005_answers.json
+```
+
+It returns `record` (step 2), `output` (step 3) and `fabrication` (`[]`). Checked on 2026-12-06: its signals,
+confidence reasons, safety flags, missing information, verified citations and disclaimer are identical to
+`server/engine_outputs/SAN-005.json`.
+
+## Run the demo
+
+**See the results without installing anything:** https://claude.ai/artifact/8NHm5dc7U4ahuDQ2vFQwDX (public, opens in any browser). To run HerSignal itself,
+pick one path. More detail: [app/README.md](app/README.md).
+
+### A) In the browser (recommended for judges)
+
+1. **Install the prerequisites:** [Node](https://nodejs.org) 22.18 or newer, Python 3.10+ with pandas
+   (`python3 -m pip install pandas`) and git. Check with `node -v` and `python3 -c "import pandas"`.
+2. **Get the code:**
+   ```bash
+   git clone https://github.com/laharimull/mvp-womenshealthhackathon.git
+   cd mvp-womenshealthhackathon
+   ```
+3. **Start the server** (terminal 1; **keep this window open**):
+   ```bash
+   cd server && npm install && npm start
+   ```
+   Check it: open http://localhost:8787/health. It should show `{"ok":true,"mode":"keyword match"}`. No API key is
+   needed: everything works without one, and the "in your own words" cross-check uses keyword matching instead of
+   Claude.
+4. **Start the app** (terminal 2):
+   ```bash
+   cd app && npm install && npm run web
+   ```
+   Open http://localhost:8081.
+5. **What to click:**
+   - **Her side:** sign up as "Woman tracking my hair health" → take the assessment (type or speak; try "tell us
+     in your own words") → **My signal profile** (TL;DR, safety flags, signals, labs, questions to ask). Also:
+     *My timeline*, *My lab results*, *Sharing*.
+   - **Provider side:** sign out, then sign up with `dr.lee@example.com` → **Patients** → open a patient for the
+     clinical brief (literature briefing, evidence matched to her record, confidence by evidence) → back on the
+     home screen, **Research evaluation** → **Final results** → tap a SAN case → **Open signal profile**.
+   - **Stylist side:** sign up with `rosa.stylist@example.com` → **Clients** → a client → check-in chat, today's
+     visit checklist, photos (only with her consent).
+
+   Step-by-step walkthrough: [How to run the integrated demo](app/README.md#how-to-run-the-integrated-demo).
+
+### B) On a phone with Expo Go
+
+1. **Install Expo Go** from the App Store or Google Play. The app uses Expo SDK 58, so Expo Go must support SDK 58.
+2. Put the **phone and the laptop on the same Wi-Fi**.
+3. **Start the server** on the laptop as in A, step 3, and keep it open.
+4. **Find the laptop's address** (macOS): `ipconfig getifaddr en0`, or System Settings → Wi-Fi → Details → IP
+   address (for example `192.168.1.23`).
+5. **Start the app** with that address:
+   ```bash
+   cd app && npm install
+   EXPO_PUBLIC_CROSSCHECK_URL=http://192.168.1.23:8787 npx expo start   # use your laptop's address
+   ```
+   (In LAN mode the app can also find the laptop by itself; setting the address makes it certain.)
+6. **Scan the QR code** in the terminal: with the Camera app on iPhone, or from inside Expo Go on Android.
+7. If macOS asks whether **node** may accept incoming network connections, choose **Allow**. To check the phone
+   can reach the server, open `http://192.168.1.23:8787/health` in the phone's browser.
+
+**What doesn't work in Expo Go:** voice input. Expo Go doesn't include the speech-recognition module, so the app
+shows a text box instead (voice on a phone needs a development build: `npx expo run:ios` or `run:android`). On
+the web, voice works in Chrome and Safari, not Firefox. Everything else works.
+
+### Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| Port 8787 already in use when starting the server | `lsof -ti :8787 \| xargs kill`, then `npm start` again |
+| "We couldn't reach the analysis service" | The server isn't running, or the app has the wrong address. Start it (A, step 3) and check `/health`. Her answers are kept: tap **Try again** on the results screen, or **Get my results** on the timeline |
+| Phone can't connect | Same Wi-Fi on both; allow **node** incoming connections in macOS; open `http://<laptop-ip>:8787/health` on the phone; on networks that block devices from seeing each other, use `EXPO_PUBLIC_CROSSCHECK_URL=http://<laptop-ip>:8787 npx expo start --tunnel` |
+| Old numbers or old screens | Hard refresh the browser (Cmd+Shift+R, or Ctrl+Shift+R); restart Expo with `npx expo start -c`; after pulling new data run `cd app && npm run sync-data` |
 
 ## 1. Project
 
