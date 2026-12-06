@@ -2,11 +2,16 @@ import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, type ViewStyle, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { colors, space, TAP, type, fonts } from '@/lib/theme';
+import { PageBackdrop } from '@/components/Botanical';
+import { colors, fonts, space, TAP, type } from '@/lib/theme';
 
-export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
+type ScreenProps = { children: ReactNode; footer?: ReactNode; decorated?: boolean; transparent?: boolean };
+
+/** decorated: faint botanical backdrop behind the content. transparent: the parent draws the background. */
+export function Screen({ children, footer, decorated, transparent }: ScreenProps) {
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom', 'left', 'right']}>
+    <SafeAreaView style={[styles.safe, transparent && { backgroundColor: 'transparent' }]} edges={['bottom', 'left', 'right']}>
+      {decorated ? <PageBackdrop /> : null}
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
@@ -110,19 +115,20 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface, flexDirection: 'row', justifyContent: 'center',
   },
   button: {
-    minHeight: TAP, paddingHorizontal: space.lg, paddingVertical: space.sm + 4, borderRadius: 12,
+    minHeight: TAP, paddingHorizontal: space.lg, paddingVertical: space.sm + 4, borderRadius: 999,
     alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.primary,
   },
   buttonPrimary: { backgroundColor: colors.primary },
   buttonSecondary: { backgroundColor: colors.surface },
-  buttonText: { fontFamily: 'AtkinsonHyperlegible_700Bold', textAlign: 'center' },
+  buttonText: { fontFamily: fonts.bold, textAlign: 'center' },
   card: {
-    backgroundColor: colors.surface, borderRadius: 16, padding: space.lg, gap: space.sm,
+    backgroundColor: colors.surface, borderRadius: 20, padding: space.lg, gap: space.sm,
     borderWidth: 1, borderColor: colors.border, minHeight: TAP,
+    shadowColor: colors.primary, shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 1,
   },
   notice: {
     backgroundColor: colors.notice, borderColor: colors.noticeBorder, borderWidth: 1,
-    borderRadius: 12, padding: space.md,
+    borderRadius: 14, padding: space.md,
   },
 });
 

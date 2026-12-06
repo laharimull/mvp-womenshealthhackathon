@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 
 import { Body, Button, Card, Heading, Notice, Screen, Title } from '@/components/ui';
 import { type CaseRun, type Condition, CONDITION_INFO, getLatestRun, type Run, runEvaluation, type Summary } from '@/lib/evaluation';
-import { colors, space, type } from '@/lib/theme';
+import { colors, fonts, space, type } from '@/lib/theme';
 
 const CONDITIONS: Condition[] = ['A', 'B', 'C', 'D'];
 
@@ -13,7 +13,7 @@ function Row({ label, value, bad }: { label: string; value: string | number; bad
   return (
     <View style={styles.row}>
       <Text style={type.small}>{label}</Text>
-      <Text style={[type.body, bad && { color: colors.alertText, fontFamily: 'AtkinsonHyperlegible_700Bold' }]}>{value}</Text>
+      <Text style={[type.body, bad && { color: colors.alertText, fontFamily: fonts.bold }]}>{value}</Text>
     </View>
   );
 }
@@ -40,7 +40,7 @@ function ConditionDetail({ r }: { r: CaseRun }) {
   return (
     <View style={styles.detail} testID={`detail-${r.case_id}-${r.condition}`}>
       <Text style={type.body}>
-        <Text style={{ fontFamily: 'AtkinsonHyperlegible_700Bold' }}>{CONDITION_INFO[r.condition].name}</Text>
+        <Text style={{ fontFamily: fonts.bold }}>{CONDITION_INFO[r.condition].name}</Text>
         {'  '}reviewer: {r.metrics.reviewer_verdict}
       </Text>
       {o.safety_flags.map((f, i) => <Notice key={i} tone="alert">{f.message}</Notice>)}

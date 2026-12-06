@@ -4,6 +4,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { clearLabs } from '@/lib/labs';
+import { forgetProfilePhoto } from '@/lib/profilePhoto';
 import { forgetRequests } from '@/lib/requests';
 import { forgetSalonRecords } from '@/lib/salon';
 import { accountId, forgetClient, registerAccount } from '@/lib/sharing';
@@ -13,9 +14,9 @@ import type { Answers } from '@/lib/questionnaire';
 export type Role = 'consumer' | 'provider' | 'stylist';
 
 export const ROLES: { role: Role; label: string; description: string }[] = [
-  { role: 'consumer', label: 'Woman tracking my health', description: 'Notice changes early and bring clear notes to your provider' },
-  { role: 'provider', label: 'Healthcare provider', description: 'Review patients who share their information' },
-  { role: 'stylist', label: 'Stylist / aesthetic counselor', description: 'Salon observations and care connections' },
+  { role: 'consumer', label: 'Woman Tracking My Health', description: 'Notice changes early and bring clear notes to your provider' },
+  { role: 'provider', label: 'Healthcare Provider', description: 'Review patients who share their information' },
+  { role: 'stylist', label: 'Stylist', description: 'Salon observations and care connections' },
 ];
 
 export interface User {
@@ -70,9 +71,10 @@ export async function signOut(): Promise<void> {
   await AsyncStorage.removeItem(USER_KEY);
 }
 
-/** Erases the client's data on this device: assessments, lab files, connections, consent log, salon records, lab requests. */
+/** Erases the client's data on this device: assessments, profile photo, lab files, connections, consent log, salon records, lab requests. */
 export async function deleteMyData(clientId: string): Promise<void> {
   await clearLabs();
+  await forgetProfilePhoto(clientId);
   await forgetSalonRecords(clientId);
   await forgetRequests(clientId);
   await forgetClient(clientId);

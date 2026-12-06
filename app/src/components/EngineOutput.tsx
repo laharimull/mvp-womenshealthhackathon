@@ -8,9 +8,20 @@ import { colors, fonts, space, type } from '@/lib/theme';
 
 type Audience = 'patient' | 'clinician';
 
-function Tag({ children, tone = 'muted', testID }: { children: string; tone?: 'muted' | 'draft' | 'alert'; testID?: string }) {
+/** Soft colour per topic, so iron, thyroid and midlife signals are easy to tell apart. */
+const DOMAIN_TAG: Record<string, { backgroundColor: string; color: string }> = {
+  iron: { backgroundColor: colors.blush, color: colors.roseText },
+  thyroid: { backgroundColor: colors.selected, color: colors.primary },
+  autoimmune_thyroid: { backgroundColor: colors.selected, color: colors.primary },
+  midlife: { backgroundColor: colors.lavender, color: colors.lavenderText },
+  reproductive: { backgroundColor: colors.lavender, color: colors.lavenderText },
+  safety: { backgroundColor: colors.alert, color: colors.alertText },
+};
+
+function Tag({ children, tone = 'muted', domain, testID }:
+  { children: string; tone?: 'muted' | 'draft' | 'alert'; domain?: string; testID?: string }) {
   const style = tone === 'draft' ? styles.tagDraft : tone === 'alert' ? styles.tagAlert : styles.tagMuted;
-  return <Text testID={testID} style={[styles.tag, style]}>{children}</Text>;
+  return <Text testID={testID} style={[styles.tag, style, domain ? DOMAIN_TAG[domain] : null]}>{children}</Text>;
 }
 
 function Line({ label, children }: { label: string; children: string }) {
@@ -51,7 +62,7 @@ export function Signals({ output, audience }: { output: EngineOutput; audience: 
         output.signals.map((s) => (
           <View key={s.rule_id} style={styles.item} testID={`signal-${s.rule_id}`}>
             <View style={styles.row}>
-              <Tag>{domainName(s.domain)}</Tag>
+              <Tag domain={s.domain}>{domainName(s.domain)}</Tag>
               <Tag testID={`confidence-${s.rule_id}`}>{`${s.confidence} confidence`}</Tag>
             </View>
             <Text style={[type.body, { fontFamily: fonts.bold }]}>{plain(s.output_signal)}</Text>
@@ -203,8 +214,8 @@ export function Timeline({ rows }: { rows: TimelineRow[] }) {
 const styles = StyleSheet.create({
   item: { gap: space.xs, paddingVertical: space.sm, borderTopWidth: 1, borderColor: colors.border },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
-  tag: { fontFamily: fonts.bold, fontSize: 14, lineHeight: 20, paddingHorizontal: space.sm, paddingVertical: 2, borderRadius: 8, overflow: 'hidden' },
-  tagMuted: { backgroundColor: colors.selected, color: colors.text },
+  tag: { fontFamily: fonts.bold, fontSize: 14, lineHeight: 20, paddingHorizontal: space.sm + 2, paddingVertical: 3, borderRadius: 999, overflow: 'hidden' },
+  tagMuted: { backgroundColor: colors.sand, color: colors.text },
   tagDraft: { backgroundColor: colors.notice, color: colors.text, borderWidth: 1, borderColor: colors.noticeBorder },
   tagAlert: { backgroundColor: colors.alert, color: colors.alertText },
   point: { ...type.small, color: colors.text, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: space.sm },

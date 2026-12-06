@@ -3,6 +3,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { SectionIcon } from '@/components/SectionIcon';
 import type { Segment } from '@/lib/questionnaire';
 import { colors, fonts, space, TAP, type } from '@/lib/theme';
 
@@ -34,7 +35,7 @@ export function ProgressRing({ segments, current, onSelect }: Props) {
         <Svg width={SIZE} height={SIZE} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           {segments.map((s, i) => (
             <Path key={s.section} d={arc(i * step + GAP_DEG / 2, (i + 1) * step - GAP_DEG / 2)}
-              stroke={s.complete ? colors.primary : colors.border} strokeWidth={s.section === current ? STROKE + 4 : STROKE}
+              stroke={s.complete ? colors.primary : colors.blush} strokeWidth={s.section === current ? STROKE + 4 : STROKE}
               strokeLinecap="round" fill="none" onPress={() => onSelect(s.section)} />
           ))}
         </Svg>
@@ -49,8 +50,11 @@ export function ProgressRing({ segments, current, onSelect }: Props) {
             accessibilityLabel={`${s.title}: ${s.complete ? 'complete' : 'not complete'}. Go to section.`}
             accessibilityState={{ selected: s.section === current }}
             onPress={() => onSelect(s.section)}
-            style={[styles.chip, s.section === current && { borderColor: colors.primary }]}>
-            <View style={[styles.dot, { backgroundColor: s.complete ? colors.primary : colors.surface }]} />
+            style={[styles.chip, s.complete && styles.chipDone, s.section === current && { borderColor: colors.primary }]}>
+            <View style={[styles.icon, s.complete && { backgroundColor: colors.primary }]}>
+              <SectionIcon section={s.complete ? 'check' : s.section} colour={s.complete ? colors.primaryText : colors.primary}
+                size={18} />
+            </View>
             <Text style={[type.small, { color: colors.text, fontFamily: s.section === current ? fonts.bold : fonts.regular }]}>
               {s.title}
             </Text>
@@ -66,8 +70,9 @@ const styles = StyleSheet.create({
   center: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
   legend: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, justifyContent: 'center' },
   chip: {
-    flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: TAP, paddingHorizontal: space.md,
+    flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: TAP, paddingLeft: space.sm, paddingRight: space.md,
     borderRadius: 24, borderWidth: 2, borderColor: colors.border, backgroundColor: colors.surface,
   },
-  dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: colors.primary },
+  chipDone: { backgroundColor: colors.selected },
+  icon: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.blush },
 });
