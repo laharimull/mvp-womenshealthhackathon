@@ -2,6 +2,7 @@
 // When the server can't be reached, saved condition C output for SAN-001…005 (server/engine_outputs) is used.
 import { SAVED_OUTPUTS } from '@/assets/data/engine';
 import { CROSSCHECK_URL } from '@/lib/crosscheck';
+import { currentAnswers } from '@/lib/questionnaire';
 import { setAssessmentEngine } from '@/lib/storage';
 import type { AnswersDoc } from '@/lib/questionnaire';
 
@@ -126,7 +127,7 @@ export function analyseAnswers(doc: AnswersDoc): Promise<EngineResponse> {
 /** Runs the engine on a saved check-in's answers and stores the result with it, on this device. */
 export async function analyseCheckIn(recordId: string, doc: AnswersDoc,
   analyse: (doc: AnswersDoc) => Promise<EngineResponse> = analyseAnswers): Promise<EngineResponse> {
-  const res = await analyse(doc);
+  const res = await analyse({ ...doc, answers: currentAnswers(doc.answers) });
   await setAssessmentEngine(recordId, { output: res.output, received_at: new Date().toISOString() });
   return res;
 }

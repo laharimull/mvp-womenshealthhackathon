@@ -30,7 +30,8 @@ export interface Question {
   options: Option[];
   maps_to: string;
   concept_id?: string;
-  show_if?: { question_id: string; equals: string };
+  show_if?: { question_id: string; equals?: string; not_equals?: string };
+  when_hidden?: string;
   units?: string[];
 }
 

@@ -1,7 +1,7 @@
 {
   "title": "Hair and scalp intake questionnaire",
   "version": "0.2 (draft)",
-  "answer_format": "answers file: {\"record_id\": ..., \"answers\": {question_id: answer}, \"other\": {question_id: text}, \"severity\": {symptom label: Mild|Moderate|Severe}, \"rank\": [up to 3 symptom labels, most bothersome first], \"follow_ups\": {follow_up_id: answer}, \"labs\": {test: {\"value\", \"unit\", \"date\"} or null}, \"lab_history\": [earlier results {\"test\", \"value\", \"unit\", \"date\"}], \"lab_files\": [names of lab report files she saved on her device]}. Only record_id and answers are required. single_choice and yes_no: the option label (yes_no: \"Yes\" or \"No\"); multi_choice: a list of labels; number: a number (hair_duration: {\"value\", \"unit\"}); free_text: a string. \"Other\" (allow_other) is answered with the label \"Other\" and its text in \"other\". none_option is answered like an option and clears the others. A lab unit of \"Not sure\" is recorded as unit_unclear; a lab that is null or left out is missing. A lab or earlier result imported from her health record carries \"source\": \"health_record\".",
+  "answer_format": "answers file: {\"record_id\": ..., \"answers\": {question_id: answer}, \"other\": {question_id: text}, \"severity\": {symptom label: Mild|Moderate|Severe}, \"rank\": [up to 3 symptom labels, most bothersome first], \"follow_ups\": {follow_up_id: answer}, \"labs\": {test: {\"value\", \"unit\", \"date\"} or null}, \"lab_history\": [earlier results {\"test\", \"value\", \"unit\", \"date\"}], \"lab_files\": [names of lab report files she saved on her device]}. Only record_id and answers are required. single_choice and yes_no: the option label (yes_no: \"Yes\" or \"No\"); multi_choice: a list of labels; number: a number (hair_duration: {\"value\", \"unit\"}); free_text: a string. \"Other\" (allow_other) is answered with the label \"Other\" and its text in \"other\". A question whose show_if is unmet is skipped (show_if \"equals\": shown only for that answer; \"not_equals\": hidden once that answer is given) and must not be answered; if it has \"when_hidden\", the record gets that answer instead. none_option is answered like an option and clears the others. A lab unit of \"Not sure\" is recorded as unit_unclear; a lab that is null or left out is missing. A lab or earlier result imported from her health record carries \"source\": \"health_record\".",
   "sections": [
     {
       "section": "about",
@@ -312,6 +312,11 @@
       ],
       "maps_to": "reproductive.period_past_12mo",
       "source": "NHANES RHQ_J RHQ031",
+      "show_if": {
+        "question_id": "life_stage",
+        "not_equals": "I have periods"
+      },
+      "when_hidden": "Yes",
       "required": true
     },
     {
@@ -439,6 +444,11 @@
       ],
       "maps_to": "reproductive.hysterectomy",
       "source": "NHANES RHQ_J RHD280",
+      "show_if": {
+        "question_id": "life_stage",
+        "not_equals": "I have had a hysterectomy"
+      },
+      "when_hidden": "Yes",
       "required": true
     },
     {
@@ -563,42 +573,6 @@
           "label": "Yes",
           "concept_id": "HX_RECENT_ILLNESS",
           "record_text": "Recent illness with fever"
-        }
-      ],
-      "maps_to": "patient_reported.history",
-      "required": true
-    },
-    {
-      "question_id": "hormone_therapy",
-      "section": "history",
-      "text": "Have you ever used hormone therapy for menopause?",
-      "answer_type": "single_choice",
-      "options": [
-        {
-          "label": "Yes, in the past",
-          "concept_id": "HX_HRT_PAST",
-          "record_text": "Hormone therapy in the past"
-        },
-        {
-          "label": "No",
-          "concept_id": "HX_NO_HRT",
-          "record_text": "No hormone therapy"
-        }
-      ],
-      "maps_to": "patient_reported.history",
-      "allow_other": true,
-      "required": true
-    },
-    {
-      "question_id": "hysterectomy_history",
-      "section": "history",
-      "text": "Have you had surgery to remove your uterus (a hysterectomy)?",
-      "answer_type": "yes_no",
-      "options": [
-        {
-          "label": "Yes",
-          "concept_id": "HX_HYSTERECTOMY",
-          "record_text": "Hysterectomy"
         }
       ],
       "maps_to": "patient_reported.history",
@@ -795,6 +769,10 @@
         }
       ],
       "maps_to": "concepts",
+      "show_if": {
+        "question_id": "life_stage",
+        "not_equals": "I have periods"
+      },
       "required": true
     },
     {

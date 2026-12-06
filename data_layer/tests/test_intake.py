@@ -165,6 +165,35 @@ class TestConverter(unittest.TestCase):
         with self.assertRaises(ValueError):
             convert({"period_past_12mo": "Yes", "reason_no_regular_period": "Other"})
 
+    def test_questions_adapt_to_her_periods(self):
+        # "I have periods": no "period in the past 12 months?" (recorded as Yes), no menopause follow-ups,
+        # no post-menopausal bleeding question.
+        r = convert({"age": 28, "life_stage": "I have periods"})
+        self.assertEqual(r["reproductive"]["period_past_12mo"]["value"], "Yes")
+        self.assertEqual(r["reproductive"]["period_past_12mo"]["status"], "present")
+        self.assertEqual(r["reproductive"]["age_at_last_period"]["status"], "not_applicable")
+        self.assertEqual(r["reproductive"]["reason_no_regular_period"]["status"], "not_applicable")
+        for skipped in ({"period_past_12mo": "No"}, {"rf_sym_postmeno_bleeding": "No"}):
+            with self.assertRaises(ValueError):
+                convert({"life_stage": "I have periods", **skipped})
+        # A hysterectomy is asked once: the life-stage answer settles it.
+        r = convert({"life_stage": "I have had a hysterectomy"})
+        self.assertEqual(r["reproductive"]["hysterectomy"]["value"], "Yes")
+        with self.assertRaises(ValueError):
+            convert({"life_stage": "I have had a hysterectomy", "hysterectomy": "No"})
+        self.assertNotIn("hysterectomy_history", BY_QID)
+        self.assertNotIn("hormone_therapy", BY_QID)
+
+    def test_menopause_questions_stay_for_periods_stopped_at_any_age(self):
+        # Never by age alone: periods that stopped before 40 are a safety flag (S-EARLY-MENO-01).
+        r = convert({"age": 34, "life_stage": "My periods have stopped (menopause)", "period_past_12mo": "No",
+                     "reason_no_regular_period": "Menopause/Change of life", "age_at_last_period": 33,
+                     "rf_sym_postmeno_bleeding": "No"})
+        self.assertEqual(r["reproductive"]["age_at_last_period"]["value"], 33)
+        self.assertEqual(r["reproductive"]["period_past_12mo"]["value"], "No")
+        # Nothing chosen yet: every question is still there.
+        self.assertTrue(all(A._shown(q, A.effective_answers({})) or q["show_if"].get("equals") for q in QUESTIONS))
+
     def test_rejects_bad_answers(self):
         with self.assertRaises(ValueError):
             convert({"not_a_question": "x"})
