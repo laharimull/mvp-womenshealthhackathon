@@ -220,7 +220,19 @@
     "identifier": "DOI:10.1016/S2352-3026(21)00168-X; PMID:34329578",
     "claim": "Using NHANES data, a physiologically based serum ferritin threshold for iron deficiency in non-pregnant women aged 15-49 is about 25 ug/L (= ng/mL), higher than the WHO expert-opinion threshold of <15 ug/L.",
     "read_status": "full_text",
-    "review_status": "DRAFT: not yet verified by the team"
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Physiologically based serum ferritin thresholds for iron deficiency in children and non-pregnant women: a US NHANES serial cross-sectional study",
+    "journal": "Lancet Haematol",
+    "year": 2021,
+    "url": "https://doi.org/10.1016/S2352-3026(21)00168-X",
+    "summary_text": "This study asked at what serum ferritin level the body starts running short of iron for making red blood cells, instead of relying on the WHO cut-offs, which rest on expert opinion. The authors used a serial cross-sectional design drawing on US NHANES data from 2003–06, 2007–10 and 2015–18. After removing people with signs of infection, very high ferritin, or (in women) inflammation or possible liver disease, they analysed 7498 non-pregnant women aged 15–49 and 2569 young children. For each ferritin level they followed haemoglobin and soluble transferrin receptor, two separate markers of iron-limited red cell production. In women, both markers turned at roughly 25 μg/L, above the WHO cut-off of under 15 μg/L. The transferrin-receptor turning point was lower in women aged 15–19 than in those aged 20–49. The authors state a limitation: only US data were examined, so the thresholds need checking in other healthy populations. In this app it is cited for the ferritin ranges behind its iron signals, including the very-low-ferritin safety prompt and age-related threshold uncertainty.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing",
+     "ferritin_falling_into_low_range",
+     "SAFETY: ferritin very low - discuss with a clinician soon"
+    ]
    },
    {
     "evidence_id": "EV-IRON-04",
@@ -228,7 +240,19 @@
     "identifier": "DOI:10.1001/jama.2025.0452; PMID:40159291",
     "claim": "Iron deficiency is typically identified by ferritin <30 ng/mL in people without inflammatory conditions, or transferrin saturation <20%. Common causes include menstrual bleeding and low dietary iron. Testing should be considered with risk factors such as heavy menstrual bleeding; fatigue is a recognized symptom.",
     "read_status": "abstract_only",
-    "review_status": "DRAFT: not yet verified by the team"
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Iron Deficiency in Adults: A Review",
+    "journal": "JAMA",
+    "year": 2025,
+    "url": "https://doi.org/10.1001/jama.2025.0452",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing",
+     "SAFETY: ferritin very low - discuss with a clinician soon"
+    ]
    },
    {
     "evidence_id": "EV-IRON-05",
@@ -236,7 +260,18 @@
     "identifier": "DOI:10.1016/j.ajog.2023.01.017; PMID:36706856",
     "claim": "Heavy menstrual bleeding is highly prevalent in reproductive-aged women and is a major contributor to iron deficiency and iron-deficiency anemia; both are often normalized and under-recognized.",
     "read_status": "abstract_only",
-    "review_status": "DRAFT: not yet verified by the team"
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "The relationship between heavy menstrual bleeding, iron deficiency, and iron deficiency anemia",
+    "journal": "Am J Obstet Gynecol",
+    "year": 2023,
+    "url": "https://doi.org/10.1016/j.ajog.2023.01.017",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ]
    },
    {
     "evidence_id": "EV-IRON-06",
@@ -244,7 +279,18 @@
     "identifier": "DOI:10.1080/10408398.2016.1259210; PMID:27880062",
     "claim": "Adult vegetarians have significantly lower serum ferritin than non-vegetarians (pooled -29.7 ug/L; premenopausal women -17.7 ug/L).",
     "read_status": "abstract_only",
-    "review_status": "DRAFT: not yet verified by the team"
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "The effect of vegetarian diets on iron status in adults: A systematic review and meta-analysis",
+    "journal": "Crit Rev Food Sci Nutr",
+    "year": 2018,
+    "url": "https://doi.org/10.1080/10408398.2016.1259210",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ]
    },
    {
     "evidence_id": "EV-IRON-07",
@@ -252,7 +298,17 @@
     "identifier": "DOI:10.1111/jocd.70037; PMID:39950230",
     "claim": "Among women diagnosed with telogen effluvium who had ferritin tested (n=2,413), 46.5% had ferritin below the lab's reference range; ferritin deficiency was concentrated in ages 18-45. TSH was outside range in only about 3.5% of those tested.",
     "read_status": "full_text",
-    "review_status": "DRAFT: not yet verified by the team"
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Retrospective Review of 2851 Female Patients With Telogen Effluvium: A Single-Center Experience",
+    "journal": "J Cosmet Dermatol",
+    "year": 2025,
+    "url": "https://doi.org/10.1111/jocd.70037",
+    "summary_text": "This single-centre study looked at routine blood test results in women diagnosed with telogen effluvium, a common type of diffuse, non-scarring hair shedding. Researchers at Dicle University looked back through the records of 2851 female patients seen at one university dermatology clinic between 2010 and 2024; most (83.5%) were aged 18 to 45. Of the 2413 women who had ferritin measured, 1123 (46.5%) were below the laboratory reference range, most of them (961) in women aged 18 to 45, the age group that made up most of the sample. Low haemoglobin was less frequent, seen in 317 of 2496 tested. TSH was below range in 29 and above range in 63 of the 2606 women tested. A key limitation, evident from the design, is that there was no comparison group of women without hair loss, so the study shows how often results were abnormal but cannot show that they caused the shedding. In this app it is cited for the signal that iron status is strongly worth discussing.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing"
+    ]
    }
   ],
   "data_gaps": [],

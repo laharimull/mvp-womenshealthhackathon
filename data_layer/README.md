@@ -32,7 +32,8 @@ Python 3.10+ and pandas only.
 | `score_cdc.py` | Scores engine output against the CDC gold standard |
 | `completeness.py` | Builds the `data_completeness` summary (shared by `build.py` and the intake converter) |
 | `intake/` | Intake questionnaire, its generator, the answers-to-record converter and an example (see Intake below) |
-| `tests/test_data_layer.py`, `tests/test_intake.py` | Tests (structure, leaks, CDC values, conversions, scorer, concepts, intake, completeness) |
+| `evidence/paper_summaries.csv` | 1-minute plain-language summary of each cited paper for the clinician brief's literature briefing: `evidence_id, summary_text, status (draft\|verified), verified_by`. One row per `evidence.csv` row; rows from the same paper share one summary. Written only from the paper's full text (in our own words, no claim not in the paper); `summary_text` stays empty when the full text couldn't be opened. All are `draft` until a clinician sets `verified` and `verified_by`. |
+| `tests/test_data_layer.py`, `tests/test_intake.py`, `tests/test_paper_summaries.py` | Tests (structure, leaks, CDC values, conversions, scorer, concepts, intake, completeness, paper summaries: ids, ≤ 180 words, status, same-paper rows identical, no dose or drug wording) |
 
 ## Who uses what
 

@@ -14,7 +14,7 @@ export const OUTPUTS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.u
 export function savedOutput(id: string, k: Knowledge) {
   const record = loadCase(id, "C");
   const output = runEngine(record, "C", k);
-  return { source: "saved", condition: "C", record_id: id, output, fabrication: checkFabrication(output, record, k.evidence) };
+  return { source: "saved", condition: "C", record_id: id, output, fabrication: checkFabrication(output, record, k.evidence, k.summaries) };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

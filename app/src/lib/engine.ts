@@ -44,6 +44,16 @@ export interface CitedEvidence {
   claim: string;
   read_status: string;
   review_status: string;
+  title: string | null;
+  journal: string | null;
+  year: number | null;
+  url: string | null;
+  /** 1-minute plain-language summary ("" when not written yet). */
+  summary_text: string;
+  summary_status: 'draft' | 'verified';
+  verified_by: string;
+  /** What this patient's output cites it for (rule wording). */
+  cited_for: string[];
 }
 
 export interface EngineOutput {

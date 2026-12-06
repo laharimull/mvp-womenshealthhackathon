@@ -12,3 +12,4 @@ jest.mock('expo-document-picker', () => ({ getDocumentAsync: jest.fn(async () =>
 jest.mock('expo-file-system', () => ({ Directory: jest.fn(), File: jest.fn(), Paths: { document: {} } }));
 // No real network in tests: a screen that calls the server without a mock gets "unreachable".
 global.fetch = jest.fn(() => Promise.reject(new TypeError('Network request failed (tests have no network)')));
+jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn(async () => {}) }));

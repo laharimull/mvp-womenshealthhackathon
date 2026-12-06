@@ -87,7 +87,7 @@ describe('clinical brief', () => {
     expect(screen.getByText('Findings')).toBeTruthy();
     expect(screen.getByTestId('lab-TPO antibodies')).toBeTruthy();
     expect(screen.getByTestId('follow-up')).toBeTruthy();
-    expect(screen.getByText('Supporting literature')).toBeTruthy();
+    expect(screen.getByTestId('literature-briefing')).toBeTruthy();
     for (const m of new Set(record.timeline.filter((r: { category: string }) => r.category !== 'Event').map((r: { measure: string }) => r.measure))) {
       expect(screen.getByTestId(`timeline-${m}`)).toBeTruthy();
     }
