@@ -167,10 +167,11 @@ describe("evidence database retrieval", () => {
     assert.equal(rejected.length, 3);
   });
 
-  test("signals, safety flags and verified citations are identical with and without the database", () => {
+  test("signals, safety flags and verified citations are identical with and without the database (only confidence may move)", () => {
+    const bare = (ss: { rule_id: string }[]) => ss.map(({ confidence, confidence_adjustment, ...rest }: any) => rest).sort((a, b) => (a.rule_id < b.rule_id ? -1 : 1));
     for (const id of DEV_CASES) {
       const withDb = run(id), without = run(id, "C", { ...k, db: null });
-      assert.deepEqual(without.signals, withDb.signals, id);
+      assert.deepEqual(bare(without.signals), bare(withDb.signals), id);
       assert.deepEqual(without.safety_flags, withDb.safety_flags, id);
       assert.deepEqual(without.verified_citations, withDb.verified_citations, id);
       assert.deepEqual(without.cited_evidence, withDb.cited_evidence, id);

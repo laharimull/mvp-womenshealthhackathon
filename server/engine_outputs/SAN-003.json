@@ -12,7 +12,7 @@
     "domain": "iron",
     "label": "worth discussing",
     "output_signal": "iron_status_strongly_worth_discussing",
-    "confidence": "moderate",
+    "confidence": "high",
     "rationale": [
      "Ferritin 18.9 ng/mL together with reported a vegan diet, a restricted diet and fatigue"
     ],
@@ -26,14 +26,71 @@
     "tests_to_ask": "Complete blood count; transferrin saturation",
     "specialty": "Primary care (gynecology if heavy periods)",
     "advocacy_question": "My ferritin is 18.9 ng/mL and I have a vegan diet, a restricted diet and fatigue. Could we talk about why my iron may be low and what follow-up makes sense?",
-    "uncertainty_note": "Rated moderate, not high, until Auerbach 2025 and Munro 2023 are read in full (only their abstracts were read). A strong reason to discuss with a clinician, not a diagnosis. The cause of low ferritin needs a clinician's assessment."
+    "uncertainty_note": "Rated moderate, not high, until Auerbach 2025 and Munro 2023 are read in full (only their abstracts were read). A strong reason to discuss with a clinician, not a diagnosis. The cause of low ferritin needs a clinician's assessment.",
+    "confidence_adjustment": {
+     "before": "moderate",
+     "adjustment": "raised",
+     "reason": "supported by a guideline or full-text review (EV-IRON-10, EV-IRON-11)",
+     "evidence": [
+      {
+       "evidence_id": "EV-IRON-03",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-04",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-05",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-06",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-07",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-29",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-30",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-10",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-11",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-43",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      }
+     ]
+    }
    },
    {
     "rule_id": "R-IRON-LAB-01",
     "domain": "iron",
     "label": "worth discussing",
     "output_signal": "low_iron_stores_signal",
-    "confidence": "moderate",
+    "confidence": "high",
     "rationale": [
      "Ferritin 18.9 ng/mL is in the 15–25 range"
     ],
@@ -44,14 +101,56 @@
     "tests_to_ask": "Complete blood count; transferrin saturation",
     "specialty": "Primary care",
     "advocacy_question": "My ferritin was 18.9 ng/mL. Some research uses about 25 as the cut-off for low iron stores in women. Could we talk about what this means for me?",
-    "uncertainty_note": "Threshold derived for women aged 15-49 without inflammation; ferritin can read higher during inflammation. If age >= 50 add UNC-AGE-01."
+    "uncertainty_note": "Threshold derived for women aged 15-49 without inflammation; ferritin can read higher during inflammation. If age >= 50 add UNC-AGE-01.",
+    "confidence_adjustment": {
+     "before": "moderate",
+     "adjustment": "raised",
+     "reason": "supported by a guideline or full-text review (EV-IRON-10, EV-IRON-11)",
+     "evidence": [
+      {
+       "evidence_id": "EV-IRON-03",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-04",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-29",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-30",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-10",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-11",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-43",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      }
+     ]
+    }
    },
    {
     "rule_id": "T-IRON-01",
     "domain": "iron",
     "label": "worth discussing",
     "output_signal": "ferritin_falling_into_low_range",
-    "confidence": "moderate",
+    "confidence": "high",
     "rationale": [
      "Ferritin 34 → 18.9 ng/mL over 6 months"
     ],
@@ -61,14 +160,51 @@
     "tests_to_ask": "Complete blood count",
     "specialty": "Primary care",
     "advocacy_question": "My ferritin went from 34 to 18.9 over 6 months. What could explain the fall?",
-    "uncertainty_note": "Trend logic is our own design; only the 25 threshold is from evidence. Synthetic timeline data."
+    "uncertainty_note": "Trend logic is our own design; only the 25 threshold is from evidence. Synthetic timeline data.",
+    "confidence_adjustment": {
+     "before": "moderate",
+     "adjustment": "raised",
+     "reason": "supported by a guideline or full-text review (EV-IRON-10, EV-IRON-11)",
+     "evidence": [
+      {
+       "evidence_id": "EV-IRON-03",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-29",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-30",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-10",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-11",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-43",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      }
+     ]
+    }
    },
    {
     "rule_id": "R-IRON-SYM-01",
     "domain": "iron",
     "label": "worth discussing",
     "output_signal": "iron_status_worth_discussing",
-    "confidence": "low",
+    "confidence": "moderate",
     "rationale": [
      "Reported: a vegan diet and a restricted diet, with hair concern"
     ],
@@ -80,14 +216,61 @@
     "tests_to_ask": "Ferritin; complete blood count",
     "specialty": "Primary care (gynecology if heavy periods)",
     "advocacy_question": "I have hair shedding and a vegan diet and a restricted diet. Could I have my ferritin and a blood count checked?",
-    "uncertainty_note": "Risk factor only. Many women with these factors have normal iron stores."
+    "uncertainty_note": "Risk factor only. Many women with these factors have normal iron stores.",
+    "confidence_adjustment": {
+     "before": "low",
+     "adjustment": "raised",
+     "reason": "supported by a guideline or full-text review (EV-IRON-10, EV-IRON-11)",
+     "evidence": [
+      {
+       "evidence_id": "EV-IRON-04",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-05",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-06",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-29",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-30",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-10",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-11",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-43",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      }
+     ]
+    }
    },
    {
     "rule_id": "T-TIME-01",
     "domain": "timing",
     "label": "worth discussing",
     "output_signal": "shedding_timing_matches_possible_trigger",
-    "confidence": "low",
+    "confidence": "moderate",
     "rationale": [
      "Shedding rose by 2+ points 2–4 months after \"Switched to vegan diet; no supplements\" (month 0)"
     ],
@@ -98,7 +281,24 @@
     "tests_to_ask": "",
     "specialty": "Primary care or dermatology",
     "advocacy_question": "My shedding increased about 4 months after I switched to vegan diet. Could the two be connected?",
-    "uncertainty_note": "Timing match does not prove cause; the source gives 2-3 and 3-4 months in different places. The 2-point rise is our own choice."
+    "uncertainty_note": "Timing match does not prove cause; the source gives 2-3 and 3-4 months in different places. The 2-point rise is our own choice.",
+    "confidence_adjustment": {
+     "before": "low",
+     "adjustment": "raised",
+     "reason": "supported by a guideline or full-text review (EV-TIME-01, EV-TIME-02)",
+     "evidence": [
+      {
+       "evidence_id": "EV-TIME-01",
+       "source": "evidence.csv",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-TIME-02",
+       "source": "evidence.csv",
+       "strength": "strong"
+      }
+     ]
+    }
    }
   ],
   "safety_flags": [],
@@ -715,10 +915,11 @@
     "domain": "iron"
    }
   ],
+  "suggested_considerations": [],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
-  "narrative": "Possible areas worth discussing with a clinician: iron status strongly worth discussing (moderate confidence); low iron stores signal (moderate confidence); ferritin falling into low range (moderate confidence); iron status worth discussing (low confidence); shedding timing matches possible trigger (low confidence). Information that would help: No complete blood count in the record.",
+  "narrative": "Possible areas worth discussing with a clinician: iron status strongly worth discussing (high confidence); low iron stores signal (high confidence); ferritin falling into low range (high confidence); iron status worth discussing (moderate confidence); shedding timing matches possible trigger (moderate confidence). Information that would help: No complete blood count in the record.",
   "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
   "trace": [
    {
@@ -736,6 +937,14 @@
    {
     "step": "evidence_db",
     "detail": "5 rows (cross-domain 0, iron 5, thyroid 0, midlife 0) from 11 candidates; 20 citations verified, 0 rejected"
+   },
+   {
+    "step": "confidence",
+    "detail": "adjusted by evidence: R-IRON-COMB-01 moderate -> high; R-IRON-LAB-01 moderate -> high; T-IRON-01 moderate -> high; R-IRON-SYM-01 low -> moderate; T-TIME-01 low -> moderate"
+   },
+   {
+    "step": "suggested",
+    "detail": "no consideration suggested by evidence"
    },
    {
     "step": "boundaries",

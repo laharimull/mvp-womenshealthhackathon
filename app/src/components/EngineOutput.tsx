@@ -89,12 +89,43 @@ export function Signals({ output, audience }: { output: EngineOutput; audience: 
             <Line label={audience === 'patient' ? 'Why' : 'Basis'}>{s.rationale.join('; ')}</Line>
             {audience === 'clinician' && s.tests_to_ask ? <Line label="Tests to consider">{s.tests_to_ask}</Line> : null}
             {s.uncertainty_note ? <Line label="How sure">{s.uncertainty_note}</Line> : null}
+            {audience === 'clinician' && s.confidence_adjustment ? (
+              <Text style={type.small} testID={`confidence-adjustment-${s.rule_id}`}>
+                {`Confidence by evidence: ${s.confidence_adjustment.before} → ${s.confidence} (${s.confidence_adjustment.adjustment}): ${s.confidence_adjustment.reason}`}
+              </Text>
+            ) : null}
             {s.evidence_ids.length ? (
               <Text style={type.small}>Evidence (draft): {s.evidence_ids.join(', ')}</Text>
             ) : null}
           </View>
         ))
       )}
+    </Card>
+  );
+}
+
+/** Considerations an evidence-database row suggests where no rule raised a signal. Patients see patient-safe ones only. */
+export function SuggestedByEvidence({ output, audience }: { output: EngineOutput; audience: Audience }) {
+  const shown = (output.suggested_considerations ?? []).filter((p) => audience === 'clinician' || p.patient_safe);
+  if (!shown.length) return null;
+  return (
+    <Card title="Suggested by evidence" testID="suggested">
+      <Notice>DRAFT: suggested by evidence database v0.1.1 rows (awaiting human and clinical approval), not by a rule. Low confidence.</Notice>
+      {shown.map((p) => (
+        <View key={`${p.domain}-${p.evidence_id}`} style={styles.item} testID={`suggested-${p.domain}`}>
+          <View style={styles.row}>
+            <Tag domain={p.domain}>{domainName(p.domain)}</Tag>
+            <Tag>low confidence</Tag>
+          </View>
+          <Text style={[type.body, { fontFamily: fonts.bold }]}>{p.consideration}</Text>
+          {audience === 'clinician' ? (
+            <>
+              <Line label="Her value">{`${p.her_value} (threshold ${p.threshold}; applies when: ${p.applies_when})`}</Line>
+              <Text style={type.small}>{`${p.evidence_id}${p.patient_safe ? '' : ' (clinician only)'}: ${p.claim} ${p.citation}`}</Text>
+            </>
+          ) : null}
+        </View>
+      ))}
     </Card>
   );
 }

@@ -1,0 +1,14 @@
+evidence_id,threshold_id,biomarker,lab_concept,concept_domain,consideration_code,activation_status
+EV-IRON-03,TH-009,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,blocked_until_data_layer_adds_concepts
+EV-IRON-03,TH-010,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,blocked_until_data_layer_adds_concepts
+EV-IRON-10,TH-001,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,available_for_internal_evaluation
+EV-IRON-11,TH-002,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,available_for_internal_evaluation
+EV-IRON-14,TH-003,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,blocked_until_data_layer_adds_concepts
+EV-IRON-20,TH-006,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,available_for_internal_evaluation
+EV-IRON-21,TH-007,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,blocked_until_data_layer_adds_concepts
+EV-IRON-29,TH-011,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,available_for_internal_evaluation
+EV-IRON-30,TH-012,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,available_for_internal_evaluation
+EV-IRON-43,TH-013,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,available_for_internal_evaluation
+EV-IRON-46,TH-014,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,available_for_internal_evaluation
+EV-THY-15,TH-024,TSH,LAB_TSH,Thyroid,THYROID_FUNCTION,missing_from_manifest
+EV-XD-07,TH-015,Ferritin,LAB_FERRITIN,Iron,IRON_STATUS,available_for_internal_evaluation

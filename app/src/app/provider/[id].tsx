@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { ClientRecord, NotShared } from '@/components/ClientRecord';
 import {
-  Care, EngineDisclaimer, FollowUp, Labs, Missing, SafetyFlags, Signals, Timeline,
+  Care, EngineDisclaimer, FollowUp, Labs, Missing, SafetyFlags, Signals, SuggestedByEvidence, Timeline,
 } from '@/components/EngineOutput';
 import { LiteratureBriefing } from '@/components/LiteratureBriefing';
 import { MatchedEvidence } from '@/components/MatchedEvidence';
@@ -75,6 +75,7 @@ export default function PatientBrief({ load }: { load?: Load } = {}) {
             <>
               <SafetyFlags output={output} audience="clinician" />
               <Signals output={output} audience="clinician" />
+              <SuggestedByEvidence output={output} audience="clinician" />
             </>
           ) : null}
           {labsOutput ? <Labs output={labsOutput} audience="clinician" /> : null}

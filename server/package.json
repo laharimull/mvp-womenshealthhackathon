@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.ts",
-    "test": "node --test test/crosscheck.test.ts test/keywords.test.ts test/evaluation.test.ts test/engine-routes.test.ts test/safeguards.test.ts test/summaries.test.ts test/cdc-export.test.ts test/scoring-export.test.ts test/evidence-db.test.ts",
+    "test": "node --test test/crosscheck.test.ts test/keywords.test.ts test/evaluation.test.ts test/engine-routes.test.ts test/safeguards.test.ts test/summaries.test.ts test/cdc-export.test.ts test/scoring-export.test.ts test/evidence-db.test.ts test/evidence-adjust.test.ts",
     "test:live": "node --env-file-if-exists=.env --test test/live.test.ts",
     "typecheck": "tsc --noEmit",
     "compare": "node --env-file-if-exists=.env scripts/compare.ts",
