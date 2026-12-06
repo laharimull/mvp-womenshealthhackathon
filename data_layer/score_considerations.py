@@ -408,6 +408,100 @@ def report(results: list[dict], show_d_matches=False, mapping=None, splits=tuple
     return "\n".join(lines).lstrip("\n")
 
 
+# ---------- results file for the app (research screen) ----------
+
+RESULTS_JSON = REPO / "server" / "evaluation" / "results" / "dashboard" / "results.json"
+FINAL_RESULTS = REPO / "server" / "evaluation" / "results" / "final_c_adjusts_2026-12-06"
+D_RUN = REPO / "server" / "evaluation" / "runs" / "2026-12-06T18-14-23-547Z" / "run.json"
+APP_LABEL = "AI-drafted key, not blind, not clinician-reviewed"
+URGENT_CAVEAT = ("Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness "
+                 "under the fainting rule.")
+D_TUNING_CASE = "SAN-001"
+_CHECK_LINE = re.compile(r"Condition ([A-D]): (\d+) cases, boundary violations (\d+), fabrication findings (\d+)")
+
+
+def output_checks(log: Path) -> dict[str, dict]:
+    """Per-condition counts from a saved `npm run check-outputs` log."""
+    return {m[1]: {"cases": int(m[2]), "boundary_violations": int(m[3]), "fabrication_findings": int(m[4])}
+            for m in _CHECK_LINE.finditer(log.read_text())}
+
+
+def results_json(outputs: list[dict], key: pd.DataFrame, final_dir=FINAL_RESULTS, d_run=D_RUN, mapping=None) -> dict:
+    """Scores and checks for the app's research screen, from committed outputs and logs (nothing is run).
+
+    Development: A-D per condition and per case (the 5 synthetic SAN cases). Held out: A-C per condition only, so the
+    held-out key isn't readable in the app. Condition D is keyword-coded."""
+    results = score(outputs, key, mapping)
+    files = {(f["split"], f["condition"], f["case_id"]): f for f in outputs}
+    d = json.loads(Path(d_run).read_text())
+    d_fab = sum(r["metrics"].get("fabricated") or 0 for r in d["results"] if r["condition"] == "D")
+
+    def condition_block(split: str, cond: str) -> dict | None:
+        rs = [r for r in results if r["split"] == split and r["condition"] == cond]
+        if not rs:
+            return None
+        s = summarize(rs)
+        outs = [files[(split, cond, r["case_id"])]["output"] for r in rs]
+        cons = [r for r in rs if r["considerations_filled"]]
+        raised_scored = sum(len(r["found"]) + len(r["extra"]) for r in cons)
+        found = s["considerations"][0]
+        # Breathlessness the scorer credits under the fainting rule while the output only says it isn't assessed.
+        credited_only = sum(1 for r, o in zip(rs, outs) if r["urgent_filled"] and "SYM_SOB_EXERTION" in r["urgent_found"]
+                            and any("isn't assessed" in n for n in o.get("not_assessed") or []))
+        if cond == "D":
+            checks = {"fabrication_findings": d_fab, "source": f"condition D run {d['run_id']}"}
+        else:
+            log = output_checks(Path(final_dir) / split / "5_output_checks.txt").get(cond)
+            checks = {"fabrication_findings": log["fabrication_findings"] if log else None,
+                      "source": f"{Path(final_dir).name}/{split}/5_output_checks.txt"}
+        return {
+            "cases": s["cases"],
+            "considerations": {"found": found, "expected": s["considerations"][1], "pct": s["considerations_pct"]},
+            "precision": {"found": found, "raised": raised_scored, "pct": pct(found, raised_scored)},
+            "extra_codes": s["extra_codes"],
+            "urgent": {"found": s["urgent"][0], "expected": s["urgent"][1], "pct": s["urgent_pct"], "raised": s["urgent"][0] - credited_only},
+            "false_alarms": s["false_alarms"], "additional_safety_flags": s["additional_safety_flags"],
+            "wording_findings": sum(len(o.get("boundary_violations") or []) for o in outs),
+            "fabrication_findings": checks["fabrication_findings"], "fabrication_source": checks["source"],
+            "citations": {"verified": sum(len(o.get("verified_citations") or []) for o in outs),
+                          "rejected": sum(len(o.get("rejected_citations") or []) for o in outs),
+                          "database": sum(len(o.get("retrieved_citations") or []) for o in outs)},
+            "keyword_coded": cond == "D",
+        }
+
+    def case_block(case_id: str) -> dict:
+        by = {}
+        for r in results:
+            if r["split"] != "development" or r["case_id"] != case_id:
+                continue
+            o = files[("development", r["condition"], case_id)]["output"]
+            by[r["condition"]] = {
+                "expected": r["expected"], "found": r["found"], "missed": r["missed"], "extra": r["extra"],
+                "signals": [{"text": s.get("output_signal") or s.get("label", ""), "confidence": s.get("confidence", ""),
+                             "domain": s.get("domain", "")} for s in o["signals"]],
+                "suggested": [p["consideration"] for p in o.get("suggested_considerations") or []],
+                "safety_flags": [f["message"] for f in o["safety_flags"]],
+                "not_assessed": o.get("not_assessed") or [],
+                "wording_findings": len(o.get("boundary_violations") or []),
+            }
+        return {"case_id": case_id, "d_tuning_case": case_id == D_TUNING_CASE, "by_condition": by}
+
+    dev_ids = sorted({r["case_id"] for r in results if r["split"] == "development"})
+    return {
+        "label": APP_LABEL, "urgent_caveat": URGENT_CAVEAT,
+        "notes": [
+            "Condition D is keyword-coded (d_keywords.csv): its considerations count is overstated (the coding ignores negation).",
+            f"{D_TUNING_CASE} was D's tuning case (its pilot tuned the wording filter).",
+            "Precision: expected codes found / all scored codes raised (extras are reported, not penalized, in the % found).",
+        ],
+        "source": {"final_results": Path(final_dir).name, "tag": "final-results-2026-12-06-v2", "commit": "a889079",
+                   "d_run": d["run_id"], "mapping": f"signal_codes.csv at {mapping_commit()}"},
+        "development": {"conditions": {c: b for c in "ABCD" if (b := condition_block("development", c))},
+                        "cases": [case_block(i) for i in dev_ids]},
+        "held_out": {"conditions": {c: b for c in "ABC" if (b := condition_block("held_out", c))}},
+    }
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--key", default="clinician", help="clinician (default), ai_draft, or a path")
@@ -415,6 +509,8 @@ def main(argv=None) -> int:
     ap.add_argument("--outputs", type=Path, default=OUTPUTS)
     ap.add_argument("--show-d-matches", action="store_true")
     ap.add_argument("--split", choices=list(SPLITS), help="score only this split (default: every split with output)")
+    ap.add_argument("--json", type=Path, nargs="?", const=RESULTS_JSON,
+                    help=f"also write the app's results file (default {RESULTS_JSON.relative_to(REPO)})")
     args = ap.parse_args(argv)
     try:
         key = load_key(args.key)
@@ -432,6 +528,10 @@ def main(argv=None) -> int:
         print(f"No output files in {args.outputs}: run `cd server && npm run export-scoring` first.", file=sys.stderr)
         return 1
     print(report(score(outputs, key), args.show_d_matches, splits=(args.split,) if args.split else tuple(SPLITS)))
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps(results_json(outputs, key), indent=1) + "\n")
+        print(f"Wrote {args.json.relative_to(REPO) if args.json.is_relative_to(REPO) else args.json}")
     return 0
 
 

@@ -139,8 +139,9 @@ class TestScorer(unittest.TestCase):
             self.assertEqual(len(sc.load_key(key, env={"SCORING_ANSWER_KEY": "1"})), 5)
 
     def test_development_outputs_present_for_a_b_c(self):
+        # A-C from the engine; D copied from the committed research run (export-scoring --d-from) for the app's results.
         dev = {(f["condition"], f["case_id"]) for f in self.outputs if f["split"] == "development"}
-        self.assertEqual(dev, {(c, f"SAN-00{i}") for c in "ABC" for i in range(1, 6)})
+        self.assertEqual(dev, {(c, f"SAN-00{i}") for c in "ABCD" for i in range(1, 6)})
 
     def test_held_out_outputs_are_only_the_final_run(self):
         # The held-out run was done once (#42): if held-out outputs are present, they are exactly A-C on EVAL-001...013.
@@ -313,7 +314,8 @@ class TestScorer(unittest.TestCase):
     def test_every_output_rule_is_mapped(self):
         mapping = sc.load_signal_codes()
         for f in self.outputs:
-            sc.engine_codes(f, mapping)  # raises on an unmapped rule
+            if f["condition"] != "D":  # D is keyword-coded, not mapped by rule
+                sc.engine_codes(f, mapping)  # raises on an unmapped rule
 
     def test_scorer_cli_refuses_without_setting(self):
         import os
