@@ -3,6 +3,7 @@
 // drafts/rules_evidence/rules.csv; this file implements each rule's `logic` column in code.
 // BLOCKED rules are never used: a match is only recorded in the trace.
 import { checkBoundaries, type BoundaryViolation, type CitationCheck, verifyCitations } from "./checks.ts";
+import { type RetrievedCitation, type RetrievedEvidence, retrieveEvidence } from "./evidence_db.ts";
 import { type CaseRecord, type EvidenceItem, type Knowledge, type Lab, type PaperSummary, type TimelineRow, paperUrl, parseCitation, type Rule } from "./load.ts";
 
 export type Condition = "A" | "B" | "C" | "D";
@@ -94,6 +95,10 @@ export interface EngineResult {
   reproductive_context: ReproductiveContext[];
   /** Evidence behind the verified citations (condition C only). */
   cited_evidence: CitedEvidence[];
+  /** Evidence database v0.1.1 rows matched to her record (condition C only; provider brief only; DRAFT). Never decides a signal. */
+  retrieved_evidence: RetrievedEvidence[];
+  /** Verified links from retrieved rows to iron, thyroid or midlife signals (never safety flags or timing rules). */
+  retrieved_citations: RetrievedCitation[];
   /** Gaps from the record's data_completeness: what's missing or unclear, in plain words. */
   data_gaps: { domain: string; item: string; status: string; line: string }[];
   validation_messages: string[];
@@ -376,6 +381,16 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     trace.push({ step: "citations", detail: `condition ${condition}: evidence withheld, no citations` });
   }
 
+  // Evidence database (condition C only): retrieved alongside evidence.csv; signals and verified_citations are unchanged.
+  let retrieval: { evidence: RetrievedEvidence[]; citations: RetrievedCitation[] } = { evidence: [], citations: [] };
+  if (condition === "C" && k.db) {
+    const r = retrieveEvidence(record, signals, k.db);
+    retrieval = r;
+    trace.push({ step: "evidence_db", detail: r.detail });
+  } else {
+    trace.push({ step: "evidence_db", detail: condition === "C" ? "no evidence database loaded" : `condition ${condition}: evidence database not used` });
+  }
+
   if (unfilled.length) trace.push({ step: "questions", detail: `left out (her record has no value for a blank): ${unfilled.join(", ")}` });
   const advocacy = [...new Set([...safety.map((s) => ask(s.rule_id, rule(s.rule_id).advocacy_question)), ...signals.map((s) => s.advocacy_question), ...missing.map((m) => m.question)].filter(Boolean))];
   const care = [...new Set([...safety, ...signals].map((s) => s.specialty).filter(Boolean))];
@@ -395,6 +410,7 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     reproductive_context: condition === "A" ? [] : reproductiveContext(record),
     cited_evidence: citedEvidence(citations.verified.map((c) => c.evidence_id), k.evidence, k.summaries,
       [...signals.map((s) => ({ ids: s.evidence_ids, what: s.output_signal })), ...safety.map((s) => ({ ids: s.evidence_ids, what: s.message }))]),
+    retrieved_evidence: retrieval.evidence, retrieved_citations: retrieval.citations,
     data_gaps: dataGaps(record),
     validation_messages: validation, boundary_violations: boundary, narrative, disclaimer: DISCLAIMER, trace,
   };

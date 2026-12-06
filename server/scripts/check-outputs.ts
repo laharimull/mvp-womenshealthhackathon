@@ -32,7 +32,7 @@ export function checkOutputs(opts: { split?: Split; env?: NodeJS.ProcessEnv; k?:
       row.boundary_violations += bv.length;
       for (const v of bv) row.details.push(`${file.case_id} boundary: ${JSON.stringify(v)}`);
       const record = loadCase(file.case_id, condition === "A" ? "A" : "C", split, env);
-      const fab = checkFabrication(file.output, record, k.evidence, k.summaries);
+      const fab = checkFabrication(file.output, record, k.evidence, k.summaries, k.db);
       row.fabrication_findings += fab.length;
       for (const x of fab) row.details.push(`${file.case_id} fabrication: ${JSON.stringify(x)}`);
     }

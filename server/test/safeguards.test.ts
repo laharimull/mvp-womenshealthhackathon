@@ -115,14 +115,14 @@ describe("fabrication check", () => {
     for (const id of DEV_CASES) {
       const saved = JSON.parse(readFileSync(path.join(OUTPUTS_DIR, `${id}.json`), "utf8"));
       assert.deepEqual(saved, JSON.parse(JSON.stringify(savedOutput(id, k))), `${id}: rerun npm run save-outputs`);
-      assert.deepEqual(checkFabrication(saved.output, loadCase(id, "C"), k.evidence, k.summaries), [], id);
+      assert.deepEqual(checkFabrication(saved.output, loadCase(id, "C"), k.evidence, k.summaries, k.db), [], id);
     }
   });
 
   test("every development output, conditions A–C, passes", () => {
     for (const id of DEV_CASES) for (const c of ["A", "B", "C"] as const) {
       const rec = loadCase(id, c);
-      assert.deepEqual(checkFabrication(runEngine(rec, c, k), rec, k.evidence), [], `${id} ${c}`);
+      assert.deepEqual(checkFabrication(runEngine(rec, c, k), rec, k.evidence, undefined, k.db), [], `${id} ${c}`);
     }
   });
 
@@ -134,7 +134,7 @@ describe("fabrication check", () => {
     out.narrative += " Your ferritin is 9.2 ng/mL and your TSH was 6.1.";
     out.signals[0].evidence_ids.push("EV-FAKE-01");
     out.cited_evidence[0].claim += " (and more)";
-    const found = checkFabrication(out, rec, k.evidence);
+    const found = checkFabrication(out, rec, k.evidence, undefined, k.db);
     const details = found.map((f) => `${f.kind}: ${f.detail}`).join("\n");
     assert.match(details, /lab_value: Ferritin 41, record says 14\.5/);
     assert.match(details, /9\.2 is not a Ferritin value/);
@@ -150,7 +150,7 @@ describe("fabrication check", () => {
     const series = (rec.timeline ?? []).filter((r) => r.measure === "Ferritin");
     const ref = rec.biological!.find((b) => b.test === "TSH")!.reference!;
     out.narrative = `Ferritin ${series[0].value} → ${series.at(-1)!.value} ng/mL. TSH range ${ref["p2.5"]}–${ref["p97.5"]}; TSH of ${rec.biological!.find((b) => b.test === "TSH")!.value}. Ferritin over 6 months.`;
-    assert.deepEqual(checkFabrication(out, rec, k.evidence), []);
+    assert.deepEqual(checkFabrication(out, rec, k.evidence, undefined, k.db), []);
   });
 
   test("the evaluation counts fabrications for every condition (offline; D stays empty without a cached run)", async () => {
@@ -183,7 +183,7 @@ describe("paper summaries in engine output", () => {
     const rec = loadCase("SAN-005", "C");
     const out = structuredClone(runEngine(rec, "C", k));
     out.cited_evidence[0].summary_text += " An invented extra finding.";
-    const found = checkFabrication(out, rec, k.evidence, k.summaries);
+    const found = checkFabrication(out, rec, k.evidence, k.summaries, k.db);
     assert.equal(found.length, 1);
     assert.match(found[0].detail, /summary differs from paper_summaries\.csv/);
   });

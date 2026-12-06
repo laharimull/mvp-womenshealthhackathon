@@ -209,6 +209,323 @@
     ]
    }
   ],
+  "retrieved_evidence": [
+   {
+    "evidence_id": "EV-XD-09",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Hayashi S, Fukui S, Leung AM, et al. Menopausal Transition and Thyroid Function Trajectories: A Large-Scale Longitudinal Study of Healthy Women. J Clin Endocrinol Metab. 2026. PMID: 42615120; DOI: 10.1210/clinem/dgag337",
+    "link": "https://doi.org/10.1210/clinem/dgag337",
+    "claim": "In 7,644 women followed through menopause, TSH rose gradually with age with no jump at menopause, suggesting midlife thyroid change reflects ageing.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "cross_domain",
+    "domains_linked": [
+     "thyroid",
+     "midlife"
+    ],
+    "group": "cross_domain",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_TSH",
+     "LAB_FREE_T4",
+     "STAGE_IRREGULAR"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "menopause_transition_may_be_relevant"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-46",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Bilik L, Kokcam I, Esen M. Evaluation of the relationship of digital phototrichogram findings of patients with diffuse hair loss with blood TSH, ferritin and vitamin B12 levels. North Clin Istanb. 2024. PMID: 38357319; DOI: 10.14744/nci.2023.33269",
+    "link": "https://doi.org/10.14744/nci.2023.33269",
+    "claim": "In 108 women with diffuse hair loss, ferritin below 40 ng/mL was linked to a higher proportion of hairs in the shedding phase (23% vs 20%).",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp",
+     "thyroid"
+    ],
+    "group": "cross_domain",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_THIN"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-01",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Treister-Goltzman Y, Peleg R. Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis. Skin Appendage Disord. 2022. PMID: 35415182; DOI: 10.1159/000519952",
+    "link": "https://doi.org/10.1159/000519952",
+    "claim": "A meta-analysis of 18 case-control studies found lower average ferritin in women with non-scarring hair loss than in controls, with very high variation between studies.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_THIN"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 notes that ferritin up to 50 ng/mL can indicate iron deficiency in people with symptoms or ongoing risk factors, and lists diffuse non-scarring hair loss as a sign.",
+    "type": "diagnostic_threshold",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_THIN"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-37",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Bilik L, Kokcam I, Esen M. Evaluation of the relationship of digital phototrichogram findings of patients with diffuse hair loss with blood TSH, ferritin and vitamin B12 levels. North Clin Istanb. 2024. PMID: 38357319; DOI: 10.14744/nci.2023.33269",
+    "link": "https://doi.org/10.14744/nci.2023.33269",
+    "claim": "In 108 women with diffuse hair loss and mostly normal thyroid tests, TSH and thyroid hormone levels did not track shedding or hair density.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid",
+     "hair_scalp"
+    ],
+    "group": "thyroid",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_TSH",
+     "LAB_FREE_T4",
+     "HAIR_DIFFUSE_THIN"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-01",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Carlé A, Pedersen IB, Knudsen N, et al. Hypothyroid symptoms and the likelihood of overt thyroid failure: a population-based case-control study. Eur J Endocrinol. 2014. PMID: 25305308; DOI: 10.1530/EJE-14-0481",
+    "link": "https://doi.org/10.1530/EJE-14-0481",
+    "claim": "Hair loss is more common in newly diagnosed overt hypothyroidism than in people without it (30% vs 9% in one study).",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid",
+     "hair_scalp"
+    ],
+    "group": "thyroid",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_TSH",
+     "HAIR_DIFFUSE_THIN"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-20",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Garber JR, Cobin RH, Gharib H, et al. Clinical practice guidelines for hypothyroidism in adults: cosponsored by the American Association of Clinical Endocrinologists and the American Thyroid Association. Endocr Pract. 2012. PMID: 23246686; DOI: 10.4158/EP12280.GL",
+    "link": "https://doi.org/10.4158/EP12280.GL",
+    "claim": "The AACE/ATA 2012 hypothyroidism guideline lists hair loss (alopecia) among reasons to consider checking TSH.",
+    "type": "guideline_recommendation",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid",
+     "hair_scalp"
+    ],
+    "group": "thyroid",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_TSH",
+     "HAIR_DIFFUSE_THIN"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-33",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Carlé A, Pedersen IB, Knudsen N, et al. Hypothyroid symptoms and the likelihood of overt thyroid failure: a population-based case-control study. Eur J Endocrinol. 2014. PMID: 25305308; DOI: 10.1530/EJE-14-0481",
+    "link": "https://doi.org/10.1530/EJE-14-0481",
+    "claim": "In newly diagnosed overt hypothyroidism, hair loss was reported more often than by controls (30% vs 9%), alongside tiredness and dry skin.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid",
+     "hair_scalp"
+    ],
+    "group": "thyroid",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_TSH",
+     "HAIR_DIFFUSE_THIN"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-MID-19",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "National Institute for Health and Care Excellence. Menopause: identification and management. NICE guideline NG23. 2015 (updated 2024).",
+    "link": "https://www.nice.org.uk/guidance/ng23/chapter/Recommendations",
+    "claim": "NICE NG23: in otherwise healthy women aged 45 or over, perimenopause and menopause are identified from symptoms and periods, without blood tests.",
+    "type": "guideline_recommendation",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife"
+    ],
+    "group": "midlife",
+    "score": 3.5,
+    "matched_concepts": [
+     "STAGE_IRREGULAR",
+     "REPRO_PERIOD_12MO",
+     "SYM_HOT_FLASHES"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-021",
+      "kind": "age",
+      "biomarker": "Age",
+      "threshold": ">= 45 years",
+      "her_value": "age 49",
+      "applies_when": "No laboratory tests needed to identify (peri)menopause"
+     }
+    ],
+    "supports": [
+     "menopause_transition_may_be_relevant"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-MID-32",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Islam RM, Bond M, Ghalebeigi A, et al. Prevalence and severity of symptoms across the menopause transition: cross-sectional findings from the Australian Women's Midlife Years (AMY) Study. Lancet Diabetes Endocrinol. 2025;13:765-776. PMID: 40720963; DOI: 10.1016/S2213-8587(25)00138-X",
+    "link": "https://doi.org/10.1016/S2213-8587(25)00138-X",
+    "claim": "In an Australian study of over 5,000 women, bothersome hot flushes and vaginal dryness rose markedly from before menopause to late perimenopause.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife"
+    ],
+    "group": "midlife",
+    "score": 2,
+    "matched_concepts": [
+     "SYM_HOT_FLASHES",
+     "STAGE_IRREGULAR"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "menopause_transition_may_be_relevant"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-MID-33",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Islam RM, Bond M, Ghalebeigi A, et al. Prevalence and severity of symptoms across the menopause transition: cross-sectional findings from the Australian Women's Midlife Years (AMY) Study. Lancet Diabetes Endocrinol. 2025;13:765-776. PMID: 40720963; DOI: 10.1016/S2213-8587(25)00138-X",
+    "link": "https://doi.org/10.1016/S2213-8587(25)00138-X",
+    "claim": "In Australian women aged 40 to 69, low mood, poor memory, anxiety, aches and low energy were already common before menopause and did not mark the start of the transition.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife"
+    ],
+    "group": "midlife",
+    "score": 2,
+    "matched_concepts": [
+     "SYM_SLEEP_DISRUPT",
+     "STAGE_IRREGULAR"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "menopause_transition_may_be_relevant"
+    ],
+    "related": []
+   }
+  ],
+  "retrieved_citations": [
+   {
+    "evidence_id": "EV-XD-09",
+    "cited_for": "R-MID-SYM-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-19",
+    "cited_for": "R-MID-SYM-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-32",
+    "cited_for": "R-MID-SYM-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-33",
+    "cited_for": "R-MID-SYM-01",
+    "domain": "midlife"
+   }
+  ],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
@@ -226,6 +543,10 @@
    {
     "step": "citations",
     "detail": "3 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "11 rows (cross-domain 2, iron 2, thyroid 4, midlife 3) from 11 candidates; 4 citations verified, 0 rejected"
    },
    {
     "step": "boundaries",

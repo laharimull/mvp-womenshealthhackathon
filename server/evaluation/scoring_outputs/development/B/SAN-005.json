@@ -173,6 +173,8 @@
    }
   ],
   "cited_evidence": [],
+  "retrieved_evidence": [],
+  "retrieved_citations": [],
   "data_gaps": [
    {
     "domain": "thyroid",
@@ -199,6 +201,10 @@
    {
     "step": "citations",
     "detail": "condition B: evidence withheld, no citations"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "condition B: evidence database not used"
    },
    {
     "step": "boundaries",

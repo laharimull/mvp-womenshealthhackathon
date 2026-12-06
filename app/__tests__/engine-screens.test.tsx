@@ -130,6 +130,29 @@ describe('clinical brief', () => {
     expect(screen.queryByTestId('brief-placeholder')).toBeNull();
   });
 
+  test('SAN-001: "Evidence matched to her record" shows database rows, cross-domain first, labelled DRAFT', async () => {
+    params.mockReturnValue({ id: 'SAN-001' });
+    await signInProvider();
+    await render(<PatientBrief />);
+    await waitFor(() => expect(screen.getByTestId('matched-evidence')).toBeTruthy());
+    const rows = SAVED['SAN-001'].output.retrieved_evidence ?? [];
+    expect(rows.length).toBeGreaterThan(0);
+    expect(screen.getByTestId('matched-evidence-draft')).toBeTruthy();
+    expect(screen.getAllByText('DRAFT')).toHaveLength(rows.length);
+    expect(rows[0].group).toBe('cross_domain');
+    expect(screen.getByTestId('matched-group-cross_domain')).toBeTruthy();
+    // EV-XD-07 quotes her ferritin against the threshold it meets.
+    expect([screen.getByTestId('matched-threshold-EV-XD-07-TH-015').props.children].flat().join('')).toMatch(/^Her value: Ferritin 14\.5 ng\/mL \(threshold < 30 ug\/L; applies when: .+\)$/);
+    for (const e of rows.filter((r) => r.clinician_only)) expect(screen.getByTestId(`matched-clinician-${e.evidence_id}`)).toBeTruthy();
+  });
+
+  test('her own profile never shows database evidence', () => {
+    for (const file of ['../src/components/ProfileView.tsx', '../src/components/EngineOutput.tsx', '../src/app/profile.tsx']) {
+      const src = readFileSync(path.join(__dirname, file), 'utf8');
+      expect(src).not.toMatch(/MatchedEvidence|retrieved_evidence|retrieved_citations/);
+    }
+  });
+
   test('labels the saved output when the server is unreachable', async () => {
     params.mockReturnValue({ id: 'SAN-001' });
     await signInProvider();

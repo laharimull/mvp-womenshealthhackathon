@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { DATA_LAYER, parseCsv } from "../data.ts";
+import { type EvidenceDb, loadEvidenceDb } from "./evidence_db.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.resolve(here, "../../..");
@@ -116,6 +117,8 @@ export interface Knowledge {
   evidence: Map<string, EvidenceItem>;
   terms: Map<string, string[]>;
   summaries: Map<string, PaperSummary>;
+  /** Evidence database v0.1.1, retrieved alongside evidence.csv in condition C (null: not used). */
+  db?: EvidenceDb | null;
 }
 
 export const SUMMARIES_FILE = path.join(DATA_LAYER, "evidence", "paper_summaries.csv");
@@ -164,5 +167,5 @@ export function loadKnowledge(dir = RULES_DIR, summariesFile = SUMMARIES_FILE): 
   for (const e of read("evidence.csv")) evidence.set(e.evidence_id, e as unknown as EvidenceItem);
   const terms = new Map<string, string[]>();
   for (const t of read("symptom_terms.csv")) terms.set(t.term_group, [...(terms.get(t.term_group) ?? []), t.term.toLowerCase()]);
-  return { rules, evidence, terms, summaries: loadSummaries(summariesFile) };
+  return { rules, evidence, terms, summaries: loadSummaries(summariesFile), db: loadEvidenceDb() };
 }
