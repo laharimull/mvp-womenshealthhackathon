@@ -12,7 +12,7 @@
     "domain": "iron",
     "label": "worth discussing",
     "output_signal": "iron_status_strongly_worth_discussing",
-    "confidence": "high",
+    "confidence": "moderate",
     "rationale": [
      "Ferritin 14.5 ng/mL together with reported heavy periods and fatigue"
     ],
@@ -20,13 +20,12 @@
      "EV-IRON-03",
      "EV-IRON-04",
      "EV-IRON-05",
-     "EV-IRON-06",
      "EV-IRON-07"
     ],
     "tests_to_ask": "Complete blood count; transferrin saturation",
     "specialty": "Primary care (gynecology if heavy periods)",
     "advocacy_question": "My ferritin is 14.5 ng/mL and I have heavy periods and fatigue. Could we talk about why my iron may be low and what follow-up makes sense?",
-    "uncertainty_note": "'High' means a strong reason to discuss with a clinician, not a diagnosis. The cause of low ferritin needs a clinician's assessment."
+    "uncertainty_note": "Rated moderate, not high, until Auerbach 2025 and Munro 2023 are read in full (only their abstracts were read). A strong reason to discuss with a clinician, not a diagnosis. The cause of low ferritin needs a clinician's assessment."
    },
    {
     "rule_id": "T-IRON-01",
@@ -56,19 +55,18 @@
     ],
     "evidence_ids": [
      "EV-IRON-04",
-     "EV-IRON-05",
-     "EV-IRON-06"
+     "EV-IRON-05"
     ],
     "tests_to_ask": "Ferritin; complete blood count",
     "specialty": "Primary care (gynecology if heavy periods)",
-    "advocacy_question": "I have hair shedding and heavy periods. Could my iron stores be checked, including ferritin?",
+    "advocacy_question": "I have hair shedding and heavy periods. Could I have my ferritin and a blood count checked?",
     "uncertainty_note": "Risk factor only. Many women with these factors have normal iron stores."
    }
   ],
   "safety_flags": [
    {
     "rule_id": "S-IRON-01",
-    "message": "SAFETY: ferritin very low - discuss with a clinician soon",
+    "message": "SAFETY: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon",
     "evidence_ids": [
      "EV-IRON-03",
      "EV-IRON-04"
@@ -90,7 +88,7 @@
    "My ferritin is 14.5 ng/mL. Could we discuss this soon?",
    "My ferritin is 14.5 ng/mL and I have heavy periods and fatigue. Could we talk about why my iron may be low and what follow-up makes sense?",
    "My ferritin went from 31 to 14.5 over 6 months. What could explain the fall?",
-   "I have hair shedding and heavy periods. Could my iron stores be checked, including ferritin?",
+   "I have hair shedding and heavy periods. Could I have my ferritin and a blood count checked?",
    "Has a complete blood count been done alongside my ferritin?"
   ],
   "care_navigation": [
@@ -98,6 +96,7 @@
    "Primary care (gynecology if heavy periods)"
   ],
   "out_of_scope": [],
+  "not_assessed": [],
   "verified_citations": [
    {
     "evidence_id": "EV-IRON-03",
@@ -111,11 +110,6 @@
    },
    {
     "evidence_id": "EV-IRON-05",
-    "cited_for": "R-IRON-COMB-01",
-    "domain": "iron"
-   },
-   {
-    "evidence_id": "EV-IRON-06",
     "cited_for": "R-IRON-COMB-01",
     "domain": "iron"
    },
@@ -136,11 +130,6 @@
    },
    {
     "evidence_id": "EV-IRON-05",
-    "cited_for": "R-IRON-SYM-01",
-    "domain": "iron"
-   },
-   {
-    "evidence_id": "EV-IRON-06",
     "cited_for": "R-IRON-SYM-01",
     "domain": "iron"
    },
@@ -231,7 +220,7 @@
     "cited_for": [
      "iron_status_strongly_worth_discussing",
      "ferritin_falling_into_low_range",
-     "SAFETY: ferritin very low - discuss with a clinician soon"
+     "SAFETY: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon"
     ]
    },
    {
@@ -251,7 +240,7 @@
     "cited_for": [
      "iron_status_strongly_worth_discussing",
      "iron_status_worth_discussing",
-     "SAFETY: ferritin very low - discuss with a clinician soon"
+     "SAFETY: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon"
     ]
    },
    {
@@ -265,25 +254,6 @@
     "journal": "Am J Obstet Gynecol",
     "year": 2023,
     "url": "https://doi.org/10.1016/j.ajog.2023.01.017",
-    "summary_text": "",
-    "summary_status": "draft",
-    "verified_by": "",
-    "cited_for": [
-     "iron_status_strongly_worth_discussing",
-     "iron_status_worth_discussing"
-    ]
-   },
-   {
-    "evidence_id": "EV-IRON-06",
-    "citation": "Haider LM, Schwingshackl L, Hoffmann G, Ekmekcioglu C. The effect of vegetarian diets on iron status in adults: A systematic review and meta-analysis. Crit Rev Food Sci Nutr. 2018;58(8):1359-1374.",
-    "identifier": "DOI:10.1080/10408398.2016.1259210; PMID:27880062",
-    "claim": "Adult vegetarians have significantly lower serum ferritin than non-vegetarians (pooled -29.7 ug/L; premenopausal women -17.7 ug/L).",
-    "read_status": "abstract_only",
-    "review_status": "DRAFT: not yet verified by the team",
-    "title": "The effect of vegetarian diets on iron status in adults: A systematic review and meta-analysis",
-    "journal": "Crit Rev Food Sci Nutr",
-    "year": 2018,
-    "url": "https://doi.org/10.1080/10408398.2016.1259210",
     "summary_text": "",
     "summary_status": "draft",
     "verified_by": "",
@@ -314,7 +284,7 @@
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
-  "narrative": "Please talk to a clinician soon about: ferritin very low - discuss with a clinician soon. Possible areas worth discussing with a clinician: iron status strongly worth discussing (high confidence); ferritin falling into low range (moderate confidence); iron status worth discussing (low confidence). Information that would help: No complete blood count in the record.",
+  "narrative": "Please talk to a clinician soon about: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon. Possible areas worth discussing with a clinician: iron status strongly worth discussing (moderate confidence); ferritin falling into low range (moderate confidence); iron status worth discussing (low confidence). Information that would help: No complete blood count in the record.",
   "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
   "trace": [
    {
@@ -327,7 +297,7 @@
    },
    {
     "step": "citations",
-    "detail": "11 verified, 0 rejected"
+    "detail": "9 verified, 0 rejected"
    },
    {
     "step": "boundaries",

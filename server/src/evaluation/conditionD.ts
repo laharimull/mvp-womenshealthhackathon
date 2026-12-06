@@ -93,6 +93,7 @@ export function toResult(caseId: string, out: DOutputT | null, k: Knowledge, ref
     advocacy_questions: o.advocacy_questions,
     care_navigation: o.care_navigation,
     out_of_scope: [],
+    not_assessed: [],
     verified_citations: citations.verified,
     rejected_citations: citations.rejected,
     // D writes free text: it has no structured lab or evidence sections (its text is checked for invented values).

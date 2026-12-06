@@ -23,7 +23,7 @@
     "tests_to_ask": "Ferritin; complete blood count",
     "specialty": "Primary care",
     "advocacy_question": "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
-    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals (see EV-THY-02, EV-THY-06)."
+    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms."
    },
    {
     "rule_id": "R-THY-SYM-01",
@@ -60,7 +60,7 @@
     "tests_to_ask": "",
     "specialty": "Primary care or gynecology",
     "advocacy_question": "My cycles have changed. Could I be in the menopause transition, and could that relate to my hair?",
-    "uncertainty_note": "Irregular cycles have other causes, including thyroid problems (EV-THY-01 lists menstrual disturbance)."
+    "uncertainty_note": "Irregular cycles have other causes, including thyroid problems (EV-THY-01 lists menstrual disturbance; Chaker 2017, EV-THY-06, notes that perimenopause can mimic hypothyroid symptoms)."
    }
   ],
   "safety_flags": [],
@@ -88,6 +88,7 @@
    "Primary care or gynecology"
   ],
   "out_of_scope": [],
+  "not_assessed": [],
   "verified_citations": [
    {
     "evidence_id": "EV-IRON-04",
@@ -125,18 +126,7 @@
     "domain": "midlife"
    }
   ],
-  "rejected_citations": [
-   {
-    "evidence_id": "EV-THY-06",
-    "cited_for": "R-IRON-SYM-02",
-    "reason": "evidence domain 'thyroid' does not cover 'iron'"
-   },
-   {
-    "evidence_id": "EV-THY-06",
-    "cited_for": "R-MID-SYM-02",
-    "reason": "evidence domain 'thyroid' does not cover 'midlife'"
-   }
-  ],
+  "rejected_citations": [],
   "lab_context": [
    {
     "test": "TSH",
@@ -347,7 +337,7 @@
    },
    {
     "step": "citations",
-    "detail": "7 verified, 2 rejected"
+    "detail": "7 verified, 0 rejected"
    },
    {
     "step": "boundaries",

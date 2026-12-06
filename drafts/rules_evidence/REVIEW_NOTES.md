@@ -67,9 +67,9 @@ These follow from the draft rules and the values in `DATA_STATUS.md`. They are n
 
 | Case | Rules expected to fire | Notes |
 |---|---|---|
-| SAN-001 | R-IRON-SYM-01 (heavy periods), **S-IRON-01** (ferritin 14.5 < 15), R-IRON-COMB-01 (high), R-IRON-SYM-02 does not fire (an iron risk factor is present) | No thyroid signal if TSH 0.86 is within the NHANES band |
+| SAN-001 | R-IRON-SYM-01 (heavy periods), **S-IRON-01** (ferritin 14.5 < 15), R-IRON-COMB-01 (moderate since 2026-12-05), R-IRON-SYM-02 does not fire (an iron risk factor is present) | No thyroid signal if TSH 0.86 is within the NHANES band |
 | SAN-002 | R-MID-SYM-01 (age 49, irregular cycles, hot flashes), MI-MID-01 if contraception status is unknown | "Diffuse thinning" doesn't match the crown-pattern rule |
-| SAN-003 | R-IRON-SYM-01 (vegan diet), R-IRON-LAB-01 (ferritin 18.9), R-IRON-COMB-01 (high) | |
+| SAN-003 | R-IRON-SYM-01 (vegan diet), R-IRON-LAB-01 (ferritin 18.9), R-IRON-COMB-01 (moderate since 2026-12-05) | |
 | SAN-004 | R-MID-PATTERN-01 (postmenopausal, gradual crown thinning, 18 months), MI-MID-02 ("no scalp exam"), UNC-AGE-01 (age 54) | |
 | SAN-005 | R-THY-SYM-01 (cold intolerance), R-IRON-SYM-02 (fatigue), R-MID-SYM-02 (age 46, irregular cycles), **VAL-UNIT-01** (free T4 unit unclear), MI-MID-01 | Checked against data_layer: TSH 4.62 is **within** the NHANES 45–54 range (0.50–8.21), so R-THY-LAB-01, R-THY-COMB-01 and MI-THY-02 do **not** fire. S-THY-01 cannot fire, because free T4 isn't interpreted. |
 
@@ -112,3 +112,19 @@ These drafts were tested against the merged `data_layer` (development records on
 10. **T-TIME-02 (lasting more than 6 months)** says *shedding*. Should it also cover gradual *thinning*? SAN-002 (8 months) and SAN-004 (18 months) report thinning.
 11. **Citations across domains.** R-IRON-SYM-02 and R-MID-SYM-02 cite EV-THY-06, a thyroid item, to state uncertainty. The citation checker should allow this, or the citation should move to `uncertainty_note` only.
 12. **R-IRON-SYM-01 rests only on abstract-only papers** (EV-IRON-04, -05, -06). Open at least Auerbach 2025 or Munro 2023 before sign-off.
+
+## Answers from the team decision sheet (2026-12-05)
+
+Answered on the shared decision sheet before the demo evaluation run. The rules stay **DRAFT**: these are team choices on wording and process, not a clinician's sign-off.
+
+| Sheet item | Decision | Change |
+|---|---|---|
+| 1. S-IRON-01 wording (decision 4) | "Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon" | `output_signal` and `uncertainty_note` of S-IRON-01. In the SAN-001 pilot, the reviewer said the cited papers don't support "very low". |
+| 2. Diet paper cited for everyone | EV-IRON-06 (Haider) is cited only when a plant-based or restricted diet is reported | `CITE_ONLY_IF` in `server/src/engine/engine.ts`; the rules keep the ID |
+| 3. High confidence on abstract-only papers (decision 12) | R-IRON-COMB-01 lowered to **moderate** until Auerbach 2025 and Munro 2023 are read in full | `confidence`, `uncertainty_note` |
+| 4. Ferritin cut-offs (decision 1) | Keep <15 / 15-25 / 25-40 | None |
+| 5. Cross-domain citations (decision 11) | EV-THY-06 moved from `evidence_ids` into the uncertainty note of R-IRON-SYM-02 and R-MID-SYM-02 | Both rules; EV-THY-06 is no longer cited by any rule |
+| 6. BLOCKED safety rules (decision 9) | Keep them BLOCKED. When one matches, the output shows "This symptom isn't assessed by this tool. Please talk to a clinician." above the signals and keeps any iron signal. | `not_assessed` field and the first sentence of the narrative. Very heavy bleeding uses only the `VERY_HEAVY_BLEEDING` terms, not ordinary heavy periods. Postmenopausal bleeding counts only when life_stage is Postmenopausal. No "soon": there's no source for urgency yet. |
+| 7. Human rubric | Skipped for the hackathon; automatic checks only | None |
+
+R-IRON-SYM-01's question is also more direct: "Could I have my ferritin and a blood count checked?" Decisions 2, 3, 5, 6, 8 and 10 keep their defaults.

@@ -25,9 +25,13 @@ function Line({ label, children }: { label: string; children: string }) {
 const unique = (xs: string[]) => [...new Set(xs.filter(Boolean))];
 
 export function SafetyFlags({ output, audience }: { output: EngineOutput; audience: Audience }) {
-  if (!output.safety_flags.length) return null;
+  const notAssessed = output.not_assessed ?? [];
+  if (!output.safety_flags.length && !notAssessed.length) return null;
   return (
     <View style={{ gap: space.sm }} testID="safety-flags">
+      {notAssessed.map((n) => (
+        <Notice key={n} tone="alert" testID="not-assessed">{n}</Notice>
+      ))}
       {output.safety_flags.map((f) => (
         <Notice key={f.rule_id} tone="alert">
           {audience === 'patient' ? 'Please talk to a clinician soon: ' : 'Safety flag: '}

@@ -75,6 +75,8 @@ export interface EngineResult {
   advocacy_questions: string[];
   care_navigation: string[];
   out_of_scope: string[];
+  /** Symptoms this tool doesn't assess (its rules for them are BLOCKED): a note shown above the signals. */
+  not_assessed: string[];
   verified_citations: CitationCheck["verified"];
   rejected_citations: CitationCheck["rejected"];
   /** Labs with the age-matched reference (empty in condition A, which has no labs). */
@@ -92,6 +94,11 @@ export interface EngineResult {
 
 export const DISCLAIMER =
   "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.";
+/** Team decision (decision sheet item 6): wording for symptoms whose safety rules are BLOCKED. */
+export const NOT_ASSESSED_NOTE = "This symptom isn't assessed by this tool. Please talk to a clinician.";
+/** Team decision (item 2): evidence cited only when she reports one of these term groups. */
+const CITE_ONLY_IF: Record<string, string[]> = { "EV-IRON-06": ["PLANT_BASED_DIET", "RESTRICTED_DIET"] };
+
 export const SYNTHETIC_LABEL = "Synthetic demonstration data";
 
 const num = (v: unknown) => (typeof v === "number" ? v : Number.NaN);
@@ -288,11 +295,15 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
 
   trace.push({ step: "rules", detail: `fired: ${[...fired.keys()].join(", ") || "none"}` });
   if (blocked.length) trace.push({ step: "rules", detail: `BLOCKED rules matched but not used (no supplied evidence): ${blocked.join(", ")}` });
+  // Item 6: a BLOCKED safety rule never fires, but she still sees that this symptom isn't assessed here.
+  const notAssessed = blocked.some((id) => k.rules.get(id)?.rule_type === "safety") ? [NOT_ASSESSED_NOTE] : [];
 
   // ---- assemble ----
   const withEvidence = condition === "C";
   const rule = (id: string) => k.rules.get(id)!;
-  const ids = (r: Rule) => (withEvidence ? r.evidence_ids : []);
+  const ids = (r: Rule) => (withEvidence
+    ? r.evidence_ids.filter((e) => !CITE_ONLY_IF[e] || CITE_ONLY_IF[e].some(has))
+    : []);
   const signals: Signal[] = [];
   const safety: SafetyFlag[] = [];
   const missing: EngineResult["missing_information"] = [];
@@ -321,7 +332,9 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     }
   }
   const order: Record<string, number> = { high: 0, moderate: 1, low: 2 };
-  signals.sort((a, b) => (order[a.confidence] ?? 3) - (order[b.confidence] ?? 3));
+  // Same confidence: a combined rule (lab plus what she reported) comes before its parts.
+  const comb = (s: Signal) => (s.rule_id.includes("-COMB-") ? 0 : 1);
+  signals.sort((a, b) => (order[a.confidence] ?? 3) - (order[b.confidence] ?? 3) || comb(a) - comb(b));
 
   let citations: CitationCheck = { verified: [], rejected: [] };
   if (withEvidence) {
@@ -341,7 +354,7 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
   if (unfilled.length) trace.push({ step: "questions", detail: `left out (her record has no value for a blank): ${unfilled.join(", ")}` });
   const advocacy = [...new Set([...safety.map((s) => ask(s.rule_id, rule(s.rule_id).advocacy_question)), ...signals.map((s) => s.advocacy_question), ...missing.map((m) => m.question)].filter(Boolean))];
   const care = [...new Set([...safety, ...signals].map((s) => s.specialty).filter(Boolean))];
-  const narrative = narrate(signals, safety, missing);
+  const narrative = [...notAssessed, narrate(signals, safety, missing)].join(" ");
   const boundary = checkBoundaries([
     { field: "narrative", text: narrative },
     ...advocacy.map((t, i) => ({ field: `advocacy_questions[${i}]`, text: t })),
@@ -352,7 +365,7 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
   return {
     case_id: record.record_id, condition, synthetic: record.record_id.startsWith("SAN-") || record.record_id.startsWith("EVAL-"),
     signals, safety_flags: safety, missing_information: missing, advocacy_questions: advocacy, care_navigation: care,
-    out_of_scope: oos, verified_citations: citations.verified, rejected_citations: citations.rejected,
+    out_of_scope: oos, not_assessed: notAssessed, verified_citations: citations.verified, rejected_citations: citations.rejected,
     lab_context: condition === "A" ? [] : labContext(record.biological ?? []),
     cited_evidence: citedEvidence(citations.verified.map((c) => c.evidence_id), k.evidence, k.summaries,
       [...signals.map((s) => ({ ids: s.evidence_ids, what: s.output_signal })), ...safety.map((s) => ({ ids: s.evidence_ids, what: s.message }))]),
