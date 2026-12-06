@@ -115,7 +115,7 @@ describe("fabrication check", () => {
     for (const id of DEV_CASES) {
       const saved = JSON.parse(readFileSync(path.join(OUTPUTS_DIR, `${id}.json`), "utf8"));
       assert.deepEqual(saved, JSON.parse(JSON.stringify(savedOutput(id, k))), `${id}: rerun npm run save-outputs`);
-      assert.deepEqual(checkFabrication(saved.output, loadCase(id, "C"), k.evidence), [], id);
+      assert.deepEqual(checkFabrication(saved.output, loadCase(id, "C"), k.evidence, k.summaries), [], id);
     }
   });
 
@@ -157,5 +157,34 @@ describe("fabrication check", () => {
     const run = await runEvaluation({ k, save: false, runsDir: mkdtempSync(path.join(os.tmpdir(), "runs-")) });
     for (const c of ["A", "B", "C"] as const) assert.equal(run.summary[c].fabricated, 0, c);
     for (const r of run.results) assert.equal(typeof r.metrics.fabricated, "number");
+  });
+});
+
+describe("paper summaries in engine output", () => {
+  test("cited evidence carries the CSV summary, status, paper details and what it was cited for; only cited rows appear", () => {
+    for (const id of DEV_CASES) {
+      const rec = loadCase(id, "C");
+      const out = runEngine(rec, "C", k);
+      const verified = new Set(out.verified_citations.map((c) => c.evidence_id));
+      for (const e of out.cited_evidence) {
+        assert.ok(verified.has(e.evidence_id), `${id}: ${e.evidence_id} appears without being cited`);
+        assert.ok(k.evidence.has(e.evidence_id));
+        const s = k.summaries.get(e.evidence_id);
+        assert.equal(e.summary_text, s?.summary_text ?? "");
+        assert.equal(e.summary_status, s?.status ?? "draft");
+        assert.ok(e.title && e.journal && e.year, `${e.evidence_id} citation parses`);
+        assert.match(e.url ?? "", /^https:\/\/(doi\.org|pubmed)/);
+        assert.ok(e.cited_for.length > 0, `${id}: ${e.evidence_id} names what it was cited for`);
+      }
+    }
+  });
+
+  test("the fabrication check reports a summary that differs from paper_summaries.csv", () => {
+    const rec = loadCase("SAN-005", "C");
+    const out = structuredClone(runEngine(rec, "C", k));
+    out.cited_evidence[0].summary_text += " An invented extra finding.";
+    const found = checkFabrication(out, rec, k.evidence, k.summaries);
+    assert.equal(found.length, 1);
+    assert.match(found[0].detail, /summary differs from paper_summaries\.csv/);
   });
 });

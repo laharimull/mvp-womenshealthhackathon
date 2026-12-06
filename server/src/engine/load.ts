@@ -2,7 +2,7 @@
 // Held-out guard (brief rule 6):
 //  - answer_key/ is ALWAYS refused here. Only the scoring script reads it (SCORING_ANSWER_KEY=1, in Python).
 //  - held_out/ records are refused unless ENGINE_HELD_OUT=1 (for the final evaluation run only).
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -103,15 +103,54 @@ export interface EvidenceItem {
   read_status: string;
 }
 
+/** A 1-minute plain-language summary of an evidence row's paper (data_layer/evidence/paper_summaries.csv). */
+export interface PaperSummary {
+  evidence_id: string;
+  summary_text: string;
+  status: "draft" | "verified";
+  verified_by: string;
+}
+
 export interface Knowledge {
   rules: Map<string, Rule>;
   evidence: Map<string, EvidenceItem>;
   terms: Map<string, string[]>;
+  summaries: Map<string, PaperSummary>;
 }
+
+export const SUMMARIES_FILE = path.join(DATA_LAYER, "evidence", "paper_summaries.csv");
 
 const split = (s: string) => s.split(";").map((x) => x.trim()).filter(Boolean);
 
-export function loadKnowledge(dir = RULES_DIR): Knowledge {
+export function loadSummaries(file = SUMMARIES_FILE): Map<string, PaperSummary> {
+  const out = new Map<string, PaperSummary>();
+  if (!existsSync(file)) return out;
+  for (const r of parseCsv(readFileSync(file, "utf8"))) {
+    out.set(r.evidence_id, {
+      evidence_id: r.evidence_id, summary_text: (r.summary_text ?? "").trim(),
+      status: r.status === "verified" ? "verified" : "draft", verified_by: (r.verified_by ?? "").trim(),
+    });
+  }
+  return out;
+}
+
+/** "Authors. Title. Journal. 2021;8(8):e572." -> title, journal and year (null when the citation doesn't parse). */
+export function parseCitation(citation: string): { title: string | null; journal: string | null; year: number | null } {
+  // Title ends with "." (dropped) or "?" (kept); the journal is the last segment before the year.
+  const m = citation.match(/^(.+?\.)\s+(.+?[.?])\s+([^.?]+?)\.\s+((?:19|20)\d{2})\b/);
+  if (!m) return { title: null, journal: null, year: null };
+  return { title: m[2].trim().replace(/\.$/, ""), journal: m[3].trim(), year: Number(m[4]) };
+}
+
+/** "DOI:10.1016/x; PMID:123" -> https://doi.org/10.1016/x (or PubMed when there is no DOI). */
+export function paperUrl(identifier: string): string | null {
+  const doi = identifier.match(/DOI:\s*([^;\s]+)/i)?.[1];
+  if (doi) return `https://doi.org/${doi}`;
+  const pmid = identifier.match(/PMID:\s*(\d+)/i)?.[1];
+  return pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : null;
+}
+
+export function loadKnowledge(dir = RULES_DIR, summariesFile = SUMMARIES_FILE): Knowledge {
   const read = (f: string) => parseCsv(readFileSync(path.join(dir, f), "utf8"));
   const rules = new Map<string, Rule>();
   for (const r of read("rules.csv")) {
@@ -125,5 +164,5 @@ export function loadKnowledge(dir = RULES_DIR): Knowledge {
   for (const e of read("evidence.csv")) evidence.set(e.evidence_id, e as unknown as EvidenceItem);
   const terms = new Map<string, string[]>();
   for (const t of read("symptom_terms.csv")) terms.set(t.term_group, [...(terms.get(t.term_group) ?? []), t.term.toLowerCase()]);
-  return { rules, evidence, terms };
+  return { rules, evidence, terms, summaries: loadSummaries(summariesFile) };
 }

@@ -76,7 +76,7 @@ cd server && npm run compare     # one sentence through the keyword fallback and
 | Labs step (in the assessment, or "Type in my lab values" on the consumer home) | Ferritin, TSH, free T4, TPO and Tg antibodies: value, unit ("Not sure" allowed, recorded as unit_unclear) and optional date. Lists the files saved on "My lab results" and links there; their names go into the answers file. Nothing is read from the files. |
 | My lab results | Take a photo (phone only), choose a photo or choose a PDF of her own lab reports. Copies are kept in the app's documents folder on the device (data: URIs in browser storage on the web) and listed with Open and Remove. The app does not read the values. Sign-out deletes them. |
 | My signal profile | The engine's output for her latest assessment: safety flags first, signals with confidence, rationale and "how sure" notes, her labs compared with women her age (NHANES), questions to ask, where to seek care, what's missing or unclear, and the cited evidence marked **DRAFT**, plus the disclaimer. Without a result it offers an example (synthetic SAN-005, labelled as an example). |
-| Healthcare provider | Synthetic patients SAN-001 to SAN-005; tapping one opens the clinical brief: presenting concern, safety flags, findings with basis and tests to consider, labs against the age-matched reference, missing data, considerations for follow-up, routing, supporting literature (DRAFT) and the record's timeline. Live from the engine, or the saved output (labelled) when the server is down. "Research evaluation" compares conditions A–D. |
+| Healthcare provider | Synthetic patients SAN-001 to SAN-005; tapping one opens the clinical brief: presenting concern, safety flags, findings with basis and tests to consider, labs against the age-matched reference, missing data, considerations for follow-up, routing, a literature briefing (one swipeable card per paper cited for this patient: title, journal, year, link, what it was cited for, a 1-minute summary read aloud on the device with `expo-speech`, and a "Draft – not yet verified" badge until a clinician verifies it) and the record's timeline. Live from the engine, or the saved output (labelled) when the server is down. "Research evaluation" compares conditions A–D. |
 | Stylist / aesthetic counselor | "Coming soon: salon observation and consented care connection." Nothing else. |
 
 **Answers file.** On finish, the app builds `{"record_id", "answers"}` in exactly the format
@@ -149,6 +149,9 @@ the app. After changing the engine, rules or evidence: `cd server && npm run sav
 ## Still drafts
 
 - Rules and evidence are DRAFT (`drafts/rules_evidence/REVIEW_NOTES.md`); the app marks evidence "DRAFT".
+- Paper summaries (`data_layer/evidence/paper_summaries.csv`) are drafts: 8 of 18 papers have one, each checked
+  statement by statement against the full text by a second reader; the other 10 couldn't be opened in full and
+  show "Summary not written yet". A clinician should verify each before setting `status` to `verified`.
 - Red-flag wording is the questionnaire's DRAFT, pending clinician confirmation.
 - Stylist screen: "Coming soon" only.
 

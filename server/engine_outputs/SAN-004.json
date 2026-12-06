@@ -130,7 +130,17 @@
     "identifier": "DOI:10.1111/ced.15327; PMID:35796569",
     "claim": "Female pattern hair loss presents as thinning over the frontovertical (crown) scalp with the front hairline preserved; it commonly presents around menopause, and postmenopausal women show fewer growing (anagen) hairs. Most affected women have normal androgen levels.",
     "read_status": "full_text",
-    "review_status": "DRAFT: not yet verified by the team"
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Menopause, skin and common dermatoses. Part 1: hair disorders",
+    "journal": "Clin Exp Dermatol",
+    "year": 2022,
+    "url": "https://doi.org/10.1111/ced.15327",
+    "summary_text": "This literature review examines how menopause affects hair; three evidence databases searched from 2001 to 2021 yielded 13 hair-related research articles. Menopause can be diagnosed clinically in women over 45 with no period for 12 months or more (hormonal contraception users and women without a uterus excepted); menopause before 40 is confirmed with blood tests. Perimenopause brings irregular cycles with hot flushes or night sweats. Female pattern hair loss thins the front and top of the scalp but spares the front hairline, often appears around menopause, and usually comes with normal androgen levels; tests are usually not needed unless loss is severe or fast, or androgen-excess signs exist. Postmenopausal women have a lower proportion of growing-phase hairs. Frontal fibrosing alopecia, scarring loss of the front and temple hairline, has been linked to perimenopause. A caveat: the search found only 13 hair-specific articles, and the authors say the exact mechanism needs more research. In this app it is cited for menopause staging, midlife thinning, testing and scarring flags.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "midlife_pattern_thinning_worth_discussing"
+    ]
    },
    {
     "evidence_id": "EV-MID-04",
@@ -138,7 +148,17 @@
     "identifier": "DOI:10.1111/ced.15327; PMID:35796569",
     "claim": "Unless hair loss is severe or of rapid onset, investigations are usually not required; androgen tests are sometimes warranted when there are signs of androgen excess (excess hair growth, severe acne, irregular periods).",
     "read_status": "full_text",
-    "review_status": "DRAFT: not yet verified by the team"
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Menopause, skin and common dermatoses. Part 1: hair disorders",
+    "journal": "Clin Exp Dermatol",
+    "year": 2022,
+    "url": "https://doi.org/10.1111/ced.15327",
+    "summary_text": "This literature review examines how menopause affects hair; three evidence databases searched from 2001 to 2021 yielded 13 hair-related research articles. Menopause can be diagnosed clinically in women over 45 with no period for 12 months or more (hormonal contraception users and women without a uterus excepted); menopause before 40 is confirmed with blood tests. Perimenopause brings irregular cycles with hot flushes or night sweats. Female pattern hair loss thins the front and top of the scalp but spares the front hairline, often appears around menopause, and usually comes with normal androgen levels; tests are usually not needed unless loss is severe or fast, or androgen-excess signs exist. Postmenopausal women have a lower proportion of growing-phase hairs. Frontal fibrosing alopecia, scarring loss of the front and temple hairline, has been linked to perimenopause. A caveat: the search found only 13 hair-specific articles, and the authors say the exact mechanism needs more research. In this app it is cited for menopause staging, midlife thinning, testing and scarring flags.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "midlife_pattern_thinning_worth_discussing"
+    ]
    },
    {
     "evidence_id": "EV-MID-05",
@@ -146,7 +166,17 @@
     "identifier": "DOI:10.1016/j.maturitas.2025.108378; PMID:40318238",
     "claim": "Hormonal changes across the menopause transition can reduce hair density and caliber and change texture; female pattern hair loss, telogen effluvium and frontal fibrosing alopecia are noted more often after menopause.",
     "read_status": "abstract_only",
-    "review_status": "DRAFT: not yet verified by the team"
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Menopause and hair loss in women: Exploring the hormonal transition",
+    "journal": "Maturitas",
+    "year": 2025,
+    "url": "https://doi.org/10.1016/j.maturitas.2025.108378",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "midlife_pattern_thinning_worth_discussing"
+    ]
    }
   ],
   "data_gaps": [],

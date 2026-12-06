@@ -3,7 +3,7 @@
 // drafts/rules_evidence/rules.csv; this file implements each rule's `logic` column in code.
 // BLOCKED rules are never used: a match is only recorded in the trace.
 import { checkBoundaries, type BoundaryViolation, type CitationCheck, verifyCitations } from "./checks.ts";
-import type { CaseRecord, EvidenceItem, Knowledge, Lab, Rule } from "./load.ts";
+import { type CaseRecord, type EvidenceItem, type Knowledge, type Lab, type PaperSummary, paperUrl, parseCitation, type Rule } from "./load.ts";
 
 export type Condition = "A" | "B" | "C" | "D";
 
@@ -50,6 +50,17 @@ export interface CitedEvidence {
   claim: string;
   read_status: string;
   review_status: string;
+  /** Paper details parsed from the citation, and a link (DOI, else PubMed). */
+  title: string | null;
+  journal: string | null;
+  year: number | null;
+  url: string | null;
+  /** 1-minute summary from paper_summaries.csv ("" when not written yet), its status and reviewer. */
+  summary_text: string;
+  summary_status: "draft" | "verified";
+  verified_by: string;
+  /** The signals or safety flags in this output that cite it (rule output wording). */
+  cited_for: string[];
 }
 
 export const EVIDENCE_STATUS = "DRAFT: not yet verified by the team";
@@ -343,7 +354,8 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     signals, safety_flags: safety, missing_information: missing, advocacy_questions: advocacy, care_navigation: care,
     out_of_scope: oos, verified_citations: citations.verified, rejected_citations: citations.rejected,
     lab_context: condition === "A" ? [] : labContext(record.biological ?? []),
-    cited_evidence: citedEvidence(citations.verified.map((c) => c.evidence_id), k.evidence),
+    cited_evidence: citedEvidence(citations.verified.map((c) => c.evidence_id), k.evidence, k.summaries,
+      [...signals.map((s) => ({ ids: s.evidence_ids, what: s.output_signal })), ...safety.map((s) => ({ ids: s.evidence_ids, what: s.message }))]),
     data_gaps: dataGaps(record),
     validation_messages: validation, boundary_violations: boundary, narrative, disclaimer: DISCLAIMER, trace,
   };
@@ -379,11 +391,23 @@ export function labContext(labs: Lab[]): LabContext[] {
 }
 
 /** Evidence items for the verified citation IDs, copied word for word from evidence.csv, marked draft. */
-export function citedEvidence(ids: string[], evidence: Map<string, EvidenceItem>): CitedEvidence[] {
+export function citedEvidence(
+  ids: string[],
+  evidence: Map<string, EvidenceItem>,
+  summaries: Map<string, PaperSummary> = new Map(),
+  citers: { ids: string[]; what: string }[] = [],
+): CitedEvidence[] {
   return [...new Set(ids)].flatMap((id) => {
     const e = evidence.get(id);
-    return e ? [{ evidence_id: id, citation: e.citation, identifier: e.identifier, claim: e.claim_supported,
-      read_status: e.read_status, review_status: EVIDENCE_STATUS }] : [];
+    if (!e) return [];
+    const s = summaries.get(id);
+    return [{
+      evidence_id: id, citation: e.citation, identifier: e.identifier, claim: e.claim_supported,
+      read_status: e.read_status, review_status: EVIDENCE_STATUS,
+      ...parseCitation(e.citation), url: paperUrl(e.identifier),
+      summary_text: s?.summary_text ?? "", summary_status: s?.status ?? "draft", verified_by: s?.verified_by ?? "",
+      cited_for: [...new Set(citers.filter((c) => c.ids.includes(id)).map((c) => c.what))],
+    }];
   });
 }
 

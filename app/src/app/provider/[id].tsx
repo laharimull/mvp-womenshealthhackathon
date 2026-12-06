@@ -4,8 +4,9 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 
 import {
-  Care, EngineDisclaimer, Evidence, FollowUp, Labs, Missing, SafetyFlags, Signals, Timeline,
+  Care, EngineDisclaimer, FollowUp, Labs, Missing, SafetyFlags, Signals, Timeline,
 } from '@/components/EngineOutput';
+import { LiteratureBriefing } from '@/components/LiteratureBriefing';
 import { Body, Card, Disclaimer, Notice, Screen, Title } from '@/components/ui';
 import { type EngineResponse, caseOutput } from '@/lib/engine';
 import { getPatient } from '@/lib/records';
@@ -61,7 +62,7 @@ export default function PatientBrief({ load = caseOutput }: { load?: Load } = {}
           <Missing output={output} audience="clinician" />
           <FollowUp output={output} />
           <Care output={output} audience="clinician" />
-          <Evidence output={output} audience="clinician" />
+          <LiteratureBriefing output={output} />
           <EngineDisclaimer output={output} />
         </>
       ) : !error ? (

@@ -156,7 +156,10 @@ function textFields(out: Out): { where: string; text: string }[] {
  * Lab values: structured lab_context entries, and any lab name followed by a number in the text.
  * Citations: every evidence ID must exist; copied evidence text must match evidence.csv exactly.
  */
-export function checkFabrication(out: Out, record: Rec, evidence: Map<string, EvidenceItem>): FabricationFinding[] {
+export function checkFabrication(
+  out: Out, record: Rec, evidence: Map<string, EvidenceItem>,
+  summaries?: Map<string, import("./load.ts").PaperSummary>,
+): FabricationFinding[] {
   const findings: FabricationFinding[] = [];
   const known = knownValues(record);
   const labs = new Map((record.biological ?? []).map((b) => [b.test, b]));
@@ -203,6 +206,12 @@ export function checkFabrication(out: Out, record: Rec, evidence: Map<string, Ev
     if (!e) { findings.push({ kind: "citation", where, detail: `${c.evidence_id} is not in evidence.csv` }); continue; }
     if (c.citation !== e.citation || c.identifier !== e.identifier || c.claim !== e.claim_supported) {
       findings.push({ kind: "citation", where, detail: `${c.evidence_id} text differs from evidence.csv` });
+    }
+    if (summaries) {
+      const s = summaries.get(c.evidence_id);
+      if ((c.summary_text ?? "") !== (s?.summary_text ?? "") || (c.summary_status ?? "draft") !== (s?.status ?? "draft")) {
+        findings.push({ kind: "citation", where, detail: `${c.evidence_id} summary differs from paper_summaries.csv` });
+      }
     }
   }
   return findings;
