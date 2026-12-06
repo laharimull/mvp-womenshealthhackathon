@@ -43,37 +43,37 @@
       },
       {
        "evidence_id": "EV-XD-23",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-IRON-46",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-IRON-11",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-IRON-09",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-IRON-01",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-IRON-31",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-IRON-36",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       }
      ]
@@ -119,37 +119,37 @@
       },
       {
        "evidence_id": "EV-XD-23",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-IRON-46",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-XD-09",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-THY-02",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-THY-21",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-THY-30",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-THY-33",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       }
      ]
@@ -189,17 +189,17 @@
       },
       {
        "evidence_id": "EV-XD-09",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-MID-19",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-MID-33",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       }
      ]
@@ -490,7 +490,7 @@
   "retrieved_evidence": [
    {
     "evidence_id": "EV-XD-23",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Neubauer ZJK, Lipner SR. Broad laboratory testing does not show utility for telogen effluvium: A retrospective analysis of 22-million laboratory results using TriNetX. JAAD Int. 2026;25:81-83. PMID: 41726102; DOI: 10.1016/j.jdin.2025.12.013",
     "link": "https://doi.org/10.1016/j.jdin.2025.12.013",
@@ -520,7 +520,7 @@
    },
    {
     "evidence_id": "EV-IRON-46",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Bilik L, Kokcam I, Esen M. Evaluation of the relationship of digital phototrichogram findings of patients with diffuse hair loss with blood TSH, ferritin and vitamin B12 levels. North Clin Istanb. 2024. PMID: 38357319; DOI: 10.14744/nci.2023.33269",
     "link": "https://doi.org/10.14744/nci.2023.33269",
@@ -549,7 +549,7 @@
    },
    {
     "evidence_id": "EV-XD-09",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Hayashi S, Fukui S, Leung AM, et al. Menopausal Transition and Thyroid Function Trajectories: A Large-Scale Longitudinal Study of Healthy Women. J Clin Endocrinol Metab. 2026. PMID: 42615120; DOI: 10.1210/clinem/dgag337",
     "link": "https://doi.org/10.1210/clinem/dgag337",
@@ -577,7 +577,7 @@
    },
    {
     "evidence_id": "EV-IRON-11",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
     "link": "https://doi.org/10.1182/bloodadvances.2025015950",
@@ -613,7 +613,7 @@
    },
    {
     "evidence_id": "EV-IRON-09",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Shamiya S, Robb C, Gupta SD, et al. Symptoms of Non-anemic Iron Deficiency Among Women of Reproductive Age: A Systematic Review and Meta-Analysis. J Obstet Gynaecol Can. 2026. PMID: 43098267; DOI: 10.1016/j.jogc.2026.103568",
     "link": "https://doi.org/10.1016/j.jogc.2026.103568",
@@ -641,9 +641,9 @@
    },
    {
     "evidence_id": "EV-IRON-01",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
-    "citation": "Treister-Goltzman Y, Peleg R. Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis. Skin Appendage Disord. 2022. PMID: 35415182; DOI: 10.1159/000519952",
+    "citation": "Treister-Goltzman Y, Yarza S, Peleg R. Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis. Skin Appendage Disord. 2022. PMID: 35415182; DOI: 10.1159/000519952",
     "link": "https://doi.org/10.1159/000519952",
     "claim": "A meta-analysis of 18 case-control studies found lower average ferritin in women with non-scarring hair loss than in controls, with very high variation between studies.",
     "type": "association",
@@ -668,7 +668,7 @@
    },
    {
     "evidence_id": "EV-IRON-31",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
     "link": "https://doi.org/10.1038/s41430-021-01047-5",
@@ -694,7 +694,7 @@
    },
    {
     "evidence_id": "EV-IRON-36",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Yokoi K, Konomi A. Iron deficiency without anaemia is a potential cause of fatigue: meta-analyses of randomised controlled trials and cross-sectional studies. Br J Nutr. 2017. PMID: 28625177; DOI: 10.1017/S0007114517001349",
     "link": "https://doi.org/10.1017/S0007114517001349",
@@ -720,7 +720,7 @@
    },
    {
     "evidence_id": "EV-THY-02",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Carlé A, Karmisholt JS, Knudsen N, et al. Does Subclinical Hypothyroidism Add Any Symptoms? Evidence from a Danish Population-Based Study. Am J Med. 2021. PMID: 33872585; DOI: 10.1016/j.amjmed.2021.03.009",
     "link": "https://doi.org/10.1016/j.amjmed.2021.03.009",
@@ -747,7 +747,7 @@
    },
    {
     "evidence_id": "EV-THY-13",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "National Institute for Health and Care Excellence. Thyroid disease: assessment and management. NICE guideline NG145. 2019 (updated 2023).",
     "link": "https://www.nice.org.uk/guidance/ng145/chapter/recommendations",
@@ -773,7 +773,7 @@
    },
    {
     "evidence_id": "EV-THY-21",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Garber JR, Cobin RH, Gharib H, et al. Clinical practice guidelines for hypothyroidism in adults: cosponsored by the American Association of Clinical Endocrinologists and the American Thyroid Association. Endocr Pract. 2012. PMID: 23246686; DOI: 10.4158/EP12280.GL",
     "link": "https://doi.org/10.4158/EP12280.GL",
@@ -800,7 +800,7 @@
    },
    {
     "evidence_id": "EV-THY-30",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Carlé A, Karmisholt JS, Knudsen N, et al. Does Subclinical Hypothyroidism Add Any Symptoms? Evidence from a Danish Population-Based Study. Am J Med. 2021. PMID: 33872585; DOI: 10.1016/j.amjmed.2021.03.009",
     "link": "https://doi.org/10.1016/j.amjmed.2021.03.009",
@@ -828,7 +828,7 @@
    },
    {
     "evidence_id": "EV-THY-33",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Carlé A, Pedersen IB, Knudsen N, et al. Hypothyroid symptoms and the likelihood of overt thyroid failure: a population-based case-control study. Eur J Endocrinol. 2014. PMID: 25305308; DOI: 10.1530/EJE-14-0481",
     "link": "https://doi.org/10.1530/EJE-14-0481",
@@ -856,7 +856,7 @@
    },
    {
     "evidence_id": "EV-MID-19",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "National Institute for Health and Care Excellence. Menopause: identification and management. NICE guideline NG23. 2015 (updated 2024).",
     "link": "https://www.nice.org.uk/guidance/ng23/chapter/Recommendations",
@@ -891,7 +891,7 @@
    },
    {
     "evidence_id": "EV-MID-33",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Islam RM, Bond M, Ghalebeigi A, et al. Prevalence and severity of symptoms across the menopause transition: cross-sectional findings from the Australian Women's Midlife Years (AMY) Study. Lancet Diabetes Endocrinol. 2025;13:765-776. PMID: 40720963; DOI: 10.1016/S2213-8587(25)00138-X",
     "link": "https://doi.org/10.1016/S2213-8587(25)00138-X",

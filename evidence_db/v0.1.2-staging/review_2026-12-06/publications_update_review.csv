@@ -1,0 +1,3 @@
+pub_id,field,old,new,reason
+PUB-0017,authors,"Treister-Goltzman Y, Peleg R","Treister-Goltzman Y, Yarza S, Peleg R","Review 2026-12-06 (Xiaoyang), finding 6: missing co-author Shaked Yarza (matches the team draft citation in evidence.csv)"
+PUB-0017,display_citation,"Treister-Goltzman Y, Peleg R. Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis. Skin Appendage Disord. 2022. PMID: 35415182; DOI: 10.1159/000519952","Treister-Goltzman Y, Yarza S, Peleg R. Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis. Skin Appendage Disord. 2022. PMID: 35415182; DOI: 10.1159/000519952","Review 2026-12-06 (Xiaoyang), finding 6: missing co-author Shaked Yarza (matches the team draft citation in evidence.csv)"

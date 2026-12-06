@@ -49,27 +49,27 @@
       },
       {
        "evidence_id": "EV-MID-19",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-MID-41",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-MID-36",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "strong"
       },
       {
        "evidence_id": "EV-MID-39",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       },
       {
        "evidence_id": "EV-MID-40",
-       "source": "Evidence DB v0.1.1",
+       "source": "Evidence DB v0.1.2",
        "strength": "weak"
       }
      ]
@@ -264,7 +264,7 @@
   "retrieved_evidence": [
    {
     "evidence_id": "EV-MID-19",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "National Institute for Health and Care Excellence. Menopause: identification and management. NICE guideline NG23. 2015 (updated 2024).",
     "link": "https://www.nice.org.uk/guidance/ng23/chapter/Recommendations",
@@ -299,7 +299,7 @@
    },
    {
     "evidence_id": "EV-MID-41",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Chaikittisilpa S, Rattanasirisin N, Panchaprateep R, et al. Prevalence of female pattern hair loss in postmenopausal women: a cross-sectional study. Menopause. 2022;29(4):415-420. PMID: 35357365; DOI: 10.1097/GME.0000000000001927",
     "link": "https://doi.org/10.1097/GME.0000000000001927",
@@ -327,7 +327,7 @@
    },
    {
     "evidence_id": "EV-MID-36",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Roster K, Fleshner L, Karatas TB, et al. Menopause and Common Dermatoses: A Systematic Review. Am J Clin Dermatol. 2026;27(1):67-84. PMID: 41331233; DOI: 10.1007/s40257-025-00994-0",
     "link": "https://doi.org/10.1007/s40257-025-00994-0",
@@ -354,7 +354,7 @@
    },
    {
     "evidence_id": "EV-MID-39",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Chaikittisilpa S, Rattanasirisin N, Panchaprateep R, et al. Prevalence of female pattern hair loss in postmenopausal women: a cross-sectional study. Menopause. 2022;29(4):415-420. PMID: 35357365; DOI: 10.1097/GME.0000000000001927",
     "link": "https://doi.org/10.1097/GME.0000000000001927",
@@ -381,7 +381,7 @@
    },
    {
     "evidence_id": "EV-MID-40",
-    "source": "Evidence DB v0.1.1",
+    "source": "Evidence DB v0.1.2",
     "status": "DRAFT: awaiting human and clinical approval",
     "citation": "Chaikittisilpa S, Rattanasirisin N, Panchaprateep R, et al. Prevalence of female pattern hair loss in postmenopausal women: a cross-sectional study. Menopause. 2022;29(4):415-420. PMID: 35357365; DOI: 10.1097/GME.0000000000001927",
     "link": "https://doi.org/10.1097/GME.0000000000001927",

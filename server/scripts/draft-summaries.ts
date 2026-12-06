@@ -1,7 +1,7 @@
 // Drafts 1-minute summaries for papers in an evidence database that don't have one yet. Full text comes from free
 // open-access sources; papers without open full text are skipped (never summarised from an abstract).
 //   --source current (default): drafts/rules_evidence/evidence.csv -> data_layer/evidence/paper_summaries.csv
-//   --source v0.1.1:            evidence_db/v0.1.1/mvp/evidence_mvp.csv -> data_layer/evidence/paper_summaries_v0.1.1.csv
+//   --source db:                evidence_db/<CURRENT>/mvp/evidence_mvp.csv -> data_layer/evidence/paper_summaries_<CURRENT>.csv
 // Papers are matched by DOI/PMID (see src/summaries/sources.ts); run `npm run save-outputs` afterwards so
 // sync_summaries.py copies a new summary to the same paper's rows in the other file too.
 //
@@ -9,7 +9,7 @@
 //                                               text is open. No Claude calls, no key needed.
 //   npm run draft-summaries -- --run            drafts ONE paper (paid Claude calls; needs ANTHROPIC_API_KEY in .env)
 //   npm run draft-summaries -- --run --limit 5  drafts up to 5 papers
-//   npm run draft-summaries -- --source v0.1.1 [--run]                  the v0.1.1 evidence database
+//   npm run draft-summaries -- --source db [--run]                      the evidence database named in evidence_db/CURRENT
 //   npm run draft-summaries -- --paper doi:10.1159/000519952 [--run]    one paper (as listed by the dry run)
 //   --concurrency N   how many papers' full text to fetch at once (default 4, max 8). Drafting with Claude is
 //                     always one paper at a time.

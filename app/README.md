@@ -155,10 +155,10 @@ engine cites it (title, journal, year and link come from the citation). Its summ
    paper's existing summary if another row already cites the same paper), then `cd app && npm run sync-data`.
 2. `cd server && npm run draft-summaries` (dry run, free): lists papers without a summary and whether their full
    text is open (Europe PMC / PubMed Central). Papers without open full text are never summarised from the abstract.
-   Add `-- --source v0.1.1` for the proposed evidence database (`evidence_db/v0.1.1`), whose summaries go to
-   `data_layer/evidence/paper_summaries_v0.1.1.csv`; web pages such as NICE guidance are listed, not fetched.
-   Full texts are checked 4 papers at a time (`--concurrency N`, up to 8); all 55 v0.1.1 papers take about
-   3 minutes. Drafting with Claude is always one paper at a time.
+   Add `-- --source db` for the evidence database named in `evidence_db/CURRENT` (e.g. `evidence_db/v0.1.2`), whose
+   summaries go to `data_layer/evidence/paper_summaries_<version>.csv`; web pages such as NICE guidance are listed,
+   not fetched. Full texts are checked 4 papers at a time (`--concurrency N`, up to 8); the 55 v0.1.1 papers took
+   about 3 minutes. Drafting with Claude is always one paper at a time.
 3. `npm run draft-summaries -- --run` (paid Claude calls, needs the key in `server/.env`; drafts one paper unless
    `--limit N`): Claude drafts from the full text and quotes the paper for each statement; code checks every quote
    is word-for-word in the paper, every number is quoted, nothing is copied (6+ words) and there's no treatment or

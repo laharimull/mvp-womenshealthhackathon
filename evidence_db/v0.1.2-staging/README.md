@@ -1,5 +1,7 @@
 # Evidence DB v0.1.2 staging: Round 5A (safety) + Round 5B (diet and iron)
 
+**Consolidated (2026-12-06):** these deltas, the PR 60 reconciliation fixes and the review in `review_2026-12-06/` are merged into the complete database `evidence_db/v0.1.2/` (the version named in `evidence_db/CURRENT`). This folder is kept as the build record.
+
 **Status: STAGING ONLY. This is not a v0.1.2 release.** Every new and revised row is awaiting human and clinical approval. No clinical rule, `evidence.csv`, engine code or v0.1.1 file was changed. Note: on main, PR #40 already switched on draft versions of these safety rules (`S-*-01-PENDING`, review_status 'DRAFT - not reviewed by a clinician'), citing the repo's own EV-SAFE-05 to 14. This staging set leaves them as they are. Its new evidence is marked `blocked_pending_clinical_safety_signoff`, meaning it is not approved for rule use. The DB's former EV-SAFE-10 to 16 (FFA and virilisation claims) were renumbered to EV-SAFE-72 to 78 on 2026-12-06, so they no longer clash with the repo's `evidence.csv`. `safety/repo_evidence_crosswalk.csv` maps the repo's EV-SAFE-05 to 14 rows to the staged DB rows.
 
 This is an incremental delta on the v0.1.1 schema (`evidence_db/v0.1.1/`). Apply it by appending each `tables_delta/*_add.csv` file to the v0.1.1 table of the same name. `publications_update.csv` and `claims_revise.csv` change existing rows.

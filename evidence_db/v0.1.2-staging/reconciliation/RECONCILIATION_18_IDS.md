@@ -29,9 +29,19 @@ Full table (legacy vs DB claim, citations, version history, citing rules, remap)
 | EV-THY-07 | intentional scientific correction | no | keep id use db text | EV-THY-39 (alopecia areata); EV-THY-36; EV-THY-37 (diffuse loss: null) | R-THY-SYM-01;R-THY-LAB-02;R-THY-COMB-01;S-PATCHY-01 |
 | EV-THY-08 | intentional qualification | yes | keep id use db text | - | R-THY-LAB-01;MI-THY-01 |
 
+## Scientific review by Xiaoyang (2026-12-06)
+Xiaoyang agreed that the revised database is the authoritative source for claims and citations, with these qualifications (applied in `evidence_db/v0.1.2`, staged in `review_2026-12-06/`):
+- **Replacing the evidence text does not mean the existing rules remain supported.** Every citing rule needs re-checking (ISS-R5-REC-07; column `rule_support_status`).
+- **FFA:** mainly postmenopausal, but also premenopausal; menopause is not an exclusion criterion (EV-SAFE-02, 72, 73, 74; ISS-R5-REC-08).
+- **Lee 2019:** specific to alopecia areata; it does not exclude other documented thyroid-hair loss associations (EV-THY-07, EV-SAFE-04, EV-THY-39; ISS-R5-REC-09).
+- **Iron and hair loss:** the limited and heterogeneous evidence is kept as is (EV-IRON-01 limitations, EV-IRON-09 two-study finding).
+- **The four rule gaps are extraction gaps, not absence of evidence.** Candidate sources, pending verification and clinical review: `tables/candidate_sources.csv` CS-001 to CS-005.
+- **ASH 2026 population qualifiers and the STRAW+10 persistence criterion are kept.** EV-MID-01's one-liner now says "persistent".
+- **EV-IRON-01 citation:** co-author Yarza S added (PUB-0017).
+
 ## Corrections that change scientific meaning (rules owner should read)
-- **EV-SAFE-02:** frontal fibrosing alopecia mainly affects women **after** menopause, not perimenopause.
-- **EV-THY-07:** the thyroid link is verified for **alopecia areata** only. For diffuse hair loss, studies found no association (EV-THY-36, EV-THY-37). Diffuse-loss thyroid signals should not cite it.
+- **EV-SAFE-02:** frontal fibrosing alopecia mainly affects women **after** menopause, not perimenopause. It also occurs before menopause, so menopause must not be used as an exclusion criterion (review 2026-12-06).
+- **EV-THY-07:** the thyroid link in Lee 2019 is verified for **alopecia areata** only. Two diffuse-loss studies found no TSH/free T4 association (EV-THY-36, EV-THY-37). This does not exclude other, independently documented thyroid-hair loss associations (for example EV-THY-01, overt hypothyroidism). Diffuse-loss thyroid signals should cite those specific claims rather than EV-THY-07.
 - **EV-IRON-09:** evidence linking non-anaemic iron deficiency to hair loss is limited. Only 2 of 16 studies assessed hair loss, one positive and one null.
 - **EV-IRON-01:** the pooled ferritin difference is withheld because the source prints the wrong unit.
 - **EV-THY-02:** Chaker's 15%/70% figures were not verified and were dropped.

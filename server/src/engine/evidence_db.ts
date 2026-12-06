@@ -1,11 +1,12 @@
-// Evidence database v0.1.1 (evidence_db/v0.1.1): deterministic retrieval for condition C, ALONGSIDE evidence.csv.
+// Evidence database (the version named in evidence_db/CURRENT): deterministic retrieval for condition C, ALONGSIDE evidence.csv.
+// A new literature round is a new evidence_db/<version>/ folder plus a one-line change to CURRENT; no engine change.
 // Rules still decide every signal and keep their evidence.csv citations; this module only adds
 // `retrieved_evidence` and `retrieved_citations` for the provider brief. No LLM.
 //
 // Team decisions (feat/evidence-db-retrieval):
 //  - Only rows with activation_status = available_for_internal_evaluation are used. The 32 blocked rows never are;
 //    a row missing from the manifest is treated as clinician-only and blocked.
-//  - Provider brief only; every row is DRAFT (awaiting human and clinical approval) and labelled "Evidence DB v0.1.1".
+//  - Provider brief only; every row is DRAFT (awaiting human and clinical approval) and labelled "Evidence DB <version>".
 //  - Database claims are quoted source text: they are not run through the wording filter, but every retrieved row is
 //    checked to be an exact copy (checkFabrication).
 //  - The weights and the gate below are DESIGN CHOICES, not validated or tuned values.
@@ -15,11 +16,23 @@ import path from "node:path";
 import { DATA_LAYER, parseCsv } from "../data.ts";
 import type { CaseRecord, Lab } from "./load.ts";
 
-export const DB_DIR = path.resolve(DATA_LAYER, "..", "evidence_db", "v0.1.1");
+const DB_ROOT = path.resolve(DATA_LAYER, "..", "evidence_db");
+/** The database version in use: evidence_db/CURRENT, one line such as "v0.1.2". Shared with summaries/sources.ts. */
+export const DB_VERSION = readFileSync(path.join(DB_ROOT, "CURRENT"), "utf8").trim();
+if (!/^v\d+\.\d+\.\d+$/.test(DB_VERSION)) throw new Error(`evidence_db/CURRENT must name a version like v0.1.2, got "${DB_VERSION}"`);
+export const DB_DIR = path.join(DB_ROOT, DB_VERSION);
 export const CONCEPTS_FILE = path.join(DATA_LAYER, "concepts", "concepts.csv");
-export const DB_SOURCE = "Evidence DB v0.1.1";
-export const DB_STATUS = "DRAFT: awaiting human and clinical approval";
+export const DB_SOURCE = `Evidence DB ${DB_VERSION}`;
 export const ACTIVE = "available_for_internal_evaluation";
+/** Provisional demo pool (manifest column provisional_demo_status): source-verified, non-safety rows that Xiaoyang
+ *  provisionally approved for INTERNAL DEMO USE ON SYNTHETIC CASES ONLY; not individually human-reviewed, not clinically
+ *  validated. Used only when the server runs with EVIDENCE_POOL=provisional_internal_demo; then C uses exactly these rows
+ *  instead of the activation_status filter. Unset (the default), nothing changes. Safety rules are never affected. */
+export const PROVISIONAL = "provisional_internal_demo";
+export const EVIDENCE_POOL = process.env.EVIDENCE_POOL === PROVISIONAL ? PROVISIONAL : ACTIVE;
+export const DB_STATUS = EVIDENCE_POOL === PROVISIONAL
+  ? "PROVISIONAL: internal demo use only; not individually human-reviewed or clinically validated"
+  : "DRAFT: awaiting human and clinical approval";
 
 /** The domains a row or signal can be retrieved for. Safety, hair/scalp and timing rows are never retrieved alone. */
 export const CORE = ["iron", "thyroid", "midlife"] as const;
@@ -53,7 +66,7 @@ export interface DbRow {
   domain_primary: string;
   domains_linked: string[];
   activation_status: string;
-  /** In the manifest and available_for_internal_evaluation. */
+  /** In the manifest and available_for_internal_evaluation (or, with EVIDENCE_POOL=provisional_internal_demo, in that pool). */
   active: boolean;
   clinician_only: boolean;
   /** claims.csv study_design and the primary source's access level (claim_sources.csv), for the confidence step in C. */
@@ -85,7 +98,7 @@ export interface EvidenceDb {
 
 const list = (s: string | undefined) => (s ?? "").split(";").map((x) => x.trim()).filter(Boolean);
 
-export function loadEvidenceDb(dir = DB_DIR, conceptsFile = CONCEPTS_FILE): EvidenceDb | null {
+export function loadEvidenceDb(dir = DB_DIR, conceptsFile = CONCEPTS_FILE, pool = EVIDENCE_POOL): EvidenceDb | null {
   const file = (f: string) => path.join(dir, f);
   if (!existsSync(file("mvp/evidence_mvp.csv"))) return null;
   const read = (f: string) => parseCsv(readFileSync(file(f), "utf8"));
@@ -105,7 +118,7 @@ export function loadEvidenceDb(dir = DB_DIR, conceptsFile = CONCEPTS_FILE): Evid
       domain_primary: m?.domain_primary ?? "",
       domains_linked: list(m?.domains_linked),
       activation_status: m?.activation_status ?? "missing_from_manifest",
-      active: m?.activation_status === ACTIVE,
+      active: pool === PROVISIONAL ? m?.provisional_demo_status === PROVISIONAL : m?.activation_status === ACTIVE,
       clinician_only: (m?.output_scope ?? "clinician_only") !== "patient_and_clinician",
       study_design: design.get(r.evidence_id) ?? "", access_level: access.get(r.evidence_id) ?? "",
     });
