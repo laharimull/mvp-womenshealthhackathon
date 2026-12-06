@@ -30,6 +30,7 @@ export default function RootLayout() {
           headerTitleStyle: { fontFamily: fonts.display, fontSize: 20, color: colors.text },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background },
+          animation: 'fade',
         }}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="sign-up" options={{ headerShown: false }} />

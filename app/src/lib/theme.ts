@@ -9,6 +9,13 @@ export const colors = {
   selected: '#E6EDE3',
   border: '#DDD5C3',
   sand: '#EFE6D2',
+  /** Feminine accents: dusty rose and blush (decoration and tags; roseText passes AA on blush and beige). */
+  rose: '#C98E86',
+  roseText: '#8C4A43',
+  blush: '#F5E4DE',
+  leaf: '#4E7A5B',
+  lavender: '#EEE6F0',
+  lavenderText: '#5D4366',
   notice: '#F7F0DF',
   noticeBorder: '#C8A867',
   alert: '#FBEAEA',

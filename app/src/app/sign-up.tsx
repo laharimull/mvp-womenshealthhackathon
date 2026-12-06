@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { Botanical } from '@/components/Botanical';
 import { Wordmark } from '@/components/Brand';
 import { Body, Button, Notice, Screen, Title } from '@/components/ui';
 import { homeFor, isValidEmail, ROLES, type Role, saveUser, signUpProblem } from '@/lib/storage';
@@ -28,6 +29,7 @@ export default function SignUp() {
   return (
     <Screen>
       <View style={styles.brand}>
+        <View style={styles.art}><Botanical width={150} height={134} onDark={false} /></View>
         <Wordmark size={52} />
         <Text style={styles.tagline}>Notice the signals your body is sending, and bring them to your care.</Text>
       </View>
@@ -64,8 +66,9 @@ export default function SignUp() {
 }
 
 const styles = StyleSheet.create({
-  brand: { gap: space.md, paddingTop: space.lg, paddingBottom: space.md },
-  tagline: { ...type.body, fontSize: 19, color: colors.textMuted },
+  brand: { gap: space.md, paddingTop: space.xl, paddingBottom: space.md },
+  art: { position: 'absolute', top: -space.lg, right: -space.lg },
+  tagline: { ...type.body, fontSize: 19, color: colors.textMuted, maxWidth: '85%' },
   field: { gap: space.sm },
   label: { ...type.body, fontFamily: fonts.bold },
   input: {
@@ -76,5 +79,5 @@ const styles = StyleSheet.create({
     minHeight: TAP + 16, padding: space.md, borderRadius: 16, borderWidth: 2, borderColor: colors.border,
     backgroundColor: colors.surface, gap: 2,
   },
-  roleOn: { borderColor: colors.primary, backgroundColor: colors.selected },
+  roleOn: { borderColor: colors.primary, backgroundColor: colors.blush },
 });

@@ -16,7 +16,7 @@ export type Role = 'consumer' | 'provider' | 'stylist';
 export const ROLES: { role: Role; label: string; description: string }[] = [
   { role: 'consumer', label: 'Woman tracking my health', description: 'Notice changes early and bring clear notes to your provider' },
   { role: 'provider', label: 'Healthcare provider', description: 'Review patients who share their information' },
-  { role: 'stylist', label: 'Stylist / aesthetic counselor', description: 'Salon observations and care connections' },
+  { role: 'stylist', label: 'Stylist', description: 'Salon observations and care connections' },
 ];
 
 export interface User {

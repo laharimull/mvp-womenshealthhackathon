@@ -5,6 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/Avatar';
+import { Botanical } from '@/components/Botanical';
 import { Wordmark } from '@/components/Brand';
 import { SignOut } from '@/components/SignOut';
 import { Body, Button, Card, Screen, Title } from '@/components/ui';
@@ -49,6 +50,7 @@ export default function ConsumerHome() {
       <Title>{first ? `Hello, ${first}` : 'Hello'}</Title>
 
       <View style={styles.hero} testID="hero-card">
+        <View style={styles.heroArt}><Botanical width={190} height={170} /></View>
         <Text style={styles.heroTitle}>Check in with your body</Text>
         <Text style={styles.heroBody}>
           A few questions about your hair, your health and your cycle. It takes about 10 minutes.
@@ -99,8 +101,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: space.sm,
     width: '100%', maxWidth: 720, alignSelf: 'center',
   },
-  hero: { backgroundColor: colors.primary, borderRadius: 24, padding: space.lg, gap: space.sm },
-  heroTitle: { ...type.heading, color: colors.primaryText },
-  heroBody: { ...type.body, color: colors.primaryText, opacity: 0.9 },
+  hero: { backgroundColor: colors.primary, borderRadius: 24, padding: space.lg, gap: space.sm, overflow: 'hidden' },
+  heroArt: { position: 'absolute', top: -28, right: -48 },
+  heroTitle: { ...type.heading, color: colors.primaryText, maxWidth: '78%' },
+  heroBody: { ...type.body, color: colors.primaryText, opacity: 0.92, maxWidth: '80%' },
   heroButton: { marginTop: space.sm, borderColor: colors.background, backgroundColor: colors.background },
 });
