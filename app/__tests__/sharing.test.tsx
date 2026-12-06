@@ -184,6 +184,7 @@ describe('one door to client data', () => {
     '@/lib/sharing': ['categoryLabel', 'onSharingChange', 'CATEGORIES'],
     '@/lib/engine': ['EngineResponse', 'EngineOutput'],
     '@/lib/records': [],
+    '@/lib/requests': ['ACCEPT_MESSAGE', 'STATUS_LABEL', 'LabRequest', 'RequestStatus'],
     '@react-native-async-storage/async-storage': [],
   };
   const imports = (src: string) => [...src.matchAll(/import\s+(?:type\s+)?(?:(\w+)\s*,?\s*)?(?:\{([^}]*)\})?\s*from\s+'([^']+)'/g)]

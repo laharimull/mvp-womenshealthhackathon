@@ -1,6 +1,6 @@
 // Signal profile, clinician brief and the assessment -> engine hand-off. No network: the engine is mocked or saved.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -48,7 +48,11 @@ describe('My signal profile', () => {
     expect(screen.getByTestId('lab-TSH').props.children).toMatch(/4\.62 mIU\/L.*women aged 45-54.*0\.5 to 8\.21.*within that range/);
     expect(screen.getByTestId('lab-Free T4').props.children).toMatch(/wasn't clear.*isn't compared/);
     for (const q of out.advocacy_questions) expect(screen.getByText(`• ${q}`)).toBeTruthy();
-    for (const c of out.care_navigation) expect(screen.getByText(`• ${c}`)).toBeTruthy();
+    // care_navigation is shown as the specialist card, with the engine's own wording kept
+    const card = within(screen.getByTestId('specialists'));
+    for (const c of out.care_navigation) {
+      expect(card.getAllByText(new RegExp(c.replace(/[()]/g, '\\$&')), { exact: false }).length).toBeGreaterThan(0);
+    }
     expect(screen.getByText('• Free thyroxine unit unclear; confirm with the lab report')).toBeTruthy();
     // Evidence is marked draft, item by item.
     expect(screen.getByTestId('evidence-draft')).toBeTruthy();
@@ -66,7 +70,7 @@ describe('My signal profile', () => {
     await render(<SignalProfile />);
     await waitFor(() => expect(screen.getByTestId('safety-flags')).toBeTruthy());
     expect(screen.queryByTestId('profile-example-note')).toBeNull();
-    expect(screen.getByText(/below common iron-deficiency cut-offs/i, { exact: false })).toBeTruthy();
+    expect(screen.getAllByText(/below common iron-deficiency cut-offs/i, { exact: false }).length).toBeGreaterThan(0);
     expect(screen.queryByTestId('not-assessed')).toBeNull();
   });
 

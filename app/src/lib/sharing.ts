@@ -35,7 +35,7 @@ export interface Connection {
   synthetic?: boolean;
 }
 
-export type ConsentWhat = 'connection' | Category | 'photo';
+export type ConsentWhat = 'connection' | Category | 'photo' | 'lab_request';
 export interface ConsentEvent {
   at: string;
   client_id: string;
@@ -103,6 +103,8 @@ export function onSharingChange(fn: () => void): () => void {
   return () => listeners.delete(fn);
 }
 const notify = () => listeners.forEach((fn) => fn());
+/** Tells open screens that sharing-related data changed (e.g. a lab request was sent or answered). */
+export const notifySharingChange = notify;
 
 // ---------- connections and the consent log ----------
 
@@ -163,6 +165,11 @@ export async function withdraw(clientId: string, proId: string, now = new Date()
 /** Records the client's answer when asked to agree to one photo. */
 export async function logPhotoConsent(clientId: string, pro: { id: string; name: string }, agreed: boolean, now = new Date()): Promise<void> {
   await log({ client_id: clientId, pro_id: pro.id, pro_name: pro.name, what: 'photo', action: agreed ? 'granted' : 'declined' }, now);
+}
+
+/** Logs that she sent a lab request to a provider (the request itself is always shared with that provider). */
+export async function logLabRequest(clientId: string, pro: { id: string; name: string }, now = new Date()): Promise<void> {
+  await log({ client_id: clientId, pro_id: pro.id, pro_name: pro.name, what: 'lab_request', action: 'granted' }, now);
 }
 
 /** Removes a client's connections and consent log (used by "Delete my data"). */
