@@ -1,6 +1,6 @@
 // Lab requests (her side and the provider inbox), the provider message check, and "Which specialist might help".
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -215,8 +215,7 @@ describe('which specialist might help', () => {
     await asClient(out('SAN-004'));
     await render(<SignalProfile />);
     await waitFor(() => expect(screen.getByTestId('specialists')).toBeTruthy());
-    expect(screen.getByText('Suggestions for who to talk to, not a referral.')).toBeTruthy();
-    expect(screen.getByText("Start with your primary care provider if you're unsure.")).toBeTruthy();
+    expect(within(screen.getByTestId('specialists')).getByText(/Suggestions, not a referral\. If you're unsure, start with primary care\./)).toBeTruthy();
     expect(screen.getByText('Dermatologist: hair and scalp')).toBeTruthy();
     expect(screen.getByText('Primary care: a good first stop')).toBeTruthy();
     expect(screen.queryByText('Endocrinologist: hormone and thyroid specialist')).toBeNull();

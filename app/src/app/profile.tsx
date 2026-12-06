@@ -3,8 +3,8 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 
-import { EngineDisclaimer } from '@/components/EngineOutput';
-import { AtAGlance, Evidence, Labs, Missing, Questions, SafetyFlags, Signals } from '@/components/ProfileView';
+import { EngineDisclaimer, TlDr } from '@/components/EngineOutput';
+import { Evidence, Labs, Missing, Questions, SafetyFlags, Signals } from '@/components/ProfileView';
 import { RequestLabs, SpecialistCard } from '@/components/CareNext';
 import { Body, Button, Card, Disclaimer, Notice, Screen, Title } from '@/components/ui';
 import { labsMissing } from '@/lib/care';
@@ -56,9 +56,9 @@ export default function SignalProfile() {
           From your assessment on {new Date(mine!.received_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}.
         </Body>
       )}
+      <TlDr output={output} />
       <EngineDisclaimer output={output} />
       <SafetyFlags output={output} />
-      <AtAGlance output={output} />
       <Signals output={output} />
       <Labs output={output} />
       <RequestLabs output={output} show={!saved && labsMissing(output)} />

@@ -5,7 +5,6 @@ import { type ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Body, Card, Notice } from '@/components/ui';
-import { specialists } from '@/lib/care';
 import { type EngineOutput, type LabContext, domainName, plain } from '@/lib/engine';
 import { colors, fonts, space, TAP, type } from '@/lib/theme';
 
@@ -44,42 +43,6 @@ export function More({ label = 'Show more', children, testID }: { label?: string
 
 const unique = (xs: string[]) => [...new Set(xs.filter(Boolean))];
 const POSITION: Record<string, string> = { within: 'Within usual range', above: 'Above usual range', below: 'Below usual range' };
-
-/** The few things to know first: what's worth discussing, labs outside the usual range, and who to start with. */
-export function AtAGlance({ output }: { output: EngineOutput }) {
-  const domains = unique(output.signals.map((s) => s.domain));
-  const outside = output.lab_context.filter((l) => l.position === 'above' || l.position === 'below');
-  const first = specialists(output).suggestions[0];
-  return (
-    <View style={styles.glance} testID="at-a-glance">
-      <Text style={styles.glanceTitle}>At a glance</Text>
-      <GlanceRow n={output.signals.length} label={output.signals.length === 1 ? 'thing worth discussing' : 'things worth discussing'}>
-        {domains.length ? <View style={styles.row}>{domains.map((d) => <Pill key={d} domain={d}>{domainName(d)}</Pill>)}</View> : null}
-      </GlanceRow>
-      {output.lab_context.some((l) => l.value !== null) ? (
-        <GlanceRow n={outside.length} label={outside.length === 1 ? 'lab result outside the usual range' : 'lab results outside the usual range'}>
-          {outside.length ? <Text style={type.small}>{outside.map((l) => l.test).join(', ')}</Text> : null}
-        </GlanceRow>
-      ) : null}
-      {output.advocacy_questions.length ? (
-        <GlanceRow n={output.advocacy_questions.length} label={output.advocacy_questions.length === 1 ? 'question to ask' : 'questions to ask'} />
-      ) : null}
-      {first ? <Text style={styles.glanceNext}>Good place to start: <Text style={{ fontFamily: fonts.bold }}>{first.label.split(':')[0]}</Text></Text> : null}
-    </View>
-  );
-}
-
-function GlanceRow({ n, label, children }: { n: number; label: string; children?: ReactNode }) {
-  return (
-    <View style={styles.glanceRow}>
-      <Text style={styles.glanceNum}>{n}</Text>
-      <View style={{ flex: 1, gap: 4 }}>
-        <Text style={type.body}>{label}</Text>
-        {children}
-      </View>
-    </View>
-  );
-}
 
 export function SafetyFlags({ output }: { output: EngineOutput }) {
   const notAssessed = output.not_assessed ?? [];
@@ -132,7 +95,7 @@ export function Labs({ output }: { output: EngineOutput }) {
   const bands = unique(shown.map((l) => l.age_band ?? ''));
   return (
     <Card title="Your lab results" testID="labs">
-      {shown.map((l) => <LabRow key={l.test} lab={l} />)}
+      {shown.map((l) => <LabRow key={l.test} lab={l} flagged={flaggedTest(output, l.test)} />)}
       {notOnFile.length ? (
         <Text style={type.body} testID="labs-not-on-file">
           <Text style={{ fontFamily: fonts.bold }}>Not on file: </Text>{notOnFile.map((l) => l.test).join(', ')}
@@ -153,9 +116,15 @@ export function Labs({ output }: { output: EngineOutput }) {
   );
 }
 
-function LabRow({ lab }: { lab: LabContext }) {
+/** A lab a safety flag talks about (e.g. ferritin below iron-deficiency cut-offs) never gets a "within" label. */
+function flaggedTest(output: EngineOutput, test: string): boolean {
+  const said = output.safety_flags.map((f) => `${f.message} ${f.rationale.join(' ')}`).join(' ').toLowerCase();
+  return said.includes(test.toLowerCase());
+}
+
+function LabRow({ lab, flagged }: { lab: LabContext; flagged: boolean }) {
   const unclear = lab.status === 'unit_unclear';
-  const flag = lab.position === 'above' || lab.position === 'below';
+  const flag = flagged || lab.position === 'above' || lab.position === 'below';
   return (
     <View style={styles.lab} testID={`lab-${lab.test}`} accessible accessibilityLabel={lab.text}>
       <View style={{ flex: 1 }}>
@@ -164,10 +133,11 @@ function LabRow({ lab }: { lab: LabContext }) {
           {unclear ? 'Unit unclear: ask your clinician to confirm it' : `${lab.value}${lab.unit ? ` ${lab.unit}` : ''}`}
         </Text>
         {!unclear && lab.p2_5 !== null && lab.p97_5 !== null ? (
-          <Text style={type.small}>Usual: {lab.p2_5} to {lab.p97_5}</Text>
+          <Text style={type.small}>Usual for women your age: {lab.p2_5} to {lab.p97_5}</Text>
         ) : null}
       </View>
-      {lab.position ? <Pill tone={flag ? 'flag' : undefined}>{POSITION[lab.position]}</Pill>
+      {flagged ? <Pill tone="flag">See the note above</Pill>
+        : lab.position ? <Pill tone={flag ? 'flag' : undefined}>{POSITION[lab.position]}</Pill>
         : unclear ? <Pill tone="draft">Not compared</Pill> : null}
     </View>
   );
@@ -242,14 +212,6 @@ const styles = StyleSheet.create({
   pillFlag: { backgroundColor: colors.blush, color: colors.roseText },
   more: { minHeight: TAP - 8, justifyContent: 'center', alignSelf: 'flex-start' },
   moreText: { fontFamily: fonts.bold, fontSize: 16, color: colors.primary },
-  glance: { backgroundColor: colors.surface, borderRadius: 20, borderWidth: 1, borderColor: colors.border, padding: space.md, gap: space.sm },
-  glanceTitle: { fontFamily: fonts.display, fontSize: 22, lineHeight: 28, color: colors.text },
-  glanceRow: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
-  glanceNum: {
-    width: 36, height: 36, borderRadius: 18, backgroundColor: colors.primary, color: colors.primaryText, textAlign: 'center',
-    lineHeight: 36, fontFamily: fonts.display, fontSize: 18, overflow: 'hidden',
-  },
-  glanceNext: { ...type.body, color: colors.text, paddingTop: space.xs, borderTopWidth: 1, borderColor: colors.border },
   lab: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingVertical: space.sm, borderTopWidth: 1, borderColor: colors.border },
   q: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
   qNum: {

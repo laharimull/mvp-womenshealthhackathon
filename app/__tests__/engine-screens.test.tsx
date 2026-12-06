@@ -44,10 +44,6 @@ describe('My signal profile', () => {
       expect(screen.getByTestId(`signal-${s.rule_id}`)).toBeTruthy();
       expect(screen.getByTestId(`confidence-${s.rule_id}`).props.children).toBe(`${s.confidence} confidence`);
     }
-    // A short summary first, built only from the engine output.
-    const glance = within(screen.getByTestId('at-a-glance'));
-    expect(glance.getByText(String(out.signals.length))).toBeTruthy();
-    expect(glance.getByText('TPO antibodies')).toBeTruthy();
     // Labs: one short row each; the engine's full sentence is the row's spoken label and sits behind "Show details".
     expect(screen.getByTestId('lab-TSH').props.accessibilityLabel).toMatch(/4\.62 mIU\/L.*women aged 45-54.*0\.5 to 8\.21.*within that range/);
     expect(within(screen.getByTestId('lab-TSH')).getByText('Within usual range')).toBeTruthy();
@@ -87,6 +83,11 @@ describe('My signal profile', () => {
     expect(screen.queryByTestId('profile-example-note')).toBeNull();
     expect(screen.getAllByText(/below common iron-deficiency cut-offs/i, { exact: false }).length).toBeGreaterThan(0);
     expect(screen.queryByTestId('not-assessed')).toBeNull();
+    // Ferritin is within the age-matched survey range but below iron-deficiency cut-offs (a safety flag):
+    // its row must not say "within", only point to the note.
+    const ferritin = within(screen.getByTestId('lab-Ferritin'));
+    expect(ferritin.getByText('See the note above')).toBeTruthy();
+    expect(ferritin.queryByText('Within usual range')).toBeNull();
   });
 
   test('a symptom the tool does not assess shows its note above the signals', async () => {
@@ -98,7 +99,7 @@ describe('My signal profile', () => {
     ]));
     await render(<SignalProfile />);
     await waitFor(() => expect(screen.getByTestId('not-assessed')).toBeTruthy());
-    expect(screen.getByText(note)).toBeTruthy();
+    expect(within(screen.getByTestId('not-assessed')).getByText(note)).toBeTruthy();
     expect(screen.getByTestId('signal-R-IRON-COMB-01')).toBeTruthy();
   });
 
