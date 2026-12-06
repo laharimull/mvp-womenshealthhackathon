@@ -3,7 +3,7 @@
 // drafts/rules_evidence/rules.csv; this file implements each rule's `logic` column in code.
 // BLOCKED rules are never used: a match is only recorded in the trace.
 import { checkBoundaries, type BoundaryViolation, type CitationCheck, verifyCitations } from "./checks.ts";
-import { type CaseRecord, type EvidenceItem, type Knowledge, type Lab, type PaperSummary, paperUrl, parseCitation, type Rule } from "./load.ts";
+import { type CaseRecord, type EvidenceItem, type Knowledge, type Lab, type PaperSummary, type TimelineRow, paperUrl, parseCitation, type Rule } from "./load.ts";
 
 export type Condition = "A" | "B" | "C" | "D";
 
@@ -255,7 +255,9 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
   if (age < 40 && stage === "Postmenopausal") fire("S-EARLY-MENO-01", `Postmenopausal at age ${age}`);
 
   // ---- timeline trends (B/C only) ----
-  const tl = condition === "A" ? [] : (record.timeline ?? []);
+  // Rows without a month (an undated result she typed in) can't be placed in time, so trends skip them.
+  const tl = (condition === "A" ? [] : (record.timeline ?? []))
+    .filter((r): r is TimelineRow & { month: number } => typeof r.month === "number");
   const series = (measure: string) => tl
     .filter((r) => r.measure === measure && r.status !== "unit_unclear" && typeof r.value === "number")
     .sort((a, b) => a.month - b.month) as { month: number; value: number }[];

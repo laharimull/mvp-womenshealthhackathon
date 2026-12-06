@@ -283,7 +283,7 @@ class TestConverterV2(unittest.TestCase):
                          {"item": "Ferritin", "status": "unit_unclear",
                           "line": "Ferritin unit unclear; confirm with the lab report"})
         self.assertNotIn("LAB_FERRITIN", r["concepts"])
-        self.assertEqual(r["timeline"], [{"month": None, "date": "2026-10-01", "category": "Lab",
+        self.assertEqual(r["timeline"], [{"month": 0, "date": "2026-10-01", "category": "Lab",
                                           "measure": "Ferritin", "value": 12, "unit": None,
                                           "unit_reported": "unclear (not sure)", "status": "unit_unclear",
                                           "source": "entered by patient"}])
@@ -301,6 +301,31 @@ class TestConverterV2(unittest.TestCase):
         with self.assertRaises(ValueError):
             A.convert(doc(lab_files="report.pdf"))
         self.assertEqual(list(r["provenance"]["biological"]), ["Free T4"])
+
+    def test_lab_history_becomes_a_dated_timeline(self):
+        imported = {"source": "health_record"}
+        r = A.convert(doc({"age": 40},
+                          labs={"Ferritin": {"value": 19, "unit": "ng/mL", "date": "2026-11-10", **imported}},
+                          lab_history=[{"test": "Ferritin", "value": 38, "unit": "ng/mL", "date": "2026-03-02", **imported},
+                                       {"test": "Ferritin", "value": 19, "unit": "ng/mL", "date": "2026-11-10", **imported},
+                                       {"test": "TSH", "value": 1.8, "unit": "mIU/L", "date": "2026-07-15", **imported}]))
+        ferritin = [(t["month"], t["date"], t["value"]) for t in r["timeline"] if t["measure"] == "Ferritin"]
+        # Months count from her earliest dated result; the latest result isn't repeated.
+        self.assertEqual(ferritin, [(0, "2026-03-02", 38), (8, "2026-11-10", 19)])
+        self.assertEqual([t["month"] for t in r["timeline"] if t["measure"] == "TSH"], [4])
+        self.assertEqual({t["source"] for t in r["timeline"]}, {"imported from her health record (FHIR)"})
+        self.assertIn("imported from her health record", r["provenance"]["biological"]["Ferritin"]["source"])
+        self.assertIn("imported from her health record", r["provenance"]["timeline"]["source"])
+        # An earlier result alone doesn't fill in the current lab: biological is her latest typed or imported value.
+        self.assertEqual(next(b for b in r["biological"] if b["test"] == "TSH")["status"], "missing")
+
+    def test_bad_lab_history_rejected(self):
+        for history in ["Ferritin 38", [{"value": 38, "unit": "ng/mL", "date": "2026-03-02"}],
+                       [{"test": "Ferritin", "value": 38, "unit": "ng/mL"}],
+                       [{"test": "Vitamin D", "value": 30, "unit": "ng/mL", "date": "2026-03-02"}],
+                       [{"test": "Ferritin", "value": 38, "unit": "ng/mL", "date": "2026-03-02", "source": "email"}]]:
+            with self.assertRaises(ValueError, msg=history):
+                A.convert(doc(lab_history=history))
 
     def test_bad_labs_rejected(self):
         for labs in [{"Vitamin D": {"value": 1, "unit": "ng/mL"}}, {"TSH": {"value": 1, "unit": "mg"}},
