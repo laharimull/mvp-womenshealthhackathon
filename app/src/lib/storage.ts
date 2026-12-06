@@ -3,6 +3,7 @@
 // can sign in on this device and see what she chose to share; "Delete my data" (Sharing screen) erases it.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { clearDraft } from '@/lib/draft';
 import { clearLabs } from '@/lib/labs';
 import { forgetProfilePhoto } from '@/lib/profilePhoto';
 import { forgetRequests } from '@/lib/requests';
@@ -33,6 +34,8 @@ export interface Assessment {
   /** Names of lab report files saved on "My lab results" when she finished (the files stay on the device). */
   lab_files?: string[];
   labs_entered?: number;
+  /** Her own note about this check-in (optional). */
+  note?: string;
   /** Engine output for these answers, when the server could be reached (rule-based; stays on the device). */
   engine?: { output: import('@/lib/engine').EngineOutput; received_at: string } | null;
 }
@@ -74,6 +77,7 @@ export async function signOut(): Promise<void> {
 /** Erases the client's data on this device: assessments, profile photo, lab files, connections, consent log, salon records, lab requests. */
 export async function deleteMyData(clientId: string): Promise<void> {
   await clearLabs();
+  await clearDraft();
   await forgetProfilePhoto(clientId);
   await forgetSalonRecords(clientId);
   await forgetRequests(clientId);
@@ -94,6 +98,20 @@ export async function addAssessment(a: Assessment): Promise<void> {
 export async function setAssessmentEngine(recordId: string, engine: NonNullable<Assessment['engine']>): Promise<void> {
   const all = await getAssessments();
   await AsyncStorage.setItem(ASSESSMENTS_KEY, JSON.stringify(all.map((a) => (a.record_id === recordId ? { ...a, engine } : a))));
+}
+
+/** Saves (or clears) her personal note on one assessment. */
+export async function setAssessmentNote(recordId: string, note: string): Promise<void> {
+  const all = await getAssessments();
+  await AsyncStorage.setItem(ASSESSMENTS_KEY, JSON.stringify(all.map((a) =>
+    a.record_id === recordId ? { ...a, note: note.trim() || undefined } : a)));
+}
+
+/** Changes her display name (email stays: it identifies her sharing and consent records). */
+export async function renameUser(name: string): Promise<void> {
+  const u = await getUser();
+  if (!u || !name.trim()) return;
+  await saveUser({ ...u, name: name.trim() });
 }
 
 export function homeFor(role: Role): '/consumer' | '/provider' | '/stylist' {

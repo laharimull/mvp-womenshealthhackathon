@@ -7,19 +7,24 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Avatar } from '@/components/Avatar';
 import { Botanical, PageBackdrop } from '@/components/Botanical';
 import { Wordmark } from '@/components/Brand';
-import { SignOut } from '@/components/SignOut';
+import { SectionIcon } from '@/components/SectionIcon';
+import { TabBar } from '@/components/TabBar';
 import { Body, Button, Card, Screen, Title } from '@/components/ui';
+import { type Draft, getDraft, percentDone } from '@/lib/draft';
+import { day, nextCheckIn, shortDay } from '@/lib/history';
 import { getProfilePhoto, setProfilePhoto } from '@/lib/profilePhoto';
 import { accountId } from '@/lib/sharing';
 import { type Assessment, getAssessments, getUser } from '@/lib/storage';
-import { colors, space, type } from '@/lib/theme';
+import { colors, fonts, space, type } from '@/lib/theme';
 
 export default function ConsumerHome() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [photo, setPhoto] = useState<string | null>(null);
   const [assessments, setAssessments] = useState<Assessment[]>([]);
+  const [draft, setDraft] = useState<Draft | null>(null);
   const latest = assessments.find((a) => a.engine)?.engine ?? null;
+  const draftPct = draft ? percentDone(draft.state) : 0;
 
   useFocusEffect(
     useCallback(() => {
@@ -29,6 +34,7 @@ export default function ConsumerHome() {
         setPhoto(u ? await getProfilePhoto(accountId(u.email)) : null);
       });
       getAssessments().then(setAssessments);
+      getDraft().then(setDraft);
     }, []),
   );
 
@@ -47,51 +53,61 @@ export default function ConsumerHome() {
         <Wordmark size={34} />
         <Avatar name={name} uri={photo} size={52} onPress={choosePhoto} testID="avatar" />
       </SafeAreaView>
-      <Screen footer={<SignOut />} transparent>
+      <Screen transparent tabs={<TabBar active="home" />}>
       <Title>{first ? `Hello, ${first}` : 'Hello'}</Title>
 
       <View style={styles.hero} testID="hero-card">
         <View style={styles.heroArt}><Botanical width={190} height={170} /></View>
+        <View style={styles.heroIcon}><SectionIcon section="assessment" colour={colors.primary} size={22} /></View>
         <Text style={styles.heroTitle}>Check in with your body</Text>
         <Text style={styles.heroBody}>
-          A few questions about your hair, your health and your cycle. It takes about 5 minutes.
+          {draft
+            ? `You're ${draftPct}% of the way through. Pick up where you left off.`
+            : 'A few questions about your hair, your health and your cycle.'}
         </Text>
-        <Button label="Start assessment" onPress={() => router.push('/assessment')} testID="start-assessment"
-          style={styles.heroButton} variant="secondary" />
+        <Text style={styles.heroMeta}>{draft ? `Started ${day(draft.updated_at)}` : 'About 5 minutes'}</Text>
+        {draft ? <View style={styles.track}><View style={[styles.fill, { width: `${Math.max(draftPct, 4)}%` }]} /></View> : null}
+        <Button label={draft ? 'Continue assessment' : assessments.length ? 'Start a new check-in' : 'Start assessment'}
+          onPress={() => router.push('/assessment')} testID="start-assessment" style={styles.heroButton} variant="secondary" />
+        {!draft && latest ? (
+          <Button label="View my latest results" onPress={() => router.push('/profile')} testID="view-results"
+            style={styles.heroGhost} variant="secondary" />
+        ) : null}
       </View>
 
-      <Card title="My timeline" testID="timeline-card">
-        {assessments.length === 0 ? (
-          <Body muted>Your assessments will appear here.</Body>
-        ) : (
-          assessments.map((a) => (
-            <Body key={a.record_id}>
-              {new Date(a.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}: assessment completed,{' '}
-              {Object.keys(a.answers).length} answers
-              {a.accepted_suggestions.length ? `, ${a.accepted_suggestions.length} added from your own words` : ''}
-              {a.labs_entered ? `, ${a.labs_entered} lab results` : ''}
-              {a.lab_files?.length ? ` (${a.lab_files.length} lab ${a.lab_files.length === 1 ? 'file' : 'files'} saved)` : ''}
-            </Body>
-          ))
-        )}
-      </Card>
-
-      <Card title="Sharing" testID="sharing-card">
-        <Body muted>Choose which stylists and healthcare providers can see what. Nothing is shared until you say so.</Body>
-        <Button label="Sharing and consent" variant="secondary" onPress={() => router.push('/sharing')} testID="open-sharing" />
-      </Card>
+      {assessments.length ? (
+        <View style={styles.stats} testID="overview">
+          <Stat label="Last check-in" value={shortDay(assessments[0].created_at)} />
+          <Stat label="Check-ins" value={String(assessments.length)} />
+          <Stat label="Next suggested" value={shortDay(nextCheckIn(assessments[0].created_at))} />
+        </View>
+      ) : null}
 
       <Card title="My signal profile" testID="signal-profile-card">
         <Body muted>
           {latest
-            ? `Signals worth discussing with a clinician, from your assessment on ${new Date(latest.received_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}.`
+            ? `Signals worth discussing with a clinician, from your check-in on ${day(latest.received_at)}.`
             : 'Finish an assessment to see signals worth discussing, your lab results compared with women your age, and questions to ask.'}
         </Body>
         <Button label={latest ? 'Open my signal profile' : 'See an example profile'} variant="secondary"
           testID="open-profile"
           onPress={() => router.push(latest ? '/profile' : { pathname: '/profile', params: { example: 'SAN-005' } })} />
       </Card>
+
+      <Card title="Sharing" testID="sharing-card">
+        <Body muted>Choose which stylists and healthcare providers can see what. Nothing is shared until you say so.</Body>
+        <Button label="Sharing and consent" variant="secondary" onPress={() => router.push('/sharing')} testID="open-sharing" />
+      </Card>
       </Screen>
+    </View>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.stat} accessible accessibilityLabel={`${label}: ${value}`}>
+      <Text style={styles.statValue} numberOfLines={1} adjustsFontSizeToFit>{value}</Text>
+      <Text style={styles.statLabel}>{label}</Text>
     </View>
   );
 }
@@ -107,4 +123,16 @@ const styles = StyleSheet.create({
   heroTitle: { ...type.heading, color: colors.primaryText, maxWidth: '78%' },
   heroBody: { ...type.body, color: colors.primaryText, opacity: 0.92, maxWidth: '80%' },
   heroButton: { marginTop: space.sm, borderColor: colors.background, backgroundColor: colors.background },
+  heroGhost: { borderColor: colors.primaryText, backgroundColor: 'transparent' },
+  heroIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.blush, alignItems: 'center', justifyContent: 'center' },
+  heroMeta: { ...type.small, color: colors.primaryText, opacity: 0.8 },
+  track: { height: 8, borderRadius: 4, backgroundColor: 'rgba(250,247,238,0.25)', overflow: 'hidden', marginTop: space.xs },
+  fill: { height: 8, borderRadius: 4, backgroundColor: colors.blush },
+  stats: { flexDirection: 'row', gap: space.sm },
+  stat: {
+    flex: 1, backgroundColor: colors.surface, borderRadius: 16, borderWidth: 1, borderColor: colors.border,
+    paddingVertical: space.md, paddingHorizontal: space.sm, alignItems: 'center', gap: 2,
+  },
+  statValue: { fontFamily: fonts.display, fontSize: 17, lineHeight: 24, color: colors.text },
+  statLabel: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18, color: colors.textMuted, textAlign: 'center' },
 });

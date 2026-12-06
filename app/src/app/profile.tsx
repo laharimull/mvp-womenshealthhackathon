@@ -13,13 +13,14 @@ import { type EngineOutput, SAVED } from '@/lib/engine';
 import { getAssessments } from '@/lib/storage';
 
 export default function SignalProfile() {
-  const { example } = useLocalSearchParams<{ example?: string }>();
+  const { example, record } = useLocalSearchParams<{ example?: string; record?: string }>();
   const [mine, setMine] = useState<{ output: EngineOutput; received_at: string } | null | undefined>(undefined);
 
   useFocusEffect(
     useCallback(() => {
-      getAssessments().then((all) => setMine(all.find((a) => a.engine)?.engine ?? null));
-    }, []),
+      getAssessments().then((all) =>
+        setMine((record ? all.find((a) => a.record_id === record && a.engine) : all.find((a) => a.engine))?.engine ?? null));
+    }, [record]),
   );
 
   const saved = example ? SAVED[example] : undefined;
