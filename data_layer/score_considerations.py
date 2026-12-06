@@ -66,6 +66,24 @@ CONSIDERATION_TARGET, URGENT_TARGET = 90.0, 100.0
 KEY_LABEL = "Scored against an AI-drafted answer key (not blind, not clinician-reviewed)"
 D_LABEL = "keyword-coded"
 KNOWN_GAP_NOTE = "known engine gap: no rule can raise it; kept in the key"
+# Rules that work as written but can't raise their code in some cases (not bugs; not changed before scoring).
+RULE_NOTES = [
+    "R-THY-LAB-03 (THYROID_AUTOIMMUNITY) fires only when TSH is also above the NHANES range (R-THY-LAB-01), by the "
+    "draft rule's design: \"Do not fire on TPO alone\" (rules.csv, EV-THY-04). Raised TPO antibodies with TSH in range "
+    "(SAN-005: TPO 991.4 IU/mL, TSH 4.62 mIU/L within 0.50-8.21) are missed. DRAFT, not BLOCKED; a question for the "
+    "clinician review, not changed here.",
+]
+
+
+def reading_note(results: list[dict]) -> list[str]:
+    """'How to read these results', with n counted from the scored rows (one condition's worth)."""
+    cases = {r["case_id"]: len(r["expected"]) for r in results if r["considerations_filled"]}
+    return ["How to read these results:",
+            "  - Extra codes (raised but not in the key) are reported, not penalized: the % is recall of the key's codes.",
+            "  - C equals B by design: evidence supports and cites signals, it doesn't add them, so C raises the same codes as B.",
+            f"  - n = {sum(cases.values())} expected codes across {len(cases)} cases: one case moves a score by several points.",
+            "  - Scored against an AI-drafted answer key (not blind, not clinician-reviewed); condition D is keyword-coded.",
+            *[f"  - {n}" for n in RULE_NOTES]]
 
 
 class AnswerKeyLocked(PermissionError):
@@ -317,6 +335,7 @@ def report(results: list[dict], show_d_matches=False, mapping=None, splits=tuple
             lines.append(f"\n== {label}: no output files ==")
             continue
         lines.append(f"\n== {label} ==")
+        lines.extend(reading_note(in_split))
         for c in CONDITIONS:
             rs = [r for r in in_split if r["condition"] == c]
             if not rs:

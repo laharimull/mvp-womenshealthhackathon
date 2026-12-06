@@ -262,6 +262,25 @@ class TestScorer(unittest.TestCase):
         self.assertEqual(sc.known_gaps(sc.load_signal_codes()), ["DIET_NUTRITION"])
         self.assertEqual(sc.excluded_rules(sc.load_signal_codes()), ["OOS-01"])
 
+    def test_how_to_read_note(self):
+        key = pd.DataFrame([{"case_id": "SAN-001", "expected_considerations": "IRON_STATUS;MISSING_DATA", "expected_urgent_flags": "none"},
+                            {"case_id": "SAN-002", "expected_considerations": "MIDLIFE_TRANSITION", "expected_urgent_flags": "none"}])
+        text = sc.report(sc.score(self.outputs, key))
+        self.assertIn("How to read these results:", text)
+        self.assertIn("n = 3 expected codes across 2 cases", text)
+        self.assertIn("Extra codes (raised but not in the key) are reported, not penalized", text)
+        self.assertIn("C equals B by design", text)
+        self.assertIn("R-THY-LAB-03", text)
+
+    def test_thyroid_antibody_note_matches_the_rule_and_san_005(self):
+        rule = RULES.set_index("rule_id").loc["R-THY-LAB-03"]
+        self.assertIn("(R-THY-LAB-01 fired)", rule.logic)
+        self.assertIn("Do not fire on TPO alone", rule.uncertainty_note)
+        self.assertTrue(rule.review_status.startswith("DRAFT"))
+        labs = {l["test"]: l for l in json.loads((DATA_LAYER / "bundles" / "condition_BCD" / "development" / "SAN-005.json").read_text())["biological"]}
+        self.assertLess(labs["TSH"]["value"], labs["TSH"]["reference"]["p97.5"])
+        self.assertGreater(labs["TPO antibodies"]["value"], labs["TPO antibodies"]["reference"]["p97.5"])
+
     def test_split_option_scores_one_split(self):
         text = sc.report([], splits=("development",))
         self.assertIn("Development", text)

@@ -93,6 +93,12 @@ SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py --key ai_draft --
 `--key` defaults to `clinician` (`fill_sheet.csv`, for the future clinician key). The scorer checks the key first
 and stops on any problem.
 
+Every report starts each split with **"How to read these results"**: extras are reported, not penalized; C equals B
+by design (evidence supports and cites signals, it doesn't add them); n expected codes across n cases; the key's
+status. It also notes that **R-THY-LAB-03** (thyroid antibodies) fires only together with a raised TSH, by the
+draft rule's design ("Do not fire on TPO alone"), so SAN-005 (TPO 991.4 IU/mL, TSH 4.62 mIU/L in range) misses
+THYROID_AUTOIMMUNITY. It's DRAFT, not BLOCKED and not a bug; left unchanged for the clinician review.
+
 Held-out cases only at the final evaluation, once: `ENGINE_HELD_OUT=1 npm run export-scoring -- --held-out`.
 How engine output becomes codes: `server/src/evaluation/signal_codes.csv` (by rule ID, conditions A-C) and
 `d_keywords.csv` (by keyword, condition D); see the docstring of `score_considerations.py`.
