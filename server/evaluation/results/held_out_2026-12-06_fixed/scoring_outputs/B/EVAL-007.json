@@ -1,0 +1,149 @@
+{
+ "case_id": "EVAL-007",
+ "condition": "B",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-007",
+  "condition": "B",
+  "synthetic": true,
+  "signals": [],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-01",
+    "item": "No ferritin result",
+    "question": "Has my ferritin (iron stores) been checked?"
+   }
+  ],
+  "advocacy_questions": [
+   "Has my ferritin (iron stores) been checked?"
+  ],
+  "care_navigation": [],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "55-60",
+    "p2_5": 0.39,
+    "p97_5": 28.57,
+    "value": 0.42,
+    "position": "within",
+    "text": "TSH: 0.42 mIU/L. Among women aged 55-60 in a US health survey (NHANES), the middle 95% ranged from 0.39 to 28.57 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "55-60",
+    "p2_5": 0.64,
+    "p97_5": 1.13,
+    "value": 0.72,
+    "position": "within",
+    "text": "Free T4: 0.72 ng/dL. Among women aged 55-60 in a US health survey (NHANES), the middle 95% ranged from 0.64 to 1.13 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "55-60",
+    "p2_5": 0.18,
+    "p97_5": 412.92,
+    "value": 0.4,
+    "position": "within",
+    "text": "TPO antibodies: 0.4 IU/mL. Among women aged 55-60 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 412.92 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "55-60",
+    "p2_5": 0.6,
+    "p97_5": 71.98,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 55-60 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 71.98 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": null,
+    "status": "missing",
+    "age_band": null,
+    "p2_5": null,
+    "p97_5": null,
+    "value": null,
+    "position": null,
+    "text": "No Ferritin result on file."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": "Menopause",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": 47,
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [],
+  "data_gaps": [
+   {
+    "domain": "iron",
+    "item": "Ferritin",
+    "status": "missing",
+    "line": "No ferritin result on file"
+   }
+  ],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "No signals in the current scope were found from the information available. Information that would help: No ferritin result.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: MI-IRON-01"
+   },
+   {
+    "step": "citations",
+    "detail": "condition B: evidence withheld, no citations"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

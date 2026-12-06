@@ -291,6 +291,246 @@
     ]
    }
   ],
+  "retrieved_evidence": [
+   {
+    "evidence_id": "EV-IRON-29",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
+    "link": "https://doi.org/10.1038/s41430-021-01047-5",
+    "claim": "In 554 non-anaemic menstruating women, ferritin of 20 ug/L or less was linked to self-reported recent hair loss (OR 2.26); causation was not shown.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 6,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_SHED",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-011",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "<= 20 ug/L",
+      "her_value": "Ferritin 8.83 ng/mL",
+      "applies_when": "Non-anaemic menstruating women 18-50"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-30",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
+    "link": "https://doi.org/10.1038/s41430-021-01047-5",
+    "claim": "In 554 non-anaemic menstruating women, ferritin of 50 ug/L or less was not linked to recent hair loss after adjustment.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 6,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_SHED",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-012",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "<= 50 ug/L",
+      "her_value": "Ferritin 8.83 ng/mL",
+      "applies_when": "Same study; null for hair loss"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 suggests a serum ferritin of 30 ng/mL or less, rather than 15, to diagnose iron deficiency in adults, including menstruating women (conditional, low certainty).",
+    "type": "diagnostic_threshold",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron"
+    ],
+    "group": "iron",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-001",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "<= 30 ug/L",
+      "her_value": "Ferritin 8.83 ng/mL",
+      "applies_when": "Adults incl. menstruating; no inflammation"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 notes that ferritin up to 50 ng/mL can indicate iron deficiency in people with symptoms or ongoing risk factors, and lists diffuse non-scarring hair loss as a sign.",
+    "type": "diagnostic_threshold",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-002",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "<= 50 ug/L",
+      "her_value": "Ferritin 8.83 ng/mL",
+      "applies_when": "Symptoms of iron deficiency or ongoing risk factors"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-43",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Cheng T, Fang H, Wang Y, et al. The Diagnostic Value of Serum Ferritin for Telogen Effluvium: A Cross-Sectional Comparative Study. Clin Cosmet Investig Dermatol. 2021. PMID: 33603430; DOI: 10.2147/CCID.S291170",
+    "link": "https://doi.org/10.2147/CCID.S291170",
+    "claim": "In Chinese women aged 15 to 40, ferritin separated telogen effluvium from healthy controls only moderately (AUC 0.735); no validated diagnostic cut-off resulted.",
+    "type": "diagnostic_accuracy",
+    "output_scope": "clinician_only",
+    "clinician_only": true,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-013",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "< 24.45 ug/L",
+      "her_value": "Ferritin 8.83 ng/mL",
+      "applies_when": "TE vs healthy controls, Chinese women 15-40"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   }
+  ],
+  "retrieved_citations": [
+   {
+    "evidence_id": "EV-IRON-29",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-29",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-30",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-30",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-43",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-43",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   }
+  ],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
@@ -308,6 +548,10 @@
    {
     "step": "citations",
     "detail": "8 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "5 rows (cross-domain 0, iron 5, thyroid 0, midlife 0) from 13 candidates; 10 citations verified, 0 rejected"
    },
    {
     "step": "boundaries",

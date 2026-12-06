@@ -115,6 +115,8 @@
    }
   ],
   "cited_evidence": [],
+  "retrieved_evidence": [],
+  "retrieved_citations": [],
   "data_gaps": [
    {
     "domain": "iron",
@@ -139,6 +141,10 @@
    {
     "step": "citations",
     "detail": "0 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "0 rows (cross-domain 0, iron 0, thyroid 0, midlife 0) from 0 candidates; 0 citations verified, 0 rejected"
    },
    {
     "step": "boundaries",

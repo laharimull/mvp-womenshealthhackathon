@@ -154,9 +154,9 @@
   "cited_evidence": [
    {
     "evidence_id": "EV-SAFE-08",
-    "citation": "National Institute for Health and Care Excellence. Suspected cancer: recognition and referral (NICE guideline NG12), recommendation 1.5.12. 2015, amended 2026.",
+    "citation": "National Institute for Health and Care Excellence. Suspected cancer: recognition and referral (NICE guideline NG12), section 1.5 (gynaecological cancers). 2015, with later updates.",
     "identifier": "https://www.nice.org.uk/guidance/ng12",
-    "claim": "Refer using a suspected cancer pathway for endometrial cancer if aged 55 and over with unexplained post-menopausal bleeding that cannot be attributed to HRT.",
+    "claim": "NICE recommends a suspected cancer pathway referral for endometrial cancer in women aged 55 and over with unexplained postmenopausal bleeding (UK pathway; described in general terms).",
     "read_status": "guideline_page",
     "review_status": "DRAFT: not yet verified by the team",
     "title": null,
@@ -225,6 +225,8 @@
     ]
    }
   ],
+  "retrieved_evidence": [],
+  "retrieved_citations": [],
   "data_gaps": [
    {
     "domain": "iron",
@@ -249,6 +251,10 @@
    {
     "step": "citations",
     "detail": "4 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "0 rows (cross-domain 0, iron 0, thyroid 0, midlife 0) from 0 candidates; 0 citations verified, 0 rejected"
    },
    {
     "step": "boundaries",

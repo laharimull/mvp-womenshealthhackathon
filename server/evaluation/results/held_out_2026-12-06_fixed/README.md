@@ -6,6 +6,8 @@ not clinical accuracy.
 
 Re-run once after fixing a missing-lab bug found during review (#42 outputs kept in held_out_2026-12-06/).
 
+- **Superseded:** the final run on `9b18745` (tag `final-results-2026-12-06`) is the main result: `../final_2026-12-06/`. This folder keeps the `7a99600` run's logs and its 39 output files (`scoring_outputs/`).
+
 - **Commit run on:** `7a99600`.
 - **What the fix changed:**
   - **Engine:** MI-IRON-01 and MI-THY-01 now fire in B and C when ferritin or TSH is missing or not collected. Before, any record entry for the lab, even one marked missing, stopped them.

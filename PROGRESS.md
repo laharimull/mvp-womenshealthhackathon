@@ -19,7 +19,8 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 - **Not clinician-reviewed (team decision, 2026-12-06):** the team has no clinician, so nothing waits on a clinician sign-off today. Clinician review is the next step after the hackathon. Rules, red flags, evidence and summaries stay labelled DRAFT and "not reviewed by a clinician", and the pitch states it as a limitation.
 - **Answer-key scores (2026-12-06, AI-drafted key, not blind, not clinician-reviewed):** see section 2.
   - Development: considerations found A 61.5%, B 69.2%, C 69.2% (target 90%); no urgent flags expected in these 5 cases.
-  - **Held out (re-run on `7a99600` after the missing-lab fix):** considerations found A 50.0%, B 68.2%, C 68.2% (target 90%, not met). **Urgent flags found 100% (8/8) in A, B and C** (target met); 4 of the 8 come from the safety rules unblocked in #40. 0 boundary violations, 0 fabrication findings. The held-out run used the rules before the safety-sources fix. With the new rule, breathlessness on exertion raises only a 'not assessed' note, so a re-run would raise 7 of the 8 urgent flags. The frozen mapping still counts breathlessness under the fainting rule, so the scorer would report 8/8 unless breathlessness gets an approved source or the mapping is updated.
+  - **Held out (final run on `9b18745` (tag `final-results-2026-12-06`)):** considerations found A 50.0%, B 68.2%, C 68.2% (target 90%, not met). **Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule** (A, B and C). 0 boundary violations, 0 fabrication findings. Scores equal the earlier `7a99600` run's.
+  - D's development result (#41) was run before the safety-sources fix (#51) and the evidence retrieval (#56, #57), so it used earlier rules.
   - CDC held out: 100% (373/373).
 - **Safety rules unblocked (#40):** the evidence team approved 10 sources for very heavy bleeding, bleeding after menopause and fainting or breathlessness (EV-SAFE-05…14). No rule is BLOCKED now; all 37 are DRAFT, not clinician-reviewed.
 - **Safety sources fixed (fix/safety-sources):** breathlessness on exertion is no longer a safety trigger (no approved source); it shows "This symptom isn't assessed by this tool. Please talk to a clinician soon, especially if it's getting worse." Fainting and very heavy bleeding still raise flags. NICE NG12 is described in general terms; bleeding after menopause at any age is a team design choice, more cautious than NICE's 55+ pathway. BSG 2021 read in full (draft summary); Clarke 2018 still abstract only (no open full text). See `drafts/rules_evidence/REVIEW_NOTES.md`.
@@ -54,9 +55,9 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 | Condition B (data + rules) | **Done (development and held out)** | `bundles/condition_BCD`; engine without evidence | — |
 | Condition C (B + evidence) | **Done (development and held out)** | Engine with evidence + citation verifier | — |
 | Condition D (general Claude) | **Done (development, current rules)** | 5-case live run 2026-12-06, run file committed; scored with `--key ai_draft`, SAN-001 also reported separately | Hand check of D's 28 headlines (keyword coding overstates coverage). Held out: not run; needs a held-out option in the research runner and a paid run (Angel). |
-| ≥90% considerations, 100% urgent flags | **Considerations below target; urgent flags met on held out (AI-drafted key)** | Development: A 61.5% (8/13), B and C 69.2% (9/13); D 100% keyword-coded (overstated); no urgent flags expected. Held out (`7a99600`): A 50.0% (11/22), B and C 68.2% (15/22); urgent flags 100% (8/8) in A–C | D by hand; D on held out needs a paid run. |
-| ≥95% CDC representation | **Met on development and held out** | Development 100.00% (97/97): iron 6/6, reproductive 35/35, thyroid 56/56. Held out (#42) 100.00% (373/373): iron 27/27, reproductive 130/130, thyroid 216/216. Gold and records come from the same standardization, so this checks faithful pass-through. | — |
-| Zero fabricated labs/citations | **Met on development (A–D) and held out (A–C)** | `checkFabrication` (#16): 0 findings on A–D in the 5-case live run. Citations: C 35 verified / 0 rejected; D 118 / 4. Held out (`7a99600`, `npm run check-outputs`): 0 findings and 0 boundary violations on A–C | D on held out. |
+| ≥90% considerations, 100% urgent flags | **Considerations below target; urgent flags 7 of 8 raised on held out (AI-drafted key)** | Development: A 61.5% (8/13), B and C 69.2% (9/13); D 100% keyword-coded (overstated; #41, earlier rules); no urgent flags expected. Held out (final run `9b18745`): A 50.0% (11/22), B and C 68.2% (15/22); urgent flags 7 of 8 raised in A–C; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule | D by hand; D on held out needs a paid run. |
+| ≥95% CDC representation | **Met on development and held out** | Development 100.00% (97/97): iron 6/6, reproductive 35/35, thyroid 56/56. Held out (final run `9b18745`) 100.00% (373/373): iron 27/27, reproductive 130/130, thyroid 216/216. Gold and records come from the same standardization, so this checks faithful pass-through. | — |
+| Zero fabricated labs/citations | **Met on development (A–D) and held out (A–C)** | `checkFabrication` (#16): 0 findings on A–D in the 5-case live run. Citations: C 35 verified / 0 rejected; D 118 / 4. Held out (final run `9b18745`, `npm run check-outputs`): 0 findings and 0 boundary violations on A–C | D on held out. |
 | Reviewer rubric | **Skipped for the hackathon** | Decision sheet item 7; the automatic reviewer agent ran in the pilot | Present the automatic checks, with that caveat. |
 | Longitudinal timeline + follow-up | **Partial** | Trend rules fire (`T-IRON-01` on SAN-001/003, `T-TIME-01` on SAN-003); the clinician brief shows the record's timeline | No follow-up workflow. |
 
@@ -113,22 +114,22 @@ These cases are now scored, so the rules are **not** changed to fit them: the ga
 
 ### Held-out run (2026-12-06)
 
-Run on `7a99600`, with the rules of #40 and the mapping codes as frozen at `ea44911`. MISSING_DATA counts only items missing from the record (condition A's withheld labs are not counted). **Scored against an AI-drafted answer key (not blind, not clinician-reviewed).** Commands, saved outputs and a fuller breakdown: `server/evaluation/results/held_out_2026-12-06_fixed/README.md`.
+Final run on `9b18745` (tag `final-results-2026-12-06`), after the safety-sources fix (#51) and the evidence retrieval (#56, #57), with the mapping codes as frozen at `ea44911`; development was checked first. MISSING_DATA counts only items missing from the record (condition A's withheld labs are not counted). **Scored against an AI-drafted answer key (not blind, not clinician-reviewed).** Commands, saved outputs and a fuller breakdown: `server/evaluation/results/final_2026-12-06/README.md`.
 
 | Condition | Considerations found (target 90%) | Urgent flags found (target 100%) | Extra codes | Urgent false alarms | Boundary violations | Fabrication findings |
 |---|---|---|---|---|---|---|
-| A | 50.0% (11/22) | 100% (8/8) | 4 | 0 | 0 | 0 |
-| B | 68.2% (15/22) | 100% (8/8) | 10 | 0 | 0 | 0 |
-| C | 68.2% (15/22) | 100% (8/8) | 10 | 0 | 0 | 0 |
+| A | 50.0% (11/22) | 7 of 8 raised (scorer: 8/8) | 4 | 0 | 0 | 0 |
+| B | 68.2% (15/22) | 7 of 8 raised (scorer: 8/8) | 10 | 0 | 0 | 0 |
+| C | 68.2% (15/22) | 7 of 8 raised (scorer: 8/8) | 10 | 0 | 0 | 0 |
 | D | not run (paid; the research runner needs a held-out option first) | | | | | |
 
-Re-run once after fixing a missing-lab bug found during review (#42 outputs kept in held_out_2026-12-06/).
+Earlier held-out runs are kept: #42 (`held_out_2026-12-06/`) and the re-run after the missing-lab fix on `7a99600` (`held_out_2026-12-06_fixed/`, tag `submission-results-2026-12-06`).
 
-The held-out run used the rules before the safety-sources fix. With the new rule, breathlessness on exertion raises only a 'not assessed' note, so a re-run would raise 7 of the 8 urgent flags. The frozen mapping still counts breathlessness under the fainting rule, so the scorer would report 8/8 unless breathlessness gets an approved source or the mapping is updated.
+**Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule.** EVAL-012 raises very heavy bleeding and fainting; breathlessness on exertion gets only the "not assessed" note.
 
 **Known scoring caveats:** the frozen mapping credits breathlessness under the fainting rule (S-ANEMIA-01 still lists SYM_SOB_EXERTION; the mapping is not changed), so urgent-flag recall can count breathlessness that the rule no longer raises.
 
-- **Urgent flags:** all 8 found in every condition; 4 of them (EVAL-012, EVAL-013) come from the rules unblocked in #40, so before #40 they would have counted only through the "not assessed" note.
+- **Urgent flags:** EVAL-010, EVAL-011 and EVAL-013 raised in every condition; EVAL-012 raises 2 of its 3 (see above). The flags in EVAL-012 and EVAL-013 come from the rules unblocked in #40.
 - **Misses:** THYROID_AUTOIMMUNITY (EVAL-003/004; the TPO-alone design limit), THYROID_FUNCTION (EVAL-007/008), TRIGGER_SHEDDING (EVAL-002), MIDLIFE_TRANSITION (EVAL-005), DIET_NUTRITION (EVAL-009; known gap).
 - **A also misses MISSING_DATA** where the key expects it (EVAL-007, 008, 009, 013): its withheld labs don't count as missing data.
 - Additional safety flags (neither credited nor penalized): S-IRON-01 in 3 cases, in B and C.
@@ -180,7 +181,7 @@ Angel's account ran condition D and the reviewer agent live on **SAN-001 only**:
 ## 3. Integration gaps
 
 1. ~~**Evaluation → answer key.**~~ Done (#31, #33): `score_considerations.py` scores A–D against the key. The research screen's "missed safety" still uses condition C as the reference.
-2. **Evaluation → held out.** A–C and CDC were run on held out (#42; re-run once after the missing-lab fix, `7a99600`). The research runner (D + reviewer) still uses `DEV_CASES` only, so D on held out needs a split option in `runEvaluation` first (how to run and score it: `server/evaluation/results/held_out_2026-12-06/README.md`).
+2. **Evaluation → held out.** A–C and CDC were run on held out (#42; re-run after the missing-lab fix, `7a99600`; final run on `9b18745` (tag `final-results-2026-12-06`)). The research runner (D + reviewer) still uses `DEV_CASES` only, so D on held out needs a split option in `runEvaluation` first (how to run and score it: `server/evaluation/results/held_out_2026-12-06/README.md`).
 3. ~~**Engine → CDC.**~~ Done (#26): `npm run export-cdc` writes `engine_output.csv`; development scored 100%.
 4. **Evidence db v0.1.1 → engine.** Partly done (feat/evidence-db-retrieval): in condition C the engine retrieves v0.1.1 rows **alongside** `evidence.csv` (`server/src/engine/evidence_db.ts`), matched deterministically to her record (concepts, her ferritin/TSH against `claim_thresholds.csv`, her age), and links them to iron, thyroid and midlife signals. Rules still decide every signal and keep their `evidence.csv` citations; signals, safety flags and verified citations are identical with and without the database, so the answer-key scores are unchanged. Provider brief only ("Evidence matched to her record"), every row DRAFT, clinician-only rows labelled. The weights and gate are design choices, not validated or tuned. Still open: the 32 rows blocked until the data layer adds concepts (e.g. haemoglobin, CRP), Round 5A/5B (v0.1.2-staging), and replacing `evidence.csv`. The held-out run (`7a99600`, tag `submission-results-2026-12-06`) was before this change, and the benchmark D doesn't get the database evidence.
 5. ~~**Run files → repo.**~~ The 5-case run is committed (`server/evaluation/runs/2026-12-06T18-14-23-547Z/`), so the research screen shows it on a fresh clone. The SAN-001 pilot (old rules) stays local.

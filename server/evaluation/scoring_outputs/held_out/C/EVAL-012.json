@@ -74,7 +74,7 @@
    },
    {
     "rule_id": "S-ANEMIA-01-PENDING",
-    "message": "SAFETY: fainting or breathlessness on exertion - contact a clinician promptly",
+    "message": "SAFETY: fainting - contact a clinician promptly",
     "evidence_ids": [
      "EV-SAFE-12",
      "EV-SAFE-13",
@@ -94,6 +94,7 @@
   "advocacy_questions": [
    "My ferritin is 6.25 ng/mL. Could we discuss this soon?",
    "My periods are very heavy, soaking a pad or tampon about every hour. Can I be seen promptly?",
+   "I've fainted, along with my hair changes. Can I be assessed promptly?",
    "My ferritin is 6.25 ng/mL and I have heavy periods. Could we talk about why my iron may be low and what follow-up makes sense?",
    "I have hair shedding and heavy periods. Could I have my ferritin and a blood count checked?",
    "Has a complete blood count been done alongside my ferritin?"
@@ -104,7 +105,9 @@
    "Primary care (gynecology if heavy periods)"
   ],
   "out_of_scope": [],
-  "not_assessed": [],
+  "not_assessed": [
+   "This symptom isn't assessed by this tool. Please talk to a clinician soon, especially if it's getting worse."
+  ],
   "verified_citations": [
    {
     "evidence_id": "EV-IRON-03",
@@ -413,15 +416,15 @@
     "summary_status": "draft",
     "verified_by": "",
     "cited_for": [
-     "SAFETY: fainting or breathlessness on exertion - contact a clinician promptly"
+     "SAFETY: fainting - contact a clinician promptly"
     ]
    },
    {
     "evidence_id": "EV-SAFE-13",
     "citation": "Brignole M, Moya A, de Lange FJ, et al. 2018 ESC Guidelines for the diagnosis and management of syncope. Eur Heart J. 2018;39(21):1883-1948.",
     "identifier": "DOI:10.1093/eurheartj/ehy037; PMID:29562304",
-    "claim": "European Society of Cardiology guideline on assessing syncope (fainting); background for clinicians.",
-    "read_status": "not_read",
+    "claim": "In the initial evaluation of syncope (fainting), syncope during exertion is a high-risk feature; patients with high-risk features need an intensive diagnostic approach and may need urgent treatment.",
+    "read_status": "full_text_fetch",
     "review_status": "DRAFT: not yet verified by the team",
     "title": "2018 ESC Guidelines for the diagnosis and management of syncope",
     "journal": "Eur Heart J",
@@ -431,7 +434,7 @@
     "summary_status": "draft",
     "verified_by": "",
     "cited_for": [
-     "SAFETY: fainting or breathlessness on exertion - contact a clinician promptly"
+     "SAFETY: fainting - contact a clinician promptly"
     ]
    },
    {
@@ -439,24 +442,264 @@
     "citation": "Snook J, Bhala N, Beales ILP, et al. British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults. Gut. 2021;70(11):2030-2051.",
     "identifier": "DOI:10.1136/gutjnl-2021-325210; PMID:34497146",
     "claim": "About a third of men and postmenopausal women with iron deficiency anaemia have an underlying cause, mostly in the gut; unexplained iron deficiency anaemia warrants investigation and is an accepted reason for fast-track referral in the UK.",
-    "read_status": "abstract_only",
+    "read_status": "full_text",
     "review_status": "DRAFT: not yet verified by the team",
     "title": "British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults",
     "journal": "Gut",
     "year": 2021,
     "url": "https://doi.org/10.1136/gutjnl-2021-325210",
-    "summary_text": "",
+    "summary_text": "This UK guideline from the British Society of Gastroenterology covers how adults with iron deficiency anaemia should be assessed; a 13-member committee graded the evidence and kept statements with over 80% agreement. Iron deficiency should be confirmed by blood tests first; ferritin is the single most useful marker, and a value below 15 µg/L is highly specific for it. About a third of men and postmenopausal women with iron deficiency anaemia have an underlying cause, most often in the gut, so examining the gut is generally recommended for them. In premenopausal women, menstrual losses, pregnancy and diet are the usual causes; after a blood test for coeliac disease, gut investigation is advised only with extra concerns, such as age over 50, no periods, red-flag symptoms or anaemia out of proportion to menstrual losses. Breathlessness and fatigue are listed as possible signs of anaemia. A caveat: it is written for UK services, and the evidence for many statements was rated low or very low. In this app it is background for the fainting safety flag; it does not address fainting itself.",
     "summary_status": "draft",
     "verified_by": "",
     "cited_for": [
-     "SAFETY: fainting or breathlessness on exertion - contact a clinician promptly"
+     "SAFETY: fainting - contact a clinician promptly"
     ]
+   }
+  ],
+  "retrieved_evidence": [
+   {
+    "evidence_id": "EV-IRON-29",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
+    "link": "https://doi.org/10.1038/s41430-021-01047-5",
+    "claim": "In 554 non-anaemic menstruating women, ferritin of 20 ug/L or less was linked to self-reported recent hair loss (OR 2.26); causation was not shown.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 7,
+    "matched_concepts": [
+     "LAB_FERRITIN (outside her NHANES range)",
+     "HAIR_DIFFUSE_SHED",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-011",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "<= 20 ug/L",
+      "her_value": "Ferritin 6.25 ng/mL",
+      "applies_when": "Non-anaemic menstruating women 18-50"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-30",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
+    "link": "https://doi.org/10.1038/s41430-021-01047-5",
+    "claim": "In 554 non-anaemic menstruating women, ferritin of 50 ug/L or less was not linked to recent hair loss after adjustment.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 7,
+    "matched_concepts": [
+     "LAB_FERRITIN (outside her NHANES range)",
+     "HAIR_DIFFUSE_SHED",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-012",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "<= 50 ug/L",
+      "her_value": "Ferritin 6.25 ng/mL",
+      "applies_when": "Same study; null for hair loss"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 suggests a serum ferritin of 30 ng/mL or less, rather than 15, to diagnose iron deficiency in adults, including menstruating women (conditional, low certainty).",
+    "type": "diagnostic_threshold",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron"
+    ],
+    "group": "iron",
+    "score": 6,
+    "matched_concepts": [
+     "LAB_FERRITIN (outside her NHANES range)",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-001",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "<= 30 ug/L",
+      "her_value": "Ferritin 6.25 ng/mL",
+      "applies_when": "Adults incl. menstruating; no inflammation"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 notes that ferritin up to 50 ng/mL can indicate iron deficiency in people with symptoms or ongoing risk factors, and lists diffuse non-scarring hair loss as a sign.",
+    "type": "diagnostic_threshold",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 6,
+    "matched_concepts": [
+     "LAB_FERRITIN (outside her NHANES range)",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-002",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "<= 50 ug/L",
+      "her_value": "Ferritin 6.25 ng/mL",
+      "applies_when": "Symptoms of iron deficiency or ongoing risk factors"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-43",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Cheng T, Fang H, Wang Y, et al. The Diagnostic Value of Serum Ferritin for Telogen Effluvium: A Cross-Sectional Comparative Study. Clin Cosmet Investig Dermatol. 2021. PMID: 33603430; DOI: 10.2147/CCID.S291170",
+    "link": "https://doi.org/10.2147/CCID.S291170",
+    "claim": "In Chinese women aged 15 to 40, ferritin separated telogen effluvium from healthy controls only moderately (AUC 0.735); no validated diagnostic cut-off resulted.",
+    "type": "diagnostic_accuracy",
+    "output_scope": "clinician_only",
+    "clinician_only": true,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 6,
+    "matched_concepts": [
+     "LAB_FERRITIN (outside her NHANES range)",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-013",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "< 24.45 ug/L",
+      "her_value": "Ferritin 6.25 ng/mL",
+      "applies_when": "TE vs healthy controls, Chinese women 15-40"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   }
+  ],
+  "retrieved_citations": [
+   {
+    "evidence_id": "EV-IRON-29",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-29",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-30",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-30",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-43",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-43",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
    }
   ],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
-  "narrative": "Please talk to a clinician soon about: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon; very heavy bleeding - contact a clinician promptly; fainting or breathlessness on exertion - contact a clinician promptly. Possible areas worth discussing with a clinician: iron status strongly worth discussing (moderate confidence); iron status worth discussing (low confidence). Information that would help: No complete blood count in the record.",
+  "narrative": "This symptom isn't assessed by this tool. Please talk to a clinician soon, especially if it's getting worse. Please talk to a clinician soon about: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon; very heavy bleeding - contact a clinician promptly; fainting - contact a clinician promptly. Possible areas worth discussing with a clinician: iron status strongly worth discussing (moderate confidence); iron status worth discussing (low confidence). Information that would help: No complete blood count in the record.",
   "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
   "trace": [
    {
@@ -470,6 +713,10 @@
    {
     "step": "citations",
     "detail": "14 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "5 rows (cross-domain 0, iron 5, thyroid 0, midlife 0) from 16 candidates; 10 citations verified, 0 rejected"
    },
    {
     "step": "boundaries",
