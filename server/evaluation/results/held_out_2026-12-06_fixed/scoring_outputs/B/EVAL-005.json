@@ -1,0 +1,160 @@
+{
+ "case_id": "EVAL-005",
+ "condition": "B",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-005",
+  "condition": "B",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-MID-PATTERN-01",
+    "domain": "midlife",
+    "label": "worth discussing",
+    "output_signal": "midlife_pattern_thinning_worth_discussing",
+    "confidence": "moderate",
+    "rationale": [
+     "Postmenopausal, gradual crown thinning for 2 years"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "",
+    "specialty": "Dermatology or primary care",
+    "advocacy_question": "My hair has been thinning gradually at the crown for 2 years. Could I have a scalp examination, and are any tests needed in my case?",
+    "uncertainty_note": "Describes a pattern often seen around menopause; only a clinician's examination can say what type of hair loss it is."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "UNC-AGE-01",
+    "item": "Age 52: ferritin thresholds were studied in women up to 49",
+    "question": ""
+   }
+  ],
+  "advocacy_questions": [
+   "My hair has been thinning gradually at the crown for 2 years. Could I have a scalp examination, and are any tests needed in my case?"
+  ],
+  "care_navigation": [
+   "Dermatology or primary care"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.5,
+    "p97_5": 8.21,
+    "value": 1.46,
+    "position": "within",
+    "text": "TSH: 1.46 mIU/L. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.5 to 8.21 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.55,
+    "p97_5": 1.1,
+    "value": 0.76,
+    "position": "within",
+    "text": "Free T4: 0.76 ng/dL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.55 to 1.1 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.18,
+    "p97_5": 364.7,
+    "value": 0.3,
+    "position": "within",
+    "text": "TPO antibodies: 0.3 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 364.7 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.6,
+    "p97_5": 19.46,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 19.46 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 6.02,
+    "p97_5": 401.92,
+    "value": 50.2,
+    "position": "within",
+    "text": "Ferritin: 50.2 ng/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 6.02 to 401.92 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": "Menopause",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": 47,
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: midlife pattern thinning worth discussing (moderate confidence). Information that would help: Age 52: ferritin thresholds were studied in women up to 49.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: UNC-AGE-01, R-MID-PATTERN-01"
+   },
+   {
+    "step": "citations",
+    "detail": "condition B: evidence withheld, no citations"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

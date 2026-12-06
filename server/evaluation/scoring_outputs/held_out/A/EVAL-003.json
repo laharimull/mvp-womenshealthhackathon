@@ -69,6 +69,8 @@
   "lab_context": [],
   "reproductive_context": [],
   "cited_evidence": [],
+  "retrieved_evidence": [],
+  "retrieved_citations": [],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
@@ -86,6 +88,10 @@
    {
     "step": "citations",
     "detail": "condition A: evidence withheld, no citations"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "condition A: evidence database not used"
    },
    {
     "step": "boundaries",

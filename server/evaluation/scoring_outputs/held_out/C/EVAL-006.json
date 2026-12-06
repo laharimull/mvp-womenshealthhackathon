@@ -380,6 +380,439 @@
     ]
    }
   ],
+  "retrieved_evidence": [
+   {
+    "evidence_id": "EV-XD-07",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Maldonado-Araque C, Valdés S, Lago-Sampedro A, et al. Iron deficiency is associated with Hypothyroxinemia and Hypotriiodothyroninemia in the Spanish general adult population: Di@bet.es study. Sci Rep. 2018;8:6571. PMID: 29700318; DOI: 10.1038/s41598-018-24352-9",
+    "link": "https://doi.org/10.1038/s41598-018-24352-9",
+    "claim": "In 3,846 adults without thyroid disease, ferritin below 30 ug/L was linked to lower free T4 and T3 levels, but not to TSH.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "cross_domain",
+    "domains_linked": [
+     "iron",
+     "thyroid",
+     "midlife"
+    ],
+    "group": "cross_domain",
+    "score": 6,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "LAB_FREE_T4",
+     "LAB_TSH"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-015",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "< 30 ug/L",
+      "her_value": "Ferritin 11.6 ng/mL",
+      "applies_when": "Adults without thyroid disease (association with low FT4/FT3)"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_possible_nonspecific",
+     "menopause_transition_possible"
+    ],
+    "related": [
+     {
+      "evidence_id": "EV-THY-12",
+      "relation": "cross_domain_link",
+      "note": "Low ferritin associated with low FT4/FT3, not TSH"
+     }
+    ]
+   },
+   {
+    "evidence_id": "EV-MID-34",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Paramsothy P, Harlow SD, Greendale GA, et al. Bleeding patterns during the menopausal transition in the multi-ethnic Study of Women's Health Across the Nation (SWAN): a prospective cohort study. BJOG. 2014;121(12):1564-1573. PMID: 24735184; DOI: 10.1111/1471-0528.12768",
+    "link": "https://doi.org/10.1111/1471-0528.12768",
+    "claim": "In a US cohort followed through the menopause transition, about one in three women had repeated episodes of heavy bleeding lasting 3 days or more.",
+    "type": "prevalence",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife",
+     "iron"
+    ],
+    "group": "cross_domain",
+    "score": 2,
+    "matched_concepts": [
+     "SYM_HEAVY_IRREG_BLEEDING",
+     "STAGE_IRREGULAR"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_possible_nonspecific",
+     "menopause_transition_possible"
+    ],
+    "related": [
+     {
+      "evidence_id": "EV-IRON-13",
+      "relation": "cross_domain_link",
+      "note": "Transition bleeding relevant to iron assessment (synthesis note, not measured in H-010)"
+     }
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 notes that ferritin up to 50 ng/mL can indicate iron deficiency in people with symptoms or ongoing risk factors, and lists diffuse non-scarring hair loss as a sign.",
+    "type": "diagnostic_threshold",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-002",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "<= 50 ug/L",
+      "her_value": "Ferritin 11.6 ng/mL",
+      "applies_when": "Symptoms of iron deficiency or ongoing risk factors"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-43",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Cheng T, Fang H, Wang Y, et al. The Diagnostic Value of Serum Ferritin for Telogen Effluvium: A Cross-Sectional Comparative Study. Clin Cosmet Investig Dermatol. 2021. PMID: 33603430; DOI: 10.2147/CCID.S291170",
+    "link": "https://doi.org/10.2147/CCID.S291170",
+    "claim": "In Chinese women aged 15 to 40, ferritin separated telogen effluvium from healthy controls only moderately (AUC 0.735); no validated diagnostic cut-off resulted.",
+    "type": "diagnostic_accuracy",
+    "output_scope": "clinician_only",
+    "clinician_only": true,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-013",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "< 24.45 ug/L",
+      "her_value": "Ferritin 11.6 ng/mL",
+      "applies_when": "TE vs healthy controls, Chinese women 15-40"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-20",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "World Health Organization. WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations. World Health Organization (Geneva). 2020. PMID: 33909381",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/33909381/",
+    "claim": "WHO 2020 states that ferritin is a good marker of iron stores in healthy people, with values below 15 ug/L indicating iron deficiency from age 5 upward.",
+    "type": "diagnostic_threshold",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron"
+    ],
+    "group": "iron",
+    "score": 4,
+    "matched_concepts": [
+     "LAB_FERRITIN"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-006",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "< 15 ug/L",
+      "her_value": "Ferritin 11.6 ng/mL",
+      "applies_when": "Apparently healthy, age >=5 y"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Shamiya S, Robb C, Gupta SD, et al. Symptoms of Non-anemic Iron Deficiency Among Women of Reproductive Age: A Systematic Review and Meta-Analysis. J Obstet Gynaecol Can. 2026. PMID: 43098267; DOI: 10.1016/j.jogc.2026.103568",
+    "link": "https://doi.org/10.1016/j.jogc.2026.103568",
+    "claim": "A 2026 review of 16 studies found limited, mixed evidence linking non-anaemic iron deficiency to symptoms; only two studies assessed hair loss (one positive, one null).",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "SYM_FATIGUE",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-01",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Treister-Goltzman Y, Peleg R. Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis. Skin Appendage Disord. 2022. PMID: 35415182; DOI: 10.1159/000519952",
+    "link": "https://doi.org/10.1159/000519952",
+    "claim": "A meta-analysis of 18 case-control studies found lower average ferritin in women with non-scarring hair loss than in controls, with very high variation between studies.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-MID-19",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "National Institute for Health and Care Excellence. Menopause: identification and management. NICE guideline NG23. 2015 (updated 2024).",
+    "link": "https://www.nice.org.uk/guidance/ng23/chapter/Recommendations",
+    "claim": "NICE NG23: in otherwise healthy women aged 45 or over, perimenopause and menopause are identified from symptoms and periods, without blood tests.",
+    "type": "guideline_recommendation",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife"
+    ],
+    "group": "midlife",
+    "score": 2.5,
+    "matched_concepts": [
+     "STAGE_IRREGULAR",
+     "REPRO_PERIOD_12MO"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-021",
+      "kind": "age",
+      "biomarker": "Age",
+      "threshold": ">= 45 years",
+      "her_value": "age 48",
+      "applies_when": "No laboratory tests needed to identify (peri)menopause"
+     }
+    ],
+    "supports": [
+     "menopause_transition_possible"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-MID-33",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Islam RM, Bond M, Ghalebeigi A, et al. Prevalence and severity of symptoms across the menopause transition: cross-sectional findings from the Australian Women's Midlife Years (AMY) Study. Lancet Diabetes Endocrinol. 2025;13:765-776. PMID: 40720963; DOI: 10.1016/S2213-8587(25)00138-X",
+    "link": "https://doi.org/10.1016/S2213-8587(25)00138-X",
+    "claim": "In Australian women aged 40 to 69, low mood, poor memory, anxiety, aches and low energy were already common before menopause and did not mark the start of the transition.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife"
+    ],
+    "group": "midlife",
+    "score": 2,
+    "matched_concepts": [
+     "SYM_FATIGUE",
+     "STAGE_IRREGULAR"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "menopause_transition_possible"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-MID-35",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Paramsothy P, Harlow SD, Greendale GA, et al. Bleeding patterns during the menopausal transition in the multi-ethnic Study of Women's Health Across the Nation (SWAN): a prospective cohort study. BJOG. 2014;121(12):1564-1573. PMID: 24735184; DOI: 10.1111/1471-0528.12768",
+    "link": "https://doi.org/10.1111/1471-0528.12768",
+    "claim": "In the US SWAN cohort, the odds of prolonged and heavy bleeding episodes rose with each stage of the menopause transition.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "midlife",
+    "domains_linked": [
+     "midlife"
+    ],
+    "group": "midlife",
+    "score": 2,
+    "matched_concepts": [
+     "SYM_HEAVY_IRREG_BLEEDING",
+     "STAGE_IRREGULAR"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "menopause_transition_possible"
+    ],
+    "related": []
+   }
+  ],
+  "retrieved_citations": [
+   {
+    "evidence_id": "EV-XD-07",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-XD-07",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-XD-07",
+    "cited_for": "R-MID-SYM-02",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-34",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-MID-34",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-MID-34",
+    "cited_for": "R-MID-SYM-02",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-43",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-43",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-20",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-20",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-01",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-01",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-MID-19",
+    "cited_for": "R-MID-SYM-02",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-33",
+    "cited_for": "R-MID-SYM-02",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-35",
+    "cited_for": "R-MID-SYM-02",
+    "domain": "midlife"
+   }
+  ],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
@@ -397,6 +830,10 @@
    {
     "step": "citations",
     "detail": "10 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "10 rows (cross-domain 2, iron 5, thyroid 0, midlife 3) from 13 candidates; 19 citations verified, 0 rejected"
    },
    {
     "step": "boundaries",

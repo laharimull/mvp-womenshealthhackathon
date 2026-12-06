@@ -233,6 +233,110 @@
     ]
    }
   ],
+  "retrieved_evidence": [
+   {
+    "evidence_id": "EV-IRON-10",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 suggests a serum ferritin of 30 ng/mL or less, rather than 15, to diagnose iron deficiency in adults, including menstruating women (conditional, low certainty).",
+    "type": "diagnostic_threshold",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "ferritin_lower_range_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-13",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 recommends taking a detailed menstrual history when assessing iron deficiency in people who menstruate (good practice statement).",
+    "type": "guideline_recommendation",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "STAGE_MENSTRUATING",
+     "LAB_FERRITIN"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "ferritin_lower_range_worth_discussing"
+    ],
+    "related": [
+     {
+      "evidence_id": "EV-MID-34",
+      "relation": "cross_domain_link",
+      "note": "Transition bleeding relevant to iron assessment (synthesis note, not measured in H-010)"
+     }
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-41",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Cheng T, Fang H, Wang Y, et al. The Diagnostic Value of Serum Ferritin for Telogen Effluvium: A Cross-Sectional Comparative Study. Clin Cosmet Investig Dermatol. 2021. PMID: 33603430; DOI: 10.2147/CCID.S291170",
+    "link": "https://doi.org/10.2147/CCID.S291170",
+    "claim": "In 480 women aged 15 to 40, average ferritin was lower in telogen effluvium (24 ng/mL) than in healthy controls (46 ng/mL).",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_SUDDEN_SHED"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "ferritin_lower_range_worth_discussing"
+    ],
+    "related": []
+   }
+  ],
+  "retrieved_citations": [
+   {
+    "evidence_id": "EV-IRON-10",
+    "cited_for": "R-IRON-LAB-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-13",
+    "cited_for": "R-IRON-LAB-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-41",
+    "cited_for": "R-IRON-LAB-02",
+    "domain": "iron"
+   }
+  ],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
@@ -250,6 +354,10 @@
    {
     "step": "citations",
     "detail": "4 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "3 rows (cross-domain 0, iron 3, thyroid 0, midlife 0) from 3 candidates; 3 citations verified, 0 rejected"
    },
    {
     "step": "boundaries",

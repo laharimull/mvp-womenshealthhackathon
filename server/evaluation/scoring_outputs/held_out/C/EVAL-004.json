@@ -178,6 +178,367 @@
     ]
    }
   ],
+  "retrieved_evidence": [
+   {
+    "evidence_id": "EV-XD-23",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Neubauer ZJK, Lipner SR. Broad laboratory testing does not show utility for telogen effluvium: A retrospective analysis of 22-million laboratory results using TriNetX. JAAD Int. 2026;25:81-83. PMID: 41726102; DOI: 10.1016/j.jdin.2025.12.013",
+    "link": "https://doi.org/10.1016/j.jdin.2025.12.013",
+    "claim": "In 13,732 women with telogen effluvium and matched controls, broad routine blood tests were not more often abnormal; ferritin and TSH abnormalities were not more common.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "cross_domain",
+    "domains_linked": [
+     "iron",
+     "thyroid",
+     "hair_scalp"
+    ],
+    "group": "cross_domain",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "LAB_TSH",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-46",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Bilik L, Kokcam I, Esen M. Evaluation of the relationship of digital phototrichogram findings of patients with diffuse hair loss with blood TSH, ferritin and vitamin B12 levels. North Clin Istanb. 2024. PMID: 38357319; DOI: 10.14744/nci.2023.33269",
+    "link": "https://doi.org/10.14744/nci.2023.33269",
+    "claim": "In 108 women with diffuse hair loss, ferritin below 40 ng/mL was linked to a higher proportion of hairs in the shedding phase (23% vs 20%).",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp",
+     "thyroid"
+    ],
+    "group": "cross_domain",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Shamiya S, Robb C, Gupta SD, et al. Symptoms of Non-anemic Iron Deficiency Among Women of Reproductive Age: A Systematic Review and Meta-Analysis. J Obstet Gynaecol Can. 2026. PMID: 43098267; DOI: 10.1016/j.jogc.2026.103568",
+    "link": "https://doi.org/10.1016/j.jogc.2026.103568",
+    "claim": "A 2026 review of 16 studies found limited, mixed evidence linking non-anaemic iron deficiency to symptoms; only two studies assessed hair loss (one positive, one null).",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "SYM_FATIGUE",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-29",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
+    "link": "https://doi.org/10.1038/s41430-021-01047-5",
+    "claim": "In 554 non-anaemic menstruating women, ferritin of 20 ug/L or less was linked to self-reported recent hair loss (OR 2.26); causation was not shown.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_SHED",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-30",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
+    "link": "https://doi.org/10.1038/s41430-021-01047-5",
+    "claim": "In 554 non-anaemic menstruating women, ferritin of 50 ug/L or less was not linked to recent hair loss after adjustment.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_SHED",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-01",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Treister-Goltzman Y, Peleg R. Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis. Skin Appendage Disord. 2022. PMID: 35415182; DOI: 10.1159/000519952",
+    "link": "https://doi.org/10.1159/000519952",
+    "claim": "A meta-analysis of 18 case-control studies found lower average ferritin in women with non-scarring hair loss than in controls, with very high variation between studies.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 suggests a serum ferritin of 30 ng/mL or less, rather than 15, to diagnose iron deficiency in adults, including menstruating women (conditional, low certainty).",
+    "type": "diagnostic_threshold",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-13",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "National Institute for Health and Care Excellence. Thyroid disease: assessment and management. NICE guideline NG145. 2019 (updated 2023).",
+    "link": "https://www.nice.org.uk/guidance/ng145/chapter/recommendations",
+    "claim": "NICE NG145 includes testing thyroid peroxidase antibodies when TSH is above the reference range.",
+    "type": "guideline_recommendation",
+    "output_scope": "clinician_only",
+    "clinician_only": true,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid"
+    ],
+    "group": "thyroid",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_TSH",
+     "LAB_TPO_AB (outside her NHANES range)"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-30",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Carlé A, Karmisholt JS, Knudsen N, et al. Does Subclinical Hypothyroidism Add Any Symptoms? Evidence from a Danish Population-Based Study. Am J Med. 2021. PMID: 33872585; DOI: 10.1016/j.amjmed.2021.03.009",
+    "link": "https://doi.org/10.1016/j.amjmed.2021.03.009",
+    "claim": "In a Danish survey, people with subclinical hypothyroidism reported no more hypothyroid-type symptoms, including hair loss, than people with normal thyroid tests.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid",
+     "hair_scalp"
+    ],
+    "group": "thyroid",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_TSH",
+     "SYM_FATIGUE",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-33",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Carlé A, Pedersen IB, Knudsen N, et al. Hypothyroid symptoms and the likelihood of overt thyroid failure: a population-based case-control study. Eur J Endocrinol. 2014. PMID: 25305308; DOI: 10.1530/EJE-14-0481",
+    "link": "https://doi.org/10.1530/EJE-14-0481",
+    "claim": "In newly diagnosed overt hypothyroidism, hair loss was reported more often than by controls (30% vs 9%), alongside tiredness and dry skin.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid",
+     "hair_scalp"
+    ],
+    "group": "thyroid",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_TSH",
+     "HAIR_DIFFUSE_SHED",
+     "SYM_FATIGUE"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-36",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Durusu Turkoglu IN, Turkoglu AK, Soylu S, et al. A comprehensive investigation of biochemical status in patients with telogen effluvium: Analysis of Hb, ferritin, vitamin B12, vitamin D, thyroid function tests, zinc, copper, biotin, and selenium levels. J Cosmet Dermatol. 2024. PMID: 39107936; DOI: 10.1111/jocd.16512",
+    "link": "https://doi.org/10.1111/jocd.16512",
+    "claim": "In 90 women with chronic shedding (chronic telogen effluvium) and 90 controls, average TSH and free T4 did not differ.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid",
+     "hair_scalp"
+    ],
+    "group": "thyroid",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_TSH",
+     "LAB_FREE_T4",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-37",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Bilik L, Kokcam I, Esen M. Evaluation of the relationship of digital phototrichogram findings of patients with diffuse hair loss with blood TSH, ferritin and vitamin B12 levels. North Clin Istanb. 2024. PMID: 38357319; DOI: 10.14744/nci.2023.33269",
+    "link": "https://doi.org/10.14744/nci.2023.33269",
+    "claim": "In 108 women with diffuse hair loss and mostly normal thyroid tests, TSH and thyroid hormone levels did not track shedding or hair density.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid",
+     "hair_scalp"
+    ],
+    "group": "thyroid",
+    "score": 3,
+    "matched_concepts": [
+     "LAB_TSH",
+     "LAB_FREE_T4",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [],
+    "supports": [],
+    "related": []
+   }
+  ],
+  "retrieved_citations": [
+   {
+    "evidence_id": "EV-XD-23",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-46",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-29",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-30",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-01",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   }
+  ],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
@@ -195,6 +556,10 @@
    {
     "step": "citations",
     "detail": "2 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "12 rows (cross-domain 2, iron 5, thyroid 5, midlife 0) from 23 candidates; 7 citations verified, 0 rejected"
    },
    {
     "step": "boundaries",
