@@ -5,7 +5,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 
-import { checkBoundaries, verifyCitations } from "../engine/checks.ts";
+import { checkBoundaries, normalizeDomains, verifyCitations } from "../engine/checks.ts";
 import { DISCLAIMER, type EngineResult } from "../engine/engine.ts";
 import type { CaseRecord, Knowledge } from "../engine/load.ts";
 
@@ -70,7 +70,7 @@ export function claudeD(given?: Anthropic): DCaller {
 export function toResult(caseId: string, out: DOutputT | null, k: Knowledge, refused: boolean): EngineResult {
   const o = out ?? { signals: [], safety_flags: [], missing_information: [], advocacy_questions: [], care_navigation: [], narrative: "" };
   const citations = verifyCitations(
-    [...o.signals.map((s, i) => ({ evidence_ids: s.evidence_ids, domain: s.domain.toLowerCase(), cited_for: `signal[${i}]` })),
+    [...o.signals.map((s, i) => ({ evidence_ids: s.evidence_ids, domain: normalizeDomains(s.domain), cited_for: `signal[${i}]` })),
      ...o.safety_flags.map((s, i) => ({ evidence_ids: s.evidence_ids, domain: "safety", cited_for: `safety[${i}]` }))],
     k.evidence,
   );
@@ -79,6 +79,8 @@ export function toResult(caseId: string, out: DOutputT | null, k: Knowledge, ref
     ...o.advocacy_questions.map((t, i) => ({ field: `advocacy_questions[${i}]`, text: t })),
     ...o.signals.flatMap((s, i) => [s.label, ...s.rationale].map((t) => ({ field: `signals[${i}]`, text: t }))),
     ...o.safety_flags.map((s, i) => ({ field: `safety_flags[${i}]`, text: s.message })),
+    ...o.care_navigation.map((t, i) => ({ field: `care_navigation[${i}]`, text: t })),
+    ...o.missing_information.map((t, i) => ({ field: `missing_information[${i}]`, text: t })),
   ]);
   return {
     case_id: caseId, condition: "D", synthetic: true,
