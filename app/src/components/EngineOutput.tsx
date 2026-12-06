@@ -5,6 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Body, Card, Heading, Notice } from '@/components/ui';
 import { type EngineOutput, type TimelineRow, domainName, plain } from '@/lib/engine';
 import { colors, fonts, space, type } from '@/lib/theme';
+import { tldr } from '@/lib/tldr';
 
 type Audience = 'patient' | 'clinician';
 
@@ -34,6 +35,15 @@ function Line({ label, children }: { label: string; children: string }) {
 }
 
 const unique = (xs: string[]) => [...new Set(xs.filter(Boolean))];
+
+/** TL;DR at the top of her profile: a short narrative built from the output (templates, no LLM; see lib/tldr.ts). */
+export function TlDr({ output }: { output: EngineOutput }) {
+  return (
+    <Card title="TL;DR" testID="tldr">
+      <Body testID="tldr-text">{tldr(output).join(' ')}</Body>
+    </Card>
+  );
+}
 
 export function SafetyFlags({ output, audience }: { output: EngineOutput; audience: Audience }) {
   const notAssessed = output.not_assessed ?? [];
