@@ -49,7 +49,7 @@ SECTIONS = {
     "labs": {"title": "Lab results",
              "note": "This demo stores files on your device only. Don't upload real medical records during the demo."},
     "red_flags": {"title": "Important symptoms to check",
-                  "status": "DRAFT: needs clinician confirmation",
+                  "status": "DRAFT: not reviewed by a clinician",
                   "note": "One question per concept with red_flag_candidate = Yes in concepts.csv. "
                           "Wording and red-flag status are drafts for clinicians to confirm."},
 }

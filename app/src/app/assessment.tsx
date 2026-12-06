@@ -151,7 +151,7 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
           {section.section === RED_FLAG_SECTION ? (
             <Notice tone="alert" testID="red-flag-notice">
               Please answer each of these before you finish. If any of them is happening now and you feel unwell,
-              contact a health care provider or emergency services. (Draft wording, to be confirmed by clinicians.)
+              contact a health care provider or emergency services. (Draft wording, not reviewed by a clinician.)
             </Notice>
           ) : null}
           {section.section === LABS_SECTION ? (

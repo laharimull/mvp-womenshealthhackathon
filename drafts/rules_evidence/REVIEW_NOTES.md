@@ -33,7 +33,7 @@ The `read_status` column records this for each item:
 - **`full_text_fetch` (3 papers):** Treister-Goltzman 2022, Malkud 2015, and Martin 2018 (Section 1 and the Figure 2 note only). These were read through a summary of the full-text page, so check any exact number against the paper.
 - **`abstract_only` (8 papers, marked NOT READ IN FULL):** Auerbach 2025 (JAMA), Munro 2023, Haider 2018, Rasheed 2013, Shamiya 2026, Garber 2012 (AACE/ATA guideline), Gupta 2025 and Villasante Fricke 2015.
 
-**Papers worth opening before sign-off.** These three are only abstracts, and the iron risk-factor rules lean on them. Open them with library access:
+**Papers worth opening in full.** These three are only abstracts, and the iron risk-factor rules lean on them. Open them with library access:
 - Auerbach 2025, JAMA: https://doi.org/10.1001/jama.2025.0452. It is the source for the "ferritin <30 without inflammation" definition and for heavy periods as a reason to test.
 - Munro 2023, AJOG: https://doi.org/10.1016/j.ajog.2023.01.017. It is the source for heavy menstrual bleeding as a major cause of iron deficiency.
 - Garber 2012, AACE/ATA guideline: https://doi.org/10.4158/EP12280.GL. It is the source for "TSH is the best first test." A summary site mentions an erratum, which I haven't checked.
@@ -111,11 +111,11 @@ These drafts were tested against the merged `data_layer` (development records on
 9. **Evidence for the three BLOCKED safety rules.** Each needs a source, action wording and urgency.
 10. **T-TIME-02 (lasting more than 6 months)** says *shedding*. Should it also cover gradual *thinning*? SAN-002 (8 months) and SAN-004 (18 months) report thinning.
 11. **Citations across domains.** R-IRON-SYM-02 and R-MID-SYM-02 cite EV-THY-06, a thyroid item, to state uncertainty. The citation checker should allow this, or the citation should move to `uncertainty_note` only.
-12. **R-IRON-SYM-01 rests only on abstract-only papers** (EV-IRON-04, -05, -06). Open at least Auerbach 2025 or Munro 2023 before sign-off.
+12. **R-IRON-SYM-01 rests only on abstract-only papers** (EV-IRON-04, -05, -06). Open at least Auerbach 2025 or Munro 2023.
 
 ## Answers from the team decision sheet (2026-12-05)
 
-Answered on the shared decision sheet before the demo evaluation run. The rules stay **DRAFT**: these are team choices on wording and process, not a clinician's sign-off.
+Answered on the shared decision sheet before the demo evaluation run. The rules stay **DRAFT**: these are team choices on wording and process. The team has no clinician, so the rules are not clinically reviewed (team decision, 2026-12-06).
 
 | Sheet item | Decision | Change |
 |---|---|---|

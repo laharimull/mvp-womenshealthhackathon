@@ -54,7 +54,7 @@ export default function PatientBrief({ load }: { load?: Load } = {}) {
       {view.source ? (
         <Notice testID="brief-source">
           {view.source === 'live'
-            ? 'Engine output computed just now (rules and evidence are DRAFT, pending clinician review).'
+            ? 'Engine output computed just now (rules and evidence are DRAFT, not reviewed by a clinician).'
             : 'Saved engine output (the analysis server could not be reached). Rules and evidence are DRAFT.'}
         </Notice>
       ) : null}

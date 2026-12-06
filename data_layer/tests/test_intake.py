@@ -108,7 +108,7 @@ class TestQuestionnaire(unittest.TestCase):
 
     def test_every_red_flag_concept_has_a_question(self):
         section = next(s for s in QUESTIONNAIRE["sections"] if s["section"] == "red_flags")
-        self.assertEqual(section["status"], "DRAFT: needs clinician confirmation")
+        self.assertEqual(section["status"], "DRAFT: not reviewed by a clinician")
         red_qs = [q for q in QUESTIONS if q["section"] == "red_flags"]
         asked = {q["options"][0]["concept_id"] for q in red_qs}
         flagged = set(CONCEPTS.loc[CONCEPTS.red_flag_candidate == "Yes", "concept_id"])

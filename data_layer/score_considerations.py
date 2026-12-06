@@ -1,4 +1,4 @@
-"""Score engine (and condition D) output against the clinicians' answer key for the synthetic cases.
+"""Score engine (and condition D) output against the answer key for the synthetic cases.
 
     SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py
         [--key NAME|PATH]     clinician (default: answer_key/fill_sheet.csv, .xlsx works too, sheet "cases"),
@@ -47,7 +47,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 KEY_PATH = HERE / "answer_key" / "fill_sheet.csv"
-# Named keys for --key. "clinician" (the default) is the fill sheet clinicians fill blind; "ai_draft" is a key drafted
+# Named keys for --key. "clinician" (the default) is the fill sheet, filled blind by a team member until a clinician reviews it; "ai_draft" is a key drafted
 # with AI, kept unchanged as delivered (answer_key/README.md).
 KEYS = {"clinician": KEY_PATH, "ai_draft": HERE / "answer_key" / "ai_draft_answer_key.csv"}
 BUNDLES = HERE / "bundles" / "condition_BCD"

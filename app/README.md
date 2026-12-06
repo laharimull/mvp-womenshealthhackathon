@@ -188,7 +188,7 @@ engine cites it (title, journal, year and link come from the citation). Its summ
 - Paper summaries (`data_layer/evidence/paper_summaries.csv`) are drafts: 10 of 18 papers have one, each checked
   statement by statement against the full text by a second reader; the other 8 have no open-access full text and
   show "Summary not written yet". A clinician should verify each before setting `status` to `verified`.
-- Red-flag wording is the questionnaire's DRAFT, pending clinician confirmation.
+- Red-flag wording is the questionnaire's DRAFT, not reviewed by a clinician.
 - Stylist wording warnings (`src/lib/boundary.ts`) are regex-based and only warn; consent wording is not yet reviewed by a clinician or privacy lead.
 
 ## Demo limits

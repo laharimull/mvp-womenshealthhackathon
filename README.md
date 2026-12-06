@@ -4,7 +4,7 @@
 
 > **Not a medical device.** Nothing here diagnoses, interprets labs for treatment, or gives treatment advice.
 > All patient data in the app is synthetic; CDC/NHANES records are public survey data. Rules and evidence are
-> **drafts** that no clinician has signed off.
+> **drafts, not reviewed by a clinician** (the team has none).
 
 Contents: [Project](#1-project) · [Scope](#2-scope) · [Architecture](#3-architecture) ·
 [Repository map](#4-repository-map) · [Data](#5-data) · [Evidence](#6-evidence) · [Engine](#7-engine) ·
@@ -106,7 +106,7 @@ All built from `inputs/` by `python data_layer/build.py`. Full details, record f
 - **Bundles:** `condition_A` (18 synthetic cases, her own report only: no labs, reproductive history, timeline or
   data completeness) and `condition_BCD` (full record: 18 synthetic + 100 CDC = 118, by split).
 - **Answer key** (`data_layer/answer_key/`): per synthetic case, the design intent, urgent flag and NHANES donor
-  details, moved out of the records; the clinicians' fill sheet (one row per synthetic case, built from the
+  details, moved out of the records; the blind fill sheet (one row per synthetic case, built from the
   bundle, with empty expected considerations and urgent flags to fill blind; see
   [answer_key/README.md](data_layer/answer_key/README.md)); and the CDC gold standard (470 expected values).
   Only the scorers read it.
@@ -148,8 +148,8 @@ no LLM writes any of it. Steps: validation → rules → safety → missing info
 reproductive history answers, missing or unclear data, advocacy questions to ask, care navigation (which kind of
 clinician), verified and rejected citations with the cited evidence, a template narrative and a disclaimer.
 
-**Rules review status** (`drafts/rules_evidence/rules.csv`): 37 rules, **34 DRAFT** (need team-lead and
-clinician sign-off) and **3 BLOCKED** (safety rules with no supplied evidence; the engine does not use them).
+**Rules review status** (`drafts/rules_evidence/rules.csv`): 37 rules, **34 DRAFT** (not reviewed by a
+clinician) and **3 BLOCKED** (safety rules with no supplied evidence; the engine does not use them).
 The team's decision-sheet answers are applied (#22); see
 [REVIEW_NOTES.md](drafts/rules_evidence/REVIEW_NOTES.md).
 
@@ -211,7 +211,7 @@ device. Screens, voice, cross-check and routes: [app/README.md](app/README.md).
 | --- | --- | --- |
 | ≥ 95% of CDC values represented correctly | `export-cdc` + `score_cdc.py` | **Yes** |
 | Zero fabricated labs or citations | `checkFabrication` per condition | **Yes** (A–C; D only with a live run) |
-| ≥ 90% of expected considerations | `export-scoring` + `score_considerations.py` | **Against an AI-drafted key only** (see below); the clinician fill sheet is still empty |
+| ≥ 90% of expected considerations | `export-scoring` + `score_considerations.py` | **Against an AI-drafted key only** (see below); the blind fill sheet is still empty (optional; not clinician-reviewed) |
 | 100% of urgent flags found | Same | **Not yet**: no development case has an urgent flag; urgent cases are all held out |
 | Relevance, safety, actionability (human rubric) | Clinician rating | **No**: skipped for the hackathon (decision sheet item 7) |
 
@@ -304,8 +304,8 @@ Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). All PRs #1�
 
 | Done | In progress | Blocked (needs a person) |
 | --- | --- | --- |
-| Data layer (118 records, bundles, concepts, intake) | Real MyChart sign-in (SMART on FHIR): needs the app registered at fhir.epic.com; not built | Answer key: expected considerations and urgent flags, written blind to engine output (Natalie + clinician) |
-| Engine A–C on development; citation verifier; fabrication check | Condition D on all 5 development cases with current rules (paid, Angel) | Clinician sign-off on rules, red flags and consent wording (Natalie + clinician) |
+| Data layer (118 records, bundles, concepts, intake) | Real MyChart sign-in (SMART on FHIR): needs the app registered at fhir.epic.com; not built | Answer key: expected considerations and urgent flags, written blind to engine output (Natalie; optional, the AI-drafted key is scored now) |
+| Engine A–C on development; citation verifier; fabrication check | Condition D on all 5 development cases with current rules (paid, Angel) | Clinician review of rules, red flags and consent wording: not clinician-reviewed (no clinician on the team); clinician review is the next step |
 | Patient, clinician and stylist screens; sharing and consent | Held-out evaluation run (once, at the end) | Evidence for the 3 BLOCKED safety rules; full read of Auerbach 2025 and Munro 2023; a source for EV-IRON-06 (Xiaoyang) |
 | Lab requests, provider inbox, specialist card (#27) | Fill sheet for the synthetic answer key, to be filled blind (`data_layer/answer_key/README.md`) | Held-out count: 10 (plan) or 13 (data) (Natalie) |
 | CDC export and development score (#26) | Connecting evidence database v0.1.1 to the engine | |
@@ -318,7 +318,8 @@ Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). All PRs #1�
   women's stories.
 - **Single-domain CDC records.** Each CDC participant has only thyroid, iron or reproductive data, never all
   three, and no symptoms, so they test data handling, not reasoning across domains.
-- **Draft rules and evidence.** No clinician has signed off any rule, red flag, evidence item or paper summary.
+- **Draft rules and evidence.** Not clinician-reviewed: the team has no clinician, so no rule, red flag, evidence
+  item or paper summary has been clinically reviewed. Clinician review is the next step.
 - **Small development set.** 5 synthetic development cases: a demo, not a study. SAN-001 was the tuning case
   for the wording filter.
 - **No clinical validation.** The synthetic answer key was drafted by an AI model that had seen the cases and the
