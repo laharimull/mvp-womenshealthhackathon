@@ -65,7 +65,21 @@ describe('My signal profile', () => {
     await render(<SignalProfile />);
     await waitFor(() => expect(screen.getByTestId('safety-flags')).toBeTruthy());
     expect(screen.queryByTestId('profile-example-note')).toBeNull();
-    expect(screen.getByText(/ferritin very low/i, { exact: false })).toBeTruthy();
+    expect(screen.getByText(/below common iron-deficiency cut-offs/i, { exact: false })).toBeTruthy();
+    expect(screen.queryByTestId('not-assessed')).toBeNull();
+  });
+
+  test('a symptom the tool does not assess shows its note above the signals', async () => {
+    const note = "This symptom isn't assessed by this tool. Please talk to a clinician.";
+    const output = { ...SAVED['SAN-001'].output, case_id: 'INTAKE-2', not_assessed: [note] };
+    await AsyncStorage.setItem('hairhealth.assessments', JSON.stringify([
+      { record_id: 'INTAKE-2', created_at: '2026-12-05T10:00:00Z', answers: {}, accepted_suggestions: [],
+        engine: { output, received_at: '2026-12-05T10:00:05Z' } },
+    ]));
+    await render(<SignalProfile />);
+    await waitFor(() => expect(screen.getByTestId('not-assessed')).toBeTruthy());
+    expect(screen.getByText(note)).toBeTruthy();
+    expect(screen.getByTestId('signal-R-IRON-COMB-01')).toBeTruthy();
   });
 
   test('without a result it offers the assessment and an example', async () => {

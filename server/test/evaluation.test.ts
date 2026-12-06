@@ -8,7 +8,7 @@ import { after, before, describe, test } from "node:test";
 
 import { loadCatalog } from "../src/data.ts";
 import { checkBoundaries, normalizeDomains, verifyCitations } from "../src/engine/checks.ts";
-import { fillTemplate, runEngine } from "../src/engine/engine.ts";
+import { fillTemplate, NOT_ASSESSED_NOTE, runEngine } from "../src/engine/engine.ts";
 import { DEV_CASES, HeldOutError, loadCase, loadKnowledge, readGuarded } from "../src/engine/load.ts";
 import type { DCaller, DOutputT } from "../src/evaluation/conditionD.ts";
 import type { Reviewer } from "../src/evaluation/reviewer.ts";
@@ -27,12 +27,16 @@ describe("held-out guard", () => {
 });
 
 describe("engine on development cases", () => {
-  test("SAN-001: ferritin 14.5 raises the safety flag and the high-confidence iron signal (B, C)", () => {
+  test("SAN-001: ferritin 14.5 raises the safety flag and the combined iron signal (B, C)", () => {
     for (const c of ["B", "C"] as const) {
       const r = run("SAN-001", c);
       assert.deepEqual(ids(r.safety_flags), ["S-IRON-01"]);
+      // Decision sheet item 1: agreed wording, no "very low".
+      assert.match(r.safety_flags[0].message, /below common iron-deficiency cut-offs/);
+      assert.doesNotMatch(r.safety_flags[0].message, /very low/);
       assert.equal(r.signals[0].rule_id, "R-IRON-COMB-01");
-      assert.equal(r.signals[0].confidence, "high");
+      // Item 3: moderate until Auerbach 2025 and Munro 2023 are read in full.
+      assert.equal(r.signals[0].confidence, "moderate");
     }
   });
 
@@ -60,10 +64,51 @@ describe("engine on development cases", () => {
     }
   });
 
-  test("cross-domain citations are rejected and removed (decision 11 still open)", () => {
+  test("EV-THY-06 sits in the uncertainty note, not the citations (item 5)", () => {
     const r = run("SAN-005", "C");
-    assert.deepEqual(r.rejected_citations.map((x) => `${x.cited_for}:${x.evidence_id}`).sort(), ["R-IRON-SYM-02:EV-THY-06", "R-MID-SYM-02:EV-THY-06"]);
-    assert.ok(!r.signals.find((s) => s.rule_id === "R-IRON-SYM-02")!.evidence_ids.includes("EV-THY-06"));
+    assert.deepEqual(r.rejected_citations, []);
+    for (const id of ["R-IRON-SYM-02", "R-MID-SYM-02"]) {
+      const s = r.signals.find((x) => x.rule_id === id)!;
+      assert.ok(!s.evidence_ids.includes("EV-THY-06"), id);
+      assert.match(s.uncertainty_note, /EV-THY-06/, id);
+    }
+  });
+
+  test("the diet paper EV-IRON-06 is cited only when a diet is reported (item 2)", () => {
+    const cites = (id: string) => run(id, "C").signals.flatMap((s) => s.evidence_ids);
+    assert.ok(!cites("SAN-001").includes("EV-IRON-06"), "SAN-001 reports heavy periods, no diet");
+    assert.ok(cites("SAN-003").includes("EV-IRON-06"), "SAN-003 reports a vegan diet");
+  });
+
+  test("the combined iron signal is listed first when it ties on confidence (SAN-003)", () => {
+    assert.equal(run("SAN-003", "C").signals[0].rule_id, "R-IRON-COMB-01");
+  });
+
+  test("heavy periods: she is given a direct question about ferritin and a blood count", () => {
+    for (const c of ["A", "B", "C"] as const) {
+      assert.ok(run("SAN-001", c).advocacy_questions.includes("I have hair shedding and heavy periods. Could I have my ferritin and a blood count checked?"), c);
+    }
+  });
+
+  test("symptoms with BLOCKED safety rules show the not-assessed note above the signals (item 6)", () => {
+    const withSaid = (id: string, words: string) => {
+      const rec = loadCase(id, "C");
+      rec.patient_reported.symptoms = [...(rec.patient_reported.symptoms ?? []), words];
+      return runEngine(rec, "C", k);
+    };
+    for (const words of ["soaking a pad every hour", "fainted twice"]) {
+      const r = withSaid("SAN-001", words);
+      assert.deepEqual(r.not_assessed, [NOT_ASSESSED_NOTE], words);
+      assert.ok(r.narrative.startsWith(NOT_ASSESSED_NOTE), words);
+      assert.ok(ids(r.signals).includes("R-IRON-COMB-01"), "the iron signal is kept");
+      assert.ok(!r.safety_flags.some((f) => f.rule_id.endsWith("PENDING")), "BLOCKED rules still never fire");
+    }
+    // Ordinary heavy periods (SAN-001 as recorded) don't trigger it.
+    assert.deepEqual(run("SAN-001", "C").not_assessed, []);
+    // Bleeding words count only after menopause: SAN-004 is postmenopausal, SAN-002 isn't.
+    assert.deepEqual(withSaid("SAN-004", "vaginal bleeding").not_assessed, [NOT_ASSESSED_NOTE]);
+    assert.deepEqual(withSaid("SAN-002", "vaginal bleeding").not_assessed, []);
+    for (const id of DEV_CASES) for (const c of ["A", "B", "C"] as const) assert.deepEqual(run(id, c).not_assessed, [], `${id} ${c}`);
   });
 
   test("engine output never breaks the non-diagnostic boundary", () => {

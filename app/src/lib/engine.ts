@@ -66,6 +66,8 @@ export interface EngineOutput {
   advocacy_questions: string[];
   care_navigation: string[];
   out_of_scope: string[];
+  /** Symptoms this tool doesn't assess; shown above the signals. Absent in outputs saved before 2026-12-06. */
+  not_assessed?: string[];
   lab_context: LabContext[];
   cited_evidence: CitedEvidence[];
   data_gaps: { domain: string; item: string; status: string; line: string }[];
