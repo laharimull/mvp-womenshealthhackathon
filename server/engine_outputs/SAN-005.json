@@ -1,0 +1,289 @@
+{
+ "source": "saved",
+ "condition": "C",
+ "record_id": "SAN-005",
+ "output": {
+  "case_id": "SAN-005",
+  "condition": "C",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-IRON-SYM-02",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_possible_nonspecific",
+    "confidence": "low",
+    "rationale": [
+     "Reported: fatigue (non-specific)"
+    ],
+    "evidence_ids": [
+     "EV-IRON-04",
+     "EV-IRON-09"
+    ],
+    "tests_to_ask": "Ferritin; complete blood count",
+    "specialty": "Primary care",
+    "advocacy_question": "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals (see EV-THY-02, EV-THY-06)."
+   },
+   {
+    "rule_id": "R-THY-SYM-01",
+    "domain": "thyroid",
+    "label": "worth discussing",
+    "output_signal": "thyroid_function_worth_discussing",
+    "confidence": "low",
+    "rationale": [
+     "Reported: cold intolerance"
+    ],
+    "evidence_ids": [
+     "EV-THY-01",
+     "EV-THY-02",
+     "EV-THY-07"
+    ],
+    "tests_to_ask": "TSH",
+    "specialty": "Primary care",
+    "advocacy_question": "Along with hair loss I've noticed cold intolerance. Could my thyroid be checked with a TSH test?",
+    "uncertainty_note": "Thyroid symptoms are non-specific (about 70% of people with normal thyroid report some)."
+   },
+   {
+    "rule_id": "R-MID-SYM-02",
+    "domain": "midlife",
+    "label": "worth discussing",
+    "output_signal": "menopause_transition_possible",
+    "confidence": "low",
+    "rationale": [
+     "Age 46 with irregular cycles"
+    ],
+    "evidence_ids": [
+     "EV-MID-01",
+     "EV-MID-02"
+    ],
+    "tests_to_ask": "",
+    "specialty": "Primary care or gynecology",
+    "advocacy_question": "My cycles have changed. Could I be in the menopause transition, and could that relate to my hair?",
+    "uncertainty_note": "Irregular cycles have other causes, including thyroid problems (EV-THY-01 lists menstrual disturbance)."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-MID-01",
+    "item": "Current hormonal contraception and pregnancy status not recorded",
+    "question": "Could my contraception affect how my cycle changes are interpreted?"
+   },
+   {
+    "rule_id": "VAL-UNIT-01",
+    "item": "Free T4 unit unclear",
+    "question": "One of my results has an unclear unit. Could you confirm the unit from the original lab report?"
+   }
+  ],
+  "advocacy_questions": [
+   "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+   "Along with hair loss I've noticed cold intolerance. Could my thyroid be checked with a TSH test?",
+   "My cycles have changed. Could I be in the menopause transition, and could that relate to my hair?",
+   "Could my contraception affect how my cycle changes are interpreted?",
+   "One of my results has an unclear unit. Could you confirm the unit from the original lab report?"
+  ],
+  "care_navigation": [
+   "Primary care",
+   "Primary care or gynecology"
+  ],
+  "out_of_scope": [],
+  "verified_citations": [
+   {
+    "evidence_id": "EV-IRON-04",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-THY-01",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-02",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-07",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-MID-01",
+    "cited_for": "R-MID-SYM-02",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-02",
+    "cited_for": "R-MID-SYM-02",
+    "domain": "midlife"
+   }
+  ],
+  "rejected_citations": [
+   {
+    "evidence_id": "EV-THY-06",
+    "cited_for": "R-IRON-SYM-02",
+    "reason": "evidence domain 'thyroid' does not cover 'iron'"
+   },
+   {
+    "evidence_id": "EV-THY-06",
+    "cited_for": "R-MID-SYM-02",
+    "reason": "evidence domain 'thyroid' does not cover 'midlife'"
+   }
+  ],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.5,
+    "p97_5": 8.21,
+    "value": 4.62,
+    "position": "within",
+    "text": "TSH: 4.62 mIU/L. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.5 to 8.21 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": null,
+    "status": "unit_unclear",
+    "age_band": "45-54",
+    "p2_5": 0.55,
+    "p97_5": 1.1,
+    "value": null,
+    "position": null,
+    "text": "The unit for Free T4 wasn't clear, so it isn't compared with anything. Your clinician can confirm the unit on the report."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.18,
+    "p97_5": 364.7,
+    "value": 991.4,
+    "position": "above",
+    "text": "TPO antibodies: 991.4 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 364.7 IU/mL; this result is above that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.6,
+    "p97_5": 19.46,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 19.46 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 6.02,
+    "p97_5": 401.92,
+    "value": 43.1,
+    "position": "within",
+    "text": "Ferritin: 43.1 ng/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 6.02 to 401.92 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "cited_evidence": [
+   {
+    "evidence_id": "EV-IRON-04",
+    "citation": "Auerbach M, DeLoughery TG, Tirnauer JS. Iron Deficiency in Adults: A Review. JAMA. 2025;333(20):1813-1823.",
+    "identifier": "DOI:10.1001/jama.2025.0452; PMID:40159291",
+    "claim": "Iron deficiency is typically identified by ferritin <30 ng/mL in people without inflammatory conditions, or transferrin saturation <20%. Common causes include menstrual bleeding and low dietary iron. Testing should be considered with risk factors such as heavy menstrual bleeding; fatigue is a recognized symptom.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team"
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "citation": "Shamiya S, Robb C, Gupta SD, Matelski J, Walsh C, Murji A. Symptoms of Non-anemic Iron Deficiency Among Women of Reproductive Age: A Systematic Review and Meta-Analysis. J Obstet Gynaecol Can. 2026:103568.",
+    "identifier": "DOI:10.1016/j.jogc.2026.103568; PMID:43098267",
+    "claim": "Non-anemic iron deficiency in women of reproductive age may be linked to symptoms such as fatigue, reduced exercise capacity and hair loss, but the evidence is limited and definitions of iron deficiency vary (ferritin cut-offs from <12 to <50 ug/L).",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team"
+   },
+   {
+    "evidence_id": "EV-THY-01",
+    "citation": "Chaker L, Bianco AC, Jonklaas J, Peeters RP. Hypothyroidism. Lancet. 2017;390(10101):1550-1562.",
+    "identifier": "DOI:10.1016/S0140-6736(17)30703-1; PMID:28336049",
+    "claim": "The most common symptoms of hypothyroidism in adults are fatigue, lethargy, cold intolerance, weight gain, constipation, voice change and dry skin; hair loss is listed under skin and hair.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team"
+   },
+   {
+    "evidence_id": "EV-THY-02",
+    "citation": "Chaker L, Bianco AC, Jonklaas J, Peeters RP. Hypothyroidism. Lancet. 2017;390(10101):1550-1562.",
+    "identifier": "DOI:10.1016/S0140-6736(17)30703-1; PMID:28336049",
+    "claim": "Hypothyroid symptoms are non-specific: about 15% of people with autoimmune hypothyroidism report no or one symptom, while about 70% of people with normal thyroid function report one or more thyroid-type complaints.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team"
+   },
+   {
+    "evidence_id": "EV-THY-07",
+    "citation": "Owecka B, Tomaszewska A, Dobrzeniecki K, Owecki M. The Hormonal Background of Hair Loss in Non-Scarring Alopecias. Biomedicines. 2024;12(3):513.",
+    "identifier": "DOI:10.3390/biomedicines12030513; PMID:38540126",
+    "claim": "Thyroid hormones are needed for normal hair follicle growth; hair loss is seen in both hypothyroidism and hyperthyroidism. Autoimmune thyroid disease is more common in people with alopecia areata.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team"
+   },
+   {
+    "evidence_id": "EV-MID-01",
+    "citation": "Harlow SD, Gass M, Hall JE, et al. Executive summary of the Stages of Reproductive Aging Workshop + 10: addressing the unfinished agenda of staging reproductive aging. Menopause. 2012;19(4):387-395.",
+    "identifier": "DOI:10.1097/gme.0b013e31824d8f40; PMID:22343510",
+    "claim": "STRAW+10 staging: early menopausal transition = persistent difference of 7 days or more in length of consecutive cycles; late transition = 60 days or more without a period. Vasomotor symptoms are likely in the late transition.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team"
+   },
+   {
+    "evidence_id": "EV-MID-02",
+    "citation": "Kamp E, Ashraf M, Musbahi E, DeGiovanni C. Menopause, skin and common dermatoses. Part 1: hair disorders. Clin Exp Dermatol. 2022;47(12):2110-2116.",
+    "identifier": "DOI:10.1111/ced.15327; PMID:35796569",
+    "claim": "Perimenopause is marked by irregular cycles with vasomotor symptoms; menopause can be diagnosed without labs in women over 45 with no period for 12 months (excluding hormonal contraception or no uterus). Premature menopause (<40) needs lab confirmation.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team"
+   }
+  ],
+  "data_gaps": [
+   {
+    "domain": "thyroid",
+    "item": "Free T4",
+    "status": "unit_unclear",
+    "line": "Free thyroxine unit unclear; confirm with the lab report"
+   }
+  ],
+  "validation_messages": [
+   "Free T4: unit unclear (unclear (ng/dL or pmol/L)); value not interpreted"
+  ],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: iron status possible nonspecific (low confidence); thyroid function worth discussing (low confidence); menopause transition possible (low confidence). Information that would help: Current hormonal contraception and pregnancy status not recorded; Free T4 unit unclear.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "Free T4: unit unclear (unclear (ng/dL or pmol/L)); value not interpreted"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-IRON-SYM-02, R-THY-SYM-01, R-MID-SYM-02, MI-MID-01, VAL-UNIT-01"
+   },
+   {
+    "step": "citations",
+    "detail": "7 verified, 2 rejected"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ },
+ "fabrication": []
+}

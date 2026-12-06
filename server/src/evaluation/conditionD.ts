@@ -95,6 +95,10 @@ export function toResult(caseId: string, out: DOutputT | null, k: Knowledge, ref
     out_of_scope: [],
     verified_citations: citations.verified,
     rejected_citations: citations.rejected,
+    // D writes free text: it has no structured lab or evidence sections (its text is checked for invented values).
+    lab_context: [],
+    cited_evidence: [],
+    data_gaps: [],
     validation_messages: refused ? ["Model declined the request (refusal)"] : [],
     boundary_violations: boundary,
     narrative: o.narrative,

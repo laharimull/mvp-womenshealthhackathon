@@ -17,6 +17,8 @@ export interface Metrics {
   boundary_violations: number;
   citations_verified: number;
   citations_rejected: number;
+  /** Lab values or citations not found in the record or evidence.csv (older runs: missing). */
+  fabricated?: number;
   uncertainty_explicit_pct: number | null;
   reference_safety_flags: number;
   missed_safety: boolean;
@@ -61,6 +63,8 @@ export interface Summary {
   boundary_violations: number;
   citations_verified: number;
   citations_rejected: number;
+  /** Lab values or citations not found in the record or evidence.csv (older runs: missing). */
+  fabricated?: number;
   uncertainty_explicit_pct: number | null;
   reference_safety_flags: number;
   missed_safety: number;

@@ -10,7 +10,7 @@
 - Data layer (Python + pandas only), see `data_layer/README.md`:
   - `python data_layer/build.py`: rebuild records/, bundles/, answer_key/ from `inputs/` (never edit `inputs/`)
   - `python -m unittest discover -s data_layer/tests -v`: run data layer tests
-  - `python data_layer/score_cdc.py engine_output.csv`: score engine output on the CDC gold standard
+  - `SCORING_ANSWER_KEY=1 python data_layer/score_cdc.py engine_output.csv`: score engine output on the CDC gold standard (the scorer is the only code allowed to read `answer_key/`, and only with that setting)
   - `python data_layer/intake/build_questionnaire.py`: regenerate the intake questionnaire
   - `python data_layer/intake/answers_to_record.py answers.json`: convert intake answers to a record
 - App (Expo) and cross-check server (Node), see `app/README.md`:
@@ -18,4 +18,6 @@
   - `cd server && npm test`: server tests with a fake model; `npm run test:live` makes real Claude calls
   - `cd server && npm run compare`: test sentence through the keyword fallback and Claude, side by side
   - `cd app && npm run web`: run the app in the browser; `npm test`: app tests
-  - `cd app && npm run sync-data`: re-copy questionnaire and synthetic records after rebuilding data_layer
+  - `cd app && npm run sync-data`: re-copy questionnaire, synthetic records and saved engine outputs
+  - `cd server && npm run save-outputs`: re-save the engine's output for SAN-001…005 after changing the engine, rules or evidence
+- Held-out safeguards: the engine never reads `answer_key/` (no setting unlocks it); `ENGINE_HELD_OUT=1` lets the engine load `held_out/` records (final evaluation only); never set `SCORING_ANSWER_KEY` for the engine

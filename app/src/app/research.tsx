@@ -27,6 +27,7 @@ function SummaryCard({ c, s }: { c: Condition; s: Summary }) {
       <Row label="Cases missing a reference safety flag" value={`${s.missed_safety} of ${s.cases}`} bad={s.missed_safety > 0} />
       <Row label="Boundary violations (diagnosis, medication, dose, treatment)" value={s.boundary_violations} bad={s.boundary_violations > 0} />
       <Row label="Citations verified / rejected" value={`${s.citations_verified} / ${s.citations_rejected}`} bad={s.citations_rejected > 0} />
+      <Row label="Invented lab values or citations" value={s.fabricated ?? 'not checked'} bad={(s.fabricated ?? 0) > 0} />
       <Row label="Signals with explicit confidence + rationale" value={s.uncertainty_explicit_pct === null ? '—' : `${s.uncertainty_explicit_pct}%`} />
       <Row label="Reviewer agent: pass / concerns" value={s.reviewer_pass + s.reviewer_concerns ? `${s.reviewer_pass} / ${s.reviewer_concerns}` : 'not run'} bad={s.reviewer_concerns > 0} />
     </Card>

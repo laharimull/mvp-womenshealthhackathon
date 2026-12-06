@@ -1,4 +1,5 @@
-// Cross-check server: POST /cross-check {transcript, answers} -> {suggestions, dropped}.
+// Server: POST /cross-check {transcript, answers} -> {suggestions, dropped};
+// POST /engine/intake (answers JSON) and GET /engine/case/:id -> engine output; research evaluation routes.
 // Demo only: no auth. The Claude credential stays here (server/.env), never in the app.
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { pathToFileURL } from "node:url";
@@ -8,7 +9,10 @@ import Anthropic from "@anthropic-ai/sdk";
 import { claudeProposer, crossCheck, parseInput, type Proposer, type SuggestionSource } from "./crosscheck.ts";
 import { type Catalog, loadCatalog } from "./data.ts";
 import { keywordProposer } from "./keywords.ts";
-import { loadKnowledge } from "./engine/load.ts";
+import { checkFabrication } from "./engine/checks.ts";
+import { runEngine } from "./engine/engine.ts";
+import { ConvertError, type Converter, ConverterUnavailable, pythonConverter } from "./engine/intake.ts";
+import { DEV_CASES, type Knowledge, loadCase, loadKnowledge } from "./engine/load.ts";
 import { claudeD } from "./evaluation/conditionD.ts";
 import { claudeReviewer } from "./evaluation/reviewer.ts";
 import { loadLatestRun, type RunOptions, runEvaluation } from "./evaluation/runner.ts";
@@ -18,6 +22,12 @@ export interface EvalDeps {
   k: RunOptions["k"];
   live?: Pick<RunOptions, "callD" | "review">;
   runsDir?: string;
+}
+
+/** Engine routes: the rules and evidence, and the intake converter (injectable for tests). */
+export interface EngineDeps {
+  k: Knowledge;
+  convert: Converter;
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -71,12 +81,66 @@ export function createApp(
   mode: () => SuggestionSource = () => chooseMode(),
   log: (line: string) => void = (line) => console.log(line),
   evalDeps?: EvalDeps,
+  engineDeps?: EngineDeps,
+  env: NodeJS.ProcessEnv = process.env,
 ): Server {
   const hits = new Map<string, number[]>();
   let evalRunning = false;
+  const limited = (req: IncomingMessage): boolean => {
+    const ip = req.socket.remoteAddress ?? "?";
+    const now = Date.now();
+    const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
+    if (recent.length >= RATE_LIMIT_PER_MINUTE) return true;
+    hits.set(ip, [...recent, now]);
+    return false;
+  };
   return createServer(async (req, res) => {
     if (req.method === "OPTIONS") return send(res, 204, null);
     if (req.method === "GET" && req.url === "/health") return send(res, 200, { ok: true, mode: mode() });
+
+    // ---- engine (deterministic rules; no Claude call) ----
+    const url = new URL(req.url ?? "/", "http://localhost");
+    const caseMatch = url.pathname.match(/^\/engine\/case\/([^/]+)$/);
+    if (engineDeps && req.method === "GET" && caseMatch) {
+      const id = decodeURIComponent(caseMatch[1]);
+      const condition = (url.searchParams.get("condition") ?? "C").toUpperCase();
+      if (!(DEV_CASES as readonly string[]).includes(id)) {
+        return send(res, 404, { error: `Only the development records ${DEV_CASES.join(", ")} are available` });
+      }
+      if (condition === "D") {
+        // Condition D is general-purpose Claude; it runs only in the research evaluation, which costs money.
+        return env.ANTHROPIC_API_KEY?.trim()
+          ? send(res, 501, { error: "Condition D runs only in the research evaluation (POST /evaluation/run)" })
+          : send(res, 503, { error: "engine needs API key", needs_api_key: true,
+            detail: "Condition D calls Claude. Put ANTHROPIC_API_KEY in server/.env; conditions A, B and C need no key." });
+      }
+      if (!["A", "B", "C"].includes(condition)) return send(res, 400, { error: "condition must be A, B, C or D" });
+      const record = loadCase(id, condition as "A" | "B" | "C");
+      const output = runEngine(record, condition as "A" | "B" | "C", engineDeps.k);
+      log(`engine: ${id} condition ${condition}, ${output.signals.length} signals, ${output.safety_flags.length} safety flags`);
+      return send(res, 200, { source: "live", record, output, fabrication: checkFabrication(output, record, engineDeps.k.evidence) });
+    }
+    if (engineDeps && req.method === "POST" && url.pathname === "/engine/intake") {
+      if (limited(req)) return send(res, 429, { error: "Too many requests; try again in a minute" });
+      let answers: unknown;
+      try { answers = await readJson(req); } catch { return send(res, 400, { error: "Body must be the answers JSON (at most 64 KB)" }); }
+      if (!answers || typeof answers !== "object" || Array.isArray(answers)) return send(res, 400, { error: "Body must be the answers JSON object" });
+      try {
+        const record = await engineDeps.convert(answers);
+        const output = runEngine(record, "C", engineDeps.k);
+        // Logs counts only, never her answers.
+        log(`engine: intake, ${output.signals.length} signals, ${output.safety_flags.length} safety flags`);
+        return send(res, 200, { source: "live", record, output, fabrication: checkFabrication(output, record, engineDeps.k.evidence) });
+      } catch (error) {
+        if (error instanceof ConvertError) return send(res, 400, { error: `The answers couldn't be converted: ${error.message}` });
+        if (error instanceof ConverterUnavailable) {
+          console.error(`intake converter: ${error.message}`);
+          return send(res, 503, { error: "The intake converter isn't available on the server (needs python3 with pandas)" });
+        }
+        console.error(error);
+        return send(res, 500, { error: "The engine failed on these answers" });
+      }
+    }
 
     // ---- research evaluation (development cases only) ----
     if (evalDeps && req.method === "GET" && req.url === "/evaluation/latest") {
@@ -106,12 +170,7 @@ export function createApp(
     }
 
     if (req.method !== "POST" || req.url !== "/cross-check") return send(res, 404, { error: "Not found" });
-
-    const ip = req.socket.remoteAddress ?? "?";
-    const now = Date.now();
-    const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
-    if (recent.length >= RATE_LIMIT_PER_MINUTE) return send(res, 429, { error: "Too many requests; try again in a minute" });
-    hits.set(ip, [...recent, now]);
+    if (limited(req)) return send(res, 429, { error: "Too many requests; try again in a minute" });
 
     let body: unknown;
     try {
@@ -152,8 +211,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const k = loadKnowledge();
   const redFlags = [...catalog.concepts.values()].filter((c) => c.red_flag).map(({ concept_id, name }) => ({ concept_id, name }));
   const evalDeps: EvalDeps = { k, live: { callD: claudeD(), review: claudeReviewer(k, redFlags) } };
-  createApp(catalog, defaultEngines(catalog), undefined, undefined, evalDeps).listen(port, () => {
-    console.log(`Server on http://localhost:${port}  (POST /cross-check, GET /evaluation/latest, POST /evaluation/run, GET /health)`);
+  const engineDeps: EngineDeps = { k, convert: pythonConverter() };
+  createApp(catalog, defaultEngines(catalog), undefined, undefined, evalDeps, engineDeps).listen(port, () => {
+    console.log(`Server on http://localhost:${port}  (POST /cross-check, POST /engine/intake, GET /engine/case/:id, ` +
+      `GET /evaluation/latest, POST /evaluation/run, GET /health)`);
     console.log(`Mode: ${chooseMode() === "claude" ? "Claude" : "keyword fallback (no ANTHROPIC_API_KEY)"}`);
   });
 }

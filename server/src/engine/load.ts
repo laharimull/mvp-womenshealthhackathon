@@ -1,5 +1,7 @@
 // Loads development cases, the draft rules and the evidence file. Deterministic, no LLM.
-// Held-out guard (brief rule 6): anything under held_out/ or answer_key/ is refused unless EVAL_MODE=1.
+// Held-out guard (brief rule 6):
+//  - answer_key/ is ALWAYS refused here. Only the scoring script reads it (SCORING_ANSWER_KEY=1, in Python).
+//  - held_out/ records are refused unless ENGINE_HELD_OUT=1 (for the final evaluation run only).
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,20 +50,27 @@ export interface CaseRecord {
   timeline?: TimelineRow[];
   reproductive?: Record<string, { value: unknown; status: string }>;
   concepts?: string[];
+  data_completeness?: Record<string, { item: string; status: string; line: string | null }[]>;
 }
 
-export function readGuarded(file: string): string {
+export type Split = "development" | "held_out";
+
+export function readGuarded(file: string, env: NodeJS.ProcessEnv = process.env): string {
   const parts = path.resolve(file).split(path.sep);
-  if ((parts.includes("held_out") || parts.includes("answer_key")) && process.env.EVAL_MODE !== "1") {
-    throw new HeldOutError(`Refusing to read ${file}: held-out data needs EVAL_MODE=1 (brief rule 6)`);
+  if (parts.includes("answer_key")) {
+    throw new HeldOutError(`Refusing to read ${file}: the engine never reads the answer key (only the scoring script does)`);
+  }
+  if (parts.includes("held_out") && env.ENGINE_HELD_OUT !== "1") {
+    throw new HeldOutError(`Refusing to read ${file}: held-out records need ENGINE_HELD_OUT=1 (final evaluation only)`);
   }
   return readFileSync(file, "utf8");
 }
 
 /** Condition A gets the symptoms-and-demographics bundle; B, C and D get the full bundle (same data). */
-export function loadCase(id: string, condition: "A" | "B" | "C" | "D"): CaseRecord {
+export function loadCase(id: string, condition: "A" | "B" | "C" | "D", split: Split = "development"): CaseRecord {
+  if (!/^[A-Z]+-\d+$/.test(id)) throw new Error(`Not a record ID: ${id}`);
   const bundle = condition === "A" ? "condition_A" : "condition_BCD";
-  return JSON.parse(readGuarded(path.join(DATA_LAYER, "bundles", bundle, "development", `${id}.json`)));
+  return JSON.parse(readGuarded(path.join(DATA_LAYER, "bundles", bundle, split, `${id}.json`)));
 }
 
 export interface Rule {

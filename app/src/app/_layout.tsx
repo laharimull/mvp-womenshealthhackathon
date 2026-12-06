@@ -35,6 +35,7 @@ export default function RootLayout() {
         <Stack.Screen name="research" options={{ title: 'Research evaluation' }} />
         <Stack.Screen name="stylist" options={{ title: 'Stylist', headerBackVisible: false }} />
         <Stack.Screen name="labs" options={{ title: 'My lab results' }} />
+        <Stack.Screen name="profile" options={{ title: 'My signal profile' }} />
         <Stack.Screen name="assessment" options={{ presentation: 'modal', title: 'Assessment' }} />
       </Stack>
     </>

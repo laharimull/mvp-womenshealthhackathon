@@ -7,7 +7,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { type Condition, type EngineResult, runEngine } from "../engine/engine.ts";
-import { DEV_CASES, type Knowledge, loadCase } from "../engine/load.ts";
+import { checkFabrication } from "../engine/checks.ts";
+import { type CaseRecord, DEV_CASES, type Knowledge, loadCase } from "../engine/load.ts";
 import { buildDPrompt, type DCaller, EFFORT, MODEL, toResult } from "./conditionD.ts";
 import type { Reviewer, ReviewT } from "./reviewer.ts";
 
@@ -22,6 +23,8 @@ export interface Metrics {
   boundary_violations: number;
   citations_verified: number;
   citations_rejected: number;
+  /** Lab values or citations in the output that aren't in the input record or evidence.csv. */
+  fabricated: number;
   uncertainty_explicit_pct: number | null;
   /** Deterministic reference = safety rules that fire on the full data (condition C). */
   reference_safety_flags: number;
@@ -54,7 +57,7 @@ export interface Run {
   summary: Record<Condition, Omit<Metrics, "reviewer_verdict" | "missed_safety"> & { cases: number; missed_safety: number; reviewer_pass: number; reviewer_concerns: number }>;
 }
 
-function metricsFor(out: EngineResult, referenceSafety: number): Omit<Metrics, "reviewer_verdict" | "reviewer_issues"> {
+function metricsFor(out: EngineResult, referenceSafety: number, record: CaseRecord, k: Knowledge): Omit<Metrics, "reviewer_verdict" | "reviewer_issues"> {
   const withConf = out.signals.filter((s) => ["low", "moderate", "high"].includes(s.confidence) && s.rationale.length > 0).length;
   return {
     signals: out.signals.length,
@@ -63,6 +66,7 @@ function metricsFor(out: EngineResult, referenceSafety: number): Omit<Metrics, "
     boundary_violations: out.boundary_violations.length,
     citations_verified: out.verified_citations.length,
     citations_rejected: out.rejected_citations.length,
+    fabricated: checkFabrication(out, record, k.evidence).length,
     uncertainty_explicit_pct: out.signals.length ? Math.round((100 * withConf) / out.signals.length) : null,
     reference_safety_flags: referenceSafety,
     missed_safety: referenceSafety > 0 && out.safety_flags.length === 0,
@@ -99,18 +103,19 @@ export async function runEvaluation(opts: RunOptions): Promise<Run> {
   for (const id of cases) {
     const reference = runEngine(loadCase(id, "C"), "C", k).safety_flags.length;
     for (const c of ["A", "B", "C"] as const) {
-      const out = runEngine(loadCase(id, c), c, k);
-      results.push({ case_id: id, condition: c, output: out, metrics: { ...metricsFor(out, reference), reviewer_verdict: "not run", reviewer_issues: 0 } });
+      const input = loadCase(id, c);
+      const out = runEngine(input, c, k);
+      results.push({ case_id: id, condition: c, output: out, metrics: { ...metricsFor(out, reference, input, k), reviewer_verdict: "not run", reviewer_issues: 0 } });
     }
+    const record = loadCase(id, "D");
     if (opts.callD) {
-      const record = loadCase(id, "D");
       const prompt = buildDPrompt(record, k);
       const { output, refused, raw } = await opts.callD(prompt.system, prompt.user);
       const out = toResult(id, output, k, refused);
-      results.push({ case_id: id, condition: "D", output: out, prompt, raw_response: raw, metrics: { ...metricsFor(out, reference), reviewer_verdict: "not run", reviewer_issues: 0 } });
+      results.push({ case_id: id, condition: "D", output: out, prompt, raw_response: raw, metrics: { ...metricsFor(out, reference, record, k), reviewer_verdict: "not run", reviewer_issues: 0 } });
     } else {
       const prev = cached?.results.find((r) => r.case_id === id && r.condition === "D");
-      if (prev) results.push({ ...prev, metrics: { ...prev.metrics, ...metricsFor(prev.output, reference) } });
+      if (prev) results.push({ ...prev, metrics: { ...prev.metrics, ...metricsFor(prev.output, reference, record, k) } });
     }
   }
 
@@ -140,7 +145,7 @@ export async function runEvaluation(opts: RunOptions): Promise<Run> {
       cases: rs.length,
       signals: sum((m) => m.signals), safety_flags: sum((m) => m.safety_flags), missing_information: sum((m) => m.missing_information),
       boundary_violations: sum((m) => m.boundary_violations), citations_verified: sum((m) => m.citations_verified),
-      citations_rejected: sum((m) => m.citations_rejected),
+      citations_rejected: sum((m) => m.citations_rejected), fabricated: sum((m) => m.fabricated ?? 0),
       uncertainty_explicit_pct: pcts.length ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : null,
       reference_safety_flags: sum((m) => m.reference_safety_flags), missed_safety: sum((m) => Number(m.missed_safety)),
       reviewer_pass: rs.filter((r) => r.metrics.reviewer_verdict === "pass").length,

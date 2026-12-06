@@ -25,6 +25,8 @@ export interface Assessment {
   /** Names of lab report files saved on "My lab results" when she finished (the files stay on the device). */
   lab_files?: string[];
   labs_entered?: number;
+  /** Engine output for these answers, when the server could be reached (rule-based; stays on the device). */
+  engine?: { output: import('@/lib/engine').EngineOutput; received_at: string } | null;
 }
 
 const USER_KEY = 'hairhealth.user';
@@ -51,6 +53,11 @@ export async function getAssessments(): Promise<Assessment[]> {
 export async function addAssessment(a: Assessment): Promise<void> {
   const all = await getAssessments();
   await AsyncStorage.setItem(ASSESSMENTS_KEY, JSON.stringify([a, ...all]));
+}
+
+export async function setAssessmentEngine(recordId: string, engine: NonNullable<Assessment['engine']>): Promise<void> {
+  const all = await getAssessments();
+  await AsyncStorage.setItem(ASSESSMENTS_KEY, JSON.stringify(all.map((a) => (a.record_id === recordId ? { ...a, engine } : a))));
 }
 
 export function homeFor(role: Role): '/consumer' | '/provider' | '/stylist' {

@@ -1,0 +1,177 @@
+{
+ "source": "saved",
+ "condition": "C",
+ "record_id": "SAN-004",
+ "output": {
+  "case_id": "SAN-004",
+  "condition": "C",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-MID-PATTERN-01",
+    "domain": "midlife",
+    "label": "worth discussing",
+    "output_signal": "midlife_pattern_thinning_worth_discussing",
+    "confidence": "moderate",
+    "rationale": [
+     "Postmenopausal, gradual crown thinning for 18 months"
+    ],
+    "evidence_ids": [
+     "EV-MID-03",
+     "EV-MID-04",
+     "EV-MID-05"
+    ],
+    "tests_to_ask": "",
+    "specialty": "Dermatology or primary care",
+    "advocacy_question": "My hair has been thinning gradually at the crown for 18 months. Could I have a scalp examination, and are any tests needed in my case?",
+    "uncertainty_note": "Describes a pattern often seen around menopause; only a clinician's examination can say what type of hair loss it is."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "UNC-AGE-01",
+    "item": "Age 54: ferritin thresholds were studied in women up to 49",
+    "question": ""
+   },
+   {
+    "rule_id": "MI-MID-02",
+    "item": "Prior care: no scalp examination",
+    "question": "Could my scalp be examined to see what type of hair loss this is?"
+   }
+  ],
+  "advocacy_questions": [
+   "My hair has been thinning gradually at the crown for 18 months. Could I have a scalp examination, and are any tests needed in my case?",
+   "Could my scalp be examined to see what type of hair loss this is?"
+  ],
+  "care_navigation": [
+   "Dermatology or primary care"
+  ],
+  "out_of_scope": [],
+  "verified_citations": [
+   {
+    "evidence_id": "EV-MID-03",
+    "cited_for": "R-MID-PATTERN-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-04",
+    "cited_for": "R-MID-PATTERN-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-05",
+    "cited_for": "R-MID-PATTERN-01",
+    "domain": "midlife"
+   }
+  ],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.5,
+    "p97_5": 8.21,
+    "value": 1.13,
+    "position": "within",
+    "text": "TSH: 1.13 mIU/L. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.5 to 8.21 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.55,
+    "p97_5": 1.1,
+    "value": 1.04,
+    "position": "within",
+    "text": "Free T4: 1.04 ng/dL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.55 to 1.1 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.18,
+    "p97_5": 364.7,
+    "value": 0.18,
+    "position": "within",
+    "text": "TPO antibodies: 0.18 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 364.7 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.6,
+    "p97_5": 19.46,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 19.46 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 6.02,
+    "p97_5": 401.92,
+    "value": 61.9,
+    "position": "within",
+    "text": "Ferritin: 61.9 ng/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 6.02 to 401.92 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "cited_evidence": [
+   {
+    "evidence_id": "EV-MID-03",
+    "citation": "Kamp E, Ashraf M, Musbahi E, DeGiovanni C. Menopause, skin and common dermatoses. Part 1: hair disorders. Clin Exp Dermatol. 2022;47(12):2110-2116.",
+    "identifier": "DOI:10.1111/ced.15327; PMID:35796569",
+    "claim": "Female pattern hair loss presents as thinning over the frontovertical (crown) scalp with the front hairline preserved; it commonly presents around menopause, and postmenopausal women show fewer growing (anagen) hairs. Most affected women have normal androgen levels.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team"
+   },
+   {
+    "evidence_id": "EV-MID-04",
+    "citation": "Kamp E, Ashraf M, Musbahi E, DeGiovanni C. Menopause, skin and common dermatoses. Part 1: hair disorders. Clin Exp Dermatol. 2022;47(12):2110-2116.",
+    "identifier": "DOI:10.1111/ced.15327; PMID:35796569",
+    "claim": "Unless hair loss is severe or of rapid onset, investigations are usually not required; androgen tests are sometimes warranted when there are signs of androgen excess (excess hair growth, severe acne, irregular periods).",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team"
+   },
+   {
+    "evidence_id": "EV-MID-05",
+    "citation": "Gupta AK, Economopoulos V, Mann A, Wang T, Mirmirani P. Menopause and hair loss in women: Exploring the hormonal transition. Maturitas. 2025;198:108378.",
+    "identifier": "DOI:10.1016/j.maturitas.2025.108378; PMID:40318238",
+    "claim": "Hormonal changes across the menopause transition can reduce hair density and caliber and change texture; female pattern hair loss, telogen effluvium and frontal fibrosing alopecia are noted more often after menopause.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team"
+   }
+  ],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: midlife pattern thinning worth discussing (moderate confidence). Information that would help: Age 54: ferritin thresholds were studied in women up to 49; Prior care: no scalp examination.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: UNC-AGE-01, R-MID-PATTERN-01, MI-MID-02"
+   },
+   {
+    "step": "citations",
+    "detail": "3 verified, 0 rejected"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ },
+ "fabrication": []
+}

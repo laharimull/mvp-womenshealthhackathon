@@ -36,7 +36,7 @@ You need Python 3 with pandas, and Node 22.18 or newer.
 python data_layer/build.py                        # rebuild records/, bundles/, answer_key/ from inputs/
 python -m unittest discover -s data_layer/tests -v
 
-# Server (cross-check, engine, evaluation) on http://localhost:8787
+# Server (cross-check, engine, evaluation) on http://localhost:8787; needs python3 with pandas for intake
 cd server && npm install
 cp .env.example .env                              # optional: ANTHROPIC_API_KEY=... (gitignored); without it the
 npm start                                         # cross-check uses the keyword fallback
@@ -64,9 +64,10 @@ All commands are also listed in [CLAUDE.md](CLAUDE.md).
 4. **Engine.** `server/src/engine/` applies the rules deterministically: signals with confidence and rationale,
    safety flags, missing information, advocacy questions, care navigation and a template narrative, followed by
    citation verification and a non-diagnostic wording filter. No LLM writes engine output.
-5. **Interfaces.** Consumer home (assessment, timeline, lab results, signal profile) and provider home (synthetic
-   patients, clinical brief, research evaluation). See [app/README.md](app/README.md) for which screens are
-   placeholders.
+5. **Interfaces.** The assessment's answers go to `POST /engine/intake` (converted with `answers_to_record.py`,
+   then the engine). Her "My signal profile" and the clinician brief for SAN-001…005 (`GET /engine/case/:id`,
+   with the timeline) show the engine output; saved outputs are used when the server is down. How to run it:
+   [app/README.md](app/README.md#how-to-run-the-integrated-demo).
 6. **Research evaluation.** Conditions A (symptoms only), B (integrated data + rules), C (B + evidence) and
    D (general-purpose Claude with the same data and evidence), run on development cases, with automatic checks and
    an output-reviewer agent. See [server/evaluation/README.md](server/evaluation/README.md).
@@ -74,11 +75,13 @@ All commands are also listed in [CLAUDE.md](CLAUDE.md).
 ## Safeguards
 
 - No fabricated findings, labs or citations: values come only from records or what she types; citations must exist
-  in `evidence.csv`.
+  in `evidence.csv`. `checkFabrication` reports any lab value or citation not found in the record or `evidence.csv`.
 - No diagnoses or treatment directives: wording filter on outputs; disclaimer on every result.
 - Missing data is flagged, never filled in.
 - Red-flag questions are always asked; red-flag wording is a draft pending clinician confirmation.
-- Held-out records and the answer key are for final evaluation only (the server refuses them unless `EVAL_MODE=1`).
+- Held-out records and the answer key are for final evaluation only. The engine never reads `answer_key/`; it loads
+  `held_out/` records only with `ENGINE_HELD_OUT=1`. Only the scorer reads the answer key, with
+  `SCORING_ANSWER_KEY=1`.
 - The Claude API key lives only in `server/.env` (gitignored), never in the app, `.env.example` or a commit. To
   share one key with the team, see "Sharing one key with the team" in [app/README.md](app/README.md).
 

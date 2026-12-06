@@ -1,0 +1,147 @@
+// Signal profile, clinician brief and the assessment -> engine hand-off. No network: the engine is mocked or saved.
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { router, useLocalSearchParams } from 'expo-router';
+
+import PatientBrief from '@/app/provider/[id]';
+import SignalProfile from '@/app/profile';
+import { caseOutput, SAVED } from '@/lib/engine';
+import { getAssessments } from '@/lib/storage';
+
+const SERVER_OUTPUTS = path.join(__dirname, '../../server/engine_outputs');
+const IDS = ['SAN-001', 'SAN-002', 'SAN-003', 'SAN-004', 'SAN-005'];
+const params = useLocalSearchParams as jest.Mock;
+
+afterEach(async () => {
+  params.mockReturnValue({});
+  await AsyncStorage.clear();
+});
+
+test('saved engine outputs in the app match server/engine_outputs (run `npm run sync-data` if this fails)', () => {
+  for (const id of IDS) {
+    const copy = readFileSync(path.join(__dirname, `../assets/data/engine/${id}.json`), 'utf8');
+    expect(copy).toBe(readFileSync(path.join(SERVER_OUTPUTS, `${id}.json`), 'utf8'));
+    expect(SAVED[id].fabrication).toEqual([]);
+  }
+});
+
+test('caseOutput falls back to the saved output when the server is unreachable', async () => {
+  const res = await caseOutput('SAN-005');
+  expect(res.source).toBe('saved');
+  expect(res.output.case_id).toBe('SAN-005');
+});
+
+describe('My signal profile', () => {
+  test('the SAN-005 example shows every section, labelled as an example', async () => {
+    params.mockReturnValue({ example: 'SAN-005' });
+    await render(<SignalProfile />);
+    expect(screen.getByTestId('profile-example-note')).toBeTruthy();
+    const out = SAVED['SAN-005'].output;
+    for (const s of out.signals) {
+      expect(screen.getByTestId(`signal-${s.rule_id}`)).toBeTruthy();
+      expect(screen.getByTestId(`confidence-${s.rule_id}`).props.children).toBe(`${s.confidence} confidence`);
+    }
+    // Labs with the age-matched reference, and "unit unclear" not compared.
+    expect(screen.getByTestId('lab-TSH').props.children).toMatch(/4\.62 mIU\/L.*women aged 45-54.*0\.5 to 8\.21.*within that range/);
+    expect(screen.getByTestId('lab-Free T4').props.children).toMatch(/wasn't clear.*isn't compared/);
+    for (const q of out.advocacy_questions) expect(screen.getByText(`• ${q}`)).toBeTruthy();
+    for (const c of out.care_navigation) expect(screen.getByText(`• ${c}`)).toBeTruthy();
+    expect(screen.getByText('• Free thyroxine unit unclear; confirm with the lab report')).toBeTruthy();
+    // Evidence is marked draft, item by item.
+    expect(screen.getByTestId('evidence-draft')).toBeTruthy();
+    expect(screen.getAllByText('DRAFT')).toHaveLength(out.cited_evidence.length);
+    expect(screen.getByText(out.disclaimer)).toBeTruthy();
+    expect(screen.getByTestId('disclaimer')).toBeTruthy();
+  });
+
+  test('shows her own latest result when an assessment has one', async () => {
+    const output = { ...SAVED['SAN-001'].output, case_id: 'INTAKE-1' };
+    await AsyncStorage.setItem('hairhealth.assessments', JSON.stringify([
+      { record_id: 'INTAKE-1', created_at: '2026-12-05T10:00:00Z', answers: {}, accepted_suggestions: [],
+        engine: { output, received_at: '2026-12-05T10:00:05Z' } },
+    ]));
+    await render(<SignalProfile />);
+    await waitFor(() => expect(screen.getByTestId('safety-flags')).toBeTruthy());
+    expect(screen.queryByTestId('profile-example-note')).toBeNull();
+    expect(screen.getByText(/ferritin very low/i, { exact: false })).toBeTruthy();
+  });
+
+  test('without a result it offers the assessment and an example', async () => {
+    await render(<SignalProfile />);
+    await waitFor(() => expect(screen.getByTestId('profile-example')).toBeTruthy());
+    expect(screen.getByTestId('profile-start')).toBeTruthy();
+  });
+});
+
+describe('clinical brief', () => {
+  test('SAN-005: findings, labs vs reference, missing data, follow-up, literature and the timeline', async () => {
+    params.mockReturnValue({ id: 'SAN-005' });
+    const record = JSON.parse(readFileSync(path.join(__dirname, '../assets/data/records/SAN-005.json'), 'utf8'));
+    const load = jest.fn(async () => ({ ...SAVED['SAN-005'], source: 'live' as const, record }));
+    await render(<PatientBrief load={load} />);
+    await waitFor(() => expect(screen.getByTestId('signals')).toBeTruthy());
+    expect(load).toHaveBeenCalledWith('SAN-005');
+    expect(screen.getByText(/computed just now/)).toBeTruthy();
+    expect(screen.getByText('Findings')).toBeTruthy();
+    expect(screen.getByTestId('lab-TPO antibodies')).toBeTruthy();
+    expect(screen.getByTestId('follow-up')).toBeTruthy();
+    expect(screen.getByText('Supporting literature')).toBeTruthy();
+    for (const m of new Set(record.timeline.filter((r: { category: string }) => r.category !== 'Event').map((r: { measure: string }) => r.measure))) {
+      expect(screen.getByTestId(`timeline-${m}`)).toBeTruthy();
+    }
+    expect(screen.queryByTestId('brief-placeholder')).toBeNull();
+  });
+
+  test('labels the saved output when the server is unreachable', async () => {
+    params.mockReturnValue({ id: 'SAN-001' });
+    await render(<PatientBrief />);
+    await waitFor(() => expect(screen.getByTestId('brief-source')).toBeTruthy());
+    expect(screen.getByText(/^Saved engine output/)).toBeTruthy();
+    expect(screen.getByTestId('safety-flags')).toBeTruthy();
+    expect(screen.getByTestId('timeline')).toBeTruthy();
+  });
+});
+
+describe('consumer home', () => {
+  test('"My signal profile" opens the example until she has a result', async () => {
+    const ConsumerHome = require('@/app/consumer').default;
+    await render(<ConsumerHome />);
+    await fireEvent.press(screen.getByTestId('open-profile'));
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/profile', params: { example: 'SAN-005' } });
+  });
+});
+
+describe('assessment -> engine', () => {
+  // Reuses the survey's quickest finish: red flags answered, everything else skipped.
+  async function finish(analyse: jest.Mock) {
+    const AssessmentScreen = require('@/app/assessment').default;
+    const { questionnaire } = require('@/lib/questionnaire');
+    await render(<AssessmentScreen check={async () => []} analyse={analyse} />);
+    await fireEvent.press(screen.getByTestId('ring-segment-red_flags'));
+    for (const q of questionnaire.questions.filter((x: { section: string }) => x.section === 'red_flags')) {
+      await fireEvent.press(screen.getByTestId(`option-${q.question_id}-No`));
+    }
+    await fireEvent.press(screen.getByTestId('next'));
+    await fireEvent.press(screen.getByTestId('finish'));
+  }
+
+  test('the answers go to the engine and the result is saved with the assessment', async () => {
+    const analyse = jest.fn(async () => SAVED['SAN-005']);
+    await finish(analyse);
+    await waitFor(() => expect(screen.getByTestId('see-profile')).toBeTruthy());
+    expect((analyse.mock.calls[0] as unknown[])[0]).toHaveProperty('answers');
+    const [saved] = await getAssessments();
+    expect(saved.engine?.output.case_id).toBe('SAN-005');
+  });
+
+  test('if the engine is unreachable, the answers are still saved and an example is offered', async () => {
+    const analyse = jest.fn(async () => { throw new Error("We couldn't reach the analysis service."); });
+    await finish(analyse);
+    await waitFor(() => expect(screen.getByTestId('analysis-failed')).toBeTruthy());
+    expect(screen.getByTestId('see-example')).toBeTruthy();
+    const [saved] = await getAssessments();
+    expect(saved.engine).toBeUndefined();
+  });
+});

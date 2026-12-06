@@ -1,0 +1,136 @@
+// Client for the engine routes on the server (server/src/engine). The engine is rule-based and needs no API key.
+// When the server can't be reached, saved condition C output for SAN-001…005 (server/engine_outputs) is used.
+import { SAVED_OUTPUTS } from '@/assets/data/engine';
+import { CROSSCHECK_URL } from '@/lib/crosscheck';
+import type { AnswersDoc } from '@/lib/questionnaire';
+
+export interface Signal {
+  rule_id: string;
+  domain: string;
+  output_signal: string;
+  confidence: string;
+  rationale: string[];
+  evidence_ids: string[];
+  tests_to_ask: string;
+  specialty: string;
+  advocacy_question: string;
+  uncertainty_note: string;
+}
+
+export interface SafetyFlag {
+  rule_id: string;
+  message: string;
+  evidence_ids: string[];
+  specialty: string;
+  rationale: string[];
+}
+
+export interface LabContext {
+  test: string;
+  value: number | null;
+  unit: string | null;
+  status: string;
+  age_band: string | null;
+  p2_5: number | null;
+  p97_5: number | null;
+  position: 'below' | 'within' | 'above' | null;
+  text: string;
+}
+
+export interface CitedEvidence {
+  evidence_id: string;
+  citation: string;
+  identifier: string;
+  claim: string;
+  read_status: string;
+  review_status: string;
+}
+
+export interface EngineOutput {
+  case_id: string;
+  condition: string;
+  synthetic: boolean;
+  signals: Signal[];
+  safety_flags: SafetyFlag[];
+  missing_information: { rule_id: string; item: string; question: string }[];
+  advocacy_questions: string[];
+  care_navigation: string[];
+  out_of_scope: string[];
+  lab_context: LabContext[];
+  cited_evidence: CitedEvidence[];
+  data_gaps: { domain: string; item: string; status: string; line: string }[];
+  validation_messages: string[];
+  narrative: string;
+  disclaimer: string;
+}
+
+export interface EngineResponse {
+  /** "live": just computed by the server. "saved": the stored output for a development patient. */
+  source: 'live' | 'saved';
+  output: EngineOutput;
+  /** Lab values or citations not found in the record or evidence.csv (should always be empty). */
+  fabrication: { kind: string; where: string; detail: string }[];
+  record?: { timeline?: TimelineRow[] };
+}
+
+export interface TimelineRow {
+  month: number;
+  date: string;
+  category: string;
+  measure: string;
+  value: number | string | null;
+  unit: string | null;
+  status?: string;
+}
+
+export const SAVED: Record<string, EngineResponse> = Object.fromEntries(
+  (SAVED_OUTPUTS as (EngineResponse & { record_id: string })[]).map((s) => [s.record_id, s]),
+);
+
+export class EngineUnavailable extends Error {}
+
+async function call(pathname: string, init?: RequestInit): Promise<EngineResponse> {
+  let res: Response;
+  try {
+    res = await fetch(`${CROSSCHECK_URL}${pathname}`, init);
+  } catch {
+    throw new EngineUnavailable("We couldn't reach the analysis service.");
+  }
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error ?? 'The analysis service had a problem.');
+  return body as EngineResponse;
+}
+
+/** Sends her finished answers to the engine (converted to a record on the server). */
+export function analyseAnswers(doc: AnswersDoc): Promise<EngineResponse> {
+  return call('/engine/intake', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(doc),
+  });
+}
+
+/** Engine output for a development patient: live from the server, or the saved output if it can't be reached. */
+export async function caseOutput(id: string): Promise<EngineResponse> {
+  try {
+    return await call(`/engine/case/${encodeURIComponent(id)}`);
+  } catch (error) {
+    if (error instanceof EngineUnavailable && SAVED[id]) return SAVED[id];
+    throw error;
+  }
+}
+
+/** "iron" -> "Iron"; "midlife" -> "Midlife transition". */
+export function domainName(domain: string): string {
+  const names: Record<string, string> = {
+    iron: 'Iron', thyroid: 'Thyroid', midlife: 'Midlife transition', safety: 'Needs prompt attention',
+    timing: 'Timing', autoimmune_thyroid: 'Autoimmune thyroid', reproductive: 'Reproductive history', all: 'General',
+  };
+  return names[domain] ?? domain.charAt(0).toUpperCase() + domain.slice(1);
+}
+
+/** Rule wording like "possible_iron_deficiency_contributing" or "SAFETY: ferritin_very_low" -> plain words. */
+export function plain(s: string): string {
+  const t = s.replace(/^SAFETY:\s*/, '').replace(/_/g, ' ').trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
