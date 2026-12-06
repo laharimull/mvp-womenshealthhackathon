@@ -8,7 +8,7 @@ import { after, before, describe, test } from "node:test";
 
 import { loadCatalog } from "../src/data.ts";
 import { checkBoundaries, normalizeDomains, verifyCitations } from "../src/engine/checks.ts";
-import { runEngine } from "../src/engine/engine.ts";
+import { fillTemplate, runEngine } from "../src/engine/engine.ts";
 import { DEV_CASES, HeldOutError, loadCase, loadKnowledge, readGuarded } from "../src/engine/load.ts";
 import type { DCaller, DOutputT } from "../src/evaluation/conditionD.ts";
 import type { Reviewer } from "../src/evaluation/reviewer.ts";
@@ -74,6 +74,32 @@ describe("engine on development cases", () => {
     const r = run("SAN-002", "C");
     assert.match(r.disclaimer, /not a diagnosis/);
     assert.equal(r.synthetic, true);
+  });
+});
+
+describe("question templates", () => {
+  test("no question or rationale ever shows a [blank], in any condition or case", () => {
+    for (const id of DEV_CASES) for (const c of ["A", "B", "C"] as const) {
+      const r = run(id, c);
+      for (const q of [...r.advocacy_questions, ...r.missing_information.map((m) => m.question)]) assert.doesNotMatch(q, /[[\]]/, `${id} ${c}: ${q}`);
+      for (const s of r.signals) for (const w of s.rationale) assert.doesNotMatch(w, /[[\]]|plant-based\/restricted/, `${id} ${c}: ${w}`);
+    }
+  });
+
+  test("questions use her own values and words", () => {
+    const q = run("SAN-001", "C").advocacy_questions;
+    assert.ok(q.includes("My ferritin is 14.5 ng/mL. Could we discuss this soon?"));
+    assert.ok(q.includes("My ferritin went from 31 to 14.5 over 6 months. What could explain the fall?"));
+    assert.ok(q.some((x) => x.startsWith("My ferritin is 14.5 ng/mL and I have heavy periods and fatigue.")));
+    assert.ok(run("SAN-003", "C").advocacy_questions.includes("My shedding increased about 4 months after I switched to vegan diet. Could the two be connected?"));
+    assert.ok(run("SAN-002", "C").advocacy_questions.some((x) => x.startsWith("I'm 49, my cycles have become irregular and I have hot flashes.")));
+  });
+
+  test("a blank with no value leaves the question out instead of inventing one", () => {
+    assert.equal(fillTemplate("My TSH was [value].", {}), null);
+    assert.equal(fillTemplate("My TSH was [value].", { value: "6.2" }), "My TSH was 6.2.");
+    assert.equal(fillTemplate("I have [heavy periods / a plant-based or restricted diet].", { risk: "heavy periods" }), "I have heavy periods.");
+    assert.equal(fillTemplate("No blanks here?", {}), "No blanks here?");
   });
 });
 
