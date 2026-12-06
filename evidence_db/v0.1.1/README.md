@@ -37,3 +37,7 @@ Status: AI-verified at most. No row is human-approved or clinician-reviewed. Not
 
 ## Rebuild
 Scripts are in `scripts/` (Python 3 + openpyxl): `build.py` then `write.py` then `report.py`. Curation is in `curation_*.py`. They are kept for provenance: they read the round files from the evidence team's build folder, which are not in this repository.
+
+## ID renumbering (2026-12-06)
+
+To avoid a clash with `drafts/rules_evidence/evidence.csv`, the DB rows EV-SAFE-10 to EV-SAFE-16 (FFA and virilisation claims) were renumbered to EV-SAFE-72 to EV-SAFE-78. Xiaoyang chose this option. Only the IDs changed: the claim content and review status are the same. The old-to-new map is in `tables/id_renumbering.csv`, and the change_log rows are CHG-R001 to CHG-R007. The repo's `evidence.csv` and the rules are unchanged.

@@ -54,6 +54,7 @@ no recovery after fainting). Today's rules have **no emergency tier**: every one
    14 mean different things in the two files.** EV-SAFE-01..04 also carry the same IDs but re-sourced claims in
    v0.1.1 (v2). Decide who renumbers before loading v0.1.1 next to `evidence.csv`; until then a rule citing
    EV-SAFE-12 could show either NICE CG109 (fainting) or a frontal fibrosing alopecia review.
+   **Resolved 2026-12-06 (Xiaoyang): repo IDs kept; DB EV-SAFE-10..16 renumbered to EV-SAFE-72..78** (see `evidence_db/v0.1.1/tables/id_renumbering.csv`). Repo EV-SAFE IDs elsewhere in this review are unchanged.
 3. **Metadata error in v0.1.1 EV-SAFE-03.** Its claim was re-sourced to Hirschberg 2023 (postmenopausal), but the
    `population` and `limitations` fields still describe the premenopausal Endocrine Society guideline. Fix in the
    next DB version.
@@ -162,7 +163,7 @@ no recovery after fainting). Today's rules have **no emergency tier**: every one
 
 - **Question:** "Have you noticed new coarse, dark hair on your face, chest or belly?"
 - **Supporting evidence IDs:** repo EV-SAFE-03 (Endocrine Society 2018), EV-MID-04 (Kamp 2022; not exported in
-  v0.1.1, unverified); v0.1.1 EV-SAFE-03 (v2), EV-SAFE-14, EV-SAFE-15, EV-SAFE-16 (Hirschberg 2023), EV-MID-43,
+  v0.1.1, unverified); v0.1.1 EV-SAFE-03 (v2), EV-SAFE-76, EV-SAFE-77, EV-SAFE-78 (Hirschberg 2023; formerly DB EV-SAFE-14..16), EV-MID-43,
   EV-MID-47, EV-MID-48. Not in Round 5A.
 - **Guideline sources:**
   - Martin KA et al. Evaluation and Treatment of Hirsutism in Premenopausal Women: An Endocrine Society Clinical
@@ -191,7 +192,7 @@ no recovery after fainting). Today's rules have **no emergency tier**: every one
 ### 3.6 SYM_VOICE_DEEPENING → S-VIRIL-01
 
 - **Question:** "Has your voice become deeper recently?"
-- **Supporting evidence IDs:** repo EV-SAFE-03; v0.1.1 EV-SAFE-03 (v2), EV-SAFE-14, EV-SAFE-15. Not in Round 5A.
+- **Supporting evidence IDs:** repo EV-SAFE-03; v0.1.1 EV-SAFE-03 (v2), EV-SAFE-76, EV-SAFE-77 (formerly DB EV-SAFE-14, 15). Not in Round 5A.
 - **Guideline sources:** Endocrine Society 2018 (as 3.5; lists "deepening of the voice" among virilisation signs);
   Hirschberg 2023 (Table 2 virilising symptoms; voice change does not regress after treatment, so early diagnosis
   matters).
@@ -210,7 +211,7 @@ no recovery after fainting). Today's rules have **no emergency tier**: every one
 - **Question:** "Is your hair thinning quickly, with your hairline pulling back at the temples?"
 - **Supporting evidence IDs:** S-RAPID-01 cites only EV-MID-04, which v0.1.1 does **not** export (unverified;
   related verified rows EV-XD-23, EV-XD-24, EV-MID-44 support parts only). S-SCAR-01 cites EV-SAFE-01/02;
-  v0.1.1 EV-SAFE-01, 02, 10, 11, 12 (frontal fibrosing alopecia), EV-SAFE-14 (Hirschberg; this concept is tagged),
+  v0.1.1 EV-SAFE-01, 02, 72, 73, 74 (frontal fibrosing alopecia; formerly DB 10, 11, 12), EV-SAFE-76 (Hirschberg, formerly DB EV-SAFE-14; this concept is tagged),
   EV-MID-48.
 - **Guideline sources:** none is a guideline for this combination. Hirschberg 2023 (androgenic frontotemporal
   alopecia listed among virilising symptoms; rapid development suggests a tumour); Alenezi, Ezzat, Miteva. Frontal
@@ -231,7 +232,7 @@ no recovery after fainting). Today's rules have **no emergency tier**: every one
 - **Question:** "Do you have patches of hair loss where the scalp is red, sore or painful?"
 - **Supporting evidence IDs:** repo EV-SAFE-04 (Villasante 2015, abstract only), EV-THY-07, EV-SAFE-01, EV-SAFE-02;
   v0.1.1 EV-SAFE-04 (v2, Lee 2019), EV-THY-07, EV-THY-10, EV-THY-11 (BAD 2025 alopecia areata guideline),
-  EV-THY-39, EV-THY-40, EV-SAFE-01, EV-SAFE-11. Not in Round 5A.
+  EV-THY-39, EV-THY-40, EV-SAFE-01, EV-SAFE-73 (formerly DB EV-SAFE-11). Not in Round 5A.
 - **Guideline sources:**
   - NHS Scotland / Scottish Dermatology Society, Alopecia pathway (next review 01/11/2026),
     https://www.rightdecisions.scot.nhs.uk/shared-content/cfsd/dermatology/alopecia/ : referral criteria include

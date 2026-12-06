@@ -5,7 +5,7 @@ Result: 41 of 42 checks pass, with 1 warning (M04). 36 exported safety rows link
 Scope: these checks cover only the delta in `tables_delta/`. v0.1.1 was not rebuilt or edited, and the PR diff touches no v0.1.1 file.
 
 Known open items outside this delta:
-- The repo's `evidence.csv` EV-SAFE-10 to 14 are different claims from the DB's EV-SAFE-10 to 14. Nothing is renumbered here; see `safety/repo_evidence_crosswalk.csv`.
+- ID clash resolved on 2026-12-06: the repo's `evidence.csv` IDs were kept, and the DB's EV-SAFE-10 to 16 were renumbered to EV-SAFE-72 to 78.
 - v0.1.1 EV-SAFE-03's population and limitations fields still describe the premenopausal Endocrine Society guideline, even though the claim was re-sourced to Hirschberg. Flagged by the red-flag review and not changed here.
 - REC-12 part a (NG88 1.2.1-1.2.2, 1.2.6) has no new row. This is intentional: EV-IRON-23 already holds it, and the merge is recorded in `claim_derivation_add.csv`.
 

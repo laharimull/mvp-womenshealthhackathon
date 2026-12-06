@@ -521,7 +521,7 @@ TH = [  # evidence_id, alias, biomarker, op, value, high, unit, role, applies_wh
  ('EV-MID-18', 'H-003', 'FSH', '>', '25', '', 'IU/L', 'diagnostic', 'POI <40 y with >=4 months disordered cycles; repeat if uncertain', 'Strong; moderate-low certainty', 'Diagnosis PICO'),
  ('EV-MID-19', 'H-004', 'Age', '>=', '45', '', 'years', 'testing_eligibility', 'No laboratory tests needed to identify (peri)menopause', 'NICE recommendation', '1.3.1'),
  ('EV-MID-22', 'H-004', 'Age', 'range', '40', '45', 'years', 'testing_eligibility', 'Consider FSH with symptoms and cycle change', 'NICE recommendation', '1.3.6'),
- ('EV-SAFE-15', 'H-019', 'Testosterone', '>', '5', '', 'nmol/L', 'red_flag', 'Postmenopausal women; prompt imaging', 'Expert review', 'Endocrine evaluation; Fig. 3'),
+ ('EV-SAFE-77', 'H-019', 'Testosterone', '>', '5', '', 'nmol/L', 'red_flag', 'Postmenopausal women; prompt imaging', 'Expert review', 'Endocrine evaluation; Fig. 3'),
  ('EV-THY-15', 'T-002', 'TSH', '>=', '10', '', 'mIU/L', 'research_only', 'SCH treatment threshold (clinician only; diverges from BMJ)', 'NICE recommendation', '1.5.3'),
  ('EV-IRON-27', 'IRON-R1-007', 'PBAC score', '>=', '150', '', 'points', 'research_only', 'Study definition of heavy menstrual bleeding', 'Single study', 'Methods'),
 ]
@@ -562,7 +562,7 @@ REL = [
  ('EV-MID-34', 'EV-MID-29', 'same_cohort', 'SWAN'),
  ('EV-MID-41', 'EV-MID-36', 'qualifies', 'Time since menopause not significant after adjustment'),
  ('EV-MID-49', 'EV-MID-36', 'qualifies', 'FPHL rises with age; menopause not separable'),
- ('EV-MID-43', 'EV-SAFE-14', 'qualifies', 'Isolated FPHL is not hyperandrogenism; virilisation is'),
+ ('EV-MID-43', 'EV-SAFE-76', 'qualifies', 'Isolated FPHL is not hyperandrogenism; virilisation is'),
  ('EV-MID-53', 'EV-MID-52', 'supports', 'Same review'),
  ('EV-XD-01', 'EV-XD-02', 'qualifies', 'Observational association vs null MR (ISS-R4-HR-001)'),
  ('EV-XD-04', 'EV-XD-02', 'diverges_from', 'Cross-sectional co-occurrence vs no causal effect in normal range'),
@@ -577,8 +577,8 @@ REL = [
  ('EV-XD-25', 'EV-IRON-44', 'cross_domain_link', 'Ferritin-hair link possibly premenopausal only (abstract)'),
  ('EV-XD-07', 'EV-THY-12', 'cross_domain_link', 'Low ferritin associated with low FT4/FT3, not TSH'),
  ('EV-MID-34', 'EV-IRON-13', 'cross_domain_link', 'Transition bleeding relevant to iron assessment (synthesis note, not measured in H-010)'),
- ('EV-SAFE-12', 'EV-SAFE-10', 'supports', 'FFA mainly postmenopausal'),
- ('EV-SAFE-13', 'EV-SAFE-10', 'cross_domain_link', 'MHT exposure associated with FFA/LPP'),
+ ('EV-SAFE-74', 'EV-SAFE-72', 'supports', 'FFA mainly postmenopausal'),
+ ('EV-SAFE-75', 'EV-SAFE-72', 'cross_domain_link', 'MHT exposure associated with FFA/LPP'),
 ]
 rel_rows = [dict(from_id=a, to_id=b, relation=r, note=n) for a, b, r, n in REL]
 for a, b, r, n in REL:
