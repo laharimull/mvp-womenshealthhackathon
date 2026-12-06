@@ -1,15 +1,19 @@
 # Progress review: where the MVP stands
 
-First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated late 2026-12-05 after PRs #14–#23.** Submission is due end of day Sunday.
+First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated late 2026-12-05 after PRs #14–#24.** Submission is due end of day Sunday.
 
 **What was reviewed:**
-- Every pull request #1–#23: all merged; none open.
-- `main` is at `0c60c16`. Every "done" below points to a file or PR in the repo.
+- Every pull request #1–#24: all merged.
+- `main` is at `5442f31`. Every "done" below points to a file or PR in the repo.
 - Unmerged work: `feat/health-record-import` (the MyChart lab-import demo) exists locally only, with no PR yet.
 - Branches with nothing that isn't in `main`: `feat/friendlier-role-label`, `feat/upload-labs`, `docs/root-readme`.
 
 **Headline.**
 - **Works end to end:** a woman's answers go from the app through the Python converter and the engine to "My signal profile". A clinician sees an engine-backed brief, a timeline and a literature briefing (#16, #17).
+- **Sharing and stylist side (#24):**
+  - she connects with a stylist or provider after a consent step, with six sharing switches, all off by default, and can withdraw;
+  - one access check governs every stylist and provider screen;
+  - stylists get a check-in chat and a visit checklist, with a wording filter.
 - **Rules:** the team's decision-sheet answers are applied (#22). The rules are still DRAFT: no clinician has signed off.
 - **Can't be measured yet:**
   - the answer key is still empty;
@@ -28,6 +32,7 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 | 4 | AI intelligence engine | **Done for development cases, DRAFT rules** | `server/src/engine/`: 37 rules (34 DRAFT, 3 BLOCKED); citation verifier; boundary filter; fabrication check (#16); uncertainty and missing-information notes; "not assessed by this tool" note when a BLOCKED rule matches (#22); template narrative (no LLM). Runs on SAN-001…005 and on intake records. | Can load held-out records (`ENGINE_HELD_OUT=1`), but nothing runs them yet. No CDC export. |
 | 5 | Patient interface | **Done** | "My signal profile" (`app/src/app/profile.tsx`, `EngineOutput.tsx`): safety flags and the not-assessed note first, then signals with confidence and "how sure" notes, labs vs women her age, questions to ask, where to seek care, missing info, DRAFT evidence, disclaimer. Saved SAN-005 example when the server is down. | Her own lab history isn't shown as a timeline on her profile (the clinician brief has one). |
 | 6 | Clinician interface | **Done** | `app/src/app/provider/[id].tsx`: findings with basis, tests to consider, labs vs reference, missing data, follow-up, routing, the record's timeline, and a literature briefing (one card per cited paper, 1-minute summary read aloud, "Draft – not yet verified") (#16, #17) | 8 of 18 papers have no summary yet. No clinician has verified any summary. |
+| 6b | Sharing and stylist side | **Done** | #24: consent step, six per-connection switches (off by default), withdraw, consent log, "Delete my data"; `app/src/lib/access.ts` is the only way stylist and provider screens read client data; stylist client list, check-in chat, visit checklist, photos with consent; `app/src/lib/boundary.ts` wording filter (copies the server patterns, drift test) | Consent wording not reviewed by a clinician or privacy lead. Demo consents on SAN-001…005 are synthetic. |
 | 7 | Research evaluation | **Partial** | `server/src/evaluation/` (runner, condition D, reviewer agent, fabricated count per condition); `app/src/app/research.tsx` | Only the SAN-001 pilot has run, with the old rules (before #22). The 5-case live run is ready (about $4.60) but not done. Run files aren't committed. No answer-key scorer, no human rubric (skipped for the hackathon, decision sheet item 7). |
 
 ### Evaluation plan
@@ -55,15 +60,16 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 | No diagnoses or treatment directives | **Partial** | `checks.ts` boundary filter (0 violations on A–C); cross-check rewrites unsafe questions; disclaimer on every result | Regex only: wording it doesn't list gets through (the pilot reviewer agent caught some). |
 | Flag missing data | **Done** | `data_completeness`; lab `status`; `MI-*` and `VAL-UNIT-01` rules | — |
 | Flag predefined urgent concerns | **Partial** | 7 active safety rules; red-flag questions in the intake. Since #22, very heavy bleeding, bleeding after menopause, fainting and breathlessness show "This symptom isn't assessed by this tool. Please talk to a clinician." | Those 3 safety rules are still BLOCKED (no evidence). Red-flag list and wording unconfirmed by a clinician. |
+| Sharing only with consent | **Done (app)** | #24: one access check for stylist and provider screens (static test), switches off by default, withdraw hides everything at once, consent log | Demo on one device: sharing works between accounts on the same device (stored with AsyncStorage); nothing syncs over a network yet. |
 | Held-out separation | **Done (code)** | `ENGINE_HELD_OUT=1` for held-out records only; the engine never reads `answer_key/`; `SCORING_ANSWER_KEY=1` only for `score_cdc.py`; tests spy on file reads (#16) | Held-out files still sit next to development files in the repo. |
 
-## 2. Test results (rerun 2026-12-05 on `main` @ `0c60c16`)
+## 2. Test results (rerun 2026-12-05 on `main` @ `5442f31`)
 
 | Suite | Result |
 |---|---|
 | Data layer (`python -m unittest discover -s data_layer/tests`) | 91 passed |
 | Server (`cd server && npm test`, fake model) | 81 passed, 0 failed |
-| App (`cd app && npx jest`) | 42 passed (5 suites) |
+| App (`cd app && npx jest`) | 61 passed |
 | Typecheck (server, app) and app lint | Clean |
 | Engine offline on SAN-001…005, A–C | 0 boundary violations, 0 fabrication findings. C: 35 citations verified, 0 rejected. 1 safety flag (S-IRON-01, SAN-001, in B and C); A misses it by design (no labs). |
 
@@ -163,6 +169,6 @@ Angel's account ran condition D and the reviewer agent live on **SAN-001 only**:
    - demo script and one rehearsal;
    - `git status` and a key check before the last merge.
 
-**Cut, or keep as a slide only:** stylist/salon, computer vision, booking, voice on phones (demo on web), real MyChart sign-in (show the disabled button and the sample import), follow-up workflow, human rubric.
+**Cut, or keep as a slide only:** computer vision, booking, voice on phones (demo on web), real MyChart sign-in (show the disabled button and the sample import), follow-up workflow, human rubric.
 
 **If time runs short, cut first:** the held-out CDC run, then the held-out D run.
