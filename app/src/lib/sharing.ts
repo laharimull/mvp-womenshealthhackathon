@@ -3,6 +3,7 @@
 // Screens never read a client's data from here directly: they go through src/lib/access.ts.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import type { SpecialtyId } from '@/lib/care';
 import type { Role, User } from '@/lib/storage';
 
 export type Category = 'survey' | 'labs' | 'signals' | 'timeline' | 'observations' | 'photos';
@@ -20,8 +21,8 @@ export const categoryLabel = (c: Category) => CATEGORIES.find((x) => x.id === c)
 export type ProKind = 'stylist' | 'provider';
 export const KIND_LABEL: Record<ProKind, string> = { stylist: 'stylist', provider: 'healthcare provider' };
 
-/** Someone a client can connect to. */
-export interface Professional { id: string; name: string; kind: ProKind; demo: boolean }
+/** Someone a client can connect to. specialty: what a network provider does, matched to "Which specialist might help". */
+export interface Professional { id: string; name: string; kind: ProKind; demo: boolean; specialty?: SpecialtyId }
 
 export interface Connection {
   client_id: string;
@@ -51,11 +52,24 @@ const ACCOUNTS_KEY = 'hairhealth.accounts';
 
 // ---------- directory ----------
 
-/** Demo accounts: sign up with one of these emails (any name) to see that side. */
+/**
+ * The HerSignal network (demo accounts, fictional people): sign up with one of these emails (any name) to see that
+ * side. Each provider has the specialty the profile can suggest, so a suggestion has someone to connect with.
+ */
 export const DEMO_PROFESSIONALS: Professional[] = [
   { id: 'rosa.stylist@example.com', name: 'Rosa (demo stylist)', kind: 'stylist', demo: true },
-  { id: 'dr.lee@example.com', name: 'Dr Lee (demo clinician)', kind: 'provider', demo: true },
+  { id: 'dr.lee@example.com', name: 'Dr Lee (demo clinician)', kind: 'provider', demo: true, specialty: 'primary_care' },
+  { id: 'dr.okafor@example.com', name: 'Dr Okafor (demo dermatologist)', kind: 'provider', demo: true, specialty: 'dermatology' },
+  { id: 'dr.alvarez@example.com', name: 'Dr Alvarez (demo gynecologist)', kind: 'provider', demo: true, specialty: 'gynecology' },
+  { id: 'dr.chen@example.com', name: 'Dr Chen (demo endocrinologist)', kind: 'provider', demo: true, specialty: 'endocrinology' },
 ];
+export const isNetwork = (id: string) => DEMO_PROFESSIONALS.some((p) => p.id === id);
+
+/** Network people for her suggestions: providers whose specialty was suggested, in the suggestions' order, then stylists. */
+export function networkFor(suggested: SpecialtyId[]): Professional[] {
+  const providers = suggested.flatMap((s) => DEMO_PROFESSIONALS.filter((p) => p.specialty === s));
+  return [...providers, ...DEMO_PROFESSIONALS.filter((p) => p.kind === 'stylist')];
+}
 
 export interface Account { id: string; name: string; role: Role }
 export const accountId = (email: string) => email.trim().toLowerCase();
