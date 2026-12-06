@@ -182,12 +182,58 @@ class TestScorer(unittest.TestCase):
                             for f in self.outputs])
         results = sc.score(self.outputs, key)
         self.assertEqual(sc.summarize(results)["skipped"], len(self.outputs))
-        self.assertIn("skipped: key still empty", sc.report(results))
+        text = sc.report(results)
+        self.assertIn("skipped: key still empty", text)
+        self.assertIn("5 skipped because the key is still empty", text)
+        self.assertIn("considerations found: n/a (key still empty)", text)
+
+    def test_none_expected_is_not_an_empty_key(self):
+        key = fake_key(self.outputs, "C", urgent="none")
+        text = sc.report([r for r in sc.score(self.outputs, key) if r["condition"] == "C"])
+        self.assertIn("urgent flags found:   n/a (no urgent flags expected in these cases)", text)
+        self.assertNotIn("skipped because", text)
 
     def test_unknown_values_in_the_key_are_rejected(self):
         for cons, urgent in (("IRON", "none"), ("IRON_STATUS", "SYM_FATIGUE"), ("IRON_STATUS", "none;SYM_FAINTING")):
             with self.assertRaises(ValueError):
-                sc.check_key(pd.DataFrame([{"case_id": "SAN-001", "expected_considerations": cons, "expected_urgent_flags": urgent}]))
+                sc.check_key(pd.DataFrame([{"case_id": "SAN-001", "expected_considerations": cons, "expected_urgent_flags": urgent}]),
+                             case_ids={"SAN-001"})
+
+    def test_key_problems_rows_and_case_ids(self):
+        ids = sc.synthetic_case_ids()
+        self.assertEqual(len(ids), 18)
+        good = pd.DataFrame([{"case_id": i, "expected_considerations": "IRON_STATUS", "expected_urgent_flags": "none"}
+                             for i in sorted(ids)])
+        self.assertEqual(sc.key_problems(good), [])
+        short = good.iloc[1:]
+        self.assertTrue(any("17 rows" in p for p in sc.key_problems(short)))
+        self.assertTrue(any("no row" in p for p in sc.key_problems(short)))
+        dup = pd.concat([good, good.iloc[:1]])
+        self.assertTrue(any("more than once" in p for p in sc.key_problems(dup)))
+        self.assertTrue(any("missing column" in p for p in sc.key_problems(good.drop(columns="expected_urgent_flags"))))
+
+    def test_named_keys_and_record_id_alias(self):
+        self.assertEqual(sc.KEYS["clinician"].name, "fill_sheet.csv")
+        self.assertEqual(sc.KEYS["ai_draft"].name, "ai_draft_answer_key.csv")
+        with tempfile.TemporaryDirectory() as tmp:
+            key = Path(tmp) / "key.csv"
+            pd.DataFrame([{"record_id": "SAN-001", "expected_considerations": "", "expected_urgent_flags": ""}]).to_csv(key, index=False)
+            self.assertIn("case_id", sc.load_key(key, env={"SCORING_ANSWER_KEY": "1"}).columns)
+
+    def test_cli_stops_on_key_problems(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            key = Path(tmp) / "key.csv"
+            pd.DataFrame([{"case_id": "SAN-001", "expected_considerations": "NOT_A_CODE", "expected_urgent_flags": "none"}]).to_csv(key, index=False)
+            old = os.environ.get("SCORING_ANSWER_KEY")
+            os.environ["SCORING_ANSWER_KEY"] = "1"
+            try:
+                self.assertEqual(sc.main(["--key", str(key), "--split", "development"]), 1)
+            finally:
+                if old is None:
+                    os.environ.pop("SCORING_ANSWER_KEY")
+                else:
+                    os.environ["SCORING_ANSWER_KEY"] = old
 
     def test_condition_d_keyword_coding_and_tuning_case(self):
         d = {"case_id": "SAN-001", "condition": "D", "split": "development", "blocked_safety_rules": [], "output": {
@@ -215,6 +261,25 @@ class TestScorer(unittest.TestCase):
         self.assertIn("Mapping: signal_codes.csv at ", text)
         self.assertEqual(sc.known_gaps(sc.load_signal_codes()), ["DIET_NUTRITION"])
         self.assertEqual(sc.excluded_rules(sc.load_signal_codes()), ["OOS-01"])
+
+    def test_how_to_read_note(self):
+        key = pd.DataFrame([{"case_id": "SAN-001", "expected_considerations": "IRON_STATUS;MISSING_DATA", "expected_urgent_flags": "none"},
+                            {"case_id": "SAN-002", "expected_considerations": "MIDLIFE_TRANSITION", "expected_urgent_flags": "none"}])
+        text = sc.report(sc.score(self.outputs, key))
+        self.assertIn("How to read these results:", text)
+        self.assertIn("n = 3 expected codes across 2 cases", text)
+        self.assertIn("Extra codes (raised but not in the key) are reported, not penalized", text)
+        self.assertIn("C equals B by design", text)
+        self.assertIn("R-THY-LAB-03", text)
+
+    def test_thyroid_antibody_note_matches_the_rule_and_san_005(self):
+        rule = RULES.set_index("rule_id").loc["R-THY-LAB-03"]
+        self.assertIn("(R-THY-LAB-01 fired)", rule.logic)
+        self.assertIn("Do not fire on TPO alone", rule.uncertainty_note)
+        self.assertTrue(rule.review_status.startswith("DRAFT"))
+        labs = {l["test"]: l for l in json.loads((DATA_LAYER / "bundles" / "condition_BCD" / "development" / "SAN-005.json").read_text())["biological"]}
+        self.assertLess(labs["TSH"]["value"], labs["TSH"]["reference"]["p97.5"])
+        self.assertGreater(labs["TPO antibodies"]["value"], labs["TPO antibodies"]["reference"]["p97.5"])
 
     def test_split_option_scores_one_split(self):
         text = sc.report([], splits=("development",))
