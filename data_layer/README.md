@@ -5,7 +5,7 @@ Standardized patient records for the hair/scalp engine: 18 synthetic cases and 1
 `build.py`; do not hand-edit the generated folders, change the inputs or the rules and rebuild.
 
 ```bash
-python data_layer/build.py                              # rebuild records/, bundles/, answer_key/
+python data_layer/build.py                              # rebuild records/, bundles/, the generated answer_key/ files
 python -m unittest discover -s data_layer/tests -v      # run the tests
 SCORING_ANSWER_KEY=1 python data_layer/score_cdc.py engine_output.csv        # score engine output on CDC records
 SCORING_ANSWER_KEY=1 python data_layer/score_cdc.py engine_output.csv --split Development   # dev rows only
@@ -23,13 +23,17 @@ Python 3.10+ and pandas only.
 | `records/held_out/` | 93 records kept for evaluation: 13 synthetic (EVAL-001…013) + 80 CDC. Do not tune on these. |
 | `bundles/condition_A/{development,held_out}/` | 18 synthetic cases, **patient + patient_reported only** (no labs, reproductive history or timeline), with concepts of those types only |
 | `bundles/condition_BCD/{development,held_out}/` | 18 synthetic cases, full record (same JSON as `records/`, including `data_completeness`) |
-| `answer_key/synthetic_answer_key.csv` | Per synthetic case: the design intent, urgent flag, NHANES source people and selection criteria, moved **out** of the records. Empty `expected_considerations` and `expected_urgent_flags` columns for clinicians to fill. |
+| `answer_key/synthetic_answer_key.csv` | Per synthetic case: the design intent, urgent flag, NHANES source people and selection criteria, moved **out** of the records. Its empty `expected_considerations` and `expected_urgent_flags` columns are not used: clinicians fill `fill_sheet` instead. |
+| `answer_key/fill_sheet.csv`, `fill_sheet.xlsx`, `README.md` | **The clinicians' answer key** for the synthetic cases, made once by `make_fill_sheet.py` from the condition B-D bundles, with empty `expected_considerations`, `expected_urgent_flags`, `reviewer`, `notes`. Fill instructions are in `answer_key/README.md`. `build.py` never deletes these. |
 | `answer_key/cdc_gold_standard.csv` | 470 rows, one per expected value per CDC record: `record_id, split, domain, field, expected_value, expected_unit, expected_status` |
 | `concepts/concepts.csv`, `concepts/case_concepts.csv` | Concept dictionary and the concepts of each synthetic case (see Concepts below) |
 | `standardization_rules.csv` | Every unit conversion, NHANES code decoding and field mapping, each with the codebook sentence it comes from |
 | `standardize.py` | Applies the rules (conversions, decoding, statuses) |
 | `build.py` | Builds everything above from `inputs/` |
 | `score_cdc.py` | Scores engine output against the CDC gold standard |
+| `score_considerations.py` | Scores conditions A-D on the synthetic cases against the fill sheet (`SCORING_ANSWER_KEY=1`): % expected considerations and urgent flags found, extras, per case; reads `server/evaluation/scoring_outputs/` (`cd server && npm run export-scoring`) |
+| `make_fill_sheet.py` | Makes the answer-key fill sheet (never overwrites one without `--force`) |
+| `evaluation/consideration_codes.csv` | The 10 consideration codes the answer key and the scorer use |
 | `completeness.py` | Builds the `data_completeness` summary (shared by `build.py` and the intake converter) |
 | `intake/` | Intake questionnaire, its generator, the answers-to-record converter and an example (see Intake below) |
 | `evidence/paper_summaries.csv` | 1-minute plain-language summary of each cited paper for the clinician brief's literature briefing: `evidence_id, summary_text, status (draft\|verified), verified_by`. One row per `evidence.csv` row; rows from the same paper share one summary. Written only from the paper's full text (in our own words, no claim not in the paper); `summary_text` stays empty when the full text couldn't be opened. All are `draft` until a clinician sets `verified` and `verified_by`. |
@@ -172,6 +176,12 @@ Labs go through the same standardization as built records: a known unit is conve
 (`present` only). Intake records also carry `patient_reported.symptom_details` (`[{symptom, severity, rank}]`)
 and `patient_reported.follow_ups` (`[{follow_up_id, question, answer, unit}]`), and `provenance.lab_files`.
 Unknown questions, unknown options, answers to skipped questions and untriggered follow-ups are rejected.
+Earlier results go in `lab_history` (`[{test, value, unit, date}]`, date required) and become `timeline` rows
+with `month` counted from her earliest dated result, so the engine's trend rules can use them. A lab or earlier
+result the app imported from her health record carries `"source": "health_record"`, which `provenance` records.
+`intake/examples/demo_health_record_fhir.json` is a **synthetic** FHIR R4 lab bundle (tagged HTEST), shaped
+like what a patient-access API such as Epic MyChart returns; `demo_health_record_answers.json` is the `labs` and
+`lab_history` the app produces from it.
 `intake/examples/SAN-005_answers.json` reproduces SAN-005, labs included: its patient, patient-reported and
 reproductive fields, lab values and data completeness match `records/development/SAN-005.json` (Free T4 is
 entered with "Not sure", so it is `unit_unclear` as in the record and has no `LAB_` concept).

@@ -1,0 +1,11 @@
+code,description
+IRON_STATUS,"Iron status worth discussing: low or falling iron stores, or symptoms and history that make iron worth checking"
+THYROID_FUNCTION,"Thyroid function worth discussing: TSH or free thyroxine outside the usual range, or symptoms that make thyroid tests worth asking about"
+THYROID_AUTOIMMUNITY,"Thyroid antibodies (TPO or thyroglobulin antibodies) worth discussing"
+MIDLIFE_TRANSITION,"The menopause transition or other midlife hormonal change may be relevant"
+PATTERN_HAIR_LOSS,"A gradual pattern of thinning (crown, widening part) worth discussing"
+TRIGGER_SHEDDING,"Shedding that may follow a trigger (illness, surgery, stress, crash diet, childbirth) or that has gone on for months"
+DIET_NUTRITION,"Diet or nutrition (plant-based, restricted or low-protein diet, weight loss) worth discussing"
+ANDROGEN_EXCESS,"Signs of high male hormones (new facial or body hair, acne, deepening voice) worth discussing"
+SCALP_REVIEW,"The scalp should be examined by a clinician (patchy loss, redness, pain, scaling, receding hairline, or no scalp exam on record)"
+MISSING_DATA,"Information needed to assess her is missing or unclear (a lab not done, a unit unclear, contraception or pregnancy status unknown)"

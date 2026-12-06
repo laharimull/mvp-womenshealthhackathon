@@ -1,0 +1,66 @@
+{
+ "labs": {
+  "Ferritin": {
+   "value": 18,
+   "unit": "ng/mL",
+   "date": "2026-11-03",
+   "source": "health_record"
+  },
+  "Free T4": {
+   "value": 1.2,
+   "unit": "ng/dL",
+   "date": "2026-11-03",
+   "source": "health_record"
+  },
+  "TSH": {
+   "value": 2.2,
+   "unit": "mIU/L",
+   "date": "2026-11-03",
+   "source": "health_record"
+  }
+ },
+ "lab_history": [
+  {
+   "test": "Ferritin",
+   "value": 41,
+   "unit": "ng/mL",
+   "date": "2026-02-12",
+   "source": "health_record"
+  },
+  {
+   "test": "TSH",
+   "value": 1.9,
+   "unit": "mIU/L",
+   "date": "2026-02-12",
+   "source": "health_record"
+  },
+  {
+   "test": "Ferritin",
+   "value": 29,
+   "unit": "ng/mL",
+   "date": "2026-06-18",
+   "source": "health_record"
+  },
+  {
+   "test": "Ferritin",
+   "value": 18,
+   "unit": "ng/mL",
+   "date": "2026-11-03",
+   "source": "health_record"
+  },
+  {
+   "test": "Free T4",
+   "value": 1.2,
+   "unit": "ng/dL",
+   "date": "2026-11-03",
+   "source": "health_record"
+  },
+  {
+   "test": "TSH",
+   "value": 2.2,
+   "unit": "mIU/L",
+   "date": "2026-11-03",
+   "source": "health_record"
+  }
+ ]
+}

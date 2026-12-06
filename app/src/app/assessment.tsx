@@ -11,6 +11,7 @@ import { QuestionField } from '@/components/QuestionField';
 import { SymptomDetails } from '@/components/SymptomDetails';
 import { Body, Button, Card, Disclaimer, Heading, Notice, Screen, Title } from '@/components/ui';
 import type { Suggestion } from '@/lib/crosscheck';
+import { historyEntries, type LabImport, latestEntries, readSampleRecord } from '@/lib/fhir';
 import { getLabs } from '@/lib/labs';
 import {
   type Answer, type AnswersDoc, applyAnswer, buildAnswersDoc, canFinish, crossCheckText, emptyState, type FollowUp,
@@ -44,6 +45,7 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
   const [doc, setDoc] = useState<AnswersDoc | null>(null);
   const [analysis, setAnalysis] = useState<{ state: 'running' | 'ready' | 'failed'; message?: string }>({ state: 'running' });
   const [showFile, setShowFile] = useState(false);
+  const [imported, setImported] = useState<LabImport | null>(null);
 
   const update = (patch: (s: IntakeState) => Partial<IntakeState>) => setState((s) => ({ ...s, ...patch(s) }));
   const setAnswer = (id: string, v: Answer | undefined) =>
@@ -155,6 +157,12 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
           {section.section === LABS_SECTION ? (
             <LabsStep labs={questionnaire.labs} note={section.note} entries={state.labs} files={state.labFiles}
               onOpenFiles={() => router.push('/labs')}
+              imported={imported}
+              onImport={() => {
+                const imp = readSampleRecord(questionnaire.labs);
+                setImported(imp);
+                update((s) => ({ labs: { ...s.labs, ...latestEntries(imp) }, labHistory: historyEntries(imp) }));
+              }}
               onChange={(test, entry) =>
                 update((s) => {
                   const labs = { ...s.labs };
@@ -213,7 +221,8 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
             <Body>
               {Object.keys(doc.answers).length} questions answered
               {accepted.length ? `, ${accepted.length} added from your own words` : ''}
-              {doc.labs ? `, ${Object.values(doc.labs).filter(Boolean).length} lab results` : ''}.
+              {doc.labs ? `, ${Object.values(doc.labs).filter(Boolean).length} lab results` : ''}
+              {doc.lab_history ? ` (${doc.lab_history.length} from your health record, earlier ones included)` : ''}.
             </Body>
             {segments.some((s) => !s.complete) ? (
               <Body muted>Skipped: {segments.filter((s) => !s.complete).map((s) => s.title).join(', ')}.</Body>

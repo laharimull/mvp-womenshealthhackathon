@@ -1,0 +1,38 @@
+rule_id,rule_type,output_signal,consideration_code,red_flag_concepts,basis
+R-IRON-SYM-01,signal,iron_status_worth_discussing,IRON_STATUS,,iron signal from symptoms and history
+R-IRON-SYM-02,signal,iron_status_possible_nonspecific,IRON_STATUS,,iron signal (non-specific fatigue)
+R-IRON-LAB-01,signal,low_iron_stores_signal,IRON_STATUS,,low ferritin
+R-IRON-LAB-02,signal,ferritin_lower_range_worth_discussing,IRON_STATUS,,ferritin in the lower range
+R-IRON-COMB-01,signal,iron_status_strongly_worth_discussing,IRON_STATUS,,ferritin with symptoms
+R-THY-SYM-01,signal,thyroid_function_worth_discussing,THYROID_FUNCTION,,thyroid symptoms
+R-THY-LAB-01,signal,tsh_above_population_range,THYROID_FUNCTION,,TSH above the population range
+R-THY-LAB-02,signal,tsh_below_population_range,THYROID_FUNCTION,,TSH below the population range
+R-THY-LAB-03,signal,thyroid_antibodies_context,THYROID_AUTOIMMUNITY,,TPO or Tg antibodies
+R-THY-COMB-01,signal,thyroid_function_strongly_worth_discussing,THYROID_FUNCTION,,thyroid labs with symptoms
+R-MID-SYM-01,signal,menopause_transition_may_be_relevant,MIDLIFE_TRANSITION,,menopause transition from symptoms
+R-MID-SYM-02,signal,menopause_transition_possible,MIDLIFE_TRANSITION,,menopause transition from age and cycles
+R-MID-PATTERN-01,signal,midlife_pattern_thinning_worth_discussing,PATTERN_HAIR_LOSS,,gradual crown thinning in midlife (judgment: could also be MIDLIFE_TRANSITION)
+T-IRON-01,trend,ferritin_falling_into_low_range,IRON_STATUS,,ferritin falling into the low range
+T-THY-01,trend,tsh_rising_above_population_range,THYROID_FUNCTION,,TSH rising above the population range
+T-TIME-01,trend,shedding_timing_matches_possible_trigger,TRIGGER_SHEDDING,,shedding 2-4 months after a recorded event
+T-TIME-02,trend,persistent_shedding_over_6_months,TRIGGER_SHEDDING,,shedding for more than 6 months (judgment: persistent shedding)
+MI-IRON-01,missing_info,missing_ferritin,MISSING_DATA,,no ferritin
+MI-IRON-02,missing_info,missing_blood_count,MISSING_DATA,,no blood count
+MI-THY-01,missing_info,missing_tsh,MISSING_DATA,,no TSH
+MI-THY-02,missing_info,missing_or_unreadable_free_t4,MISSING_DATA,,free T4 missing or unreadable
+MI-THY-03,missing_info,biotin_may_affect_thyroid_tests,MISSING_DATA,,biotin may affect thyroid tests (judgment: a data-quality caveat)
+MI-MID-01,missing_info,missing_contraception_or_pregnancy_status,MISSING_DATA,,contraception or pregnancy status unknown
+MI-MID-02,missing_info,no_scalp_examination_recorded,SCALP_REVIEW,,no scalp examination recorded (judgment: asks for a scalp exam)
+VAL-UNIT-01,missing_info,value_not_interpreted_unit_unclear,MISSING_DATA,,"unit unclear, value not interpreted"
+UNC-AGE-01,missing_info,ferritin_threshold_uncertain_for_age,MISSING_DATA,,ferritin cut-off uncertain for her age
+S-PATCHY-01,safety,SAFETY: patchy hair loss - see a clinician soon,SCALP_REVIEW,HAIR_PATCHY_INFLAMED,term group PATCHY
+S-SCAR-01,safety,SAFETY: possible scarring-type hair loss - see a dermatologist soon,SCALP_REVIEW,HAIR_PATCHY_INFLAMED;HAIR_RAPID_THIN_TEMPLES,"term groups SCALP_INFLAMMATION, HAIRLINE_EYEBROW (receding temples)"
+S-RAPID-01,safety,SAFETY: rapid or severe hair loss - see a clinician soon,SCALP_REVIEW,HAIR_RAPID_THIN_TEMPLES,term group RAPID_SEVERE (judgment: rapid loss needs a clinician to look)
+S-VIRIL-01,safety,SAFETY: signs of high male hormones - seek care promptly,ANDROGEN_EXCESS,SYM_HIRSUTISM;SYM_VOICE_DEEPENING,"term groups VIRILIZATION, SUDDEN_HAIR_GROWTH"
+S-IRON-01,safety,SAFETY: Ferritin is below common iron-deficiency cut-offs - worth discussing with a clinician soon,IRON_STATUS,,"ferritin below 15: urgent, but no red-flag concept exists for it"
+S-THY-01,safety,SAFETY: thyroid results outside range together - discuss with a clinician soon,THYROID_FUNCTION,,"TSH high with free T4 low: urgent, but no red-flag concept exists for it"
+S-EARLY-MENO-01,safety,SAFETY: periods stopped before 40 - discuss with a clinician,MIDLIFE_TRANSITION,,"periods stopped before 40: urgent, but no red-flag concept exists for it"
+S-BLEED-01-PENDING,safety,SAFETY (pending): very heavy bleeding,IRON_STATUS,SYM_VERY_HEAVY_BLEEDING,BLOCKED; term group VERY_HEAVY_BLEEDING; shown as 'not assessed'
+S-PMB-01-PENDING,safety,SAFETY (pending): bleeding after menopause,MIDLIFE_TRANSITION,SYM_POSTMENO_BLEEDING,BLOCKED; term group POSTMENOPAUSAL_BLEEDING; shown as 'not assessed'
+S-ANEMIA-01-PENDING,safety,SAFETY (pending): fainting or breathlessness,IRON_STATUS,SYM_FAINTING;SYM_SOB_EXERTION,BLOCKED; term group ANEMIA_WARNING; shown as 'not assessed'
+OOS-01,out_of_scope,outside_current_scope,,,UNMAPPED: outside the tool's scope; no consideration code

@@ -4,10 +4,11 @@
     python data_layer/intake/answers_to_record.py - < answers.json     (answers from standard input)
 
 Answers file: {"record_id", "answers": {question_id: answer}} plus optional "other", "severity", "rank",
-"follow_ups", "labs" and "lab_files" (see questionnaire.json "answer_format"). The record gets
+"follow_ups", "labs", "lab_history" and "lab_files" (see questionnaire.json "answer_format"). The record gets
 record_type "intake", concepts in the same order as built records, and a data_completeness summary.
 Labs the patient typed in go through the same standardization as built records ("Not sure" unit ->
-unit_unclear); labs not entered are missing. "Other" text is recorded as written, never as a concept.
+unit_unclear); labs not entered are missing. Earlier results ("lab_history", e.g. imported from her health
+record) become timeline rows with a month counted from her earliest dated result, so trend rules can use them. "Other" text is recorded as written, never as a concept.
 Intake records also carry patient_reported.symptom_details and patient_reported.follow_ups.
 Unknown questions, unknown option labels and answers to skipped questions are errors.
 """
@@ -37,13 +38,15 @@ CONCEPT_ORDER = ["patient.life_stage", "patient_reported.hair_concern", "patient
 LIST_FIELDS = {"patient_reported.hair_concern", "patient_reported.symptoms", "patient_reported.history",
                "patient_reported.prior_care"}
 AGE_BANDS = [(25, 34, "25-34"), (35, 44, "35-44"), (45, 54, "45-54"), (55, 60, "55-60")]
-DOC_KEYS = {"record_id", "answers", "other", "severity", "rank", "follow_ups", "labs", "lab_files"}
+DOC_KEYS = {"record_id", "answers", "other", "severity", "rank", "follow_ups", "labs", "lab_history", "lab_files"}
 OTHER = "Other"
 NOT_SURE = "Not sure"
 SEVERITY = {"Mild", "Moderate", "Severe"}
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LABS = {lab["test"]: lab for lab in QUESTIONNAIRE["labs"]}
 INTAKE_SOURCE = {"source": "intake questionnaire", "nhanes_cycle": None, "seqn": None, "files": None}
+# Where a lab value came from: typed in (the default) or imported from her health record by the app.
+LAB_SOURCES = {"typed": "entered by patient", "health_record": "imported from her health record (FHIR)"}
 
 
 def age_band(age: int | None) -> str | None:
@@ -93,33 +96,73 @@ def _triggered(follow_up: dict, answers: dict) -> bool:
     return any(label in picked for label in t["any_of"])
 
 
-def _labs(labs: dict, band: str | None) -> tuple[list, list]:
-    """biological entries for every lab in the questionnaire (missing when not entered) and timeline rows."""
+def _lab_entry(where: str, test: str, entry) -> tuple[float | int, str, str | None, str]:
+    """Checks one lab entry and returns (value, unit as reported, date, source key)."""
+    spec = LABS.get(test)
+    if spec is None:
+        raise ValueError(f"{where}: unknown lab {test!r}")
+    if not isinstance(entry, dict) or set(entry) - {"value", "unit", "date", "source"}:
+        raise ValueError(f"{where}: expected {{'value', 'unit', 'date'}}, got {entry!r}")
+    value = _number(where, entry.get("value"))
+    unit = entry.get("unit")
+    if unit not in spec["units"]:
+        raise ValueError(f"{where}: unit {unit!r} is not one of {spec['units']}")
+    date = entry.get("date")
+    if date is not None and not DATE.match(str(date)):
+        raise ValueError(f"{where}: date must be YYYY-MM-DD, got {date!r}")
+    source = entry.get("source", "typed")
+    if source not in LAB_SOURCES:
+        raise ValueError(f"{where}: source must be one of {sorted(LAB_SOURCES)}")
+    return value, "unclear (not sure)" if unit == NOT_SURE else unit, date, source
+
+
+def _months(earlier: str, later: str) -> int:
+    (y1, m1), (y2, m2) = (map(int, d.split("-")[:2]) for d in (earlier, later))
+    return (y2 - y1) * 12 + (m2 - m1)
+
+
+def _labs(labs: dict, history, band: str | None) -> tuple[list, list, dict]:
+    """biological entries for every lab in the questionnaire (missing when not entered), timeline rows for her
+    latest and earlier results, and each entered test's source."""
     unknown = set(labs) - set(LABS)
     if unknown:
         raise ValueError(f"Unknown labs: {sorted(unknown)}")
-    biological, timeline = [], []
-    for test, spec in LABS.items():
+    if history is None:
+        history = []
+    if not isinstance(history, list):
+        raise ValueError("lab_history must be a list of {'test', 'value', 'unit', 'date'}")
+    biological, rows, sources = [], [], {}
+    for test in LABS:
         entry = labs.get(test)
         if entry is None:
             biological.append(B.lab(test, None, None, band))
             continue
-        if not isinstance(entry, dict) or set(entry) - {"value", "unit", "date"}:
-            raise ValueError(f"lab {test}: expected {{'value', 'unit', 'date'}}, got {entry!r}")
-        value = _number(f"lab {test}", entry.get("value"))
-        unit = entry.get("unit")
-        if unit not in spec["units"]:
-            raise ValueError(f"lab {test}: unit {unit!r} is not one of {spec['units']}")
-        date = entry.get("date")
-        if date is not None and not DATE.match(str(date)):
-            raise ValueError(f"lab {test}: date must be YYYY-MM-DD, got {date!r}")
-        unit_reported = "unclear (not sure)" if unit == NOT_SURE else unit
+        value, unit_reported, date, source = _lab_entry(f"lab {test}", test, entry)
         b = B.lab(test, value, unit_reported, band)
         biological.append(b)
-        timeline.append({"month": None, "date": date, "category": "Lab", "measure": test, "value": b["value"],
-                         "unit": b["unit"], "unit_reported": b["unit_reported"], "status": b["status"],
-                         "source": "entered by patient"})
-    return biological, timeline
+        sources[test] = source
+        rows.append((test, value, unit_reported, date, source))
+    for i, h in enumerate(history):
+        if not isinstance(h, dict) or "test" not in h:
+            raise ValueError(f"lab_history[{i}]: expected {{'test', 'value', 'unit', 'date'}}, got {h!r}")
+        value, unit_reported, date, source = _lab_entry(f"lab_history[{i}]", h["test"], {k: v for k, v in h.items() if k != "test"})
+        if date is None:
+            raise ValueError(f"lab_history[{i}]: an earlier result needs its date")
+        rows.append((h["test"], value, unit_reported, date, source))
+    # One row per result: the latest result is often also in the history.
+    seen, unique = set(), []
+    for r in rows:
+        if r[:4] not in seen:
+            seen.add(r[:4])
+            unique.append(r)
+    dated = sorted(r[3] for r in unique if r[3])
+    timeline = []
+    for test, value, unit_reported, date, source in sorted(unique, key=lambda r: (r[3] or "9999", r[0])):
+        b = B.lab(test, value, unit_reported, band)
+        timeline.append({"month": _months(dated[0], date) if date else None, "date": date, "category": "Lab",
+                         "measure": test, "value": b["value"], "unit": b["unit"], "unit_reported": b["unit_reported"],
+                         "status": b["status"], "source": LAB_SOURCES[source]})
+    return biological, timeline, sources
 
 
 def convert(doc: dict) -> dict:
@@ -207,7 +250,7 @@ def convert(doc: dict) -> dict:
 
     age = values.get("patient.age")
     band = age_band(age)
-    biological, timeline = _labs(doc.get("labs") or {}, band)
+    biological, timeline, lab_sources = _labs(doc.get("labs") or {}, doc.get("lab_history"), band)
     lab_map = {lab["test"]: lab["concept_id"] for lab in QUESTIONNAIRE["labs"] if lab["concept_id"]}
     concepts["biological"] = [lab_map[b["test"]] for b in biological if b["status"] == S.PRESENT]
 
@@ -243,9 +286,11 @@ def convert(doc: dict) -> dict:
         "record": "Built from intake questionnaire answers (data_layer/intake/answers_to_record.py).",
         "patient": INTAKE_SOURCE, "patient_reported": INTAKE_SOURCE,
         "reproductive": INTAKE_SOURCE if any(v["status"] == S.PRESENT for v in reproductive.values()) else None,
-        "biological": {t: {**INTAKE_SOURCE, "source": "intake questionnaire (typed in by the patient)"}
+        "biological": {t: {**INTAKE_SOURCE, "source": "intake questionnaire (typed in by the patient)"
+                           if lab_sources.get(t, "typed") == "typed" else f"intake questionnaire ({LAB_SOURCES[lab_sources[t]]})"}
                        for t in entered},
-        "timeline": INTAKE_SOURCE if timeline else None,
+        "timeline": ({**INTAKE_SOURCE, "source": "intake questionnaire; " + ", ".join(sorted({r["source"] for r in timeline}))}
+                     if timeline else None),
         "lab_files": _lab_files(doc.get("lab_files")),
     }
     return record

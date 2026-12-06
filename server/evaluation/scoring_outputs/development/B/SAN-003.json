@@ -1,0 +1,227 @@
+{
+ "case_id": "SAN-003",
+ "condition": "B",
+ "split": "development",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "SAN-003",
+  "condition": "B",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-IRON-COMB-01",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_strongly_worth_discussing",
+    "confidence": "moderate",
+    "rationale": [
+     "Ferritin 18.9 ng/mL together with reported a vegan diet, a restricted diet and fatigue"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Complete blood count; transferrin saturation",
+    "specialty": "Primary care (gynecology if heavy periods)",
+    "advocacy_question": "My ferritin is 18.9 ng/mL and I have a vegan diet, a restricted diet and fatigue. Could we talk about why my iron may be low and what follow-up makes sense?",
+    "uncertainty_note": "Rated moderate, not high, until Auerbach 2025 and Munro 2023 are read in full (only their abstracts were read). A strong reason to discuss with a clinician, not a diagnosis. The cause of low ferritin needs a clinician's assessment."
+   },
+   {
+    "rule_id": "R-IRON-LAB-01",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "low_iron_stores_signal",
+    "confidence": "moderate",
+    "rationale": [
+     "Ferritin 18.9 ng/mL is in the 15–25 range"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Complete blood count; transferrin saturation",
+    "specialty": "Primary care",
+    "advocacy_question": "My ferritin was 18.9 ng/mL. Some research uses about 25 as the cut-off for low iron stores in women. Could we talk about what this means for me?",
+    "uncertainty_note": "Threshold derived for women aged 15-49 without inflammation; ferritin can read higher during inflammation. If age >= 50 add UNC-AGE-01."
+   },
+   {
+    "rule_id": "T-IRON-01",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "ferritin_falling_into_low_range",
+    "confidence": "moderate",
+    "rationale": [
+     "Ferritin 34 → 18.9 ng/mL over 6 months"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Complete blood count",
+    "specialty": "Primary care",
+    "advocacy_question": "My ferritin went from 34 to 18.9 over 6 months. What could explain the fall?",
+    "uncertainty_note": "Trend logic is our own design; only the 25 threshold is from evidence. Synthetic timeline data."
+   },
+   {
+    "rule_id": "R-IRON-SYM-01",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_worth_discussing",
+    "confidence": "low",
+    "rationale": [
+     "Reported: a vegan diet and a restricted diet, with hair concern"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Ferritin; complete blood count",
+    "specialty": "Primary care (gynecology if heavy periods)",
+    "advocacy_question": "I have hair shedding and a vegan diet and a restricted diet. Could I have my ferritin and a blood count checked?",
+    "uncertainty_note": "Risk factor only. Many women with these factors have normal iron stores."
+   },
+   {
+    "rule_id": "T-TIME-01",
+    "domain": "timing",
+    "label": "worth discussing",
+    "output_signal": "shedding_timing_matches_possible_trigger",
+    "confidence": "low",
+    "rationale": [
+     "Shedding rose by 2+ points 2–4 months after \"Switched to vegan diet; no supplements\" (month 0)"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "",
+    "specialty": "Primary care or dermatology",
+    "advocacy_question": "My shedding increased about 4 months after I switched to vegan diet. Could the two be connected?",
+    "uncertainty_note": "Timing match does not prove cause; the source gives 2-3 and 3-4 months in different places. The 2-point rise is our own choice."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-02",
+    "item": "No complete blood count in the record",
+    "question": "Has a complete blood count been done alongside my ferritin?"
+   }
+  ],
+  "advocacy_questions": [
+   "My ferritin is 18.9 ng/mL and I have a vegan diet, a restricted diet and fatigue. Could we talk about why my iron may be low and what follow-up makes sense?",
+   "My ferritin was 18.9 ng/mL. Some research uses about 25 as the cut-off for low iron stores in women. Could we talk about what this means for me?",
+   "My ferritin went from 34 to 18.9 over 6 months. What could explain the fall?",
+   "I have hair shedding and a vegan diet and a restricted diet. Could I have my ferritin and a blood count checked?",
+   "My shedding increased about 4 months after I switched to vegan diet. Could the two be connected?",
+   "Has a complete blood count been done alongside my ferritin?"
+  ],
+  "care_navigation": [
+   "Primary care (gynecology if heavy periods)",
+   "Primary care",
+   "Primary care or dermatology"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.46,
+    "p97_5": 5.91,
+    "value": 1.2,
+    "position": "within",
+    "text": "TSH: 1.2 mIU/L. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.46 to 5.91 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.59,
+    "p97_5": 1.06,
+    "value": 0.76,
+    "position": "within",
+    "text": "Free T4: 0.76 ng/dL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.59 to 1.06 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.18,
+    "p97_5": 68.12,
+    "value": 0.3,
+    "position": "within",
+    "text": "TPO antibodies: 0.3 IU/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 68.12 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.6,
+    "p97_5": 12.43,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 12.43 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 6.69,
+    "p97_5": 246.85,
+    "value": 18.9,
+    "position": "within",
+    "text": "Ferritin: 18.9 ng/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 6.69 to 246.85 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: iron status strongly worth discussing (moderate confidence); low iron stores signal (moderate confidence); ferritin falling into low range (moderate confidence); iron status worth discussing (low confidence); shedding timing matches possible trigger (low confidence). Information that would help: No complete blood count in the record.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-IRON-SYM-01, R-IRON-LAB-01, R-IRON-COMB-01, MI-IRON-02, T-IRON-01, T-TIME-01"
+   },
+   {
+    "step": "citations",
+    "detail": "condition B: evidence withheld, no citations"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

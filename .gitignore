@@ -13,3 +13,6 @@ summary_runs/
 
 # CDC gold-standard export (npm run export-cdc)
 engine_output.csv
+
+# Engine output on held-out synthetic cases (npm run export-scoring -- --held-out): final evaluation only
+server/evaluation/scoring_outputs/held_out/
