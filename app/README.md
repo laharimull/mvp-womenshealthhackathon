@@ -28,6 +28,35 @@ npx expo run:ios            # development build: needed for voice on a phone (al
 
 On a phone, point the app at your computer's server: `EXPO_PUBLIC_CROSSCHECK_URL=http://<your-computer-ip>:8787 npm start`.
 
+**Sharing one key with the team (shared server)**
+
+Only the teammate who has the Claude API key runs the cross-check server; everyone else's app uses it.
+The key stays in that one laptop's `server/.env` and is never committed or sent around.
+
+1. **Key holder:** put `ANTHROPIC_API_KEY=...` in `server/.env`, then `cd server && npm start`. The startup log
+   should say `Mode: Claude`. Keep this terminal open during the demo.
+2. **Key holder:** find the laptop's address on the Wi-Fi: System Settings → Wi-Fi → Details → IP address
+   (for example `192.168.1.23`), or run `ipconfig getifaddr en0`. If macOS asks whether Node may accept incoming
+   connections, choose Allow.
+3. **Everyone else, on the same Wi-Fi:**
+   ```bash
+   cd app
+   EXPO_PUBLIC_CROSSCHECK_URL=http://192.168.1.23:8787 npm run web   # use the key holder's address
+   ```
+   (or `npm start` for a phone). Check the connection first: open `http://192.168.1.23:8787/health` in a browser;
+   it should show `"mode":"claude"`.
+
+Things to know:
+
+- Everyone's cross-check requests go to Claude on the key holder's account (each check is one request, a few
+  cents). The server logs one line per request saying which engine ran; it never logs the key or what was said.
+- If the key holder's laptop is off or on another network, the app shows "We couldn't reach the cross-check
+  service"; the survey still works. Anyone can run their own server without a key to get the keyword fallback.
+- The server has no login and allows about 20 checks per minute per device. Use it only on a network you trust
+  (not public conference Wi-Fi), and only with demo data.
+- `server/.env` is gitignored. Never put the key in `server/.env.example`, the app, or a commit; if it is ever
+  committed, delete the key in the Claude Console and make a new one.
+
 **Tests**
 
 ```bash
