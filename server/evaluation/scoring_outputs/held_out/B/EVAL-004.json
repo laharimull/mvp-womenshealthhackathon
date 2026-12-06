@@ -127,6 +127,8 @@
    }
   ],
   "cited_evidence": [],
+  "retrieved_evidence": [],
+  "retrieved_citations": [],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
@@ -144,6 +146,10 @@
    {
     "step": "citations",
     "detail": "condition B: evidence withheld, no citations"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "condition B: evidence database not used"
    },
    {
     "step": "boundaries",

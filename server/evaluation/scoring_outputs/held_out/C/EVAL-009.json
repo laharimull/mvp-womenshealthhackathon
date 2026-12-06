@@ -209,6 +209,106 @@
     ]
    }
   ],
+  "retrieved_evidence": [
+   {
+    "evidence_id": "EV-IRON-09",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Shamiya S, Robb C, Gupta SD, et al. Symptoms of Non-anemic Iron Deficiency Among Women of Reproductive Age: A Systematic Review and Meta-Analysis. J Obstet Gynaecol Can. 2026. PMID: 43098267; DOI: 10.1016/j.jogc.2026.103568",
+    "link": "https://doi.org/10.1016/j.jogc.2026.103568",
+    "claim": "A 2026 review of 16 studies found limited, mixed evidence linking non-anaemic iron deficiency to symptoms; only two studies assessed hair loss (one positive, one null).",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "SYM_FATIGUE",
+     "HAIR_DIFFUSE_SHED"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-29",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
+    "link": "https://doi.org/10.1038/s41430-021-01047-5",
+    "claim": "In 554 non-anaemic menstruating women, ferritin of 20 ug/L or less was linked to self-reported recent hair loss (OR 2.26); causation was not shown.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "HAIR_DIFFUSE_SHED",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-30",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
+    "link": "https://doi.org/10.1038/s41430-021-01047-5",
+    "claim": "In 554 non-anaemic menstruating women, ferritin of 50 ug/L or less was not linked to recent hair loss after adjustment.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "HAIR_DIFFUSE_SHED",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_worth_discussing"
+    ],
+    "related": []
+   }
+  ],
+  "retrieved_citations": [
+   {
+    "evidence_id": "EV-IRON-09",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-29",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-30",
+    "cited_for": "R-IRON-SYM-01",
+    "domain": "iron"
+   }
+  ],
   "data_gaps": [
    {
     "domain": "iron",
@@ -235,6 +335,10 @@
    {
     "step": "citations",
     "detail": "3 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "3 rows (cross-domain 0, iron 3, thyroid 0, midlife 0) from 3 candidates; 3 citations verified, 0 rejected"
    },
    {
     "step": "boundaries",

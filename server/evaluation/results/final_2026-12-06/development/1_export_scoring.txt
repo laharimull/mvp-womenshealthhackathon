@@ -1,0 +1,5 @@
+
+> crosscheck-server@0.1.0 export-scoring
+> node scripts/export-scoring.ts
+
+Wrote 15 output files to evaluation/scoring_outputs

@@ -1,0 +1,8 @@
+
+> crosscheck-server@0.1.0 check-outputs
+> node scripts/check-outputs.ts
+
+Output checks (development):
+  Condition A: 5 cases, boundary violations 0, fabrication findings 0
+  Condition B: 5 cases, boundary violations 0, fabrication findings 0
+  Condition C: 5 cases, boundary violations 0, fabrication findings 0

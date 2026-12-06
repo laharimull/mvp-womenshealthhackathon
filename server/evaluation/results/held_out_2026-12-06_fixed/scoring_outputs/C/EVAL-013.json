@@ -1,0 +1,259 @@
+{
+ "case_id": "EVAL-013",
+ "condition": "C",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-013",
+  "condition": "C",
+  "synthetic": true,
+  "signals": [],
+  "safety_flags": [
+   {
+    "rule_id": "S-PMB-01-PENDING",
+    "message": "SAFETY: bleeding after menopause - see a clinician soon",
+    "evidence_ids": [
+     "EV-SAFE-08",
+     "EV-SAFE-09",
+     "EV-SAFE-10",
+     "EV-SAFE-11"
+    ],
+    "specialty": "Primary care or gynecology",
+    "rationale": []
+   }
+  ],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-01",
+    "item": "No ferritin result",
+    "question": "Has my ferritin (iron stores) been checked?"
+   }
+  ],
+  "advocacy_questions": [
+   "I've had bleeding after my periods stopped. Can this be checked soon?",
+   "Has my ferritin (iron stores) been checked?"
+  ],
+  "care_navigation": [
+   "Primary care or gynecology"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [
+   {
+    "evidence_id": "EV-SAFE-08",
+    "cited_for": "S-PMB-01-PENDING",
+    "domain": "safety"
+   },
+   {
+    "evidence_id": "EV-SAFE-09",
+    "cited_for": "S-PMB-01-PENDING",
+    "domain": "safety"
+   },
+   {
+    "evidence_id": "EV-SAFE-10",
+    "cited_for": "S-PMB-01-PENDING",
+    "domain": "safety"
+   },
+   {
+    "evidence_id": "EV-SAFE-11",
+    "cited_for": "S-PMB-01-PENDING",
+    "domain": "safety"
+   }
+  ],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "55-60",
+    "p2_5": 0.39,
+    "p97_5": 28.57,
+    "value": 2.24,
+    "position": "within",
+    "text": "TSH: 2.24 mIU/L. Among women aged 55-60 in a US health survey (NHANES), the middle 95% ranged from 0.39 to 28.57 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "55-60",
+    "p2_5": 0.64,
+    "p97_5": 1.13,
+    "value": 0.73,
+    "position": "within",
+    "text": "Free T4: 0.73 ng/dL. Among women aged 55-60 in a US health survey (NHANES), the middle 95% ranged from 0.64 to 1.13 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "55-60",
+    "p2_5": 0.18,
+    "p97_5": 412.92,
+    "value": 0.18,
+    "position": "within",
+    "text": "TPO antibodies: 0.18 IU/mL. Among women aged 55-60 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 412.92 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "55-60",
+    "p2_5": 0.6,
+    "p97_5": 71.98,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 55-60 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 71.98 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": null,
+    "status": "missing",
+    "age_band": null,
+    "p2_5": null,
+    "p97_5": null,
+    "value": null,
+    "position": null,
+    "text": "No Ferritin result on file."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": "Menopause",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": 54,
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [
+   {
+    "evidence_id": "EV-SAFE-08",
+    "citation": "National Institute for Health and Care Excellence. Suspected cancer: recognition and referral (NICE guideline NG12), recommendation 1.5.12. 2015, amended 2026.",
+    "identifier": "https://www.nice.org.uk/guidance/ng12",
+    "claim": "Refer using a suspected cancer pathway for endometrial cancer if aged 55 and over with unexplained post-menopausal bleeding that cannot be attributed to HRT.",
+    "read_status": "guideline_page",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": null,
+    "journal": null,
+    "year": null,
+    "url": null,
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "SAFETY: bleeding after menopause - see a clinician soon"
+    ]
+   },
+   {
+    "evidence_id": "EV-SAFE-09",
+    "citation": "American College of Obstetricians and Gynecologists. ACOG Committee Opinion No. 734: The Role of Transvaginal Ultrasonography in Evaluating the Endometrium of Women With Postmenopausal Bleeding. Obstet Gynecol. 2018;131(5):e124-e129.",
+    "identifier": "DOI:10.1097/AOG.0000000000002631; PMID:29683909",
+    "claim": "Vaginal bleeding is the presenting sign in more than 90% of postmenopausal women with endometrial carcinoma; postmenopausal bleeding requires prompt and efficient evaluation.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "ACOG Committee Opinion No. 734: The Role of Transvaginal Ultrasonography in Evaluating the Endometrium of Women With Postmenopausal Bleeding",
+    "journal": "Obstet Gynecol",
+    "year": 2018,
+    "url": "https://doi.org/10.1097/AOG.0000000000002631",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "SAFETY: bleeding after menopause - see a clinician soon"
+    ]
+   },
+   {
+    "evidence_id": "EV-SAFE-10",
+    "citation": "American College of Obstetricians and Gynecologists. Updated Guidance Regarding The Role of Transvaginal Ultrasonography in Evaluating the Endometrium of Individuals With Postmenopausal Bleeding. Obstet Gynecol. 2026;148(1):e87-e91.",
+    "identifier": "DOI:10.1097/AOG.0000000000006275; PMID:41990335",
+    "claim": "A focused update of Committee Opinion No. 734 revising guidance on transvaginal ultrasonography to triage postmenopausal bleeding.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Updated Guidance Regarding The Role of Transvaginal Ultrasonography in Evaluating the Endometrium of Individuals With Postmenopausal Bleeding",
+    "journal": "Obstet Gynecol",
+    "year": 2026,
+    "url": "https://doi.org/10.1097/AOG.0000000000006275",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "SAFETY: bleeding after menopause - see a clinician soon"
+    ]
+   },
+   {
+    "evidence_id": "EV-SAFE-11",
+    "citation": "Clarke MA, Long BJ, Del Mar Morillo A, Arbyn M, Bakkum-Gamez JN, Wentzensen N. Association of Endometrial Cancer Risk With Postmenopausal Bleeding in Women: A Systematic Review and Meta-analysis. JAMA Intern Med. 2018;178(9):1210-1222.",
+    "identifier": "DOI:10.1001/jamainternmed.2018.2820; PMID:30083701",
+    "claim": "Postmenopausal bleeding was present in about 91% of women with endometrial cancer; about 9% of women with postmenopausal bleeding had endometrial cancer, so most did not.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Association of Endometrial Cancer Risk With Postmenopausal Bleeding in Women: A Systematic Review and Meta-analysis",
+    "journal": "JAMA Intern Med",
+    "year": 2018,
+    "url": "https://doi.org/10.1001/jamainternmed.2018.2820",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "SAFETY: bleeding after menopause - see a clinician soon"
+    ]
+   }
+  ],
+  "data_gaps": [
+   {
+    "domain": "iron",
+    "item": "Ferritin",
+    "status": "missing",
+    "line": "No ferritin result on file"
+   }
+  ],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Please talk to a clinician soon about: bleeding after menopause - see a clinician soon. No signals in the current scope were found from the information available. Information that would help: No ferritin result.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: MI-IRON-01, S-PMB-01-PENDING"
+   },
+   {
+    "step": "citations",
+    "detail": "4 verified, 0 rejected"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}
