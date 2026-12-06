@@ -1,5 +1,6 @@
 // Decorative leafy sprigs with blush buds, drawn as vectors. Hidden from screen readers.
-import Svg, { Circle, Ellipse, G, Path } from 'react-native-svg';
+import { StyleSheet, View } from 'react-native';
+import Svg, { Circle, Defs, Ellipse, G, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { colors } from '@/lib/theme';
 
@@ -41,3 +42,29 @@ export function Botanical({ width = 180, height = 160, onDark = true }: { width?
     </Svg>
   );
 }
+
+/** Very faint sprigs in the page corners, behind the content (sign-up and home only). */
+export function PageBackdrop() {
+  return (
+    <View style={StyleSheet.absoluteFill} pointerEvents="none" accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants">
+      <Svg width="100%" height={420} style={styles.glow}>
+        <Defs>
+          <RadialGradient id="glow" cx="85%" cy="0%" r="75%">
+            <Stop offset="0" stopColor={colors.blush} stopOpacity="0.9" />
+            <Stop offset="1" stopColor={colors.blush} stopOpacity="0" />
+          </RadialGradient>
+        </Defs>
+        <Rect width="100%" height="100%" fill="url(#glow)" />
+      </Svg>
+      <View style={[styles.corner, { top: '38%', right: -70, opacity: 0.45 }]}>
+        <Botanical width={200} height={178} onDark={false} />
+      </View>
+      <View style={[styles.corner, { bottom: -20, left: -60, opacity: 0.55, transform: [{ rotate: '180deg' }] }]}>
+        <Botanical width={280} height={250} onDark={false} />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({ corner: { position: 'absolute' }, glow: { position: 'absolute', top: 0, left: 0 } });

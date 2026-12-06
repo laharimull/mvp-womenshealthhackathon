@@ -5,7 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Avatar } from '@/components/Avatar';
-import { Botanical } from '@/components/Botanical';
+import { Botanical, PageBackdrop } from '@/components/Botanical';
 import { Wordmark } from '@/components/Brand';
 import { SignOut } from '@/components/SignOut';
 import { Body, Button, Card, Screen, Title } from '@/components/ui';
@@ -42,18 +42,19 @@ export default function ConsumerHome() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <PageBackdrop />
       <SafeAreaView edges={['top']} style={styles.top}>
         <Wordmark size={34} />
         <Avatar name={name} uri={photo} size={52} onPress={choosePhoto} testID="avatar" />
       </SafeAreaView>
-      <Screen footer={<SignOut />}>
+      <Screen footer={<SignOut />} transparent>
       <Title>{first ? `Hello, ${first}` : 'Hello'}</Title>
 
       <View style={styles.hero} testID="hero-card">
         <View style={styles.heroArt}><Botanical width={190} height={170} /></View>
         <Text style={styles.heroTitle}>Check in with your body</Text>
         <Text style={styles.heroBody}>
-          A few questions about your hair, your health and your cycle. It takes about 10 minutes.
+          A few questions about your hair, your health and your cycle. It takes about 5 minutes.
         </Text>
         <Button label="Start assessment" onPress={() => router.push('/assessment')} testID="start-assessment"
           style={styles.heroButton} variant="secondary" />

@@ -14,8 +14,8 @@ import type { Answers } from '@/lib/questionnaire';
 export type Role = 'consumer' | 'provider' | 'stylist';
 
 export const ROLES: { role: Role; label: string; description: string }[] = [
-  { role: 'consumer', label: 'Woman tracking my health', description: 'Notice changes early and bring clear notes to your provider' },
-  { role: 'provider', label: 'Healthcare provider', description: 'Review patients who share their information' },
+  { role: 'consumer', label: 'Woman Tracking My Health', description: 'Notice changes early and bring clear notes to your provider' },
+  { role: 'provider', label: 'Healthcare Provider', description: 'Review patients who share their information' },
   { role: 'stylist', label: 'Stylist', description: 'Salon observations and care connections' },
 ];
 

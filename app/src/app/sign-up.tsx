@@ -27,7 +27,7 @@ export default function SignUp() {
   }
 
   return (
-    <Screen>
+    <Screen decorated>
       <View style={styles.brand}>
         <View style={styles.art}><Botanical width={150} height={134} onDark={false} /></View>
         <Wordmark size={52} />
