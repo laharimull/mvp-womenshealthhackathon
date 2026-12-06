@@ -179,7 +179,7 @@ export default function AssessmentScreen({ check, analyse = analyseAnswers }: Pr
   }
 
   return (
-    <Screen footer={footer}>
+    <Screen footer={footer} scrollKey={step}>
       {step < RESULTS ? (
         <ProgressRing segments={segments} current={step < OWN_WORDS ? section.section : undefined}
           onSelect={(id) => setStep(sections.findIndex((s) => s.section === id))} />

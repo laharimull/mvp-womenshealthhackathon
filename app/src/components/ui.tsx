@@ -1,22 +1,28 @@
-import type { ReactNode } from 'react';
+import { type ComponentRef, type ReactNode, useEffect, useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, type ViewStyle, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PageBackdrop } from '@/components/Botanical';
 import { colors, fonts, space, TAP, type } from '@/lib/theme';
 
-type ScreenProps = { children: ReactNode; footer?: ReactNode; decorated?: boolean; transparent?: boolean; tabs?: ReactNode };
+type ScreenProps = {
+  children: ReactNode; footer?: ReactNode; decorated?: boolean; transparent?: boolean; tabs?: ReactNode;
+  /** When this changes (e.g. the assessment step), the page scrolls back to the top. */
+  scrollKey?: string | number;
+};
 
 /**
  * decorated: faint botanical backdrop behind the content. transparent: the parent draws the background.
  * tabs: a bottom navigation bar (it handles the bottom safe area itself).
  */
-export function Screen({ children, footer, decorated, transparent, tabs }: ScreenProps) {
+export function Screen({ children, footer, decorated, transparent, tabs, scrollKey }: ScreenProps) {
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  useEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [scrollKey]);
   return (
     <SafeAreaView style={[styles.safe, transparent && { backgroundColor: 'transparent' }]}
       edges={tabs ? ['left', 'right'] : ['bottom', 'left', 'right']}>
       {decorated ? <PageBackdrop /> : null}
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
       {footer ? <View style={styles.footer}>{footer}</View> : null}
