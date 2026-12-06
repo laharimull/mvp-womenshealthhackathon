@@ -8,6 +8,7 @@ read it, and only with `SCORING_ANSWER_KEY=1`: `score_cdc.py` (CDC gold standard
 | --- | --- | --- |
 | `cdc_gold_standard.csv` | `build.py` (regenerated on every rebuild) | Expected value, unit and status for each CDC record |
 | `synthetic_answer_key.csv` | `build.py` (regenerated on every rebuild) | Design intent, urgent flag and NHANES donor details per synthetic case. Its empty `expected_considerations` / `expected_urgent_flags` columns are **not used**: fill in `fill_sheet` instead. |
+| `ai_draft_answer_key.csv` | Added by hand 2026-12-06, **unchanged** from the file delivered (SHA-256 `197c76ca…0986126`) | **An AI-drafted key** for the 18 synthetic cases: not blind, not clinician-reviewed. Scored with `--key ai_draft`. Checked by the scorer (`--check`): 18 rows, every code in `consideration_codes.csv`, every urgent flag a red-flag concept or `none`. Never edit it to fix a problem: report it. |
 | `fill_sheet.csv`, `fill_sheet.xlsx` | `make_fill_sheet.py` (once; never overwritten without `--force`) | **The clinicians' answer key.** One row per synthetic case (5 development, 13 held out), built only from the condition B-D bundle: age, life stage, her own words, labs (value, unit, status) and reproductive answers. |
 
 `build.py` replaces only its two files here; the fill sheet and this README survive a rebuild.
@@ -75,7 +76,9 @@ but have no red-flag concept: write them as considerations (`IRON_STATUS`, `THYR
    5 rows marked "judgment" in its `basis` column (R-MID-PATTERN-01, T-TIME-02, MI-MID-02, MI-THY-03, S-RAPID-01).
    Mapping commit: **`ea44911`**. Natalie's check: **pending**; when it's done, record her name, the date and the
    commit here. Every report prints the commit the mapping was last changed in.
-5. **Every result is labelled "scored against an AI-drafted answer key (not blind, not clinician-reviewed)"**;
+5. **The key scored now is `ai_draft_answer_key.csv`**, kept exactly as delivered; the clinicians' fill sheet stays
+   the default for a future blind key.
+6. **Every result is labelled "scored against an AI-drafted answer key (not blind, not clinician-reviewed)"**;
    condition D results are also labelled **"keyword-coded"**.
 
 ## Scoring (only when the team decides to score)
@@ -83,8 +86,12 @@ but have no red-flag concept: write them as considerations (`IRON_STATUS`, `THYR
 ```bash
 cd server && npm run export-scoring                      # engine output, conditions A-C, development cases
 npm run export-scoring -- --d-from evaluation/runs/<run>/run.json   # condition D, from a research run
-cd .. && SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py [--show-d-matches]
+cd .. && SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py --key ai_draft --split development
+SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py --key ai_draft --check   # check the key only
 ```
+
+`--key` defaults to `clinician` (`fill_sheet.csv`, for the future clinician key). The scorer checks the key first
+and stops on any problem.
 
 Held-out cases only at the final evaluation, once: `ENGINE_HELD_OUT=1 npm run export-scoring -- --held-out`.
 How engine output becomes codes: `server/src/evaluation/signal_codes.csv` (by rule ID, conditions A-C) and

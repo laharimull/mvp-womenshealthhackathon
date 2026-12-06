@@ -1,7 +1,9 @@
 """Score engine (and condition D) output against the clinicians' answer key for the synthetic cases.
 
     SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py
-        [--key PATH]          the filled key (default answer_key/fill_sheet.csv; a .xlsx works too, sheet "cases")
+        [--key NAME|PATH]     clinician (default: answer_key/fill_sheet.csv, .xlsx works too, sheet "cases"),
+                              ai_draft (answer_key/ai_draft_answer_key.csv), or a path
+        [--check]             only check the key (rows, case IDs, codes, urgent flags) and report problems
         [--outputs DIR]       output files (default server/evaluation/scoring_outputs, written by
                               `cd server && npm run export-scoring`)
         [--show-d-matches]    list every keyword match used to code condition D
@@ -45,6 +47,10 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 KEY_PATH = HERE / "answer_key" / "fill_sheet.csv"
+# Named keys for --key. "clinician" (the default) is the fill sheet clinicians fill blind; "ai_draft" is a key drafted
+# with AI, kept unchanged as delivered (answer_key/README.md).
+KEYS = {"clinician": KEY_PATH, "ai_draft": HERE / "answer_key" / "ai_draft_answer_key.csv"}
+BUNDLES = HERE / "bundles" / "condition_BCD"
 OUTPUTS = REPO / "server" / "evaluation" / "scoring_outputs"
 SIGNAL_CODES = REPO / "server" / "src" / "evaluation" / "signal_codes.csv"
 D_KEYWORDS = REPO / "server" / "src" / "evaluation" / "d_keywords.csv"
@@ -90,15 +96,34 @@ def load_key(path=KEY_PATH, env=None) -> pd.DataFrame:
     env = os.environ if env is None else env
     if env.get("SCORING_ANSWER_KEY") != "1":
         raise AnswerKeyLocked("The answer key is for scoring only: set SCORING_ANSWER_KEY=1 to run the scorer.")
-    path = Path(path)
+    path = Path(KEYS.get(str(path), path))
     key = (pd.read_excel(path, sheet_name="cases", dtype=str).fillna("") if path.suffix == ".xlsx" else read_csv(path))
-    check_key(key)
+    if "case_id" not in key.columns and "record_id" in key.columns:
+        key = key.rename(columns={"record_id": "case_id"})
     return key
 
 
-def check_key(key: pd.DataFrame) -> None:
-    """Every filled value must be a known code / red-flag concept; "none" only on its own."""
-    codes, flags, problems = consideration_codes(), red_flag_concepts(), []
+def synthetic_case_ids(bundles: Path = BUNDLES) -> set[str]:
+    """The 18 synthetic case IDs, from the bundle file names (no file is opened)."""
+    return {f.stem for f in bundles.glob("*/*.json") if f.stem.split("-")[0] in ("SAN", "EVAL")}
+
+
+def key_problems(key: pd.DataFrame, case_ids=None) -> list[str]:
+    """What's wrong with a key: columns, rows and case IDs, unknown codes or red-flag concepts. Never fixes anything."""
+    needed = {"case_id", "expected_considerations", "expected_urgent_flags"}
+    if missing := sorted(needed - set(key.columns)):
+        return [f"missing column(s): {', '.join(missing)} (columns are: {', '.join(key.columns)})"]
+    case_ids = synthetic_case_ids() if case_ids is None else case_ids
+    problems = []
+    if len(key) != len(case_ids):
+        problems.append(f"{len(key)} rows; expected {len(case_ids)} (one per synthetic case)")
+    if dup := sorted(key.case_id[key.case_id.duplicated()].unique()):
+        problems.append(f"case IDs listed more than once: {', '.join(dup)}")
+    if unknown := sorted(set(key.case_id) - case_ids):
+        problems.append(f"case IDs that aren't synthetic cases: {', '.join(unknown)}")
+    if absent := sorted(case_ids - set(key.case_id)):
+        problems.append(f"synthetic cases with no row: {', '.join(absent)}")
+    codes, flags = consideration_codes(), red_flag_concepts()
     for r in key.itertuples():
         for c in split_list(r.expected_considerations):
             if c not in codes:
@@ -109,7 +134,12 @@ def check_key(key: pd.DataFrame) -> None:
         for u in urgent:
             if u.lower() != "none" and u not in flags:
                 problems.append(f"{r.case_id}: {u!r} is not a red-flag concept in concepts.csv")
-    if problems:
+    return problems
+
+
+def check_key(key: pd.DataFrame, case_ids=None) -> None:
+    """Raise if the key has values the scorer can't use (see key_problems)."""
+    if problems := key_problems(key, case_ids):
         raise ValueError("The answer key has values the scorer can't use:\n  " + "\n  ".join(problems))
 
 
@@ -333,7 +363,8 @@ def report(results: list[dict], show_d_matches=False, mapping=None, splits=tuple
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--key", type=Path, default=KEY_PATH)
+    ap.add_argument("--key", default="clinician", help="clinician (default), ai_draft, or a path")
+    ap.add_argument("--check", action="store_true", help="only check the key and report problems")
     ap.add_argument("--outputs", type=Path, default=OUTPUTS)
     ap.add_argument("--show-d-matches", action="store_true")
     ap.add_argument("--split", choices=list(SPLITS), help="score only this split (default: every split with output)")
@@ -343,6 +374,12 @@ def main(argv=None) -> int:
     except AnswerKeyLocked as e:
         print(e, file=sys.stderr)
         return 2
+    problems = key_problems(key)
+    print(f"Key: {KEYS.get(args.key, args.key)}: {len(key)} rows, " + (f"{len(problems)} problem(s)" if problems else "no problems"))
+    for p in problems:
+        print(f"  - {p}")
+    if args.check or problems:
+        return 1 if problems else 0
     outputs = [f for f in load_outputs(args.outputs) if not args.split or f["split"] == args.split]
     if not outputs:
         print(f"No output files in {args.outputs}: run `cd server && npm run export-scoring` first.", file=sys.stderr)

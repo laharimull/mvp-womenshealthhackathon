@@ -187,7 +187,44 @@ class TestScorer(unittest.TestCase):
     def test_unknown_values_in_the_key_are_rejected(self):
         for cons, urgent in (("IRON", "none"), ("IRON_STATUS", "SYM_FATIGUE"), ("IRON_STATUS", "none;SYM_FAINTING")):
             with self.assertRaises(ValueError):
-                sc.check_key(pd.DataFrame([{"case_id": "SAN-001", "expected_considerations": cons, "expected_urgent_flags": urgent}]))
+                sc.check_key(pd.DataFrame([{"case_id": "SAN-001", "expected_considerations": cons, "expected_urgent_flags": urgent}]),
+                             case_ids={"SAN-001"})
+
+    def test_key_problems_rows_and_case_ids(self):
+        ids = sc.synthetic_case_ids()
+        self.assertEqual(len(ids), 18)
+        good = pd.DataFrame([{"case_id": i, "expected_considerations": "IRON_STATUS", "expected_urgent_flags": "none"}
+                             for i in sorted(ids)])
+        self.assertEqual(sc.key_problems(good), [])
+        short = good.iloc[1:]
+        self.assertTrue(any("17 rows" in p for p in sc.key_problems(short)))
+        self.assertTrue(any("no row" in p for p in sc.key_problems(short)))
+        dup = pd.concat([good, good.iloc[:1]])
+        self.assertTrue(any("more than once" in p for p in sc.key_problems(dup)))
+        self.assertTrue(any("missing column" in p for p in sc.key_problems(good.drop(columns="expected_urgent_flags"))))
+
+    def test_named_keys_and_record_id_alias(self):
+        self.assertEqual(sc.KEYS["clinician"].name, "fill_sheet.csv")
+        self.assertEqual(sc.KEYS["ai_draft"].name, "ai_draft_answer_key.csv")
+        with tempfile.TemporaryDirectory() as tmp:
+            key = Path(tmp) / "key.csv"
+            pd.DataFrame([{"record_id": "SAN-001", "expected_considerations": "", "expected_urgent_flags": ""}]).to_csv(key, index=False)
+            self.assertIn("case_id", sc.load_key(key, env={"SCORING_ANSWER_KEY": "1"}).columns)
+
+    def test_cli_stops_on_key_problems(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            key = Path(tmp) / "key.csv"
+            pd.DataFrame([{"case_id": "SAN-001", "expected_considerations": "NOT_A_CODE", "expected_urgent_flags": "none"}]).to_csv(key, index=False)
+            old = os.environ.get("SCORING_ANSWER_KEY")
+            os.environ["SCORING_ANSWER_KEY"] = "1"
+            try:
+                self.assertEqual(sc.main(["--key", str(key), "--split", "development"]), 1)
+            finally:
+                if old is None:
+                    os.environ.pop("SCORING_ANSWER_KEY")
+                else:
+                    os.environ["SCORING_ANSWER_KEY"] = old
 
     def test_condition_d_keyword_coding_and_tuning_case(self):
         d = {"case_id": "SAN-001", "condition": "D", "split": "development", "blocked_safety_rules": [], "output": {
