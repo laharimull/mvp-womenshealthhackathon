@@ -21,6 +21,6 @@ TH-019,EV-MID-17,PUB-0042,FSH,>,25,,IU/L,IU/L,25,diagnostic,Suggestive of perime
 TH-020,EV-MID-18,PUB-0043,FSH,>,25,,IU/L,IU/L,25,diagnostic,POI <40 y with >=4 months disordered cycles; repeat if uncertain,Strong; moderate-low certainty,Diagnosis PICO
 TH-021,EV-MID-19,PUB-0044,Age,>=,45,,years,years,45,testing_eligibility,No laboratory tests needed to identify (peri)menopause,NICE recommendation,1.3.1
 TH-022,EV-MID-22,PUB-0044,Age,range,40,45,years,years,40,testing_eligibility,Consider FSH with symptoms and cycle change,NICE recommendation,1.3.6
-TH-023,EV-SAFE-15,PUB-0059,Testosterone,>,5,,nmol/L,nmol/L,5,red_flag,Postmenopausal women; prompt imaging,Expert review,Endocrine evaluation; Fig. 3
+TH-023,EV-SAFE-77,PUB-0059,Testosterone,>,5,,nmol/L,nmol/L,5,red_flag,Postmenopausal women; prompt imaging,Expert review,Endocrine evaluation; Fig. 3
 TH-024,EV-THY-15,PUB-0022,TSH,>=,10,,mIU/L,mIU/L,10,research_only,SCH treatment threshold (clinician only; diverges from BMJ),NICE recommendation,1.5.3
 TH-025,EV-IRON-27,PUB-0007,PBAC score,>=,150,,points,points,150,research_only,Study definition of heavy menstrual bleeding,Single study,Methods

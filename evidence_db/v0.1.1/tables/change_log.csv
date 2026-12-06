@@ -143,13 +143,13 @@ CHG-0141,claims,EV-MID-50,1,created,*,Created from MC-034,"Claude (evidence buil
 CHG-0142,claims,EV-MID-51,1,created,*,"Created from MC-035, MC-034","Claude (evidence build), pending human review",2026-12-06
 CHG-0143,claims,EV-MID-52,1,created,*,"Created from MC-041, MC-043","Claude (evidence build), pending human review",2026-12-06
 CHG-0144,claims,EV-MID-53,1,created,*,Created from MC-042,"Claude (evidence build), pending human review",2026-12-06
-CHG-0145,claims,EV-SAFE-10,1,created,*,Created from MC-037,"Claude (evidence build), pending human review",2026-12-06
-CHG-0146,claims,EV-SAFE-11,1,created,*,Created from MC-038,"Claude (evidence build), pending human review",2026-12-06
-CHG-0147,claims,EV-SAFE-12,1,created,*,Created from MC-022,"Claude (evidence build), pending human review",2026-12-06
-CHG-0148,claims,EV-SAFE-13,1,created,*,Created from MC-022,"Claude (evidence build), pending human review",2026-12-06
-CHG-0149,claims,EV-SAFE-14,1,created,*,Created from MC-039,"Claude (evidence build), pending human review",2026-12-06
-CHG-0150,claims,EV-SAFE-15,1,created,*,"Created from MC-039, MC-040","Claude (evidence build), pending human review",2026-12-06
-CHG-0151,claims,EV-SAFE-16,1,created,*,Created from MC-039,"Claude (evidence build), pending human review",2026-12-06
+CHG-0145,claims,EV-SAFE-72,1,created,*,Created from MC-037,"Claude (evidence build), pending human review",2026-12-06
+CHG-0146,claims,EV-SAFE-73,1,created,*,Created from MC-038,"Claude (evidence build), pending human review",2026-12-06
+CHG-0147,claims,EV-SAFE-74,1,created,*,Created from MC-022,"Claude (evidence build), pending human review",2026-12-06
+CHG-0148,claims,EV-SAFE-75,1,created,*,Created from MC-022,"Claude (evidence build), pending human review",2026-12-06
+CHG-0149,claims,EV-SAFE-76,1,created,*,Created from MC-039,"Claude (evidence build), pending human review",2026-12-06
+CHG-0150,claims,EV-SAFE-77,1,created,*,"Created from MC-039, MC-040","Claude (evidence build), pending human review",2026-12-06
+CHG-0151,claims,EV-SAFE-78,1,created,*,Created from MC-039,"Claude (evidence build), pending human review",2026-12-06
 CHG-0152,claims,EV-MID-01,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
 CHG-0153,claims,EV-MID-01,2,revised,claim_text;claim_one_line;sources,v2: verified against the canonical JCEM full text (H-005); draft cited the Menopause parallel publication,"Claude (evidence build), pending human review",2026-12-06
 CHG-0154,claims,EV-MID-02,1,imported,*,Imported unchanged from team draft evidence.csv (main be54ab0),AM-UW (draft); imported by Claude,2026-12-05
@@ -283,3 +283,10 @@ CHG-0281,claim_thresholds,TH-003,2,revised,applies_when,v0.1.1: ferritin <100 ng
 CHG-0282,claim_thresholds,TH-004,2,revised,applies_when,v0.1.1: TSAT <20% limited to adults with anaemia of inflammation (ASH Rec 5),"Claude, on reviewer correction by Xiaoyang (2026-12-06)",2026-12-06
 CHG-0283,concepts_proposed,LAB_TSAT,2,revised,scientific_relevance;note;needs_clinician_review;rules_affected,v0.1.1: threshold use limited to adults with anaemia of inflammation,"Claude, on reviewer correction by Xiaoyang (2026-12-06)",2026-12-06
 CHG-0284,mvp_export,*,2,added,evidence_mvp_patient.csv;evidence_mvp_clinician_only.csv;evidence_mvp_manifest.csv,"v0.1.1: audience split files (same six columns) and manifest with output_scope, proposed-concept dependency and approval status","Claude, on reviewer correction by Xiaoyang (2026-12-06)",2026-12-06
+CHG-R001,claims,EV-SAFE-72,1,renumber,evidence_id,EV-SAFE-10 -> EV-SAFE-72 (ID clash with repo evidence.csv; decision 2026-12-06),Claude (evidence build) on Xiaoyang's decision,2026-12-06
+CHG-R002,claims,EV-SAFE-73,1,renumber,evidence_id,EV-SAFE-11 -> EV-SAFE-73 (ID clash with repo evidence.csv; decision 2026-12-06),Claude (evidence build) on Xiaoyang's decision,2026-12-06
+CHG-R003,claims,EV-SAFE-74,1,renumber,evidence_id,EV-SAFE-12 -> EV-SAFE-74 (ID clash with repo evidence.csv; decision 2026-12-06),Claude (evidence build) on Xiaoyang's decision,2026-12-06
+CHG-R004,claims,EV-SAFE-75,1,renumber,evidence_id,EV-SAFE-13 -> EV-SAFE-75 (ID clash with repo evidence.csv; decision 2026-12-06),Claude (evidence build) on Xiaoyang's decision,2026-12-06
+CHG-R005,claims,EV-SAFE-76,1,renumber,evidence_id,EV-SAFE-14 -> EV-SAFE-76 (ID clash with repo evidence.csv; decision 2026-12-06),Claude (evidence build) on Xiaoyang's decision,2026-12-06
+CHG-R006,claims,EV-SAFE-77,1,renumber,evidence_id,EV-SAFE-15 -> EV-SAFE-77 (ID clash with repo evidence.csv; decision 2026-12-06),Claude (evidence build) on Xiaoyang's decision,2026-12-06
+CHG-R007,claims,EV-SAFE-78,1,renumber,evidence_id,EV-SAFE-16 -> EV-SAFE-78 (ID clash with repo evidence.csv; decision 2026-12-06),Claude (evidence build) on Xiaoyang's decision,2026-12-06

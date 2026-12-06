@@ -30,7 +30,7 @@ EV-MID-29,EV-MID-30,same_cohort,SWAN
 EV-MID-34,EV-MID-29,same_cohort,SWAN
 EV-MID-41,EV-MID-36,qualifies,Time since menopause not significant after adjustment
 EV-MID-49,EV-MID-36,qualifies,FPHL rises with age; menopause not separable
-EV-MID-43,EV-SAFE-14,qualifies,Isolated FPHL is not hyperandrogenism; virilisation is
+EV-MID-43,EV-SAFE-76,qualifies,Isolated FPHL is not hyperandrogenism; virilisation is
 EV-MID-53,EV-MID-52,supports,Same review
 EV-XD-01,EV-XD-02,qualifies,Observational association vs null MR (ISS-R4-HR-001)
 EV-XD-04,EV-XD-02,diverges_from,Cross-sectional co-occurrence vs no causal effect in normal range
@@ -45,5 +45,5 @@ EV-XD-22,EV-XD-20,qualifies,Hormone therapy linked to lower ferritin
 EV-XD-25,EV-IRON-44,cross_domain_link,Ferritin-hair link possibly premenopausal only (abstract)
 EV-XD-07,EV-THY-12,cross_domain_link,"Low ferritin associated with low FT4/FT3, not TSH"
 EV-MID-34,EV-IRON-13,cross_domain_link,"Transition bleeding relevant to iron assessment (synthesis note, not measured in H-010)"
-EV-SAFE-12,EV-SAFE-10,supports,FFA mainly postmenopausal
-EV-SAFE-13,EV-SAFE-10,cross_domain_link,MHT exposure associated with FFA/LPP
+EV-SAFE-74,EV-SAFE-72,supports,FFA mainly postmenopausal
+EV-SAFE-75,EV-SAFE-72,cross_domain_link,MHT exposure associated with FFA/LPP

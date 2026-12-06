@@ -22,7 +22,7 @@ S02,scientific,No eligible claim silently left out of the export,PASS,0,
 S03,scientific,No excluded or disputed value appears in any exported one-line claim (all claims checked),PASS,0,
 S04,scientific,No unverified (pending) R3 claim exported,PASS,0,
 S05,scientific,One-line claims are one sentence and <=35 words,PASS,0,
-S06,scientific,One-line claims avoid causal or treatment language not supported by the claim type,WARN,7,EV-MID-26: will; EV-MID-52: causes; EV-MID-53: cause; EV-SAFE-11: causes; EV-SAFE-16: cause; EV-XD-13: treated; EV-XD-22: cause
+S06,scientific,One-line claims avoid causal or treatment language not supported by the claim type,WARN,7,EV-MID-26: will; EV-MID-52: causes; EV-MID-53: cause; EV-SAFE-73: causes; EV-SAFE-78: cause; EV-XD-13: treated; EV-XD-22: cause
 S12,scientific,"Each one-line claim stands alone (no ""the same study/review"" references)",PASS,0,
 S07,scientific,No dosing in exported one-line claims,PASS,0,
 S08,scientific,Thresholds in one-liners carry units,WARN,15,EV-IRON-10; EV-IRON-15; EV-IRON-17; EV-IRON-20; EV-IRON-29; EV-IRON-32; EV-IRON-43; EV-IRON-03; EV-THY-18; EV-THY-23; EV-THY-26; EV-THY-03; EV-MID-11; EV-MID-22; EV-MID-23

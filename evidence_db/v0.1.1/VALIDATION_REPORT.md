@@ -47,9 +47,9 @@ These need the data layer to add the proposed concepts before they can fire. act
 | EV-THY-28 | HX_BIOTIN | patient_and_clinician |
 | EV-THY-05 | HX_BIOTIN | patient_and_clinician |
 | EV-MID-21 | HX_HORMONAL_CONTRACEPTION | patient_and_clinician |
-| EV-SAFE-10 | SYM_EYEBROW_LOSS | patient_and_clinician |
-| EV-SAFE-11 | SYM_EYEBROW_LOSS | patient_and_clinician |
-| EV-SAFE-12 | SYM_EYEBROW_LOSS | patient_and_clinician |
+| EV-SAFE-72 | SYM_EYEBROW_LOSS | patient_and_clinician |
+| EV-SAFE-73 | SYM_EYEBROW_LOSS | patient_and_clinician |
+| EV-SAFE-74 | SYM_EYEBROW_LOSS | patient_and_clinician |
 | EV-SAFE-01 | SYM_EYEBROW_LOSS | patient_and_clinician |
 | EV-SAFE-02 | SYM_EYEBROW_LOSS | patient_and_clinician |
 | EV-XD-01 | LAB_HB | patient_and_clinician |
@@ -146,7 +146,7 @@ Each exported row cites exactly one publication, and its link points to that sam
 
 ### Warnings reviewed by hand
 
-- **S06 causal or treatment words (7):** EV-MID-26: will; EV-MID-52: causes; EV-MID-53: cause; EV-SAFE-11: causes; EV-SAFE-16: cause; EV-XD-13: treated; EV-XD-22: cause. All reviewed: "causes" is used as a noun ("other causes") or for the defining feature of a scarring alopecia; "cause was not shown" is a disclaimer; "treated hypothyroidism" describes the trial population. No change needed.
+- **S06 causal or treatment words (7):** EV-MID-26: will; EV-MID-52: causes; EV-MID-53: cause; EV-SAFE-73: causes; EV-SAFE-78: cause; EV-XD-13: treated; EV-XD-22: cause. All reviewed: "causes" is used as a noun ("other causes") or for the defining feature of a scarring alopecia; "cause was not shown" is a disclaimer; "treated hypothyroidism" describes the trial population. No change needed.
 - **S08 numbers without units (15):** the flagged numbers are ages, study counts, years or odds ratios, or a second cut-off in a list whose unit is given once (EV-IRON-15). Every biomarker threshold carries a unit.
 - **T11 source location:** every claim-source link has a location. R1 locations are recorded at publication level (R1 files give one location per publication); R2, R3 and R4 are at claim level. Locations are copied from the round files and were not re-checked by a human.
 
@@ -216,9 +216,9 @@ Rules left with no exported evidence: R-THY-LAB-03, T-TIME-01, T-TIME-02, MI-IRO
 | EV-MID-05 | qualified_by | no |  |
 | EV-TIME-01 | no_verified_source | no |  |
 | EV-TIME-02 | no_verified_source | no |  |
-| EV-SAFE-01 | qualified_by | yes | EV-SAFE-10;EV-SAFE-11 |
-| EV-SAFE-02 | qualified_by | yes | EV-SAFE-10;EV-SAFE-12 |
-| EV-SAFE-03 | strengthened_by | yes | EV-SAFE-14;EV-SAFE-15 |
+| EV-SAFE-01 | qualified_by | yes | EV-SAFE-72;EV-SAFE-73 |
+| EV-SAFE-02 | qualified_by | yes | EV-SAFE-72;EV-SAFE-74 |
+| EV-SAFE-03 | strengthened_by | yes | EV-SAFE-76;EV-SAFE-77 |
 | EV-SAFE-04 | strengthened_by | yes | EV-THY-39 |
 
 Legacy entries without a verified source are kept with record_status active, readiness not_for_mvp, and are not exported (S10).

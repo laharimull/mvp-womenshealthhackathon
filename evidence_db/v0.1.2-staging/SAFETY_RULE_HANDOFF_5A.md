@@ -4,7 +4,7 @@ For: Angel and Natalie (clinical review). Prepared 2026-12-06 from Round 5A (Not
 
 **Status on main (checked at 3316a38):** PR #40 already turned these rules on as draft rules: `S-BLEED-01-PENDING`, `S-PMB-01-PENDING` and `S-ANEMIA-01-PENDING` in `drafts/rules_evidence/rules.csv`. Their review_status is 'DRAFT - not reviewed by a clinician', and they cite the repo's `evidence.csv` EV-SAFE-05 to 14. **This staging set does not activate, change or re-cite them.** Every new evidence row (EV-SAFE-17 to EV-SAFE-71) is awaiting human and clinical approval, and the manifest marks it `blocked_pending_clinical_safety_signoff`. In this document, 'blocked' means the evidence is not approved for rule use. It does not describe the switch state of the draft rules on main. Whether the draft rules should stay on before clinical sign-off is a team decision.
 
-**ID note:** the repo's `evidence.csv` EV-SAFE-10 to 14 are different claims from the evidence DB's EV-SAFE-10 to 14 (DB: FFA, virilisation and similar). Nothing is renumbered here. `safety/repo_evidence_crosswalk.csv` maps each repo EV-SAFE-05 to 14 row to the staged DB rows from the same source.
+**ID note (resolved 2026-12-06):** the repo's `evidence.csv` EV-SAFE-10 to 14 used to clash with the evidence DB's EV-SAFE-10 to 14 (FFA, virilisation and similar). Xiaoyang chose to keep the repo IDs. The DB rows EV-SAFE-10 to 16 are now EV-SAFE-72 to 78 (`evidence_db/v0.1.1/tables/id_renumbering.csv`). `safety/repo_evidence_crosswalk.csv` maps each repo EV-SAFE-05 to 14 row to the staged DB rows from the same source.
 
 ## Bottom line
 
