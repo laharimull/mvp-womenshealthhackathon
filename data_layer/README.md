@@ -172,6 +172,12 @@ Labs go through the same standardization as built records: a known unit is conve
 (`present` only). Intake records also carry `patient_reported.symptom_details` (`[{symptom, severity, rank}]`)
 and `patient_reported.follow_ups` (`[{follow_up_id, question, answer, unit}]`), and `provenance.lab_files`.
 Unknown questions, unknown options, answers to skipped questions and untriggered follow-ups are rejected.
+Earlier results go in `lab_history` (`[{test, value, unit, date}]`, date required) and become `timeline` rows
+with `month` counted from her earliest dated result, so the engine's trend rules can use them. A lab or earlier
+result the app imported from her health record carries `"source": "health_record"`, which `provenance` records.
+`intake/examples/demo_health_record_fhir.json` is a **synthetic** FHIR R4 lab bundle (tagged HTEST), shaped
+like what a patient-access API such as Epic MyChart returns; `demo_health_record_answers.json` is the `labs` and
+`lab_history` the app produces from it.
 `intake/examples/SAN-005_answers.json` reproduces SAN-005, labs included: its patient, patient-reported and
 reproductive fields, lab values and data completeness match `records/development/SAN-005.json` (Free T4 is
 entered with "Not sure", so it is `unit_unclear` as in the record and has no `LAB_` concept).

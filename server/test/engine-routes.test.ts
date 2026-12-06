@@ -55,6 +55,24 @@ describe("engine routes", () => {
     for (const e of body.output.cited_evidence) assert.match(e.review_status, /^DRAFT/);
   });
 
+  test("lab history from the sample health record reaches the trend rules", async () => {
+    // The labs and lab_history the app sends after "Try with a sample record (demo)" (checked in the app's fhir test).
+    const imported = JSON.parse(readFileSync(path.join(DATA_LAYER, "intake", "examples", "demo_health_record_answers.json"), "utf8"));
+    const res = await fetch(`${base}/engine/intake`, { method: "POST", body: JSON.stringify({ ...SAN005_ANSWERS, ...imported }) });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    const ferritin = body.record.timeline.filter((r: { measure: string }) => r.measure === "Ferritin");
+    assert.deepEqual(ferritin.map((r: { month: number; value: number }) => [r.month, r.value]), [[0, 41], [4, 29], [9, 18]]);
+    assert.match(body.record.provenance.biological.Ferritin.source, /health record/);
+    const fired = ids(body.output.signals);
+    assert.ok(fired.includes("T-IRON-01"), "falling ferritin over 9 months");
+    assert.ok(fired.includes("R-IRON-LAB-01"), "latest ferritin 18 is in the 15-25 range");
+    const trend = body.output.signals.find((s: { rule_id: string }) => s.rule_id === "T-IRON-01");
+    assert.deepEqual(trend.rationale, ["Ferritin 41 → 18 ng/mL over 9 months"]);
+    assert.deepEqual(body.fabrication, []);
+    assert.deepEqual(body.output.boundary_violations, []);
+  });
+
   test("answers the converter rejects give 400 with its message", async () => {
     const bad = { ...SAN005_ANSWERS, answers: { ...SAN005_ANSWERS.answers, not_a_question: "x" } };
     const res = await fetch(`${base}/engine/intake`, { method: "POST", body: JSON.stringify(bad) });

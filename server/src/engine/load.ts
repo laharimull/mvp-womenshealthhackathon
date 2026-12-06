@@ -25,7 +25,7 @@ export interface Lab {
 }
 
 export interface TimelineRow {
-  month: number;
+  month: number | null;
   date: string;
   category: string;
   measure: string;

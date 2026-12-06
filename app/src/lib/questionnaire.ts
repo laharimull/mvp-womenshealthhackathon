@@ -1,6 +1,7 @@
 // The survey is rendered entirely from data_layer/intake/questionnaire.json (copied to assets/data).
 // Nothing here knows about individual questions.
 import raw from '@/assets/data/questionnaire.json';
+import type { LabHistoryEntry } from '@/lib/fhir';
 
 export type AnswerType = 'single_choice' | 'multi_choice' | 'yes_no' | 'number' | 'free_text';
 
@@ -63,8 +64,11 @@ export type Duration = { value: number; unit: string };
 export type Answer = string | string[] | number | Duration;
 export type Answers = Record<string, Answer>;
 
-/** A lab as typed in the form; null means "I don't have this result". */
-export type LabEntry = { value: string; unit: string; date: string } | null;
+/**
+ * A lab as typed in the form; null means "I don't have this result". source is set when the value came from
+ * her health record and is dropped as soon as she edits it.
+ */
+export type LabEntry = { value: string; unit: string; date: string; source?: 'health_record' } | null;
 
 /** Everything the survey collects, in app form. buildAnswersDoc turns it into the answers file. */
 export interface IntakeState {
@@ -76,10 +80,12 @@ export interface IntakeState {
   labs: Record<string, LabEntry>;
   /** Names of lab report files saved on "My lab results" (kept on the device, never read). */
   labFiles: string[];
+  /** Earlier results imported from her health record (the latest of each is also in labs). */
+  labHistory: LabHistoryEntry[];
 }
 
 export const emptyState = (): IntakeState => ({
-  answers: {}, other: {}, severity: {}, rank: [], followUps: {}, labs: {}, labFiles: [],
+  answers: {}, other: {}, severity: {}, rank: [], followUps: {}, labs: {}, labFiles: [], labHistory: [],
 });
 
 export const questionnaire = raw as unknown as Questionnaire;
@@ -210,7 +216,8 @@ export interface AnswersDoc {
   severity?: Record<string, string>;
   rank?: string[];
   follow_ups?: Record<string, Answer>;
-  labs?: Record<string, { value: number; unit: string; date: string | null } | null>;
+  labs?: Record<string, { value: number; unit: string; date: string | null; source?: 'health_record' } | null>;
+  lab_history?: LabHistoryEntry[];
   lab_files?: string[];
 }
 
@@ -249,8 +256,12 @@ export function buildAnswersDoc(recordId: string, state: IntakeState, q: Questio
   for (const lab of q.labs) {
     const e = state.labs[lab.test];
     if (e === null) labs[lab.test] = null;
-    else if (e && labComplete(e)) labs[lab.test] = { value: toNumber(e.value)!, unit: e.unit, date: e.date || null };
+    else if (e && labComplete(e)) {
+      labs[lab.test] = { value: toNumber(e.value)!, unit: e.unit, date: e.date || null, ...(e.source ? { source: e.source } : {}) };
+    }
   }
+  // Earlier results, except for a test she then marked "I don't have this result".
+  const history = (state.labHistory ?? []).filter((h) => state.labs[h.test] !== null);
 
   const doc: AnswersDoc = { record_id: recordId, answers };
   if (Object.keys(other).length) doc.other = other;
@@ -258,6 +269,7 @@ export function buildAnswersDoc(recordId: string, state: IntakeState, q: Questio
   if (rank.length) doc.rank = rank;
   if (Object.keys(followUps).length) doc.follow_ups = followUps;
   if (Object.keys(labs).length) doc.labs = labs;
+  if (history.length) doc.lab_history = history;
   if (state.labFiles.length) doc.lab_files = state.labFiles;
   return doc;
 }
