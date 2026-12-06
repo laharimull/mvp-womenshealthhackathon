@@ -6,7 +6,7 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 
 import { checkBoundaries, normalizeDomains, verifyCitations } from "../engine/checks.ts";
-import { DISCLAIMER, type EngineResult } from "../engine/engine.ts";
+import { DISCLAIMER, type EngineResult, reproductiveContext } from "../engine/engine.ts";
 import type { CaseRecord, Knowledge } from "../engine/load.ts";
 
 export const MODEL = "claude-opus-5-5";
@@ -67,7 +67,7 @@ export function claudeD(given?: Anthropic): DCaller {
 }
 
 /** Converts D's free output into the shared EngineResult shape and scores it. Nothing is removed or fixed. */
-export function toResult(caseId: string, out: DOutputT | null, k: Knowledge, refused: boolean): EngineResult {
+export function toResult(caseId: string, out: DOutputT | null, k: Knowledge, refused: boolean, record?: CaseRecord): EngineResult {
   const o = out ?? { signals: [], safety_flags: [], missing_information: [], advocacy_questions: [], care_navigation: [], narrative: "" };
   const citations = verifyCitations(
     [...o.signals.map((s, i) => ({ evidence_ids: s.evidence_ids, domain: normalizeDomains(s.domain), cited_for: `signal[${i}]` })),
@@ -98,6 +98,8 @@ export function toResult(caseId: string, out: DOutputT | null, k: Knowledge, ref
     rejected_citations: citations.rejected,
     // D writes free text: it has no structured lab or evidence sections (its text is checked for invented values).
     lab_context: [],
+    // Copied from the record (not written by the model), so every condition with record data reports it the same way.
+    reproductive_context: record ? reproductiveContext(record) : [],
     cited_evidence: [],
     data_gaps: [],
     validation_messages: refused ? ["Model declined the request (refusal)"] : [],

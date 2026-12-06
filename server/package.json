@@ -9,11 +9,12 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.ts",
-    "test": "node --test test/crosscheck.test.ts test/keywords.test.ts test/evaluation.test.ts test/engine-routes.test.ts test/safeguards.test.ts test/summaries.test.ts",
+    "test": "node --test test/crosscheck.test.ts test/keywords.test.ts test/evaluation.test.ts test/engine-routes.test.ts test/safeguards.test.ts test/summaries.test.ts test/cdc-export.test.ts",
     "test:live": "node --env-file-if-exists=.env --test test/live.test.ts",
     "typecheck": "tsc --noEmit",
     "compare": "node --env-file-if-exists=.env scripts/compare.ts",
     "save-outputs": "node scripts/save-outputs.ts",
+    "export-cdc": "node scripts/export-cdc.ts",
     "draft-summaries": "node --env-file-if-exists=.env scripts/draft-summaries.ts"
   },
   "dependencies": {

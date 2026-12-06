@@ -29,6 +29,15 @@ export interface SafetyFlag {
   rationale: string[];
 }
 
+/** A reproductive-history answer from her record, copied as-is (decoded label and NHANES code). Never interpreted. */
+export interface ReproductiveContext {
+  field: string;
+  value: string | number | null;
+  code: number | null;
+  /** present / missing / not_applicable / not_collected, as the record has it. */
+  status: string;
+}
+
 /** A lab from her record, copied as-is, with the age-matched NHANES comparison spelled out. Never interpreted. */
 export interface LabContext {
   test: string;
@@ -81,6 +90,8 @@ export interface EngineResult {
   rejected_citations: CitationCheck["rejected"];
   /** Labs with the age-matched reference (empty in condition A, which has no labs). */
   lab_context: LabContext[];
+  /** Reproductive-history answers from the record (empty in condition A, which has none). */
+  reproductive_context: ReproductiveContext[];
   /** Evidence behind the verified citations (condition C only). */
   cited_evidence: CitedEvidence[];
   /** Gaps from the record's data_completeness: what's missing or unclear, in plain words. */
@@ -367,6 +378,7 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     signals, safety_flags: safety, missing_information: missing, advocacy_questions: advocacy, care_navigation: care,
     out_of_scope: oos, not_assessed: notAssessed, verified_citations: citations.verified, rejected_citations: citations.rejected,
     lab_context: condition === "A" ? [] : labContext(record.biological ?? []),
+    reproductive_context: condition === "A" ? [] : reproductiveContext(record),
     cited_evidence: citedEvidence(citations.verified.map((c) => c.evidence_id), k.evidence, k.summaries,
       [...signals.map((s) => ({ ids: s.evidence_ids, what: s.output_signal })), ...safety.map((s) => ({ ids: s.evidence_ids, what: s.message }))]),
     data_gaps: dataGaps(record),
@@ -401,6 +413,13 @@ export function labContext(labs: Lab[]): LabContext[] {
         `ranged from ${fmt(ref["p2.5"])} to ${fmt(ref["p97.5"])}${unit}; this result is ${position} that range. ` +
         `This is a comparison with other women, not with the lab's own range, and not a diagnosis.` };
   });
+}
+
+/** Copies each reproductive field from the record, in record order. No rule reads this; it only reports. */
+export function reproductiveContext(record: CaseRecord): ReproductiveContext[] {
+  return Object.entries(record.reproductive ?? {}).map(([field, r]) => ({
+    field, value: r.value ?? null, code: r.code ?? null, status: r.status,
+  }));
 }
 
 /** Evidence items for the verified citation IDs, copied word for word from evidence.csv, marked draft. */

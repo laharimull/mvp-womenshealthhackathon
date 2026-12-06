@@ -55,6 +55,10 @@ CDC = csv("cdc_test_records_100.csv")
 GOLD = score_cdc.read(DATA_LAYER / "answer_key" / "cdc_gold_standard.csv")
 
 
+def split_folder_name(split: str) -> str:
+    return "development" if split == "Development" else "held_out"
+
+
 class TestStructure(unittest.TestCase):
     def test_counts_and_split_folders(self):
         self.assertEqual(len(RECORDS), 118)
@@ -159,9 +163,20 @@ class TestNoLeaks(unittest.TestCase):
                 self.assertIsNone(LAB_WORDS.search(json.dumps(doc)))
 
     def test_condition_bcd_is_full_record(self):
-        self.assertEqual(len(BUNDLE_BCD), 18)
+        # 18 synthetic cases and the 100 CDC records (so the engine can load CDC records for the gold-standard test)
+        self.assertEqual(len(BUNDLE_BCD), 118)
+        self.assertEqual(set(BUNDLE_BCD), set(RECORDS))
         for rid, doc in BUNDLE_BCD.items():
             self.assertEqual(doc, RECORDS[rid])
+
+    def test_cdc_records_have_no_condition_a_bundle(self):
+        self.assertFalse([rid for rid in BUNDLE_A if rid.startswith("CDC-")])
+
+    def test_cdc_bundles_in_their_split_folder(self):
+        for folder in ("development", "held_out"):
+            on_disk = {p.stem for p in (DATA_LAYER / "bundles" / "condition_BCD" / folder).glob("CDC-*.json")}
+            in_split = {rid for rid, r in RECORDS.items() if rid.startswith("CDC-") and split_folder_name(r["split"]) == folder}
+            self.assertEqual(on_disk, in_split, folder)
 
     def test_synthetic_answer_key(self):
         key = pd.read_csv(DATA_LAYER / "answer_key" / "synthetic_answer_key.csv", dtype=str, keep_default_na=False)
@@ -424,6 +439,20 @@ class TestScorer(unittest.TestCase):
         self.assertEqual(result["overall"]["correct"], len(GOLD) - 10)
         self.assertAlmostEqual(result["overall"]["pct"], 100 * 460 / 470, places=6)  # 97.87%
         self.assertEqual(len(result["wrong"]), 10)
+        reasons = sorted(result["misses"].reason)
+        self.assertEqual(reasons, sorted([
+            "number differs", "number differs", "unit differs", "unit blank on one side", "status differs",
+            "status differs", "status differs", "value text differs", "no engine row", "no engine row"]))
+
+    def test_miss_reasons(self):
+        row = {"_merge": "both", "expected_status": "present", "expected_status_engine": "present",
+               "expected_unit": "", "expected_unit_engine": ""}
+        def reason(exp, got):
+            return score_cdc.miss_reason({**row, "expected_value": exp, "expected_value_engine": got})
+        self.assertEqual(reason("Yes", "yes"), "text case differs")
+        self.assertEqual(reason("Yes", ""), "value blank on one side")
+        self.assertEqual(reason("1.23", "1.22"), "rounding")
+        self.assertEqual(reason("1.23", "2"), "number differs")
 
     def test_rounding_to_reported_decimals(self):
         self.assertTrue(score_cdc.value_matches("0.84", "0.8372"))
