@@ -1,5 +1,7 @@
 # HerSignal: Women's Health Hackathon MVP
 
+Demo Youtube Link: https://www.youtube.com/shorts/tIchDiyZusQ
+
 **AI-Enabled Women's Health Intelligence: connecting hair and scalp changes to broader health insights.**
 
 > **Not a medical device.** Nothing here diagnoses, interprets labs for treatment, or gives treatment advice.
