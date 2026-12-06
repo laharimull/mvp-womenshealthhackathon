@@ -1,0 +1,5 @@
+pub_id,field,old,new,reason
+PUB-0135,verification_tier,candidate_only,verified_full_text,BSG 2021 full text read in PMC8515119 (Round 5 / 5A)
+PUB-0135,pmcid,PMC8515119,PMC8515119,PMC full text
+PUB-0124,verification_tier,draft_only,abstract_only,Haider 2018 abstract verified (Round 5 PMID 27880062; Round 5B); full text paywalled (DISC-02)
+PUB-0124,retraction_checked_on,,2026-12-06,Crossref updated-by: none

@@ -1,0 +1,84 @@
+evidence_id,pub_id,alias_id,source_role,display_source,exact_location,location_level,location_from,access_level_used,citation_accuracy,verified_by,verified_on
+EV-SAFE-17,PUB-0240,,primary,yes,"Abstract, sentence 1; Assessment section (p. 891)",section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-18,PUB-0267,,primary,yes,Clinical evaluation and diagnosis section; Table 2 'Classes of hypovolemic shock',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-19,PUB-0245,,primary,yes,FAQ: 'What is the difference between chronic and acute abnormal uterine bleeding?',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-20,PUB-0246,,primary,yes,Abstract; Emergent Treatment; Diagnostic Evaluation,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-21,PUB-0250,,primary,yes,Evaluation of Vaginal Bleeding - Warning signs; When to see a doctor,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-22,PUB-0250,,primary,yes,When to see a doctor,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-23,PUB-0249,,primary,yes,When to see a doctor,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-24,PUB-0248,,primary,yes,Heavy bleeding - When to call the doctor,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-25,PUB-0241,,primary,yes,Signs and symptoms,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-26,PUB-0268,,primary,yes,FAQs: 'When is menstrual bleeding considered heavy?' and 'How can heavy menstrual bleeding affect my health?',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-27,PUB-0270,,primary,yes,Symptoms list; 'When to Contact a Medical Professional',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-28,PUB-0247,,primary,yes,When to Contact a Medical Professional,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-29,PUB-0005,,primary,yes,Recommendation 1.2.4,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-30,PUB-0005,,primary,yes,Recommendations 1.3.2 and 1.3.10 (see also 1.3.11),section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-31,PUB-0269,,primary,yes,'What are heavy periods?'; 'Non-urgent advice: See a GP if',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-32,PUB-0264,,primary,yes,Key points; Vaginal bleeding or discharge after pregnancy,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-33,PUB-0266,,primary,yes,Abstract - Results and Conclusion,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-34,PUB-0242,,primary,yes,Background; Updated Clinical Recommendation; Box 1 and Box 2,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-35,PUB-0242,,primary,yes,Updated Clinical Recommendation,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-36,PUB-0243,,primary,yes,Abstract,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-37,PUB-0244,,primary,yes,Abstract Results; Results (Figures 2-4),section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-38,PUB-0251,,primary,yes,When to Contact a Medical Professional,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-39,PUB-0252,,primary,yes,Opening clinical explanation,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-40,PUB-0253,,primary,yes,Is bleeding after menopause ever normal?,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-41,PUB-0254,,primary,yes,Signs and symptoms,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-42,PUB-0271,,primary,yes,Recommendation 1.5.12,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-43,PUB-0271,,primary,yes,Recommendation 1.5.14,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-44,PUB-0271,,primary,yes,Recommendation 1.5.13,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-45,PUB-0271,,primary,yes,Terms used in this guideline,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-46,PUB-0272,,primary,yes,Key messages: 'When to investigate unscheduled bleeding on HRT',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-47,PUB-0272,,primary,yes,Key messages: 'When to investigate unscheduled bleeding on HRT'; 'Endometrial cancer risk factors in women taking HRT',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-48,PUB-0273,,primary,yes,'When and where to get medical help'; 'What happens at your GP appointment',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-49,PUB-0255,,primary,yes,Anemia Symptoms,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-50,PUB-0256,,primary,yes,What are the symptoms of iron-deficiency anemia?,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-51,PUB-0257,,primary,yes,Signs and Symptoms,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-52,PUB-0258,,primary,yes,Signs of an Emergency,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-53,PUB-0259,,primary,yes,Adult Medical Emergency Symptoms,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-54,PUB-0260,,primary,yes,When to Contact a Medical Professional,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-55,PUB-0260,,primary,yes,When to Contact a Medical Professional,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-56,PUB-0261,,primary,yes,When to Contact a Medical Professional,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-57,PUB-0261,,primary,yes,When to Contact a Medical Professional,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-58,PUB-0262,,primary,yes,Symptoms; When to Contact a Medical Professional,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-59,PUB-0263,,primary,yes,Catch the signs early; Don't delay - call 911 right away,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-60,PUB-0265,,primary,yes,Abstract - Recommendation 1,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-61,PUB-0274,,primary,yes,'Immediate action required: Call 999 if someone',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-62,PUB-0274,,primary,yes,'Non-urgent advice: See a GP if',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-63,PUB-0275,,primary,yes,'Immediate action required',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-64,PUB-0275,,primary,yes,'Urgent advice: Contact NHS 111 if',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-65,PUB-0275,,primary,yes,'Non-urgent advice: See a GP if',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-66,PUB-0276,,primary,yes,'Symptoms'; 'Non-urgent advice'; 'If iron deficiency anaemia is not treated',section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-67,PUB-0135,,primary,yes,Abstract; Statements 2 and 11,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-68,PUB-0135,,primary,yes,Statements 24 and 25; Special situations,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-69,PUB-0135,,primary,yes,Clinical assessment; Treatment section,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-70,PUB-0271,,primary,yes,Recommendation 1.3.1,section,5A Source Location,full_text,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-SAFE-71,PUB-0135,,primary,yes,Statement 10; 'Role of faecal immunochemical testing' section and Table 2,section,Claude full-text read,full_text,verified,Claude (AI); not human-verified,2026-12-06
+EV-IRON-47,PUB-0124,,primary,yes,Abstract (Results & Conclusions),section,5B publication file,Abstract Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-47,PUB-0278,,supporting,no,"Section 3.3.3, Iron - Status",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-48,PUB-0277,,primary,yes,"Section 5, Conclusions; Section 3.5, Table 4",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-49,PUB-0277,,primary,yes,"Section 5, Conclusions; Section 3.5, Table 4",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-50,PUB-0278,,primary,yes,"Section 3.3.3, Iron - Status",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-50,PUB-0280,,supporting,no,"Abstract, Conclusions; Tables 2-4",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-50,PUB-0281,,supporting,no,"Abstract, Results; Table 3 (cited in Pawlak 2018)",section,5B publication file,Secondary / Metadata Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-50,PUB-0287,,supporting,no,Results / Abstract (also cited in Pawlak 2018 Tables 1-2),section,5B publication file,Secondary / Metadata Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-51,PUB-0286,,primary,yes,Abstract / Results (variance figures verified via PMC3876997 & PMC2474930),section,5B publication file,Secondary / Metadata Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-51,PUB-0280,,supporting,no,"Abstract, Conclusions; Tables 2-4",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-51,PUB-0288,,supporting,no,"Section 5, Conclusions; Table 2",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-52,PUB-0288,,primary,yes,"Section 5, Conclusions; Table 2",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-53,PUB-0278,,primary,yes,"Section 3.3.3, Iron - Status",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-53,PUB-0279,,supporting,no,Abstract & Tables 1-2,section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-53,PUB-0285,,supporting,no,Dietary Reference Intakes / Vegetarian section,section,5B publication file,Secondary / Metadata Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-54,PUB-0277,,primary,yes,"Section 5, Conclusions; Section 3.5, Table 4",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-55,PUB-0280,,primary,yes,"Abstract, Conclusions; Tables 2-4",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-55,PUB-0289,,supporting,no,"Abstract & Section 5, Conclusions",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-55,PUB-0278,,supporting,no,"Section 3.3.3, Iron - Status",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-56,PUB-0280,,primary,yes,"Abstract, Conclusions; Tables 2-4",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-56,PUB-0289,,supporting,no,"Abstract & Section 5, Conclusions",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-57,PUB-0001,,primary,yes,Table 1 (Risk factors - Low iron intake); Recommendation 3 & Good Practice Statement,section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-58,PUB-0282,,primary,yes,Abstract; Iron subsection (paywalled),section,5B publication file,Abstract Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-59,PUB-0289,,primary,yes,"Abstract & Section 5, Conclusions",section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-60,PUB-0279,,primary,yes,Abstract & Tables 1-2,section,5B publication file,Full Text Verified,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-06,PUB-0277,,primary,yes,"Section 3.5, Table 4; Section 5 Conclusions",table,5B file 05; Claude full-text check,full_text,verified,NotebookLM (AI) + Claude (AI) PMC check; not human-verified,2026-12-06
+EV-IRON-06,PUB-0124,,supporting,no,Abstract (Results and Conclusions),table,5B file 05; Claude full-text check,abstract_only,verified,NotebookLM (AI); not human-verified,2026-12-06
+EV-IRON-06,PUB-0001,,supporting,no,Table 1 (Risk factors: Low iron intake); Recommendation 3,table,5B file 05; Claude full-text check,full_text,verified,NotebookLM (AI) + Claude (AI) PMC check; not human-verified,2026-12-06

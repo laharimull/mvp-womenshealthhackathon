@@ -1,0 +1,9 @@
+value_id,evidence_id,pub_id,issue_id,quoted_value,check_strings,location,mvp_use,reason,resolved_value
+XV-035,EV-SAFE-60,PUB-0265,ISS-R5A-D11,Hb <7 g/dL,Hb <7 g/dL,Recommendation 1,exclude,Inpatient transfusion threshold; never an outpatient safety cut-off,
+XV-036,EV-SAFE-48,PUB-0273,ISS-R5A-D07,2 weeks,2 weeks,When and where to get medical help,use_with_flag,UK NHS target only,
+XV-037,EV-SAFE-42,PUB-0271,ISS-R5A-D07,28 days,28 days,Rec 1.5.12,use_with_flag,UK suspected-cancer pathway target only,
+XV-038,EV-SAFE-36,PUB-0243,ISS-R5A-D07,4 mm or less,4 mm or less,Abstract,exclude,CO 734 TVUS-alone approach superseded by ACOG 2026,
+XV-039,EV-SAFE-18,PUB-0267,,Estimated blood loss (mL) classes,Estimated blood loss (mL) classes,Table 2,exclude,Clinician measure; not patient-reportable,
+XV-040,EV-SAFE-33,PUB-0266,ISS-R5A-D11,~61 mL disc; ~2 mL underwear,~61 mL disc; ~2 mL underwear,Abstract,use_with_flag,Do not convert product counts to mL,
+XV-041,EV-IRON-06,PUB-0124,ISS-R5B-DISC-06,-29.71 ug/L (all adults),-29.7,Abstract,exclude,v1 headline figure pooled men and women (men -61.88); use women-specific figures,
+XV-042,EV-IRON-53,PUB-0285,,1.8 times,1.8,NIH ODS (via Pawlak/Neufingerl),use_with_flag,"Dietary reference adjustment, not a 1.8x clinical risk",
