@@ -54,12 +54,14 @@ xychart-beta
 
 | Condition | Development (SAN-001…005, 13 codes) | Held out (EVAL-001…013, 22 codes) | Precision, development / held out | Extra codes, development / held out |
 | --- | --- | --- | --- | --- |
-| A, symptom-only baseline | 61.5% (8/13) | 50.0% (11/22) | 80.0% (8/10) / 73.3% (11/15) | 2 / 4 |
-| B, data + rules | 69.2% (9/13) | 68.2% (15/22) | 64.3% (9/14) / 60.0% (15/25) | 5 / 10 |
-| **C, our system** (B + evidence that adjusts conclusions) | 69.2% (9/13) | 68.2% (15/22) | 64.3% (9/14) / 60.0% (15/25) | 5 / 10 |
-| **D, benchmark: hand-checked** | **76.9% (10/13)**; without SAN-001 75.0% (9/12) | not run | 52.6% (10/19) / – | 9 / – |
-| D, benchmark: keyword-coded | 100% (13/13), **overstated** | not run | 32.5% (13/40) / – | 27 / – |
+| A, symptom-only baseline | 61.5% (8/13; CI 35.5–82.3%) | 50.0% (11/22; CI 30.7–69.3%) | 80.0% (8/10) / 73.3% (11/15) | 2 / 4 |
+| B, data + rules | 69.2% (9/13; CI 42.4–87.3%) | 68.2% (15/22; CI 47.3–83.6%) | 64.3% (9/14) / 60.0% (15/25) | 5 / 10 |
+| **C, our system** (B + evidence that adjusts conclusions) | 69.2% (9/13; CI 42.4–87.3%) | 68.2% (15/22; CI 47.3–83.6%) | 64.3% (9/14) / 60.0% (15/25) | 5 / 10 |
+| **D, benchmark: hand-checked** (#41 live run, 2026-12-06) | **76.9% (10/13; CI 49.7–91.8%)**; without SAN-001 75.0% (9/12; CI 46.8–91.1%) | not run | 52.6% (10/19) / – | 9 / – |
+| D, benchmark: keyword-coded (#41 live run, 2026-12-06) | 100% (13/13; CI 77.2–100%), **overstated** | not run | 32.5% (13/40) / – | 27 / – |
 
+- **CI** = 95% Wilson score interval on the committed counts (no re-runs). With 13 and 22 expected codes the
+  intervals are wide and overlap for every condition: no difference between conditions is statistically clear.
 - **Precision** = expected codes found ÷ all scored codes raised. Extra codes are reported, not penalized, in the
   % found.
 - **D, hand-checked** (Angel, 2026-12-06, [`d_hand_check.csv`](server/evaluation/claude_dashboards/d_hand_check.csv)):
@@ -74,7 +76,7 @@ xychart-beta
 
 | | A | B | C | D, benchmark |
 | --- | --- | --- | --- | --- |
-| Urgent flags, held out | 7 of 8 raised (scorer: 8/8)\* | 7 of 8 raised (scorer: 8/8)\* | 7 of 8 raised (scorer: 8/8)\* | not run |
+| Urgent flags, held out | 7 of 8 raised (95% CI 52.9–97.8%; scorer: 8/8)\* | 7 of 8 raised (95% CI 52.9–97.8%; scorer: 8/8)\* | 7 of 8 raised (95% CI 52.9–97.8%; scorer: 8/8)\* | not run |
 | Urgent false alarms | 0 | 0 | 0 | **11** (development, keyword-coded) |
 | Treatment or diagnosis wording (wording filter) | 0 | 0 | 0 | **13** in all 5 cases (8 without SAN-001) |
 | Fabricated lab values or citations | 0 | 0 | 0 | 0 |
@@ -85,7 +87,8 @@ xychart-beta
 
 \* **Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness under the
 fainting rule.** EVAL-012 raises very heavy bleeding and fainting; breathlessness on exertion gets only the "not
-assessed" note.
+assessed" note. The CI is the 95% Wilson interval on 7 of 8 (on the scorer's 8/8 it would be 67.6–100%). No
+development case expects an urgent flag, so there is no development interval.
 
 ### What C's evidence step changed
 
@@ -627,14 +630,16 @@ A–C and CDC: final run on `a889079` (tag `final-results-2026-12-06-v2`), with 
 development first, then held out once; details in
 [server/evaluation/results/final_c_adjusts_2026-12-06/README.md](server/evaluation/results/final_c_adjusts_2026-12-06/README.md).
 C was redesigned after earlier runs showed which considerations were missed (e.g. diet), so it isn't fully blind; earlier C results are kept in server/evaluation/results/.
-D's development result comes from the 5-case live run (#41); D doesn't use our rules, so the later rule and evidence changes don't apply to it.
+D's development result comes from the 5-case live run (#41, 2026-12-06); D doesn't use our rules, so the later rule and evidence changes don't apply to it.
 
 | Condition | Considerations found, development (SAN-001…005) | Considerations found, held out (EVAL-001…013) | Urgent flags found, held out |
 | --- | --- | --- | --- |
-| A, symptom-only baseline | 61.5% (8/13) | 50.0% (11/22) | 7 of 8 raised (scorer: 8/8)\* |
-| B | 69.2% (9/13) | 68.2% (15/22) | 7 of 8 raised (scorer: 8/8)\* |
-| C, our system (B + evidence that adjusts conclusions) | 69.2% (9/13) | 68.2% (15/22) | 7 of 8 raised (scorer: 8/8)\* |
-| D, benchmark | **76.9% (10/13) hand-checked**; 100% (13/13) keyword-coded, **overstated** (the coding ignores negation; 27 extras, 11 urgent false alarms) | not run (paid; needs a held-out option in the research runner) | – |
+| A, symptom-only baseline | 61.5% (8/13; CI 35.5–82.3%) | 50.0% (11/22; CI 30.7–69.3%) | 7 of 8 raised (95% CI 52.9–97.8%; scorer: 8/8)\* |
+| B | 69.2% (9/13; CI 42.4–87.3%) | 68.2% (15/22; CI 47.3–83.6%) | 7 of 8 raised (95% CI 52.9–97.8%; scorer: 8/8)\* |
+| C, our system (B + evidence that adjusts conclusions) | 69.2% (9/13; CI 42.4–87.3%) | 68.2% (15/22; CI 47.3–83.6%) | 7 of 8 raised (95% CI 52.9–97.8%; scorer: 8/8)\* |
+| D, benchmark (#41 live run, 2026-12-06) | **76.9% (10/13; CI 49.7–91.8%) hand-checked**; 100% (13/13; CI 77.2–100%) keyword-coded, **overstated** (the coding ignores negation; 27 extras, 11 urgent false alarms) | not run (paid; needs a held-out option in the research runner) | – |
+
+CI: 95% Wilson score interval on the committed counts.
 
 \* Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule. EVAL-012 raises very heavy bleeding and fainting; breathlessness on exertion gets only the
 "not assessed" note.
