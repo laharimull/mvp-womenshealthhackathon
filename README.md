@@ -22,9 +22,9 @@ One engine, two interfaces:
 | Folder | What it holds | Details |
 | --- | --- | --- |
 | `inputs/` | Source files: synthetic patients and timelines, CDC/NHANES test records, NHANES reference ranges and codebooks. **Never edit.** | |
-| `data_layer/` | Patient and biological intelligence: standardized records, condition bundles, concepts, the intake questionnaire and converter, answer key and CDC scorer (Python + pandas) | [data_layer/README.md](data_layer/README.md) |
+| `data_layer/` | Patient and biological intelligence: standardized records, condition bundles, concepts, the intake questionnaire and converter, answer key and CDC scorer (Python + pandas); `evidence/paper_summaries.csv`, the 1-minute paper summaries for the clinician brief | [data_layer/README.md](data_layer/README.md) |
 | `drafts/rules_evidence/` | Scientific intelligence (DRAFT, pending team-lead and clinician review): `evidence.csv`, `rules.csv`, `symptom_terms.csv`, and `build_drafts.py`, which regenerates and checks them | [REVIEW_NOTES.md](drafts/rules_evidence/REVIEW_NOTES.md) |
-| `server/` | Node server: the "own words" cross-check (`src/crosscheck.ts`, keyword fallback `src/keywords.ts`), the deterministic engine (`src/engine/`) and the research evaluation (`src/evaluation/`) | [server/evaluation/README.md](server/evaluation/README.md) |
+| `server/` | Node server: the "own words" cross-check (`src/crosscheck.ts`, keyword fallback `src/keywords.ts`), the deterministic engine (`src/engine/`), the research evaluation (`src/evaluation/`) and paper-summary drafting (`src/summaries/`, `scripts/draft-summaries.ts`) | [server/evaluation/README.md](server/evaluation/README.md) |
 | `app/` | Expo app (web, iOS, Android) for three roles: woman tracking her hair health, healthcare provider, stylist (placeholder) | [app/README.md](app/README.md) |
 
 ## Quick start
@@ -41,11 +41,14 @@ cd server && npm install
 cp .env.example .env                              # optional: ANTHROPIC_API_KEY=... (gitignored); without it the
 npm start                                         # cross-check uses the keyword fallback
 npm test                                          # fake model, no API calls
+npm run save-outputs                              # after changing the engine, rules or evidence: re-save SAN-001…005
+                                                  # outputs (and bring paper_summaries.csv in step with evidence.csv)
 
 # App
 cd app && npm install
 npm run web                                       # opens in the browser
 npm test
+npm run sync-data                                 # after save-outputs: copy data and saved outputs into the app
 ```
 
 All commands are also listed in [CLAUDE.md](CLAUDE.md).
@@ -60,23 +63,47 @@ All commands are also listed in [CLAUDE.md](CLAUDE.md).
 2. **Biological intelligence.** Labs are standardized to one unit per test, compared with NHANES age-band
    reference ranges, and marked `present`, `missing` or `unit_unclear`; every record carries `data_completeness`.
 3. **Scientific intelligence.** Evidence items with verified DOIs, linked to rules by `evidence_id`. The engine may
-   cite only these, and a citation verifier checks every ID.
+   cite only these, and a citation verifier checks every ID. Each paper can have a 1-minute plain-language summary
+   in `data_layer/evidence/paper_summaries.csv` (10 of 18 papers so far, all **drafts** until a clinician verifies
+   them); see [Paper summaries](#paper-summaries) below.
 4. **Engine.** `server/src/engine/` applies the rules deterministically: signals with confidence and rationale,
    safety flags, missing information, advocacy questions, care navigation and a template narrative, followed by
    citation verification and a non-diagnostic wording filter. No LLM writes engine output.
 5. **Interfaces.** The assessment's answers go to `POST /engine/intake` (converted with `answers_to_record.py`,
    then the engine). Her "My signal profile" and the clinician brief for SAN-001…005 (`GET /engine/case/:id`,
-   with the timeline) show the engine output; saved outputs are used when the server is down. How to run it:
+   with the timeline) show the engine output; saved outputs are used when the server is down. The clinician brief
+   ends with a **literature briefing**: one swipeable card per paper cited for that patient, with title, journal,
+   year, a link, what it was cited for, the summary (read aloud on the device with `expo-speech`, with a progress
+   bar) and a "Draft – not yet verified" badge. How to run it:
    [app/README.md](app/README.md#how-to-run-the-integrated-demo).
 6. **Research evaluation.** Conditions A (symptoms only), B (integrated data + rules), C (B + evidence) and
    D (general-purpose Claude with the same data and evidence), run on development cases, with automatic checks and
    an output-reviewer agent. See [server/evaluation/README.md](server/evaluation/README.md).
+
+## Paper summaries
+
+Every paper in `drafts/rules_evidence/evidence.csv` gets a briefing card as soon as the engine cites it; its summary
+follows the knowledge base:
+
+1. `cd server && npm run save-outputs` adds new evidence rows to `paper_summaries.csv` (`sync_summaries.py`), reusing
+   a paper's summary when another row already cites it.
+2. `cd server && npm run draft-summaries` (dry run, free) lists papers without a summary and whether their full
+   text is open access.
+3. `npm run draft-summaries -- --run` (**paid Claude calls**, needs the key; one paper unless `--limit N`) drafts
+   from the full text. Code checks every quote and number against the paper, copying (6+ words) and treatment
+   wording, then a second Claude call checks every statement. A summary is written only if all checks pass.
+4. A clinician reads the paper and the draft, then sets `status=verified` and `verified_by`.
+
+Details: [app/README.md](app/README.md#paper-summaries-for-new-papers).
 
 ## Safeguards
 
 - No fabricated findings, labs or citations: values come only from records or what she types; citations must exist
   in `evidence.csv`. `checkFabrication` reports any lab value or citation not found in the record or `evidence.csv`.
 - No diagnoses or treatment directives: wording filter on outputs; disclaimer on every result.
+- Paper summaries are written only from a paper's full text, never from the abstract; papers without open full text
+  keep an empty summary. Every summary is a draft until a clinician verifies it, and `checkFabrication` reports any
+  summary in the engine's output that differs from `paper_summaries.csv`.
 - Missing data is flagged, never filled in.
 - Red-flag questions are always asked; red-flag wording is a draft pending clinician confirmation.
 - Held-out records and the answer key are for final evaluation only. The engine never reads `answer_key/`; it loads
@@ -103,7 +130,7 @@ All commands are also listed in [CLAUDE.md](CLAUDE.md).
 - [ ] `git checkout main && git pull`: start from the latest code.
 - [ ] `git status`: working tree should be **clean** (commit or stash leftovers first).
 - [ ] Create a branch for the task:
-      `git checkout -b feature/short-description`
+      `git checkout -b feat/short-description` (or `fix/…`, `docs/…`)
 - [ ] Check that `CLAUDE.md` is still accurate (new scripts, changed folders, new rules).
 - [ ] Decide on **one clear task** for the session and tell Claude:
       what to change, which files are in scope, and what "done" looks like.
@@ -121,7 +148,7 @@ All commands are also listed in [CLAUDE.md](CLAUDE.md).
 - [ ] Check for accidental files: secrets, large data files, debug logs, `.DS_Store`.
 - [ ] Commit with a clear message describing *what* and *why*:
       `git commit -m "Add scalp-change signal filter for HCP view"`
-- [ ] Push the branch: `git push -u origin feature/short-description`
+- [ ] Push the branch: `git push -u origin feat/short-description`
 - [ ] Open a **Pull Request** and have a teammate review before merging.
 - [ ] If you learned something Claude should know next time (a convention, a gotcha, a command), **add it to `CLAUDE.md`** and commit it.
 
