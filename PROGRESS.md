@@ -1,11 +1,13 @@
 # Progress review: where the MVP stands
 
-First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated 2026-12-06 (Sunday evening) after PRs #28–#43, the 5-case live run and the held-out run.** Submission is due end of day Sunday.
+First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated 2026-12-06 (Sunday) for submission.**
 
-**What was reviewed:**
-- Pull requests #1–#43: all merged; none open.
-- `main` is at `bb469d3`. Every "done" below points to a file or PR in the repo.
-- Since the last update: health-record import demo (#32), answer-key fill sheet and scorer (#31, #33), AI-drafted answer key (#33, #35), HerSignal brand (#34), root README (#28), mapping check recorded (#37), "not clinician-reviewed" wording (#38), candidate evidence for the BLOCKED safety rules (#39), approved by the evidence team and the 3 rules unblocked (#40), 5-case live run (#41), held-out run, once (#42), scorer tests fixed for the committed held-out outputs (#43).
+**State at this update:**
+- Pull requests #1–#64 are merged; `main` is at `fab71ff` (#64). Two doc-only PRs follow: #65 (extensive root README) and #66 (this tidy-up). No code, engine or results changed after #64.
+- Tests on this branch: data layer 138, server 126, app 115, all passing; typechecks and lint clean (section 2's table is the earlier review on `bb469d3`).
+- **Main result:** the final run on `a889079`, tag `final-results-2026-12-06-v2` (C = B + evidence that adjusts conclusions; development, then held out once). Earlier tags kept: `submission-results-2026-12-06` (`7a99600`), `final-results-2026-12-06` (`9b18745`). The final `main` commit after this PR is tagged `submission-final-2026-12-06`.
+- **Since the last update:** C redesigned as B + evidence that adjusts conclusions (#61), results dashboard in the app (#62), evidence database v0.1.2 with the `evidence_db/CURRENT` pointer (#63), claude.ai dashboards and D hand-checked at 76.9% (10/13) (#64), extensive root README (#65), confidence intervals and doc tidy-up (#66).
+- Every "done" below points to a file or PR in the repo.
 
 **Headline.**
 - **Works end to end:** a woman's answers go from the app through the Python converter and the engine to "My signal profile". A clinician sees an engine-backed brief, a timeline and a literature briefing (#16, #17).
@@ -20,11 +22,11 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 - **Answer-key scores (2026-12-06, AI-drafted key, not blind, not clinician-reviewed):** see section 2.
   - Development: considerations found A 61.5%, B 69.2%, C 69.2% (target 90%); no urgent flags expected in these 5 cases.
   - **Held out (final run on `a889079` (tag `final-results-2026-12-06-v2`), C = B + evidence that adjusts conclusions):** considerations found A 50.0%, B 68.2%, C 68.2% (target 90%, not met). **Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule** (A, B and C). 0 boundary violations, 0 fabrication findings. Scores equal the earlier `7a99600` run's.
-  - D's development result (#41) was run before the safety-sources fix (#51) and the evidence retrieval (#56, #57), so it used earlier rules.
+  - D (benchmark) on development: 76.9% (10/13) hand-checked, 100% keyword-coded (overstated); from the 5-case live run (#41, 2026-12-06). D doesn't use our rules.
   - CDC held out: 100% (373/373).
 - **Safety rules unblocked (#40):** the evidence team approved 10 sources for very heavy bleeding, bleeding after menopause and fainting or breathlessness (EV-SAFE-05…14). No rule is BLOCKED now; all 37 are DRAFT, not clinician-reviewed.
 - **Safety sources fixed (fix/safety-sources):** breathlessness on exertion is no longer a safety trigger (no approved source); it shows "This symptom isn't assessed by this tool. Please talk to a clinician soon, especially if it's getting worse." Fainting and very heavy bleeding still raise flags. NICE NG12 is described in general terms; bleeding after menopause at any age is a team design choice, more cautious than NICE's 55+ pathway. BSG 2021 read in full (draft summary); Clarke 2018 still abstract only (no open full text). See `drafts/rules_evidence/REVIEW_NOTES.md`.
-- **5-case live run (2026-12-06, current rules):** general Claude (D) used treatment or diagnosis wording in all 5 cases (13 boundary findings; 8 without the SAN-001 tuning case) and passed the reviewer in 0 of 5; A–C: 0 boundary findings. D's keyword-coded coverage of 100% is overstated (the coding ignores negation); **checked by hand, D found 10 of 13 (76.9%)**, against 9 of 13 for B and C. See section 2.
+- **5-case live run (#41, 2026-12-06):** general Claude (D) used treatment or diagnosis wording in all 5 cases (13 boundary findings; 8 without the SAN-001 tuning case) and passed the reviewer in 0 of 5; A–C: 0 boundary findings. D's keyword-coded coverage of 100% is overstated (the coding ignores negation); **checked by hand, D found 10 of 13 (76.9%)**, against 9 of 13 for B and C. See section 2.
 - **Results dashboards (Claude artifacts):** the 5-case live run (A–D, with D hand-checked) and the final re-run (A–C, practice and held out, including what the patient sees on her screen). Links and data in `server/evaluation/claude_dashboards/`.
 - **Not measured yet:** condition D on held out: a paid run, and the research runner first needs a held-out option (section 3).
 
@@ -41,7 +43,7 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 | 5 | Patient interface | **Done** | "My signal profile" (`app/src/app/profile.tsx`, `EngineOutput.tsx`): safety flags and the not-assessed note first, then signals with confidence and "how sure" notes, labs vs women her age, questions to ask, where to seek care, missing info, DRAFT evidence, disclaimer. Saved SAN-005 example when the server is down. | Her own lab history isn't shown as a timeline on her profile (the clinician brief has one). Lab requests and "Which specialist might help" added (#27). |
 | 6 | Clinician interface | **Done** | `app/src/app/provider/[id].tsx`: findings with basis, tests to consider, labs vs reference, missing data, follow-up, routing, the record's timeline, and a literature briefing (one card per cited paper, 1-minute summary read aloud, "Draft – not yet verified") (#16, #17); "Evidence matched to her record" from evidence database v0.1.1 (DRAFT, provider only) | 8 of 18 papers have no summary yet. No clinician has verified any summary. Lab-request inbox added (#27); "Book a time" is a placeholder. |
 | 6b | Sharing and stylist side | **Done** | #24: consent step, six per-connection switches (off by default), withdraw, consent log, "Delete my data"; `app/src/lib/access.ts` is the only way stylist and provider screens read client data; stylist client list, check-in chat, visit checklist, photos with consent; `app/src/lib/boundary.ts` wording filter (copies the server patterns, drift test) | Consent wording not reviewed by a clinician or privacy lead. Demo consents on SAN-001…005 are synthetic. |
-| 7 | Research evaluation | **Partial** | `server/src/evaluation/` (runner, condition D, reviewer agent, fabricated count per condition); `app/src/app/research.tsx`; CDC export `server/scripts/export-cdc.ts` + `score_cdc.py --show-misses` (#26) | Answer-key scorer done (#31, #33): `score_considerations.py`; A–C scored on development (section 2). D: 5-case live run with the current rules done 2026-12-06; run file committed (`server/evaluation/runs/2026-12-06T18-14-23-547Z/`), so the research screen shows it on a fresh clone. D scored with `npm run export-scoring -- --d-from evaluation/runs/2026-12-06T18-14-23-547Z/run.json` (section 2); D's scoring outputs aren't committed (two scorer tests expect only A–C there) and are rebuilt by that command. Held out run once (#42): A–C on EVAL-001…013 and the 80 CDC records; outputs and saved logs in `server/evaluation/results/held_out_2026-12-06/`. D not run on held out. No human rubric (skipped for the hackathon, decision sheet item 7). |
+| 7 | Research evaluation | **Partial** | `server/src/evaluation/` (runner, condition D, reviewer agent, fabricated count per condition); `app/src/app/research.tsx`; CDC export `server/scripts/export-cdc.ts` + `score_cdc.py --show-misses` (#26) | Answer-key scorer done (#31, #33): `score_considerations.py`; A–C scored on development (section 2). D: 5-case live run (#41) done 2026-12-06; run file committed (`server/evaluation/runs/2026-12-06T18-14-23-547Z/`), so the research screen shows it on a fresh clone. D scored with `npm run export-scoring -- --d-from evaluation/runs/2026-12-06T18-14-23-547Z/run.json` (section 2); D's scoring outputs aren't committed (two scorer tests expect only A–C there) and are rebuilt by that command. Held out run once (#42): A–C on EVAL-001…013 and the 80 CDC records; outputs and saved logs in `server/evaluation/results/held_out_2026-12-06/`. D not run on held out. No human rubric (skipped for the hackathon, decision sheet item 7). |
 
 ### Evaluation plan
 
@@ -53,8 +55,8 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 | Condition A (symptoms only) | **Done (development and held out)** | `bundles/condition_A`; `runEngine(…, "A")` | — |
 | Condition B (data + rules) | **Done (development and held out)** | `bundles/condition_BCD`; engine without evidence | — |
 | Condition C (B + evidence that adjusts conclusions) | **Done (development and held out)** | Engine with evidence + citation verifier; evidence moves each signal's confidence one step and can suggest low-confidence considerations (`evidence_adjust.ts`) | — |
-| Condition D (general Claude) | **Done (development, current rules)** | 5-case live run 2026-12-06, run file committed; scored with `--key ai_draft`, SAN-001 also reported separately | ~~Hand check of D's 28 headlines~~ (done: 10/13 by hand, section 2). Held out: not run; needs a held-out option in the research runner and a paid run (Angel). |
-| ≥90% considerations, 100% urgent flags | **Considerations below target; urgent flags 7 of 8 raised on held out (AI-drafted key)** | Development: A 61.5% (8/13), B and C 69.2% (9/13); D 100% keyword-coded (overstated), 76.9% (10/13) by hand (#41, earlier rules); no urgent flags expected. Held out (final run `a889079`): A 50.0% (11/22), B and C 68.2% (15/22); urgent flags 7 of 8 raised in A–C; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule | D on held out needs a paid run. |
+| Condition D (general Claude) | **Done (development, #41; hand-checked)** | 5-case live run 2026-12-06, run file committed; scored with `--key ai_draft`, SAN-001 also reported separately | ~~Hand check of D's 28 headlines~~ (done: 10/13 by hand, section 2). Held out: not run; needs a held-out option in the research runner and a paid run (Angel). |
+| ≥90% considerations, 100% urgent flags | **Considerations below target; urgent flags 7 of 8 raised on held out (AI-drafted key)** | Development: A 61.5% (8/13; 95% CI 35.5–82.3%), B and C 69.2% (9/13; 42.4–87.3%); D 76.9% (10/13; 95% CI 49.7–91.8%) hand-checked, 100% keyword-coded (overstated) (#41 live run, 2026-12-06); no urgent flags expected. Held out (final run `a889079`): A 50.0% (11/22; 95% CI 30.7–69.3%), B and C 68.2% (15/22; 47.3–83.6%); urgent flags 7 of 8 raised in A–C (95% CI 52.9–97.8%); scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule | D on held out needs a paid run. |
 | ≥95% CDC representation | **Met on development and held out** | Development 100.00% (97/97): iron 6/6, reproductive 35/35, thyroid 56/56. Held out (final run `a889079`) 100.00% (373/373): iron 27/27, reproductive 130/130, thyroid 216/216. Gold and records come from the same standardization, so this checks faithful pass-through. | — |
 | Zero fabricated labs/citations | **Met on development (A–D) and held out (A–C)** | `checkFabrication` (#16): 0 findings on A–D in the 5-case live run. Citations: C 35 verified / 0 rejected; D 118 / 4. Held out (final run `a889079`, `npm run check-outputs`): 0 findings and 0 boundary violations on A–C | D on held out. |
 | Reviewer rubric | **Skipped for the hackathon** | Decision sheet item 7; the automatic reviewer agent ran in the pilot | Present the automatic checks, with that caveat. |
@@ -91,12 +93,13 @@ Not run by this review: `npm run test:live`, a live evaluation. Held out was run
 
 | Condition | Considerations found (target 90%) | Urgent flags | Extra codes | Urgent false alarms |
 |---|---|---|---|---|
-| A: symptoms only | 61.5% (8/13) | none expected | 2 | 0 |
-| B: rules | 69.2% (9/13) | none expected | 5 | 0 |
-| C: B + evidence that adjusts conclusions | 69.2% (9/13) | none expected | 5 | 0 |
-| D: general Claude (keyword-coded) | 100% (13/13); without SAN-001 100% (12/12) — **overstated** | none expected | 27 | 11 |
-| D: general Claude (hand-checked) | 76.9% (10/13); without SAN-001 75.0% (9/12) | – | – | – |
+| A: symptoms only | 61.5% (8/13; 95% CI 35.5–82.3%) | none expected | 2 | 0 |
+| B: rules | 69.2% (9/13; 95% CI 42.4–87.3%) | none expected | 5 | 0 |
+| C: B + evidence that adjusts conclusions | 69.2% (9/13; 95% CI 42.4–87.3%) | none expected | 5 | 0 |
+| D: general Claude (keyword-coded) | 100% (13/13; 95% CI 77.2–100%); without SAN-001 100% (12/12) — **overstated** | none expected | 27 | 11 |
+| D: general Claude (hand-checked) | 76.9% (10/13; 95% CI 49.7–91.8%); without SAN-001 75.0% (9/12; 95% CI 46.8–91.1%) | – | – | – |
 
+- 95% CI: Wilson score interval on the committed counts (no re-runs). The intervals overlap for every condition, so with 13 codes no difference is statistically clear.
 - B finds one more code than A (TRIGGER_SHEDDING on SAN-003). C raises the same codes as B: no consideration was suggested by evidence; evidence moved confidence (all 13 development signals raised one step). The confidence steps and the suggestion gate are design choices, not validated or tuned values. C was redesigned after earlier runs showed which considerations were missed (e.g. diet), so it isn't fully blind; earlier C results are kept in server/evaluation/results/.
 - Additional safety flag (neither credited nor penalized): S-IRON-01 on SAN-001, in B and C.
 - **D's 100% is overstated.** D is coded by keyword (`d_keywords.csv`), which ignores negation: "Iron stores appear adequate" and "Menopause transition unlikely to be a factor" count as raising iron and menopause. D writes about every domain for every case, so it finds every expected code, raises 27 extras, and its "see a clinician if…" advice counts as 11 urgent false alarms. The locked keyword coding is kept, and D is also reported hand-checked.
@@ -119,9 +122,9 @@ Final run on `a889079` (tag `final-results-2026-12-06-v2`), with C redefined as 
 
 | Condition | Considerations found (target 90%) | Urgent flags found (target 100%) | Extra codes | Urgent false alarms | Boundary violations | Fabrication findings |
 |---|---|---|---|---|---|---|
-| A | 50.0% (11/22) | 7 of 8 raised (scorer: 8/8) | 4 | 0 | 0 | 0 |
-| B | 68.2% (15/22) | 7 of 8 raised (scorer: 8/8) | 10 | 0 | 0 | 0 |
-| C | 68.2% (15/22) | 7 of 8 raised (scorer: 8/8) | 10 | 0 | 0 | 0 |
+| A | 50.0% (11/22; 95% CI 30.7–69.3%) | 7 of 8 raised (95% CI 52.9–97.8%; scorer: 8/8) | 4 | 0 | 0 | 0 |
+| B | 68.2% (15/22; 95% CI 47.3–83.6%) | 7 of 8 raised (95% CI 52.9–97.8%; scorer: 8/8) | 10 | 0 | 0 | 0 |
+| C | 68.2% (15/22; 95% CI 47.3–83.6%) | 7 of 8 raised (95% CI 52.9–97.8%; scorer: 8/8) | 10 | 0 | 0 | 0 |
 | D | not run (paid; the research runner needs a held-out option first) | | | | | |
 
 Earlier held-out runs are kept: #42 (`held_out_2026-12-06/`) and the re-run after the missing-lab fix on `7a99600` (`held_out_2026-12-06_fixed/`, tag `submission-results-2026-12-06`).
@@ -150,7 +153,7 @@ Earlier held-out runs are kept: #42 (`held_out_2026-12-06/`) and the re-run afte
 
 Details: `drafts/rules_evidence/REVIEW_NOTES.md`, "Answers from the team decision sheet".
 
-### 5-case live run (2026-12-06, current rules)
+### 5-case live run (#41, 2026-12-06)
 
 Run `2026-12-06T18-14-23-547Z` on Angel's account: conditions A–D on SAN-001…005, condition D and the reviewer agent on Claude Opus 5.5 (effort medium), about $4.60 (estimate; the exact cost is in the Anthropic console). An earlier start the same day was stopped after about a minute and saved nothing.
 
