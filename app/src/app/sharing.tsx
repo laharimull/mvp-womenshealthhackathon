@@ -202,7 +202,7 @@ function ConnectionCard({ c, onChange, onWithdraw }: {
   c: Connection; onChange: (cat: Category, on: boolean) => void; onWithdraw: () => void;
 }) {
   return (
-    <Card title={`${c.pro_name} · ${KIND_LABEL[c.kind]}`} testID={`connection-${c.pro_id}`}>
+    <Card title={isNetwork(c.pro_id) ? c.pro_name : `${c.pro_name} · ${KIND_LABEL[c.kind]}`} testID={`connection-${c.pro_id}`}>
       <Body muted>Connected {when(c.since)}. {c.shared.length ? `Sharing ${c.shared.length} of ${CATEGORIES.length}.` : 'Nothing shared yet.'}</Body>
       {CATEGORIES.map((cat) => (
         <Toggle key={cat.id} label={cat.label} explain={cat.explain} on={c.shared.includes(cat.id)}
@@ -230,5 +230,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center', paddingHorizontal: space.sm,
   },
   kindOn: { backgroundColor: colors.primary },
-  kindText: { fontFamily: fonts.bold, fontSize: 15, color: colors.primary },
+  kindText: { fontFamily: fonts.bold, fontSize: 15, color: colors.primary, textAlign: 'center' },
 });
