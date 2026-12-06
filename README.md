@@ -211,9 +211,27 @@ device. Screens, voice, cross-check and routes: [app/README.md](app/README.md).
 | --- | --- | --- |
 | ≥ 95% of CDC values represented correctly | `export-cdc` + `score_cdc.py` | **Yes** |
 | Zero fabricated labs or citations | `checkFabrication` per condition | **Yes** (A–C; D only with a live run) |
-| ≥ 90% of expected considerations | `export-scoring` + `score_considerations.py` vs the fill sheet | **Not yet**: the scorer is ready; the fill sheet is still empty |
-| 100% of urgent flags found | Same | **Not yet**: same; urgent cases are all held out |
+| ≥ 90% of expected considerations | `export-scoring` + `score_considerations.py` | **Against an AI-drafted key only** (see below); the clinician fill sheet is still empty |
+| 100% of urgent flags found | Same | **Not yet**: no development case has an urgent flag; urgent cases are all held out |
 | Relevance, safety, actionability (human rubric) | Clinician rating | **No**: skipped for the hackathon (decision sheet item 7) |
+
+**About the answer key.** Ideally a clinician would draft the answer key blind, from the cases alone. Because of
+our limitations, the answer key for the synthetic evaluation (`data_layer/answer_key/ai_draft_answer_key.csv`) was
+drafted by an AI model (Claude) that had helped design the cases and had seen the engine's rules, so it is **not
+independent or blind**, and it **has not been reviewed by a clinician**. Results measure agreement with this
+draft, not clinical accuracy. **Next step:** a blind, clinician-written key (the fill sheet,
+[answer_key/README.md](data_layer/answer_key/README.md)).
+
+| Considerations found, development (SAN-001…005), against the AI-drafted key | Result (target ≥ 90%) |
+| --- | --- |
+| Condition A | 61.5% (8/13) |
+| Condition B | 69.2% (9/13) |
+| Condition C | 69.2% (9/13): equal to B by design (evidence supports and cites signals, it doesn't add them) |
+| Condition D | Not scored yet (no run file) |
+
+Extra codes are reported, not penalized; n = 13 expected codes across 5 cases. Misses in B and C: DIET_NUTRITION (a known
+engine gap: no rule raises it), PATTERN_HAIR_LOSS, MIDLIFE_TRANSITION and THYROID_AUTOIMMUNITY (R-THY-LAB-03 fires
+only with a raised TSH, by the draft rule's design); A also misses TRIGGER_SHEDDING (needs the timeline). The signal-to-code mapping awaits Natalie's check.
 
 **Latest results** (rerun 2026-12-05 on `main` @ `a223970`, development split only; held out never run):
 
@@ -234,7 +252,7 @@ Run files from the research screen (`server/evaluation/runs/`) are not committed
 cd server && npm run export-cdc                                                  # writes engine_output.csv (development)
 SCORING_ANSWER_KEY=1 python data_layer/score_cdc.py engine_output.csv --split Development
 cd server && npm run export-scoring                                              # A–C on SAN-001…005 (+ -- --d-from <run.json> for D)
-SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py                  # once the fill sheet is filled
+SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py --key ai_draft --split development   # AI-drafted key
 cd server && npm start                                                           # then, in another terminal:
 curl -X POST localhost:8787/evaluation/run -d '{"mode":"offline"}'               # A–C (+ cached D)
 curl -X POST localhost:8787/evaluation/run -d '{"mode":"live","confirm_cost":true}'   # PAID: ~25 Claude calls
@@ -302,7 +320,9 @@ Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). All PRs #1�
 - **Draft rules and evidence.** No clinician has signed off any rule, red flag, evidence item or paper summary.
 - **Small development set.** 5 synthetic development cases: a demo, not a study. SAN-001 was the tuning case
   for the wording filter.
-- **No clinical validation.** No answer key yet, no human rubric, no held-out run.
+- **No clinical validation.** The synthetic answer key was drafted by an AI model that had seen the cases and the
+  rules: not blind, not clinician-reviewed, so scores measure agreement with that draft. No human rubric, no
+  held-out run.
 - **Demo-grade app.** Mock sign-in, data on one device, no encryption at rest, server without login.
 
 ## 14. Future work
