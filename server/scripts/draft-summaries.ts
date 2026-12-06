@@ -11,6 +11,8 @@
 //   npm run draft-summaries -- --run --limit 5  drafts up to 5 papers
 //   npm run draft-summaries -- --source v0.1.1 [--run]                  the v0.1.1 evidence database
 //   npm run draft-summaries -- --paper doi:10.1159/000519952 [--run]    one paper (as listed by the dry run)
+//   --concurrency N   how many papers' full text to fetch at once (default 4, max 8). Drafting with Claude is
+//                     always one paper at a time.
 //
 // Writes the summary to every row of that paper as status "draft" (a clinician verifies it later), and an audit
 // file per paper to server/summary_runs/ (gitignored): each statement with its quote, the checker's verdicts
@@ -22,7 +24,7 @@ import { parseArgs } from "node:util";
 
 import { parseCsv } from "../src/data.ts";
 import { claudeModels, draftSummary, type PaperToSummarise } from "../src/summaries/draft.ts";
-import { type Fetch, fetchFullText } from "../src/summaries/fulltext.ts";
+import { type Fetch, fetchFullText, type FullText, mapLimit, type NoFullText } from "../src/summaries/fulltext.ts";
 import { identifierFor, type KbRow, loadRows, loadSummaryTexts, SOURCES, type Source } from "../src/summaries/sources.ts";
 
 export const RUNS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../summary_runs");
@@ -63,7 +65,7 @@ export async function main(argv: string[], fetchImpl: Fetch = fetch, models = ()
     args: argv,
     options: {
       run: { type: "boolean", default: false }, limit: { type: "string", default: "1" }, paper: { type: "string" },
-      source: { type: "string", default: "current" },
+      source: { type: "string", default: "current" }, concurrency: { type: "string", default: "4" },
     },
   });
   const source: Source | undefined = SOURCES[values.source as Source["name"]];
@@ -75,15 +77,31 @@ export async function main(argv: string[], fetchImpl: Fetch = fetch, models = ()
     throw new Error("--run makes Claude calls and needs ANTHROPIC_API_KEY in server/.env. Without --run this is a dry run.");
   }
   const limit = Math.max(1, Number(values.limit) || 1);
+  const concurrency = Math.min(8, Math.max(1, Number(values.concurrency) || 4));
+
+  // 1. Check full text for every paper, several at a time (free). Each result prints as it arrives.
+  type Checked = { kind: "web" } | NoFullText | FullText;
+  const width = String(todo.length).length;
+  const counts = { open: 0, not_open: 0, bot_check: 0, web_page: 0 };
+  const checked = await mapLimit<Paper, Checked>(todo, concurrency, async (p, i) => {
+    const id = identifierFor(p.key);
+    const r: Checked = id ? await fetchFullText(id, fetchImpl) : { kind: "web" };
+    const tag = `[${String(i + 1).padStart(width)}/${todo.length}] ${p.key} (${p.evidence_ids.join(", ")})`;
+    if ("kind" in r) { counts.web_page++; log(`${tag}: skipped, a web page rather than a journal article; summarise it by hand from the page`); }
+    else if (!r.ok) { if (/bot check/.test(r.reason)) counts.bot_check++; else counts.not_open++; log(`${tag}: skipped, ${r.reason}`); }
+    else { counts.open++; log(`${tag}: full text open (${r.source}, ${r.text.split(/\s+/).length} words)${values.run ? "" : "; would draft with --run"}`); }
+    return r;
+  });
+  log(`Checked ${todo.length} paper(s), ${concurrency} at a time: ${counts.open} open, ${counts.not_open} not open access, `
+    + `${counts.bot_check} bot check (try again later), ${counts.web_page} web page.`);
+  if (!values.run) return { drafted: 0, total: { input_tokens: 0, output_tokens: 0 }, counts };
+
+  // 2. Draft with Claude, one paper at a time, in database order (paid).
   let drafted = 0;
   const total = { input_tokens: 0, output_tokens: 0 };
-  for (const p of todo) {
-    const id = identifierFor(p.key);
-    if (!id) { log(`- ${p.key} (${p.evidence_ids.join(", ")}): skipped, a web page rather than a journal article; summarise it by hand from the page`); continue; }
-    const ft = await fetchFullText(id, fetchImpl);
-    if (!ft.ok) { log(`- ${p.key} (${p.evidence_ids.join(", ")}): skipped, ${ft.reason}`); continue; }
-    const words = ft.text.split(/\s+/).length;
-    if (!values.run) { log(`- ${p.key} (${p.evidence_ids.join(", ")}): full text open (${ft.source}, ${words} words); would draft with --run`); continue; }
+  for (const [i, p] of todo.entries()) {
+    const ft = checked[i];
+    if ("kind" in ft || !ft.ok) continue;
     if (drafted >= limit) { log(`- ${p.key}: not drafted (--limit ${limit} reached)`); continue; }
     drafted++;
     const res = await draftSummary(p, ft.text, models());
@@ -102,7 +120,7 @@ export async function main(argv: string[], fetchImpl: Fetch = fetch, models = ()
   }
   if (values.run) log(`Total: ${total.input_tokens} input + ${total.output_tokens} output tokens. Audit files in summary_runs/.`);
   if (drafted) log("Next: npm run save-outputs (copies new summaries to the same paper in the other file) && (cd ../app && npm run sync-data); a clinician verifies each draft.");
-  return { drafted, total };
+  return { drafted, total, counts };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
