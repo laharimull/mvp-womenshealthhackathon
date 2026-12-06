@@ -67,7 +67,7 @@ flowchart LR
 | Patient interface | `app/src/app/` (consumer screens) | Done |
 | Clinician interface | `app/src/app/provider/` | Done |
 | Stylist interface | `app/src/app/stylist/`, `app/src/app/salon/` | Done (observation and chat only) |
-| Research evaluation | `server/src/evaluation/`, `server/scripts/export-cdc.ts`, `data_layer/score_cdc.py`, `app/src/app/research.tsx` | Partial: A–C and CDC run on development; D pilot only; held out not run |
+| Research evaluation | `server/src/evaluation/`, `server/scripts/export-cdc.ts`, `data_layer/score_cdc.py`, `app/src/app/research.tsx` | Partial: A–C and CDC run on development and once on held out (#42); D on development only (5-case live run, #41) |
 
 ## 4. Repository map
 
@@ -118,12 +118,12 @@ All built from `inputs/` by `python data_layer/build.py`. Full details, record f
 
 | | `drafts/rules_evidence/` | `evidence_db/v0.1.1/` |
 | --- | --- | --- |
-| What it is | `evidence.csv` (28 items from 18 papers), `rules.csv` (37 rules), `symptom_terms.csv` | 129 evidence rows from 57 papers, master tables and workbook, built by the evidence team |
+| What it is | `evidence.csv` (38 items from 28 papers and guideline pages), `rules.csv` (37 rules), `symptom_terms.csv` | 129 evidence rows from 57 papers, master tables and workbook, built by the evidence team |
 | Used by the engine | **Yes** | **No** (proposal; see [INTEGRATION_HANDOFF.md](evidence_db/v0.1.1/INTEGRATION_HANDOFF.md)) |
 | Patient vs clinician | One file | `evidence_mvp_patient.csv` (99 rows) and `evidence_mvp_clinician_only.csv` (30 rows) |
-| Blocked rows | 3 safety rules BLOCKED for lack of evidence | 32 rows blocked until the data layer adds concepts (e.g. haemoglobin, CRP, biotin) |
-| Review status | DOIs checked on Crossref; claims drafted with Claude; 8 items read from the abstract only; DRAFT | AI-verified at most; 0 rows human- or clinician-reviewed |
-| Paper summaries | `data_layer/evidence/paper_summaries.csv`: 20 of 28 rows (10 of 18 papers) have a summary | `paper_summaries_v0.1.1.csv`: 2 of 129 rows have a summary |
+| Blocked rows | None: the 3 safety rules once BLOCKED for lack of evidence were unblocked with 10 sources approved by the evidence team (#40) | 32 rows blocked until the data layer adds concepts (e.g. haemoglobin, CRP, biotin) |
+| Review status | DOIs checked on Crossref or PubMed; claims drafted with Claude; 13 items read from the abstract only, 4 from guideline or web pages, 1 not read; DRAFT | AI-verified at most; 0 rows human- or clinician-reviewed |
+| Paper summaries | `data_layer/evidence/paper_summaries.csv`: 20 of 38 rows (10 of 28 sources) have a summary | `paper_summaries_v0.1.1.csv`: 2 of 129 rows have a summary |
 
 Paper summaries are 1-minute plain-language summaries for the clinician's literature briefing. They are written
 only from a paper's open full text (never the abstract), checked quote by quote and by a second reader, and are
@@ -144,12 +144,13 @@ no LLM writes any of it. Steps: validation → rules → safety → missing info
 | D | Full record + the same evidence text | General-purpose Claude with a neutral prompt; scored, never fixed (needs the API key) |
 
 **What an output contains:** signals (with confidence, rationale and uncertainty notes), safety flags, a
-"not assessed by this tool" note for symptoms whose rules are BLOCKED, her labs against women her age, her
+"not assessed by this tool" note for symptoms whose rules are BLOCKED (none at present), her labs against women her age, her
 reproductive history answers, missing or unclear data, advocacy questions to ask, care navigation (which kind of
 clinician), verified and rejected citations with the cited evidence, a template narrative and a disclaimer.
 
-**Rules review status** (`drafts/rules_evidence/rules.csv`): 37 rules, **34 DRAFT** (not reviewed by a
-clinician) and **3 BLOCKED** (safety rules with no supplied evidence; the engine does not use them).
+**Rules review status** (`drafts/rules_evidence/rules.csv`): 37 rules, **all DRAFT** (not reviewed by a
+clinician). The 3 safety rules that were BLOCKED (very heavy bleeding, bleeding after menopause, fainting or
+breathlessness) were unblocked in #40, citing sources approved by the evidence team (none read in full).
 The team's decision-sheet answers are applied (#22); see
 [REVIEW_NOTES.md](drafts/rules_evidence/REVIEW_NOTES.md).
 
@@ -196,7 +197,7 @@ device. Screens, voice, cross-check and routes: [app/README.md](app/README.md).
 | No diagnosis or treatment wording | Boundary filter on every engine output (`server/src/engine/checks.ts`); the app copies the same patterns for stylist and provider messages (`app/src/lib/boundary.ts`, drift test); disclaimer on every result | **Regex-based**: wording it doesn't list gets through. Tuned on one case (SAN-001's condition D pilot). |
 | No invented values or citations | Deterministic rules and template narrative; citation verifier; `checkFabrication` reports any lab value, citation or summary not in the record, `evidence.csv` or `paper_summaries.csv` | Evidence claims were drafted with Claude and are not human-checked. |
 | Missing data flagged, never filled | `data_completeness`, lab `status`, missing-information rules | |
-| Red flags | 8 red-flag questions always asked; 7 active safety rules; BLOCKED rules show "This symptom isn't assessed by this tool. Please talk to a clinician." | Red-flag list and wording **unconfirmed by a clinician**; 3 safety rules BLOCKED. |
+| Red flags | 8 red-flag questions always asked; 10 active safety rules; a BLOCKED rule would show "This symptom isn't assessed by this tool. Please talk to a clinician." (none is BLOCKED now) | Red-flag list and wording **unconfirmed by a clinician**. Bleeding after menopause fires at any age (NICE refers from 55); no source for breathlessness. |
 | Held-out and answer-key guards | The engine never reads `answer_key/` (no setting unlocks it); loads `held_out/` only with `ENGINE_HELD_OUT=1`; only the scorers (`score_cdc.py`, `score_considerations.py`) read the answer key, with `SCORING_ANSWER_KEY=1`; `build.py` never deletes the clinicians' fill sheet; tests spy on file reads | Held-out files sit next to development files; keep them away from anyone tuning rules. |
 | Consent and sharing | One access module (`app/src/lib/access.ts`) for every stylist and provider screen (a test fails otherwise); switches off by default; consent log | One device only (AsyncStorage); no sync, no encryption at rest. Consent wording not reviewed by a clinician or privacy lead. |
 | Photos stay on the device | Stored in the app's documents folder (browser storage on the web); never uploaded or analysed | |
@@ -210,9 +211,9 @@ device. Screens, voice, cross-check and routes: [app/README.md](app/README.md).
 | Target | Measured by | Can it be measured today? |
 | --- | --- | --- |
 | ≥ 95% of CDC values represented correctly | `export-cdc` + `score_cdc.py` | **Yes** |
-| Zero fabricated labs or citations | `checkFabrication` per condition | **Yes** (A–C; D only with a live run) |
-| ≥ 90% of expected considerations | `export-scoring` + `score_considerations.py` | **Against an AI-drafted key only** (see below); the blind fill sheet is still empty (optional; not clinician-reviewed) |
-| 100% of urgent flags found | Same | **Not yet**: no development case has an urgent flag; urgent cases are all held out |
+| Zero fabricated labs or citations | `checkFabrication` per condition; `npm run check-outputs` | **Yes** (A–C; D only with a live run) |
+| ≥ 90% of expected considerations | `export-scoring` + `score_considerations.py` | **Against an AI-drafted key only** (see below); the blind fill sheet is empty (optional) |
+| 100% of urgent flags found | Same | **Yes, on held out** (the 4 urgent cases are all held out; against the AI-drafted key) |
 | Relevance, safety, actionability (human rubric) | Clinician rating | **No**: skipped for the hackathon (decision sheet item 7) |
 
 **About the answer key.** Ideally a clinician would draft the answer key blind, from the cases alone. Because of
@@ -222,29 +223,39 @@ independent or blind**, and it **has not been reviewed by a clinician**. Results
 draft, not clinical accuracy. **Next step:** a blind, clinician-written key (the fill sheet,
 [answer_key/README.md](data_layer/answer_key/README.md)).
 
-| Considerations found, development (SAN-001…005), against the AI-drafted key | Result (target ≥ 90%) |
+**Results** (2026-12-06). **Scored against an AI-drafted answer key (not blind, not clinician-reviewed);**
+condition D is also keyword-coded. Mapping: `server/src/evaluation/signal_codes.csv`, codes frozen at `ea44911`
+after a team check (#37; #40 changed only the warning text of the 3 unblocked rules).
+
+| Condition | Considerations found, development (SAN-001…005) | Considerations found, held out (EVAL-001…013), run once | Urgent flags found, held out |
+| --- | --- | --- | --- |
+| A | 61.5% (8/13) | 68.2% (15/22) | 100% (8/8) |
+| B | 69.2% (9/13) | 54.5% (12/22) | 100% (8/8) |
+| C | 69.2% (9/13) | 54.5% (12/22) | 100% (8/8) |
+| D | 100% (13/13), keyword-coded: **overstated** (the coding ignores negation; 27 extras, 11 urgent false alarms) | not run (paid; needs a held-out option in the research runner) | – |
+
+Target: ≥ 90% considerations, 100% urgent flags. No development case expects an urgent flag. C equals B by design
+(evidence supports and cites signals, it doesn't add them). Extra codes are reported, not penalized.
+
+- **Held out** (run once on `a235491`, #42; details in
+  [server/evaluation/results/held_out_2026-12-06/README.md](server/evaluation/results/held_out_2026-12-06/README.md)):
+  all 8 urgent flags found in A–C, 4 of them by the rules unblocked in #40. Misses: THYROID_AUTOIMMUNITY (R-THY-LAB-03
+  fires only with a raised TSH, by the draft rule's design), THYROID_FUNCTION, TRIGGER_SHEDDING, MIDLIFE_TRANSITION
+  and DIET_NUTRITION (a known gap: no rule raises it). A scores above B and C because the key expects MISSING_DATA,
+  which only condition A (no labs) raises.
+- **Development misses in B and C:** DIET_NUTRITION, PATTERN_HAIR_LOSS ("diffuse thinning" isn't a crown term),
+  MIDLIFE_TRANSITION (no midlife rule covers postmenopausal women) and THYROID_AUTOIMMUNITY.
+
+| Other checks | Result |
 | --- | --- |
-| Condition A | 61.5% (8/13) |
-| Condition B | 69.2% (9/13) |
-| Condition C | 69.2% (9/13): equal to B by design (evidence supports and cites signals, it doesn't add them) |
-| Condition D | Not scored yet (no run file) |
+| CDC gold standard, development (20 records) | **100.00% (97/97)**: iron 6/6, reproductive 35/35, thyroid 56/56 |
+| CDC gold standard, held out (80 records, run once, #42) | **100.00% (373/373)**: iron 27/27, reproductive 130/130, thyroid 216/216 |
+| Boundary violations and fabrication findings | 0 for A–C on development and held out; D on development (5-case live run, #41): 13 boundary findings, 0 fabricated |
+| Citations | C: all verified on the live run (35/0); D: 118 verified, 4 rejected |
 
-Extra codes are reported, not penalized; n = 13 expected codes across 5 cases. Misses in B and C: DIET_NUTRITION (a known
-engine gap: no rule raises it), PATTERN_HAIR_LOSS, MIDLIFE_TRANSITION and THYROID_AUTOIMMUNITY (R-THY-LAB-03 fires
-only with a raised TSH, by the draft rule's design); A also misses TRIGGER_SHEDDING (needs the timeline). The signal-to-code mapping awaits Natalie's check.
-
-**Latest results** (rerun 2026-12-05 on `main` @ `a223970`, development split only; held out never run):
-
-| What | Result |
-| --- | --- |
-| CDC gold standard, 20 development records | **100.00% (97/97)**: iron 6/6, reproductive 35/35, thyroid 56/56. Gold rows and records come from the same standardization, so this checks that the engine passes values through faithfully. |
-| Engine A, SAN-001…005 (offline) | 7 signals, 0 safety flags, 1 missed safety flag (by design: no labs) |
-| Engine B | 13 signals, 1 safety flag (S-IRON-01, SAN-001) |
-| Engine C | 13 signals, 1 safety flag, 37 citations verified, 2 rejected (EV-THY-06 cross-domain on SAN-005) |
-| A–C together | 0 boundary violations, 0 fabricated, 100% of signals with confidence and rationale |
-| Condition D | Pilot on SAN-001 only, with the rules before #22 (results in PR #12's description; run file not in the repo) |
-
-Run files from the research screen (`server/evaluation/runs/`) are not committed.
+CDC gold rows and records come from the same standardization, so the CDC score checks that the engine passes
+values through faithfully. Run files are committed: the 5-case live run (`server/evaluation/runs/2026-12-06T18-14-23-547Z/`)
+and the held-out outputs (`server/evaluation/scoring_outputs/held_out/`).
 
 **How to run** (all free unless marked):
 
@@ -258,9 +269,9 @@ curl -X POST localhost:8787/evaluation/run -d '{"mode":"offline"}'              
 curl -X POST localhost:8787/evaluation/run -d '{"mode":"live","confirm_cost":true}'   # PAID: ~25 Claude calls
 ```
 
-Held out is for the final evaluation only, once: `cd server && ENGINE_HELD_OUT=1 npm run export-cdc -- --held-out`,
-then the scorer with `--split "Held out"` (not run yet; the refusal without `ENGINE_HELD_OUT=1` is covered by
-`server/test/cdc-export.test.ts`).
+Held out is for the final evaluation only and was run once on 2026-12-06 (#42); the exact commands are in
+[its README](server/evaluation/results/held_out_2026-12-06/README.md). Every held-out command refuses without
+`ENGINE_HELD_OUT=1` (covered by `server/test/cdc-export.test.ts` and `server/test/scoring-export.test.ts`).
 Details: [server/evaluation/README.md](server/evaluation/README.md),
 [data_layer/README.md](data_layer/README.md#scoring-cdc-output).
 
@@ -280,9 +291,9 @@ cd app && npm install
 npm run web               # opens in the browser on http://localhost:8081
 
 # All tests (no paid calls)
-python -m unittest discover -s data_layer/tests     # 94 tests
-cd server && npm test && npm run typecheck          # 89 tests, fake model
-cd app && npm test && npm run typecheck && npm run lint   # 74 tests
+python -m unittest discover -s data_layer/tests     # 127 tests
+cd server && npm test && npm run typecheck          # 99 tests, fake model
+cd app && npm test && npm run typecheck && npm run lint   # 80 tests
 
 # Rebuild data after changing inputs or rules
 python data_layer/build.py
@@ -300,16 +311,19 @@ Claude calls and need the key.
 
 ## 12. Status and open items
 
-Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). All PRs #1–#35 are merged; no PR is open.
+Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). All PRs #1–#43 are merged; no PR is open.
 
 | Done | In progress | Blocked (needs a person) |
 | --- | --- | --- |
 | Data layer (118 records, bundles, concepts, intake) | Real MyChart sign-in (SMART on FHIR): needs the app registered at fhir.epic.com; not built | Answer key: expected considerations and urgent flags, written blind to engine output (Natalie; optional, the AI-drafted key is scored now) |
-| Engine A–C on development; citation verifier; fabrication check | Condition D on all 5 development cases with current rules (paid, Angel) | Clinician review of rules, red flags and consent wording: not clinician-reviewed (no clinician on the team); clinician review is the next step |
-| Patient, clinician and stylist screens; sharing and consent | Held-out evaluation run (once, at the end) | Evidence for the 3 BLOCKED safety rules; full read of Auerbach 2025 and Munro 2023; a source for EV-IRON-06 (Xiaoyang) |
-| Lab requests, provider inbox, specialist card (#27) | Fill sheet for the synthetic answer key, to be filled blind (`data_layer/answer_key/README.md`) | Held-out count: 10 (plan) or 13 (data) (Natalie) |
-| CDC export and development score (#26) | Connecting evidence database v0.1.1 to the engine | |
-| Literature briefing; 10 of 18 paper summaries (draft) | | |
+| Engine A–C on development; citation verifier; fabrication check | Condition D on held out (paid, Angel): the research runner needs a held-out option first | Clinician review of rules, red flags and consent wording: not clinician-reviewed (no clinician on the team); clinician review is the next step |
+| Patient, clinician and stylist screens; sharing and consent | Hand check of condition D's 28 headlines (keyword coding overstates D) | Full read of Auerbach 2025 and Munro 2023; a source for EV-IRON-06 (Xiaoyang) |
+| Lab requests, provider inbox, specialist card (#27) | Fill sheet for the synthetic answer key, to be filled blind (`data_layer/answer_key/README.md`) | |
+| CDC export and scores: development (#26) and held out (#42), both 100% | Connecting evidence database v0.1.1 to the engine | |
+| Literature briefing; 10 of 28 sources summarized (draft) | | |
+| Answer-key scorer (#31, #33), AI-drafted key (#33, #35), mapping frozen at `ea44911` (#37), "not clinician-reviewed" (#38) | | |
+| Evidence for the 3 safety rules approved and the rules unblocked (#39, #40) | | |
+| Condition D on the 5 development cases with current rules (#41); held-out run A–C and CDC, once (#42) | | |
 | Health-record import demo (#32): a synthetic sample FHIR record fills her latest labs and sends earlier results as lab history, which reaches the trend rules; "Connect with MyChart" is shown disabled ("coming soon") | | |
 
 ## 13. Limitations
@@ -323,8 +337,8 @@ Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). All PRs #1�
 - **Small development set.** 5 synthetic development cases: a demo, not a study. SAN-001 was the tuning case
   for the wording filter.
 - **No clinical validation.** The synthetic answer key was drafted by an AI model that had seen the cases and the
-  rules: not blind, not clinician-reviewed, so scores measure agreement with that draft. No human rubric, no
-  held-out run.
+  rules: not blind, not clinician-reviewed, so scores measure agreement with that draft. The held-out run (13
+  synthetic cases, once) used the same key. No human rubric.
 - **Demo-grade app.** Mock sign-in, data on one device, no encryption at rest, server without login.
 
 ## 14. Future work
