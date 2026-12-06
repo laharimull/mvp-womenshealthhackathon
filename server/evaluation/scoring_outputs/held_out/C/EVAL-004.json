@@ -1,0 +1,205 @@
+{
+ "case_id": "EVAL-004",
+ "condition": "C",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-004",
+  "condition": "C",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-IRON-SYM-02",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_possible_nonspecific",
+    "confidence": "low",
+    "rationale": [
+     "Reported: fatigue (non-specific)"
+    ],
+    "evidence_ids": [
+     "EV-IRON-04",
+     "EV-IRON-09"
+    ],
+    "tests_to_ask": "Ferritin; complete blood count",
+    "specialty": "Primary care",
+    "advocacy_question": "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [],
+  "advocacy_questions": [
+   "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?"
+  ],
+  "care_navigation": [
+   "Primary care"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [
+   {
+    "evidence_id": "EV-IRON-04",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   }
+  ],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.46,
+    "p97_5": 5.91,
+    "value": 1.09,
+    "position": "within",
+    "text": "TSH: 1.09 mIU/L. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.46 to 5.91 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.59,
+    "p97_5": 1.06,
+    "value": 0.9,
+    "position": "within",
+    "text": "Free T4: 0.9 ng/dL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.59 to 1.06 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.18,
+    "p97_5": 68.12,
+    "value": 205.6,
+    "position": "above",
+    "text": "TPO antibodies: 205.6 IU/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 68.12 IU/mL; this result is above that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.6,
+    "p97_5": 12.43,
+    "value": 2.3,
+    "position": "within",
+    "text": "Tg antibodies: 2.3 IU/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 12.43 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 6.69,
+    "p97_5": 246.85,
+    "value": 61.9,
+    "position": "within",
+    "text": "Ferritin: 61.9 ng/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 6.69 to 246.85 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [
+   {
+    "evidence_id": "EV-IRON-04",
+    "citation": "Auerbach M, DeLoughery TG, Tirnauer JS. Iron Deficiency in Adults: A Review. JAMA. 2025;333(20):1813-1823.",
+    "identifier": "DOI:10.1001/jama.2025.0452; PMID:40159291",
+    "claim": "Iron deficiency is typically identified by ferritin <30 ng/mL in people without inflammatory conditions, or transferrin saturation <20%. Common causes include menstrual bleeding and low dietary iron. Testing should be considered with risk factors such as heavy menstrual bleeding; fatigue is a recognized symptom.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Iron Deficiency in Adults: A Review",
+    "journal": "JAMA",
+    "year": 2025,
+    "url": "https://doi.org/10.1001/jama.2025.0452",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_possible_nonspecific"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "citation": "Shamiya S, Robb C, Gupta SD, Matelski J, Walsh C, Murji A. Symptoms of Non-anemic Iron Deficiency Among Women of Reproductive Age: A Systematic Review and Meta-Analysis. J Obstet Gynaecol Can. 2026:103568.",
+    "identifier": "DOI:10.1016/j.jogc.2026.103568; PMID:43098267",
+    "claim": "Non-anemic iron deficiency in women of reproductive age may be linked to symptoms such as fatigue, reduced exercise capacity and hair loss, but the evidence is limited and definitions of iron deficiency vary (ferritin cut-offs from <12 to <50 ug/L).",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Symptoms of Non-anemic Iron Deficiency Among Women of Reproductive Age: A Systematic Review and Meta-Analysis",
+    "journal": "J Obstet Gynaecol Can",
+    "year": 2026,
+    "url": "https://doi.org/10.1016/j.jogc.2026.103568",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_possible_nonspecific"
+    ]
+   }
+  ],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: iron status possible nonspecific (low confidence).",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-IRON-SYM-02"
+   },
+   {
+    "step": "citations",
+    "detail": "2 verified, 0 rejected"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

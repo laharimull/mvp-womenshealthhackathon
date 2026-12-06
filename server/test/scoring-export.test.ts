@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, test } from "node:test";
 
+import { checkOutputs } from "../scripts/check-outputs.ts";
 import { blockedSafetyRules, exportD, exportScoring, SCORING_DIR, syntheticIds } from "../scripts/export-scoring.ts";
 import { runEngine } from "../src/engine/engine.ts";
 import { DEV_CASES, HeldOutError, loadCase, loadKnowledge } from "../src/engine/load.ts";
@@ -42,10 +43,16 @@ describe("export-scoring", () => {
 
   test("BLOCKED safety rules that matched are listed (the engine shows the 'not assessed' note instead)", () => {
     const record = loadCase("SAN-005", "C");
-    const out = runEngine({ ...record, patient_reported: { ...record.patient_reported, symptoms: [...(record.patient_reported.symptoms ?? []), "fainted at work"] } }, "C", k);
-    assert.deepEqual(blockedSafetyRules(out, k), ["S-ANEMIA-01-PENDING"]);
+    const fainted = { ...record, patient_reported: { ...record.patient_reported, symptoms: [...(record.patient_reported.symptoms ?? []), "fainted at work"] } };
+    // No rule is BLOCKED since PR #40, so block one in a copy of the knowledge base to test the mechanism.
+    const rules = new Map(k.rules);
+    rules.set("S-ANEMIA-01-PENDING", { ...k.rules.get("S-ANEMIA-01-PENDING")!, review_status: "BLOCKED - test" });
+    const kb = { ...k, rules };
+    const out = runEngine(fainted, "C", kb);
+    assert.deepEqual(blockedSafetyRules(out, kb), ["S-ANEMIA-01-PENDING"]);
     assert.equal(out.not_assessed.length, 1);
-    assert.deepEqual(blockedSafetyRules(runEngine(record, "C", k), k), []);
+    assert.deepEqual(blockedSafetyRules(runEngine(record, "C", kb), kb), []);
+    assert.deepEqual(blockedSafetyRules(runEngine(fainted, "C", k), k), [], "unblocked: it fires as a safety flag instead");
   });
 
   test("condition D comes from a run file; held-out D cases need ENGINE_HELD_OUT=1", () => {
@@ -68,5 +75,17 @@ describe("export-scoring", () => {
     const src = readFileSync(path.join(import.meta.dirname, "..", "scripts", "export-scoring.ts"), "utf8")
       .split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
     assert.doesNotMatch(src, /answer_key/);
+  });
+});
+
+describe("check-outputs", () => {
+  test("held-out outputs need ENGINE_HELD_OUT=1", () => {
+    assert.throws(() => checkOutputs({ split: "held_out", env: {}, k }), HeldOutError);
+  });
+
+  test("development: no boundary violations or fabrication findings in A, B or C", () => {
+    const rows = checkOutputs({ env: {}, k });
+    assert.deepEqual(rows.map((r) => [r.condition, r.cases, r.boundary_violations, r.fabrication_findings]).filter(([c]) => c !== "D"),
+      [["A", 5, 0, 0], ["B", 5, 0, 0], ["C", 5, 0, 0]]);
   });
 });

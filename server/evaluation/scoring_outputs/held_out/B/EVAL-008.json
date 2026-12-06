@@ -1,0 +1,185 @@
+{
+ "case_id": "EVAL-008",
+ "condition": "B",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-008",
+  "condition": "B",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-IRON-SYM-02",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_possible_nonspecific",
+    "confidence": "low",
+    "rationale": [
+     "Reported: fatigue (non-specific)"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Ferritin; complete blood count",
+    "specialty": "Primary care",
+    "advocacy_question": "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [],
+  "advocacy_questions": [
+   "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?"
+  ],
+  "care_navigation": [
+   "Primary care"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": null,
+    "status": "missing",
+    "age_band": "55-60",
+    "p2_5": 0.39,
+    "p97_5": 28.57,
+    "value": null,
+    "position": null,
+    "text": "No TSH result on file."
+   },
+   {
+    "test": "Free T4",
+    "unit": null,
+    "status": "missing",
+    "age_band": "55-60",
+    "p2_5": 0.64,
+    "p97_5": 1.13,
+    "value": null,
+    "position": null,
+    "text": "No Free T4 result on file."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": null,
+    "status": "missing",
+    "age_band": "55-60",
+    "p2_5": 0.18,
+    "p97_5": 412.92,
+    "value": null,
+    "position": null,
+    "text": "No TPO antibodies result on file."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": null,
+    "status": "missing",
+    "age_band": "55-60",
+    "p2_5": 0.6,
+    "p97_5": 71.98,
+    "value": null,
+    "position": null,
+    "text": "No Tg antibodies result on file."
+   },
+   {
+    "test": "Ferritin",
+    "unit": null,
+    "status": "missing",
+    "age_band": null,
+    "p2_5": null,
+    "p97_5": null,
+    "value": null,
+    "position": null,
+    "text": "No Ferritin result on file."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": "Menopause",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": 53,
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [],
+  "data_gaps": [
+   {
+    "domain": "iron",
+    "item": "Ferritin",
+    "status": "missing",
+    "line": "No ferritin result on file"
+   },
+   {
+    "domain": "thyroid",
+    "item": "TSH",
+    "status": "missing",
+    "line": "No TSH (thyroid-stimulating hormone) result on file"
+   },
+   {
+    "domain": "thyroid",
+    "item": "Free T4",
+    "status": "missing",
+    "line": "No free thyroxine result on file"
+   },
+   {
+    "domain": "autoimmune_thyroid",
+    "item": "TPO antibodies",
+    "status": "missing",
+    "line": "No TPO (thyroid peroxidase) antibody result on file"
+   },
+   {
+    "domain": "autoimmune_thyroid",
+    "item": "Tg antibodies",
+    "status": "missing",
+    "line": "No thyroglobulin antibody result on file"
+   }
+  ],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: iron status possible nonspecific (low confidence).",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-IRON-SYM-02"
+   },
+   {
+    "step": "citations",
+    "detail": "condition B: evidence withheld, no citations"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

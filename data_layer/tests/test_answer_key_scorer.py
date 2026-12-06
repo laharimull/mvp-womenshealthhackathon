@@ -123,7 +123,10 @@ class TestBuildKeepsHandMadeFiles(unittest.TestCase):
 
 
 class TestScorer(unittest.TestCase):
-    outputs = sc.load_outputs()
+    # Development outputs only: held-out outputs from the final run are committed too (#42), but these tests
+    # build fake keys for the 5 development cases.
+    all_outputs = sc.load_outputs()
+    outputs = [f for f in all_outputs if f["split"] == "development"]
 
     def test_refuses_without_scoring_answer_key(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -138,7 +141,12 @@ class TestScorer(unittest.TestCase):
     def test_development_outputs_present_for_a_b_c(self):
         dev = {(f["condition"], f["case_id"]) for f in self.outputs if f["split"] == "development"}
         self.assertEqual(dev, {(c, f"SAN-00{i}") for c in "ABC" for i in range(1, 6)})
-        self.assertFalse([f for f in self.outputs if f["split"] == "held_out"], "no held-out output in the repo")
+
+    def test_held_out_outputs_are_only_the_final_run(self):
+        # The held-out run was done once (#42): if held-out outputs are present, they are exactly A-C on EVAL-001...013.
+        held = {(f["condition"], f["case_id"]) for f in self.all_outputs if f["split"] == "held_out"}
+        if held:
+            self.assertEqual(held, {(c, f"EVAL-{i:03d}") for c in "ABC" for i in range(1, 14)})
 
     def test_fake_key_equal_to_engine_codes_scores_100(self):
         for condition in "ABC":

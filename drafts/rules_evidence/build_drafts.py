@@ -14,7 +14,11 @@ OUT = pathlib.Path(__file__).parent
 #   full_text        = methods and results read from the paper's own full text
 #   full_text_fetch  = full text read through a web-fetch summary of the page
 #   abstract_only    = only the abstract was read; NOT READ IN FULL
-# All DOIs were resolved against Crossref on 2026-12-05; none retracted.
+#   guideline_page   = only the guideline's public recommendations page was read; NOT READ IN FULL
+#   web_page         = a public-health web page, read as published
+#   not_read         = citation only (no abstract available); NOT READ
+# All DOIs were resolved against Crossref on 2026-12-05; none retracted. EV-SAFE-05…14 (added 2026-12-06) were
+# checked against their PubMed records instead (DOI and PMID), or are web pages with no DOI.
 # ---------------------------------------------------------------------------
 EVIDENCE_COLS = [
     "evidence_id", "domain", "citation", "identifier", "claim_supported",
@@ -46,6 +50,17 @@ GUPTA = "Gupta AK, Economopoulos V, Mann A, Wang T, Mirmirani P. Menopause and h
 HARLOW = "Harlow SD, Gass M, Hall JE, et al. Executive summary of the Stages of Reproductive Aging Workshop + 10: addressing the unfinished agenda of staging reproductive aging. Menopause. 2012;19(4):387-395."
 FECHINE = "Fechine COC, Valente NYS, Romiti R. Lichen planopilaris and frontal fibrosing alopecia: review and update of diagnostic and therapeutic features. An Bras Dermatol. 2022;97(3):348-357."
 MARTIN = "Martin KA, Anderson RR, Chang RJ, et al. Evaluation and Treatment of Hirsutism in Premenopausal Women: An Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab. 2018;103(4):1233-1257."
+APPROVED = "DRAFT, not clinician-reviewed. Source approved by Xiaoyang (evidence team) 2026-12-06."
+PUBMED_CHECKED = "yes (PubMed record, 2026-12-06)"
+
+def ev_web(eid, domain, citation, url, claim, population, strength, notes, read_status):
+    """A source with no DOI (guideline or public-health web page)."""
+    return {
+        "evidence_id": eid, "domain": domain, "citation": citation, "identifier": url,
+        "claim_supported": claim, "population": population, "strength": strength, "notes": notes,
+        "read_status": read_status, "doi_verified": "n/a (web page, no DOI)",
+    }
+
 VILLASANTE = "Villasante Fricke AC, Miteva M. Epidemiology and burden of alopecia areata: a systematic review. Clin Cosmet Investig Dermatol. 2015;8:397-403."
 
 EVIDENCE = [
@@ -172,6 +187,58 @@ EVIDENCE = [
        "Alopecia areata is an autoimmune condition causing patches of non-scarring hair loss; it is associated with thyroid disease and other autoimmune conditions.",
        "Systematic review", "systematic review",
        "NOT READ IN FULL (abstract only).", "abstract_only"),
+    # ---- Sources for the three former BLOCKED safety rules, approved by the evidence team 2026-12-06 ----
+    # ---- (drafts/rules_evidence/BLOCKED_RULE_CANDIDATES.md, PR #40). None was read in full.
+    ev_web("EV-SAFE-05", "safety", "Centers for Disease Control and Prevention. About Heavy Menstrual Bleeding. CDC web page.",
+           "https://www.cdc.gov/female-blood-disorders/about/heavy-menstrual-bleeding.html",
+           "Menstrual flow that soaks through one or more pads or tampons every hour for several hours in a row is a reason to see a healthcare provider.",
+           "General public (US)", "public-health web page",
+           APPROVED + " Patient-facing page, not a guideline.", "web_page"),
+    ev("EV-SAFE-06", "safety", "American College of Obstetricians and Gynecologists. ACOG committee opinion no. 557: Management of acute abnormal uterine bleeding in nonpregnant reproductive-aged women. Obstet Gynecol. 2013;121(4):891-896.",
+       "10.1097/01.AOG.0000428646.67925.9a", "23635706",
+       "Initial evaluation of acute abnormal uterine bleeding should include a prompt assessment for signs of hypovolemia and potential hemodynamic instability.",
+       "Nonpregnant reproductive-aged women", "guideline (consensus)",
+       APPROVED + " NOT READ IN FULL (abstract only). From 2013: check whether ACOG has reaffirmed or replaced it.", "abstract_only"),
+    ev_web("EV-SAFE-07", "safety", "National Institute for Health and Care Excellence. Heavy menstrual bleeding: assessment and management (NICE guideline NG88). 2018, updated 2021.",
+           "https://www.nice.org.uk/guidance/ng88",
+           "Women with heavy menstrual bleeding should have a bleeding history taken and a full blood count.",
+           "Women with heavy menstrual bleeding (UK)", "guideline",
+           APPROVED + " Supports assessment, not urgency. Also in evidence database v0.1.1 (EV-IRON-23/24).", "guideline_page"),
+    ev_web("EV-SAFE-08", "safety", "National Institute for Health and Care Excellence. Suspected cancer: recognition and referral (NICE guideline NG12), recommendation 1.5.12. 2015, amended 2026.",
+           "https://www.nice.org.uk/guidance/ng12",
+           "Refer using a suspected cancer pathway for endometrial cancer if aged 55 and over with unexplained post-menopausal bleeding that cannot be attributed to HRT.",
+           "Adults with female reproductive organs, aged 55 and over (UK)", "guideline",
+           APPROVED + " The rule fires at any age; NICE's referral threshold is 55. 2026 wording read from the consultation draft: confirm the final text.", "guideline_page"),
+    ev("EV-SAFE-09", "safety", "American College of Obstetricians and Gynecologists. ACOG Committee Opinion No. 734: The Role of Transvaginal Ultrasonography in Evaluating the Endometrium of Women With Postmenopausal Bleeding. Obstet Gynecol. 2018;131(5):e124-e129.",
+       "10.1097/AOG.0000000000002631", "29683909",
+       "Vaginal bleeding is the presenting sign in more than 90% of postmenopausal women with endometrial carcinoma; postmenopausal bleeding requires prompt and efficient evaluation.",
+       "Postmenopausal women with bleeding", "guideline (consensus)",
+       APPROVED + " NOT READ IN FULL (abstract only).", "abstract_only"),
+    ev("EV-SAFE-10", "safety", "American College of Obstetricians and Gynecologists. Updated Guidance Regarding The Role of Transvaginal Ultrasonography in Evaluating the Endometrium of Individuals With Postmenopausal Bleeding. Obstet Gynecol. 2026;148(1):e87-e91.",
+       "10.1097/AOG.0000000000006275", "41990335",
+       "A focused update of Committee Opinion No. 734 revising guidance on transvaginal ultrasonography to triage postmenopausal bleeding.",
+       "Individuals with postmenopausal bleeding", "guideline",
+       APPROVED + " NOT READ IN FULL (abstract only): what changed from No. 734 is not yet known.", "abstract_only"),
+    ev("EV-SAFE-11", "safety", "Clarke MA, Long BJ, Del Mar Morillo A, Arbyn M, Bakkum-Gamez JN, Wentzensen N. Association of Endometrial Cancer Risk With Postmenopausal Bleeding in Women: A Systematic Review and Meta-analysis. JAMA Intern Med. 2018;178(9):1210-1222.",
+       "10.1001/jamainternmed.2018.2820", "30083701",
+       "Postmenopausal bleeding was present in about 91% of women with endometrial cancer; about 9% of women with postmenopausal bleeding had endometrial cancer, so most did not.",
+       "129 studies of postmenopausal women", "meta-analysis",
+       APPROVED + " NOT READ IN FULL (abstract only). Open access (PMC6142981).", "abstract_only"),
+    ev_web("EV-SAFE-12", "safety", "National Institute for Health and Care Excellence. Transient loss of consciousness ('blackouts') in over 16s (NICE guideline CG109). 2010, updated 2023; with quality standard QS71.",
+           "https://www.nice.org.uk/guidance/cg109",
+           "Everyone who has had a blackout should be assessed; with one or more red-flag signs or symptoms, an urgent specialist cardiovascular assessment within 24 hours (QS71).",
+           "Adults over 16 with transient loss of consciousness (UK)", "guideline",
+           APPROVED + " Supports fainting only, not breathlessness. Its red flags are cardiac, not anaemia-specific. A 2019 surveillance review kept it but noted some parts look dated.", "guideline_page"),
+    ev("EV-SAFE-13", "safety", "Brignole M, Moya A, de Lange FJ, et al. 2018 ESC Guidelines for the diagnosis and management of syncope. Eur Heart J. 2018;39(21):1883-1948.",
+       "10.1093/eurheartj/ehy037", "29562304",
+       "European Society of Cardiology guideline on assessing syncope (fainting); background for clinicians.",
+       "Adults with syncope", "guideline",
+       APPROVED + " NOT READ: PubMed has no abstract for this guideline.", "not_read"),
+    ev("EV-SAFE-14", "safety", "Snook J, Bhala N, Beales ILP, et al. British Society of Gastroenterology guidelines for the management of iron deficiency anaemia in adults. Gut. 2021;70(11):2030-2051.",
+       "10.1136/gutjnl-2021-325210", "34497146",
+       "About a third of men and postmenopausal women with iron deficiency anaemia have an underlying cause, mostly in the gut; unexplained iron deficiency anaemia warrants investigation and is an accepted reason for fast-track referral in the UK.",
+       "Adults with iron deficiency anaemia (UK)", "guideline",
+       APPROVED + " NOT READ IN FULL (abstract only). Weak fit: supports investigating anaemia, not the fainting or breathlessness trigger. Open access (PMC8515119).", "abstract_only"),
 ]
 
 # ---------------------------------------------------------------------------
@@ -538,32 +605,38 @@ RULES = [
          specialty="Primary care or gynecology",
          advocacy_question="My periods stopped before age 40. Could this be checked?",
          applies_to_conditions="A;B;C"),
-    # ---- Safety rules the team's concepts.csv marks as red-flag candidates, but for which
-    # ---- evidence.csv has no source yet. Placeholders only: no evidence_ids, no claim, BLOCKED.
+    # ---- Red-flag candidates in concepts.csv. BLOCKED until 2026-12-06, when the evidence team approved sources
+    # ---- (PR #40). Rule IDs keep "-PENDING" so the frozen scorer mapping (ea44911) still applies.
     rule(rule_id="S-BLEED-01-PENDING", domain="safety", rule_type="safety",
          inputs_required="patient_reported.symptoms",
          logic="any term in group VERY_HEAVY_BLEEDING. When it fires, it takes precedence over R-IRON-SYM-01 (whose HEAVY_PERIODS terms also match this wording)",
-         output_signal="SAFETY (pending): very heavy bleeding",
+         output_signal="SAFETY: very heavy bleeding - contact a clinician promptly",
          confidence="n/a",
+         evidence_ids="EV-SAFE-05;EV-SAFE-06;EV-SAFE-07",
+         specialty="Primary care or gynecology",
+         advocacy_question="My periods are very heavy, soaking a pad or tampon about every hour. Can I be seen promptly?",
          applies_to_conditions="A;B;C",
-         uncertainty_note="Red-flag candidate in data_layer/concepts/concepts.csv. Needs a supplied evidence item, action wording and urgency.",
-         review_status=BLOCKED),
+         uncertainty_note="Sources approved by Xiaoyang (evidence team) 2026-12-06; read from abstracts or guideline pages only, none in full. Not clinician-reviewed."),
     rule(rule_id="S-PMB-01-PENDING", domain="safety", rule_type="safety",
          inputs_required="patient.life_stage; patient_reported.symptoms",
          logic="life_stage == 'Postmenopausal' AND any term in group POSTMENOPAUSAL_BLEEDING",
-         output_signal="SAFETY (pending): bleeding after menopause",
+         output_signal="SAFETY: bleeding after menopause - see a clinician soon",
          confidence="n/a",
+         evidence_ids="EV-SAFE-08;EV-SAFE-09;EV-SAFE-10;EV-SAFE-11",
+         specialty="Primary care or gynecology",
+         advocacy_question="I've had bleeding after my periods stopped. Can this be checked soon?",
          applies_to_conditions="A;B;C",
-         uncertainty_note="Red-flag candidate in concepts.csv. Needs a supplied evidence item, action wording and urgency.",
-         review_status=BLOCKED),
+         uncertainty_note="Sources approved by Xiaoyang (evidence team) 2026-12-06; read from abstracts or guideline pages only, none in full. Not clinician-reviewed. Fires at any age; NICE NG12's urgent referral threshold is 55 (EV-SAFE-08)."),
     rule(rule_id="S-ANEMIA-01-PENDING", domain="safety", rule_type="safety",
          inputs_required="patient_reported.symptoms",
          logic="any term in group ANEMIA_WARNING (fainting, shortness of breath on exertion)",
-         output_signal="SAFETY (pending): fainting or breathlessness",
+         output_signal="SAFETY: fainting or breathlessness on exertion - contact a clinician promptly",
          confidence="n/a",
+         evidence_ids="EV-SAFE-12;EV-SAFE-13;EV-SAFE-14",
+         specialty="Primary care",
+         advocacy_question="I've [fainted / been short of breath on exertion] along with my hair changes. Can I be assessed promptly?",
          applies_to_conditions="A;B;C",
-         uncertainty_note="Red-flag candidates in concepts.csv. Needs a supplied evidence item, action wording and urgency.",
-         review_status=BLOCKED),
+         uncertainty_note="Sources approved by Xiaoyang (evidence team) 2026-12-06; read from abstracts or guideline pages only, none in full. Not clinician-reviewed. Only fainting has a direct source (EV-SAFE-12); no source was found for breathlessness on exertion."),
     # ===================== OUT OF SCOPE =====================
     rule(rule_id="OOS-01", domain="all", rule_type="out_of_scope",
          inputs_required="patient.pregnancy_status; patient_reported.history; patient_reported.symptoms",
@@ -599,7 +672,7 @@ TERMS = {
     "VIRILIZATION": ["deepening voice", "deeper voice", "clitoral enlargement", "increasing muscularity"],
     "SUDDEN_HAIR_GROWTH": ["sudden facial hair", "rapid facial hair", "new body hair", "rapidly increasing hair growth",
                            "new coarse facial", "new coarse body", "new chest hair", "chest hair"],
-    # Groups for the BLOCKED safety rules (no supplied evidence yet; see S-*-PENDING rules).
+    # Groups for the S-*-PENDING safety rules (BLOCKED until 2026-12-06; sources approved in PR #40).
     "VERY_HEAVY_BLEEDING": ["soaking a pad every hour", "pad every hour", "pad per hour", "very heavy periods", "very heavy bleeding", "passing large clots"],
     "POSTMENOPAUSAL_BLEEDING": ["bleeding after menopause", "postmenopausal bleeding", "vaginal bleeding"],
     "ANEMIA_WARNING": ["fainted", "fainting", "passed out", "short of breath", "shortness of breath", "breathless"],
