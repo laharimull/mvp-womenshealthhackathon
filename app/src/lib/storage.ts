@@ -22,6 +22,9 @@ export interface Assessment {
   created_at: string;
   answers: Answers;
   accepted_suggestions: string[];
+  /** Lab report attached for reference: stays on this device. */
+  lab_file?: { name: string; uri: string } | null;
+  labs_entered?: number;
 }
 
 const USER_KEY = 'hairhealth.user';

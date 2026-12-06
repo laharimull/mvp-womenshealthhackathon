@@ -21,6 +21,9 @@ export default function ConsumerHome() {
       <Title>{name ? `Hello, ${name}` : 'Hello'}</Title>
       <Body>Answer a few questions about your hair, your health and your cycle. It takes about 10 minutes.</Body>
       <Button label="Start assessment" onPress={() => router.push('/assessment')} testID="start-assessment" />
+      <Button label="Add my lab results" variant="secondary" testID="add-labs"
+        hint="Opens the assessment at the lab results step"
+        onPress={() => router.push({ pathname: '/assessment', params: { start: 'labs' } })} />
 
       <Card title="My timeline" testID="timeline-card">
         {assessments.length === 0 ? (
@@ -31,6 +34,8 @@ export default function ConsumerHome() {
               {new Date(a.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}: assessment completed,{' '}
               {Object.keys(a.answers).length} answers
               {a.accepted_suggestions.length ? `, ${a.accepted_suggestions.length} added from your own words` : ''}
+              {a.labs_entered ? `, ${a.labs_entered} lab results` : ''}
+              {a.lab_file ? ` (report attached: ${a.lab_file.name})` : ''}
             </Body>
           ))
         )}

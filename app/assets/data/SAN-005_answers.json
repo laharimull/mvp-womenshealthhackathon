@@ -2,7 +2,7 @@
   "record_id": "INTAKE-EXAMPLE-SAN-005",
   "answers": {
     "age": 46,
-    "hair_pattern": "Diffuse shedding",
+    "hair_pattern": ["Diffuse shedding"],
     "hair_own_words": "Shedding",
     "hair_duration": {"value": 4, "unit": "months"},
     "symptoms": ["Fatigue", "Cold intolerance"],
@@ -21,5 +21,12 @@
     "rf_sym_sob_exertion": "No",
     "rf_sym_hirsutism": "No",
     "rf_sym_voice_deepening": "No"
+  },
+  "labs": {
+    "TSH": {"value": 4.62, "unit": "mIU/L", "date": null},
+    "Free T4": {"value": 0.61, "unit": "Not sure", "date": null},
+    "TPO antibodies": {"value": 991.4, "unit": "IU/mL", "date": null},
+    "Tg antibodies": {"value": 0.6, "unit": "IU/mL", "date": null},
+    "Ferritin": {"value": 43.1, "unit": "ng/mL", "date": null}
   }
 }

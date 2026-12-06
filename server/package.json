@@ -9,9 +9,10 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.ts",
-    "test": "node --test test/crosscheck.test.ts",
+    "test": "node --test test/crosscheck.test.ts test/keywords.test.ts",
     "test:live": "node --env-file-if-exists=.env --test test/live.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "compare": "node --env-file-if-exists=.env scripts/compare.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

@@ -7,3 +7,5 @@ jest.mock('expo-router', () => ({
   useFocusEffect: jest.fn(),
   Redirect: () => null,
 }));
+jest.mock('expo-document-picker', () => ({ getDocumentAsync: jest.fn(async () => ({ canceled: true, assets: null })) }));
+jest.mock('expo-file-system', () => ({ Directory: jest.fn(), File: jest.fn(), Paths: { document: {} } }));

@@ -13,7 +13,6 @@ You need Node 22.18 or newer.
 cd server
 npm install
 cp .env.example .env        # then put ANTHROPIC_API_KEY=... in server/.env (gitignored)
-                            # or skip the key: ant auth login
 npm start                   # http://localhost:8787  (POST /cross-check, GET /health)
 ```
 
@@ -35,6 +34,7 @@ On a phone, point the app at your computer's server: `EXPO_PUBLIC_CROSSCHECK_URL
 cd app && npm test          # survey renders every question; SAN-005 answers round-trip
 cd server && npm test       # cross-check rules with a fake model (no API calls)
 cd server && npm run test:live   # real Claude calls (2 requests, a few cents); needs the key
+cd server && npm run compare     # one sentence through the keyword fallback and Claude, side by side
 ```
 
 ## What's in it
@@ -43,7 +43,8 @@ cd server && npm run test:live   # real Claude calls (2 requests, a few cents); 
 | --- | --- |
 | Sign-up | Name, email, role. Mock auth: stored on the device (AsyncStorage), no backend. |
 | Consumer | "Start assessment", "My timeline" (assessments saved on the device), "My signal profile" (placeholder). |
-| Assessment (modal) | Rendered from `data_layer/intake/questionnaire.json`: one step per section, skip logic from `show_if`, red-flag section always shown. Then "Tell us in your own words", then results. |
+| Assessment (modal) | Rendered from `data_layer/intake/questionnaire.json`: one step per section, skip logic from `show_if`, "Other" boxes, follow-ups when triggered, symptom severity and top-3 ranking, a labs step, red-flag section always shown. A completion ring (one segment per section plus labs; "About you" is not in it) fills as sections are answered; tap a segment to jump there. Finish needs the red flags answered. Then "Tell us in your own words", then results. |
+| Lab results | In the assessment, or "Add my lab results" on the consumer home. Attach a PDF or photo (kept on the device; on the web only for the session) and type each value, unit ("Not sure" allowed) and date. Nothing is read from the file. |
 | Healthcare provider | Synthetic patients SAN-001 to SAN-005; tapping one opens a placeholder clinical brief (reported fields and data-completeness lines). |
 | Stylist / aesthetic counselor | "Coming soon: salon observation and consented care connection." Nothing else. |
 
@@ -55,9 +56,14 @@ cd server && npm run test:live   # real Claude calls (2 requests, a few cents); 
 uses the browser's speech recognition (Chrome, Safari; not Firefox). On iOS/Android it needs a development
 build; Expo Go doesn't include the native module, so the app falls back to a text box.
 
-**Cross-check.** The app sends the transcript and current answers to `POST /cross-check`. The server reads
-`concepts.csv` and `questionnaire.json` from `data_layer/` itself, asks Claude (`claude-opus-5-5`, structured
-output) for concepts she mentioned but didn't select, then checks every suggestion before returning it:
+**Cross-check.** The app sends her own words, her "Other" answers and her current answers to
+`POST /cross-check`. The server reads `concepts.csv`, `synonyms.csv` and `questionnaire.json` from
+`data_layer/` itself. With `ANTHROPIC_API_KEY` in `server/.env` it asks Claude (`claude-opus-5-5`, structured
+output); without one it uses a **keyword fallback** (`match_terms` plus `synonyms.csv`, whole words, skipping
+"not tired" style negations), and the app tags those suggestions "Keyword match". `CROSSCHECK_MODE=keyword`
+or `claude` in `server/.env` forces a mode; restart the server after changing `.env`. The server logs which
+engine ran for each request (never the key or her words). Either way, every suggestion is checked before
+it is returned:
 
 - the concept exists, has a questionnaire answer, and isn't already answered (labs, reproductive answers and
   duration are never suggested);

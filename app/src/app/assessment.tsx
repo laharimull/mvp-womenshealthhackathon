@@ -1,44 +1,74 @@
-// Consumer assessment (modal). One step per questionnaire section, then "your own words", then results.
-import { router } from 'expo-router';
+// Consumer assessment (modal). One step per questionnaire section (labs included), then "your own words",
+// then results. The completion ring jumps between sections; Finish needs the red-flag questions answered.
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 
+import { LabsStep } from '@/components/LabsStep';
 import { OwnWords } from '@/components/OwnWords';
+import { ProgressRing } from '@/components/ProgressRing';
 import { QuestionField } from '@/components/QuestionField';
+import { SymptomDetails } from '@/components/SymptomDetails';
 import { Body, Button, Card, Disclaimer, Heading, Notice, Screen, Title } from '@/components/ui';
 import type { Suggestion } from '@/lib/crosscheck';
+import type { LabFile } from '@/lib/labFile';
 import {
-  type Answer, type Answers, applyAnswer, buildAnswersDoc, isShown, questionnaire, questionsIn, RED_FLAG_SECTION,
+  type Answer, type AnswersDoc, applyAnswer, buildAnswersDoc, canFinish, crossCheckText, emptyState, type FollowUp,
+  type IntakeState, isShown, LABS_SECTION, questionnaire, questionsIn, RED_FLAG_SECTION, rankableSymptoms,
+  ringSegments, triggeredFollowUps,
 } from '@/lib/questionnaire';
 import { addAssessment } from '@/lib/storage';
-import { colors, space, type } from '@/lib/theme';
+import { space, type } from '@/lib/theme';
 
-type Props = { check?: Parameters<typeof OwnWords>[0]['check'] };
+type Props = {
+  check?: Parameters<typeof OwnWords>[0]['check'];
+  pick?: Parameters<typeof LabsStep>[0]['pick'];
+};
 
-export default function AssessmentScreen({ check }: Props = {}) {
+function followUpQuestion(f: FollowUp) {
+  return { question_id: f.follow_up_id, section: f.section, text: `${f.text} (optional)`, answer_type: f.answer_type,
+    options: [], required: false };
+}
+
+export default function AssessmentScreen({ check, pick }: Props = {}) {
   const sections = questionnaire.sections;
   const OWN_WORDS = sections.length;
   const RESULTS = sections.length + 1;
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Answers>({});
+  const params = useLocalSearchParams<{ start?: string }>();
+  const startAt = Math.max(0, sections.findIndex((s) => s.section === params?.start));
+  const [step, setStep] = useState(startAt);
+  const [state, setState] = useState<IntakeState>(emptyState);
+  const [labFile, setLabFile] = useState<LabFile | null>(null);
   const [accepted, setAccepted] = useState<string[]>([]);
-  const [doc, setDoc] = useState<ReturnType<typeof buildAnswersDoc> | null>(null);
+  const [doc, setDoc] = useState<AnswersDoc | null>(null);
   const [showFile, setShowFile] = useState(false);
 
+  const update = (patch: (s: IntakeState) => Partial<IntakeState>) => setState((s) => ({ ...s, ...patch(s) }));
   const setAnswer = (id: string, v: Answer | undefined) =>
-    setAnswers((a) => {
-      const next = { ...a };
-      if (v === undefined) delete next[id];
+    update((s) => {
+      const answers = { ...s.answers };
+      if (v === undefined) delete answers[id];
+      else answers[id] = v;
+      return { answers };
+    });
+  const setIn = <K extends 'other' | 'severity' | 'followUps'>(key: K, id: string, v: IntakeState[K][string] | undefined) =>
+    update((s) => {
+      const next = { ...s[key] } as Record<string, unknown>;
+      if (v === undefined || v === '') delete next[id];
       else next[id] = v;
-      return next;
+      return { [key]: next } as Partial<IntakeState>;
     });
 
-  const total = RESULTS;
-  const progress = Math.min(step, total) / total;
+  const segments = ringSegments(state);
+  const finishable = canFinish(state);
+  const section = sections[step];
 
   async function submit() {
-    const d = buildAnswersDoc(`INTAKE-${Date.now()}`, answers);
-    await addAssessment({ record_id: d.record_id, created_at: new Date().toISOString(), answers: d.answers, accepted_suggestions: accepted });
+    const d = buildAnswersDoc(`INTAKE-${Date.now()}`, { ...state, labFile: labFile?.name ?? null });
+    await addAssessment({
+      record_id: d.record_id, created_at: new Date().toISOString(), answers: d.answers, accepted_suggestions: accepted,
+      lab_file: labFile, labs_entered: Object.values(d.labs ?? {}).filter(Boolean).length,
+    });
     setDoc(d);
     setStep(RESULTS);
   }
@@ -52,48 +82,90 @@ export default function AssessmentScreen({ check }: Props = {}) {
         {step < OWN_WORDS ? (
           <Button label="Next" onPress={() => setStep(step + 1)} testID="next" style={{ flex: 1 }} />
         ) : (
-          <Button label="Finish" onPress={submit} testID="finish" style={{ flex: 1 }} />
+          <Button label="Finish" onPress={submit} disabled={!finishable} testID="finish" style={{ flex: 1 }}
+            hint={finishable ? undefined : 'Answer the important symptoms questions first'} />
         )}
       </>
     );
 
+  function renderQuestions(sectionId: string) {
+    return questionsIn(sectionId)
+      .filter((q) => isShown(q, state.answers))
+      .map((q) => {
+        const follow = triggeredFollowUps(q, state.answers);
+        const symptoms = q.severity ? rankableSymptoms(state) : [];
+        return (
+          <QuestionField key={q.question_id} question={q} value={state.answers[q.question_id]}
+            onChange={(v) => setAnswer(q.question_id, v)}
+            otherText={state.other[q.question_id]} onOtherChange={(t) => setIn('other', q.question_id, t)}>
+            {q.severity ? (
+              <SymptomDetails symptoms={symptoms} levels={q.severity} rankTop={q.rank_top ?? 3}
+                severity={state.severity} rank={state.rank} otherText={state.other[q.question_id]}
+                onSeverity={(s, level) => setIn('severity', s, level)}
+                onRank={(rank) => update(() => ({ rank }))} />
+            ) : null}
+            {follow.map((f) => (
+              <View key={f.follow_up_id} style={{ paddingLeft: space.md }} testID={`follow-up-${f.follow_up_id}`}>
+                <QuestionField question={followUpQuestion(f)} value={state.followUps[f.follow_up_id]}
+                  hint={f.units?.[0] ? `(${f.units[0]})` : undefined}
+                  onChange={(v) => setIn('followUps', f.follow_up_id, v)} />
+              </View>
+            ))}
+          </QuestionField>
+        );
+      });
+  }
+
   return (
     <Screen footer={footer}>
-      <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: total, now: step }}
-        style={{ height: 8, backgroundColor: colors.border, borderRadius: 4 }}>
-        <View style={{ width: `${progress * 100}%`, height: 8, backgroundColor: colors.primary, borderRadius: 4 }} />
-      </View>
-      {step < RESULTS ? <Text style={type.small}>Step {step + 1} of {total}</Text> : null}
+      {step < RESULTS ? (
+        <ProgressRing segments={segments} current={step < OWN_WORDS ? section.section : undefined}
+          onSelect={(id) => setStep(sections.findIndex((s) => s.section === id))} />
+      ) : null}
 
       {step < OWN_WORDS ? (
-        <View testID={`section-${sections[step].section}`} style={{ gap: space.md }}>
-          <Title>{sections[step].title}</Title>
+        <View testID={`section-${section.section}`} style={{ gap: space.md }}>
+          <Text style={type.small}>Step {step + 1} of {RESULTS}</Text>
+          <Title>{section.title}</Title>
           {step === 0 ? <Disclaimer /> : null}
-          {sections[step].section === RED_FLAG_SECTION ? (
+          {section.section === RED_FLAG_SECTION ? (
             <Notice tone="alert" testID="red-flag-notice">
-              Please answer each of these. If any of them is happening now and you feel unwell, contact a health care
-              provider or emergency services. (Draft wording, to be confirmed by clinicians.)
+              Please answer each of these before you finish. If any of them is happening now and you feel unwell,
+              contact a health care provider or emergency services. (Draft wording, to be confirmed by clinicians.)
             </Notice>
           ) : null}
-          {questionsIn(sections[step].section)
-            .filter((q) => isShown(q, answers))
-            .map((q) => (
-              <QuestionField key={q.question_id} question={q} value={answers[q.question_id]}
-                onChange={(v) => setAnswer(q.question_id, v)} />
-            ))}
+          {section.section === LABS_SECTION ? (
+            <LabsStep labs={questionnaire.labs} note={section.note} entries={state.labs} file={labFile} onFile={setLabFile}
+              pick={pick}
+              onChange={(test, entry) =>
+                update((s) => {
+                  const labs = { ...s.labs };
+                  if (entry === undefined) delete labs[test];
+                  else labs[test] = entry;
+                  return { labs };
+                })} />
+          ) : (
+            renderQuestions(section.section)
+          )}
         </View>
       ) : null}
 
       {step === OWN_WORDS ? (
         <>
           <OwnWords
-            answers={buildAnswersDoc('draft', answers).answers}
+            answers={buildAnswersDoc('draft', state).answers}
+            extraText={crossCheckText('', state)}
             check={check}
             onAccept={(s: Suggestion) => {
-              setAnswers((a) => applyAnswer(a, s.apply));
+              update((st) => ({ answers: applyAnswer(st.answers, s.apply) }));
               setAccepted((x) => [...x, s.concept_id]);
             }}
           />
+          {!finishable ? (
+            <Notice tone="alert" testID="finish-blocked">
+              Please answer the “{sections.find((s) => s.section === RED_FLAG_SECTION)?.title}” questions before you finish.
+            </Notice>
+          ) : null}
           <Disclaimer />
         </>
       ) : null}
@@ -107,7 +179,14 @@ export default function AssessmentScreen({ check }: Props = {}) {
             <Body muted>Your signal profile will appear once the analysis engine is connected.</Body>
           </Card>
           <Card title="Your answers">
-            <Body>{Object.keys(doc.answers).length} questions answered{accepted.length ? `, ${accepted.length} added from your own words` : ''}.</Body>
+            <Body>
+              {Object.keys(doc.answers).length} questions answered
+              {accepted.length ? `, ${accepted.length} added from your own words` : ''}
+              {doc.labs ? `, ${Object.values(doc.labs).filter(Boolean).length} lab results` : ''}.
+            </Body>
+            {segments.some((s) => !s.complete) ? (
+              <Body muted>Skipped: {segments.filter((s) => !s.complete).map((s) => s.title).join(', ')}.</Body>
+            ) : null}
             <Button label={showFile ? 'Hide answers file' : 'Show answers file'} variant="secondary"
               onPress={() => setShowFile(!showFile)} testID="toggle-file" />
             {showFile ? (

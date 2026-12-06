@@ -16,5 +16,6 @@
 - App (Expo) and cross-check server (Node), see `app/README.md`:
   - `cd server && npm start`: cross-check server on :8787 (needs `ANTHROPIC_API_KEY` in `server/.env`)
   - `cd server && npm test`: server tests with a fake model; `npm run test:live` makes real Claude calls
+  - `cd server && npm run compare`: test sentence through the keyword fallback and Claude, side by side
   - `cd app && npm run web`: run the app in the browser; `npm test`: app tests
   - `cd app && npm run sync-data`: re-copy questionnaire and synthetic records after rebuilding data_layer

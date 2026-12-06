@@ -13,13 +13,14 @@ export function assertValidSuggestions(result: CrossCheckResult, t: { transcript
   let seenNonFlag = false;
   for (const s of result.suggestions) {
     assert.deepEqual(Object.keys(s).sort(),
-      ["apply", "concept_id", "concept_name", "confirm_question", "is_red_flag", "supporting_words"]);
+      ["apply", "concept_id", "concept_name", "confirm_question", "is_red_flag", "source", "supporting_words"]);
     const c = catalog.concepts.get(s.concept_id);
     assert.ok(c, `${s.concept_id} exists in concepts.csv`);
     assert.ok(catalog.suggestable.has(s.concept_id), `${s.concept_id} has a questionnaire answer`);
     assert.ok(!already.has(s.concept_id), `${s.concept_id} was not already answered`);
     assert.ok(norm(t.transcript).includes(norm(s.supporting_words)), `"${s.supporting_words}" is in the transcript`);
     assert.equal(s.is_red_flag, c!.red_flag);
+    assert.equal(s.source, result.mode);
     assert.ok(s.confirm_question.endsWith("?"));
     assert.doesNotMatch(s.confirm_question, /\d/);
     const q = catalog.questionnaire.questions.find((x) => x.question_id === s.apply.question_id);
