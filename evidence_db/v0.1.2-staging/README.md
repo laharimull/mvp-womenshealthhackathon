@@ -37,3 +37,9 @@ This is an incremental delta on the v0.1.1 schema (`evidence_db/v0.1.1/`). Apply
 - All `verified_by` values are AI only. Nothing is human-verified yet.
 
 Note: the files in `scripts/` are provenance copies. They read the NotebookLM Round 5A/5B CSV uploads, which are not in the repo, and use scratch paths. Run order: build_5A, rules_5A, build_5B, mvp_validate, handoff.
+
+## Source inputs (added 2026-12-06)
+
+`inputs/` holds the 10 NotebookLM verification files for Rounds 5A and 5B, exactly as the evidence team delivered them. Every staged row traces back to them: `source_claims_add.csv` already holds each claim row verbatim, and these files add the publication lists, rule coverage, statistics and discrepancy logs. They are literature metadata, not patient data.
+
+Re-validated on main after PR 52 (ID renumbering): 41 of 42 checks pass, with the same M04 warning as before. No staged row references a renumbered ID, and the staged IDs EV-SAFE-17 to 71 and EV-IRON-47 to 60 clash with neither v0.1.1 nor `drafts/rules_evidence/evidence.csv`.

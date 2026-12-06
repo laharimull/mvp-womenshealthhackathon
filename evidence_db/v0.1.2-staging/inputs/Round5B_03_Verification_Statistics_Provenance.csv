@@ -1,0 +1,19 @@
+﻿Section,Category / Metric,Count,Percentage,Interpretation / Notes
+Claim Verification Status,Supported,13,72.2%,Verified against original full-text or abstract quantitative data
+Claim Verification Status,Partially Supported,1,5.6%,Core position verified; specific verbatim subsection text paywalled
+Claim Verification Status,Contradicted,2,11.1%,Refuted by reviewed evidence (causal claims / hair-loss link)
+Claim Verification Status,Unable to Verify,2,11.1%,Source URL inaccessible (HTTP 406) or figures unconfirmed
+Claim Verification Status,Total Reconciled Claims,18,100.0%,100% of reconciled claims accounted for
+Claim Search Provenance,Both (ChatGPT & Claude),11,61.1%,Convergent core findings identified independently by both searches
+Claim Search Provenance,ChatGPT Only,4,22.2%,"Clinical guidelines (ASH 2026, AND 2025) and 2025-2026 counterevidence"
+Claim Search Provenance,Claude Only,3,16.7%,"Confounder depth (Harvey 2005, Beck 2014, Henjum 2021)"
+Claim Search Provenance,Total Claims,18,100.0%,Matches Section A Total
+Publication Deduplication & Provenance,Both (ChatGPT & Claude),6,40.0%,"Slywitch 2021, Haider 2018, Neufingerl 2022, Pawlak 2018, Gallego-Narbon 2019, Ball 1999"
+Publication Deduplication & Provenance,ChatGPT Only,5,33.3%,"ASH 2026, AND 2025, Lopez-Moreno 2025, Penczynski 2026, NIH ODS Iron"
+Publication Deduplication & Provenance,Claude Only,4,26.7%,"Harvey 2005, Waldmann 2004, Beck 2014, Henjum 2021"
+Publication Deduplication & Provenance,Total Unique Publications,15,100.0%,Merged from 11 ChatGPT + 10 Claude = 21 raw citations (6 duplicates removed)
+Publication Full-Text Verification Status,Full Text Verified,7,46.7%,PMC full text retrieved and verified directly in Round 5B
+Publication Full-Text Verification Status,Abstract Verified,2,13.3%,PubMed/abstract verified; full text paywalled
+Publication Full-Text Verification Status,Secondary / Metadata Verified,4,26.7%,Bibliographic details & findings verified via citing PMC papers
+Publication Full-Text Verification Status,Unable to Verify Full Text,2,13.3%,Publisher URL returned HTTP 406; requires manual retrieval
+Publication Full-Text Verification Status,Total Unique Publications,15,100.0%,Matches Section C Total

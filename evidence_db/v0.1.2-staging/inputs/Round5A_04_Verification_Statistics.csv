@@ -1,0 +1,18 @@
+﻿Metric / Category,Count,Share (%),Scope / Source Sheet,Notes
+1. CLAIM VERIFICATION SUMMARY (Sheet 01),,,,
+Total Reconciled Safety Claims,46,100.0%,01 Verified Safety Claims,24 Claude + 27 ChatGPT merged (5 overlapping publications)
+  Supported,44,95.7%,01 Verified Safety Claims (Col O),Exact passage and clinical meaning verified against original source
+  Partially Supported,2,4.3%,01 Verified Safety Claims (Col O),"Source quote accurate, but urgency misclassified (REC-13) or key trigger omitted (REC-28)"
+  Contradicted,0,0.0%,01 Verified Safety Claims (Col O),Claim directly contradicted by original source
+  Unable to Verify,0,0.0%,01 Verified Safety Claims (Col O),Original source inaccessible (0 after ACOG CO 557 PDF upload)
+2. AI SEARCH PROVENANCE BREAKDOWN (Sheet 01),,,,
+  Both (Claude + ChatGPT),5,10.9%,01 Verified Safety Claims (Col C),"Independent overlap on 5 core publications (CO 557, CDC HMB, ACOG 2026, CO 734, Clarke 2018)"
+  Claude only,19,41.3%,01 Verified Safety Claims (Col C),Primarily UK NICE/NHS/BMS/BSG pathways plus Brazil acute AUB review & ACOG FAQ193
+  ChatGPT only,22,47.8%,01 Verified Safety Claims (Col C),"100% US-focused clinical, federal, and emergency medicine sources (ACEP, AHA, AAFP, ASH, MedlinePlus)"
+3. PUBLICATION & DISCREPANCY COUNTS (Sheets 02 & 05),,,,
+Total Unique Publications Verified,39,-,02 Publication References,"37 full-text/web/PDF verified; 2 PubMed abstracts (AABB 2023, DeLoughery 2024); 1 web key-messages only (BMS 2026)"
+Total Unresolved Discrepancies & Review Items,13,-,05 Discrepancies & Review,All items remain provisional awaiting human clinical sign-off
+4. SEARCH PROVENANCE & ACCESS LIMITATIONS,,,,
+Claude Search (2026-12-06),-,-,Search Provenance,"12 logged steps (4.csv): NICE NG88/NG12, NHS.uk, PubMed E-utilities, PMC, CDC, ACOG FAQ193, MedlinePlus, BMS, Crossref/DOI checks. Blocked: NICE CKS (HTTP 403 UK-only), BMS full PDF unread, CO 557 abstract-only (resolved via user PDF upload)."
+ChatGPT Search (2026-12-06),-,-,Search Provenance,"Targeted US search: ACOG, CDC, AAFP, NIH/NHLBI/NCI, ASH, ACEP, AHA, MedlinePlus, Mayo Clinic, Cleveland Clinic, Merck Manual, PubMed. Original ACOG site inaccessible during ChatGPT pass (live ACOG FAQ095 & CO 557 subsequently verified in Round 5A)."
+Independent Verification (Round 5A),-,-,Search Provenance,"Verified 36/39 publications via live official web pages, PMC/Ovid full texts, and uploaded CO 557 PDF; 2 PubMed abstracts verified; BMS 2026 full PDF and NICE CKS remain unread."

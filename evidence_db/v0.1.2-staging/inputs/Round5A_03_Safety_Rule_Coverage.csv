@@ -1,0 +1,35 @@
+﻿Rule ID,Rule Name,Activation Status,Directly Supported Trigger Conditions (by Urgency Tier),Required Clinical Qualifiers & Exclusions,Proposed Urgency Classification (US-Prioritized),Unsupported Assumptions / Trigger Conditions,Remaining Evidence Gaps
+S-BLEED-01,Very heavy menstrual bleeding,BLOCKED (Provisional — Awaiting Clinical Sign-Off),"• EMERGENCY ASSESSMENT: Uncontrolled acute heavy bleeding; OR heavy bleeding with hemodynamic instability / shock signs (pale, cool, clammy skin; rapid weak pulse; confusion/lethargy; fainting; persistent dizziness/weakness; severe dyspnea; chest pain).
+• PROMPT OUTPATIENT ASSESSMENT: Sustained soaking >=1 pad/tampon per hour for >2-3 consecutive hours without systemic emergency red flags.
+• ROUTINE FOLLOW-UP: Cyclic periods >7-8 days, nighttime changes, quarter-sized clots, or QoL impairment without acute red flags.","• MANDATORY EXCLUSION: Pregnancy and <1 year postpartum (CDC maternal warning signs treat >=1 pad/hr as immediate emergency; ectopic pregnancy is an emergency).
+• Product-type awareness: Do not convert pad/tampon counts into mL across menstrual discs (~61 mL), cups (20-50 mL), or period underwear (~2 mL).
+• Coagulopathy medication safety: Avoid recommending NSAIDs if bleeding disorder suspected (up to 13%-20% of HMB).","Tiered (US-Prioritized):
+1) Emergency assessment (hemodynamic compromise / uncontrolled bleeding / red flags)
+2) Prompt outpatient assessment (isolated >=1 pad/hr for >2-3h; same-day vs prompt clinic pending MD sign-off)
+3) Routine follow-up (chronic HMB without red flags)","• Treating hourly pad/tampon soaking ALONE (without shock/cardiopulmonary symptoms) as universally equivalent to Emergency (911/ED).
+• Requiring ALL FOUR symptoms from ACOG FAQ095 ('>2h hourly' AND chest pain AND dyspnea AND dizziness) before escalating.
+• Using a 2-hour duration threshold to reassure a patient with severe symptoms before 2 hours have elapsed.
+• Inferring hemodynamic stability from missing/unanswered questions.","1) Conflict between Merck Manual ('see doctor immediately' for >1 pad/hr >2h) vs Mayo/CDC/ACOG/MedlinePlus (prompt/routine provider contact) — ED vs Urgent Care vs same-day OB-GYN destination unresolved.
+2) No validated patient-reportable volume cutoff for cups, discs, or period underwear.
+3) NICE CKS menorrhagia geo-blocked (HTTP 403)."
+S-PMB-01,Postmenopausal bleeding,BLOCKED (Provisional — Awaiting Clinical Sign-Off),"• PROMPT OUTPATIENT ASSESSMENT / EXPEDITED REFERRAL: Any unexplained vaginal bleeding, spotting, or pink/brown discharge after menopause (even a single small episode or bleeding that has already stopped).
+• IMMEDIATE CLINICAL REASSESSMENT (Outpatient/Gynecologic): Continued or recurrent PMB after an initial reassuring scan/evaluation (ACOG 2026).
+• EMERGENCY ASSESSMENT: PMB accompanied by uncontrolled heavy bleeding, fainting, severe dyspnea, chest pain, or shock signs.","• Menopause definition: >=12 consecutive months without periods (must exclude hormonal contraception, hysterectomy, medication-induced amenorrhea).
+• Anatomical source check: Clarify blood is not urinary or GI/rectal in origin.
+• US vs UK divergence: US ACOG 2026 recommends BOTH TVUS + endometrial biopsy for most PMB patients (and flags lower TVUS sensitivity in Black individuals and obesity); do NOT use ACOG 2018 <=4 mm alone to dismiss.",Prompt outpatient assessment or expedited referral (upgraded to Emergency assessment only if hemodynamic instability/red flags coexist).,"• Routing all stable, isolated PMB to the Emergency Department (911/ER).
+• Importing UK NICE 2-week / 28-day suspected-cancer statutory targets and presenting them as US ACOG requirements.
+• Dismissing PMB because the patient uses hormone therapy (HRT) or because bleeding occurred only once.","1) No universal US numerical appointment deadline (e.g., 7 vs 14 days) for stable isolated PMB.
+2) US-specific triage rules for expected vs unexpected bleeding on MHT/HRT regimens (BMS 2026 is UK-specific and full PDF remains unread)."
+S-ANEMIA-01,"Fainting, breathlessness and anemia or blood-loss warning symptoms",BLOCKED (Provisional — Awaiting Clinical Sign-Off),"• EMERGENCY ASSESSMENT: Fainting during active/recent heavy bleeding; current unconsciousness or failure to recover within 1-2 minutes; fainting with chest pain, palpitations, injury, pregnancy, age >50, diabetes, or neuro deficits; sudden dyspnea or dyspnea interfering with speaking; acute chest pain/pressure; shock signs (pale, cool, clammy skin; rapid weak pulse; confusion).
+• SAME-DAY URGENT / PROMPT OUTPATIENT: New or worsening dyspnea from baseline, dyspnea at rest/slight exertion/lying down, new stable syncope without red flags, persistent dizziness/weakness.
+• EXPEDITED DIAGNOSTIC REFERRAL: New unexplained IDA in adults or any new IDA in postmenopausal women (GI malignancy evaluation).
+• ROUTINE FOLLOW-UP: Chronic fatigue, pallor, reduced exercise tolerance, hair loss, pica, restless legs.","• Lab independence: NEVER require a low Hb or ferritin result (or anemia history) before triggering emergency blood-loss/cardiopulmonary warnings.
+• Anti-misattribution: Cardiopulmonary symptoms (chest pain, acute dyspnea) must NOT be attributed solely to anemia or menopause (AHA).
+• Distinguish chronic compensated anemia from acute hemorrhagic compromise; distinguish historical fainting from active-bleeding syncope.","4-Tiered (US-Prioritized):
+1) Emergency assessment (shock, active-bleeding syncope, severe/sudden dyspnea, chest pain)
+2) Same-day urgent assessment (new/worsening dyspnea, palpitations)
+3) Prompt outpatient / expedited referral (new unexplained IDA)
+4) Routine follow-up (stable chronic anemia symptoms)","• Treating any anemia-associated symptom (e.g., mild fatigue, chronic exertional breathlessness) or any historical fainting episode as an automatic Emergency.
+• Extrapolating AABB 2023 inpatient transfusion threshold (Hb <7 g/dL in hemodynamically stable hospitalized adults) as an outpatient safety cutoff.","1) No validated patient-facing threshold separating mild transient lightheadedness from clinically significant presyncope.
+2) No numeric Hb cutoff defining 'severe' IDA in premenopausal women warranting GI workup (BSG 2021).
+3) Exact boundary between same-day urgent vs prompt outpatient for new exertional dyspnea."
