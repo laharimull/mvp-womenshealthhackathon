@@ -31,7 +31,11 @@ export interface Suggestion {
   is_red_flag: boolean;
   /** Accepting the suggestion sets this answer in the survey. */
   apply: AnswerTarget;
+  /** Where the suggestion came from: Claude, or the keyword fallback. */
+  source: SuggestionSource;
 }
+
+export type SuggestionSource = "claude" | "keyword match";
 
 export interface CrossCheckInput {
   transcript: string;
@@ -39,13 +43,18 @@ export interface CrossCheckInput {
 }
 
 export interface CrossCheckResult {
+  mode: SuggestionSource;
   suggestions: Suggestion[];
   dropped: { concept_id: string; reason: string }[];
   refused?: boolean;
 }
 
-/** Proposes raw suggestions. Real implementation calls Claude; tests inject a fake. */
-export type Proposer = (system: string, user: string) => Promise<{ suggestions: RawSuggestion[]; refused: boolean }>;
+/** Proposes raw suggestions: Claude, the keyword fallback, or a fake in tests. */
+export type Proposer = (
+  system: string,
+  user: string,
+  input: CrossCheckInput,
+) => Promise<{ suggestions: RawSuggestion[]; refused: boolean }>;
 
 // ---------- prompt ----------
 
@@ -102,7 +111,12 @@ function pickTarget(targets: AnswerTarget[], isRedFlag: boolean, words: string):
   return named ?? targets[0];
 }
 
-export function validate(raw: RawSuggestion[], input: CrossCheckInput, catalog: Catalog): CrossCheckResult {
+export function validate(
+  raw: RawSuggestion[],
+  input: CrossCheckInput,
+  catalog: Catalog,
+  source: SuggestionSource = "claude",
+): CrossCheckResult {
   const transcript = normalize(input.transcript);
   const already = selectedConcepts(input.answers, catalog.questionnaire);
   const rfText = new Map(
@@ -145,11 +159,13 @@ export function validate(raw: RawSuggestion[], input: CrossCheckInput, catalog: 
       confirm_question: question,
       is_red_flag: isRedFlag,
       apply: pickTarget(targets!, isRedFlag, words),
+      source,
       at,
     });
   }
   kept.sort((a, b) => Number(b.is_red_flag) - Number(a.is_red_flag) || a.at - b.at);
   return {
+    mode: source,
     suggestions: kept.slice(0, MAX_SUGGESTIONS).map(({ at: _at, ...s }) => s),
     dropped,
   };
@@ -175,13 +191,19 @@ export function claudeProposer(client: Anthropic = new Anthropic()): Proposer {
   };
 }
 
-export async function crossCheck(input: CrossCheckInput, catalog: Catalog, propose: Proposer): Promise<CrossCheckResult> {
+export async function crossCheck(
+  input: CrossCheckInput,
+  catalog: Catalog,
+  propose: Proposer,
+  source: SuggestionSource = "claude",
+): Promise<CrossCheckResult> {
   const already = [...selectedConcepts(input.answers, catalog.questionnaire)];
   const { suggestions, refused } = await propose(
     buildSystemPrompt(catalog),
     buildUserMessage(input.transcript, already, catalog),
+    input,
   );
-  const result = validate(suggestions, input, catalog);
+  const result = validate(suggestions, input, catalog, source);
   return refused ? { ...result, refused: true } : result;
 }
 

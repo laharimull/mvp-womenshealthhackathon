@@ -87,10 +87,11 @@ describe("validate", () => {
 
 describe("POST /cross-check", () => {
   let base = "";
-  const server = createApp(catalog, fake([
+  const claude = fake([
     { concept_id: "SYM_DRY_SKIN", supporting_words: "skin has been really dry", confirm_question: "You mentioned dry skin. Should we add it?" },
     { concept_id: "HX_NO_SUPPLEMENTS", supporting_words: "not taking any supplements", confirm_question: "You said you don't take supplements. Should we add that?" },
-  ]));
+  ]);
+  const server = createApp(catalog, { claude: () => claude, keyword: fake([]) }, () => "claude");
   before(async () => {
     await new Promise<void>((resolve) => server.listen(0, resolve));
     base = `http://localhost:${(server.address() as AddressInfo).port}`;
@@ -106,6 +107,7 @@ describe("POST /cross-check", () => {
     assert.equal(res.status, 200);
     assert.equal(res.headers.get("access-control-allow-origin"), "*");
     const result = await res.json();
+    assert.equal(result.mode, "claude");
     assert.deepEqual(result.suggestions.map((s: { concept_id: string }) => s.concept_id), ["SYM_DRY_SKIN", "HX_NO_SUPPLEMENTS"]);
     assertValidSuggestions(result, input);
   });

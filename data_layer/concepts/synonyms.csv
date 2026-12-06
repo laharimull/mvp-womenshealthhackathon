@@ -1,0 +1,65 @@
+term,concept_id,note
+shedding,HAIR_DIFFUSE_SHED,everyday wording
+losing hair,HAIR_DIFFUSE_SHED,everyday wording
+hair falling out,HAIR_DIFFUSE_SHED,everyday wording
+hair coming out,HAIR_DIFFUSE_SHED,everyday wording
+clumps of hair,HAIR_DIFFUSE_SHED,everyday wording
+thinning,HAIR_DIFFUSE_THIN,everyday wording
+thinner hair,HAIR_DIFFUSE_THIN,everyday wording
+bald patch,HAIR_PATCHY,everyday wording
+bald spot,HAIR_PATCHY,everyday wording
+hairline going back,HAIR_RECEDING_TEMPLES,everyday wording
+receding hairline,HAIR_RECEDING_TEMPLES,everyday wording
+sore patches,HAIR_PATCHY_INFLAMED,everyday wording (red flag)
+red patches,HAIR_PATCHY_INFLAMED,everyday wording (red flag)
+tired,SYM_FATIGUE,everyday wording
+exhausted,SYM_FATIGUE,everyday wording
+no energy,SYM_FATIGUE,everyday wording
+worn out,SYM_FATIGUE,everyday wording
+always cold,SYM_COLD_INTOL,everyday wording
+feel cold,SYM_COLD_INTOL,everyday wording
+feeling cold,SYM_COLD_INTOL,everyday wording
+cold all the time,SYM_COLD_INTOL,everyday wording
+always hot,SYM_HEAT_INTOL,everyday wording
+can't stand the heat,SYM_HEAT_INTOL,everyday wording
+heart racing,SYM_PALPITATIONS,everyday wording
+heart pounding,SYM_PALPITATIONS,everyday wording
+dry skin,SYM_DRY_SKIN,everyday wording
+skin is dry,SYM_DRY_SKIN,everyday wording
+skin has been really dry,SYM_DRY_SKIN,everyday wording
+hot flushes,SYM_HOT_FLASHES,everyday wording
+night sweats,SYM_HOT_FLASHES,everyday wording
+can't sleep,SYM_SLEEP_DISRUPT,everyday wording
+trouble sleeping,SYM_SLEEP_DISRUPT,everyday wording
+lost weight without trying,SYM_WEIGHT_LOSS,everyday wording
+itchy scalp,SYM_SCALP_ITCH_BURN,everyday wording
+scalp burns,SYM_SCALP_ITCH_BURN,everyday wording
+breakouts,SYM_ACNE,everyday wording
+heavy period,SYM_HEAVY_PERIODS,everyday wording
+periods are really heavy,SYM_HEAVY_PERIODS,everyday wording
+soaking through a pad,SYM_VERY_HEAVY_BLEEDING,everyday wording (red flag)
+bleeding after menopause,SYM_POSTMENO_BLEEDING,everyday wording (red flag)
+passed out,SYM_FAINTING,everyday wording (red flag)
+blacked out,SYM_FAINTING,everyday wording (red flag)
+fainted,SYM_FAINTING,everyday wording (red flag)
+nearly fainted,SYM_FAINTING,everyday wording (red flag)
+out of breath,SYM_SOB_EXERTION,everyday wording (red flag)
+short of breath,SYM_SOB_EXERTION,everyday wording (red flag)
+hair on my chin,SYM_HIRSUTISM,everyday wording (red flag)
+facial hair,SYM_HIRSUTISM,everyday wording (red flag)
+voice is deeper,SYM_VOICE_DEEPENING,everyday wording (red flag)
+voice has gotten deeper,SYM_VOICE_DEEPENING,everyday wording (red flag)
+vegan,DIET_PLANT_BASED,everyday wording
+vegetarian,DIET_PLANT_BASED,everyday wording
+don't eat meat,DIET_PLANT_BASED,everyday wording
+dieting,DIET_RESTRICTED,everyday wording
+taking iron,HX_SUPPLEMENTS,everyday wording
+take vitamins,HX_SUPPLEMENTS,everyday wording
+taking vitamins,HX_SUPPLEMENTS,everyday wording
+my mother has thyroid,HX_FAMILY_THYROID,everyday wording
+mum has thyroid,HX_FAMILY_THYROID,everyday wording
+mom has thyroid,HX_FAMILY_THYROID,everyday wording
+had the flu,HX_RECENT_ILLNESS,everyday wording
+high fever,HX_RECENT_ILLNESS,everyday wording
+periods are irregular,STAGE_IRREGULAR,everyday wording
+irregular periods,STAGE_IRREGULAR,everyday wording

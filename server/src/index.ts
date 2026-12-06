@@ -5,8 +5,9 @@ import { pathToFileURL } from "node:url";
 
 import Anthropic from "@anthropic-ai/sdk";
 
-import { claudeProposer, crossCheck, parseInput, type Proposer } from "./crosscheck.ts";
+import { claudeProposer, crossCheck, parseInput, type Proposer, type SuggestionSource } from "./crosscheck.ts";
 import { type Catalog, loadCatalog } from "./data.ts";
+import { keywordProposer } from "./keywords.ts";
 
 const MAX_BODY_BYTES = 64 * 1024;
 const RATE_LIMIT_PER_MINUTE = 20;
@@ -32,11 +33,37 @@ async function readJson(req: IncomingMessage): Promise<unknown> {
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
 
-export function createApp(catalog: Catalog, propose: Proposer): Server {
+export interface Engines {
+  claude: () => Proposer;
+  keyword: Proposer;
+}
+
+/**
+ * CROSSCHECK_MODE=keyword or claude forces a mode. Otherwise: Claude when ANTHROPIC_API_KEY is set,
+ * the keyword fallback when it is not. Checked on every request.
+ */
+export function chooseMode(env: NodeJS.ProcessEnv = process.env): SuggestionSource {
+  const forced = (env.CROSSCHECK_MODE ?? "").trim().toLowerCase();
+  if (forced === "keyword") return "keyword match";
+  if (forced === "claude") return "claude";
+  return env.ANTHROPIC_API_KEY?.trim() ? "claude" : "keyword match";
+}
+
+export function defaultEngines(catalog: Catalog): Engines {
+  let claude: Proposer | null = null;
+  return { claude: () => (claude ??= claudeProposer()), keyword: keywordProposer(catalog) };
+}
+
+export function createApp(
+  catalog: Catalog,
+  engines: Engines,
+  mode: () => SuggestionSource = () => chooseMode(),
+  log: (line: string) => void = (line) => console.log(line),
+): Server {
   const hits = new Map<string, number[]>();
   return createServer(async (req, res) => {
     if (req.method === "OPTIONS") return send(res, 204, null);
-    if (req.method === "GET" && req.url === "/health") return send(res, 200, { ok: true });
+    if (req.method === "GET" && req.url === "/health") return send(res, 200, { ok: true, mode: mode() });
     if (req.method !== "POST" || req.url !== "/cross-check") return send(res, 404, { error: "Not found" });
 
     const ip = req.socket.remoteAddress ?? "?";
@@ -55,7 +82,13 @@ export function createApp(catalog: Catalog, propose: Proposer): Server {
     if (typeof input === "string") return send(res, 400, { error: input });
 
     try {
-      return send(res, 200, await crossCheck(input, catalog, propose));
+      const m = mode();
+      const propose = m === "claude" ? engines.claude() : engines.keyword;
+      const result = await crossCheck(input, catalog, propose, m);
+      // Logs which engine ran and how many suggestions survived; never the key or what she said.
+      log(`cross-check: ${m === "claude" ? "Claude" : "keyword fallback"}, ${result.suggestions.length} suggestions` +
+        `${result.dropped.length ? `, ${result.dropped.length} dropped` : ""}${result.refused ? ", refused" : ""}`);
+      return send(res, 200, result);
     } catch (error) {
       if (error instanceof Anthropic.AuthenticationError) {
         console.error("Claude credentials missing or invalid: set ANTHROPIC_API_KEY in server/.env");
@@ -74,7 +107,9 @@ export function createApp(catalog: Catalog, propose: Proposer): Server {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const port = Number(process.env.PORT ?? 8787);
-  createApp(loadCatalog(), claudeProposer()).listen(port, () => {
+  const catalog = loadCatalog();
+  createApp(catalog, defaultEngines(catalog)).listen(port, () => {
     console.log(`Cross-check server on http://localhost:${port}  (POST /cross-check, GET /health)`);
+    console.log(`Mode: ${chooseMode() === "claude" ? "Claude" : "keyword fallback (no ANTHROPIC_API_KEY)"}`);
   });
 }

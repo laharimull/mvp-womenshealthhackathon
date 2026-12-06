@@ -1,11 +1,12 @@
 {
   "title": "Hair and scalp intake questionnaire",
-  "version": "0.1 (draft)",
-  "answer_format": "answers file: {\"record_id\": ..., \"answers\": {question_id: answer}}. single_choice and yes_no: the option label (yes_no: \"Yes\" or \"No\"); multi_choice: a list of labels; number: a number (hair_duration: {\"value\", \"unit\"}); free_text: a string.",
+  "version": "0.2 (draft)",
+  "answer_format": "answers file: {\"record_id\": ..., \"answers\": {question_id: answer}, \"other\": {question_id: text}, \"severity\": {symptom label: Mild|Moderate|Severe}, \"rank\": [up to 3 symptom labels, most bothersome first], \"follow_ups\": {follow_up_id: answer}, \"labs\": {test: {\"value\", \"unit\", \"date\"} or null}, \"lab_files\": [names of lab report files she saved on her device]}. Only record_id and answers are required. single_choice and yes_no: the option label (yes_no: \"Yes\" or \"No\"); multi_choice: a list of labels; number: a number (hair_duration: {\"value\", \"unit\"}); free_text: a string. \"Other\" (allow_other) is answered with the label \"Other\" and its text in \"other\". none_option is answered like an option and clears the others. A lab unit of \"Not sure\" is recorded as unit_unclear; a lab that is null or left out is missing.",
   "sections": [
     {
       "section": "about",
-      "title": "About you"
+      "title": "About you",
+      "in_ring": false
     },
     {
       "section": "hair",
@@ -29,6 +30,11 @@
       "title": "Care so far"
     },
     {
+      "section": "labs",
+      "title": "Lab results",
+      "note": "This demo stores files on your device only. Don't upload real medical records during the demo."
+    },
+    {
       "section": "red_flags",
       "title": "Important symptoms to check",
       "status": "DRAFT: needs clinician confirmation",
@@ -42,13 +48,14 @@
       "text": "How old are you?",
       "answer_type": "number",
       "options": [],
-      "maps_to": "patient.age"
+      "maps_to": "patient.age",
+      "required": true
     },
     {
       "question_id": "hair_pattern",
       "section": "hair",
-      "text": "Which best describes the change in your hair?",
-      "answer_type": "single_choice",
+      "text": "Which describe the change in your hair? Select all that apply.",
+      "answer_type": "multi_choice",
       "options": [
         {
           "label": "Diffuse shedding",
@@ -81,7 +88,9 @@
           "record_text": "Receding temples"
         }
       ],
-      "maps_to": "patient_reported.hair_concern"
+      "maps_to": "patient_reported.hair_concern",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "hair_own_words",
@@ -91,7 +100,8 @@
       "options": [],
       "maps_to": "patient_reported.hair_concern",
       "mode": "replace",
-      "note": "If answered, this text is recorded instead of the option text; the concept still comes from hair_pattern."
+      "note": "If answered, this text is recorded instead of the option text; the concept still comes from hair_pattern.",
+      "required": false
     },
     {
       "question_id": "hair_duration",
@@ -126,7 +136,8 @@
         "months",
         "years"
       ],
-      "note": "Answer is a number and a unit, e.g. {\"value\": 4, \"unit\": \"months\"}. The duration concept is derived from it (options list the buckets); the record keeps the exact duration."
+      "note": "Answer is a number and a unit, e.g. {\"value\": 4, \"unit\": \"months\"}. The duration concept is derived from it (options list the buckets); the record keeps the exact duration.",
+      "required": true
     },
     {
       "question_id": "symptoms",
@@ -230,17 +241,17 @@
           "record_text": "No other symptoms reported"
         }
       ],
-      "maps_to": "patient_reported.symptoms"
-    },
-    {
-      "question_id": "symptoms_other",
-      "section": "symptoms",
-      "text": "Anything else you have noticed? (optional)",
-      "answer_type": "free_text",
-      "options": [],
       "maps_to": "patient_reported.symptoms",
-      "mode": "append",
-      "note": "Recorded as written; no concept is assigned."
+      "none_option": "No other symptoms reported",
+      "severity": [
+        "Mild",
+        "Moderate",
+        "Severe"
+      ],
+      "rank_top": 3,
+      "note": "Each selected symptom can get a severity; the top 3 most bothersome can be ranked.",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "life_stage",
@@ -269,7 +280,8 @@
           "record_text": "Post-hysterectomy"
         }
       ],
-      "maps_to": "patient.life_stage"
+      "maps_to": "patient.life_stage",
+      "required": true
     },
     {
       "question_id": "period_past_12mo",
@@ -299,7 +311,8 @@
         }
       ],
       "maps_to": "reproductive.period_past_12mo",
-      "source": "NHANES RHQ_J RHQ031"
+      "source": "NHANES RHQ_J RHQ031",
+      "required": true
     },
     {
       "question_id": "reason_no_regular_period",
@@ -348,7 +361,8 @@
       "show_if": {
         "question_id": "period_past_12mo",
         "equals": "No"
-      }
+      },
+      "required": true
     },
     {
       "question_id": "age_at_last_period",
@@ -362,7 +376,8 @@
       "show_if": {
         "question_id": "period_past_12mo",
         "equals": "No"
-      }
+      },
+      "required": true
     },
     {
       "question_id": "ever_used_female_hormones",
@@ -392,7 +407,8 @@
         }
       ],
       "maps_to": "reproductive.ever_used_female_hormones",
-      "source": "NHANES RHQ_J RHQ540"
+      "source": "NHANES RHQ_J RHQ540",
+      "required": true
     },
     {
       "question_id": "hysterectomy",
@@ -422,7 +438,8 @@
         }
       ],
       "maps_to": "reproductive.hysterectomy",
-      "source": "NHANES RHQ_J RHD280"
+      "source": "NHANES RHQ_J RHD280",
+      "required": true
     },
     {
       "question_id": "diet",
@@ -446,7 +463,10 @@
           "record_text": "restricted diet"
         }
       ],
-      "maps_to": "patient_reported.history"
+      "maps_to": "patient_reported.history",
+      "none_option": "None of these",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "supplements",
@@ -465,7 +485,9 @@
           "record_text": "no supplements reported"
         }
       ],
-      "maps_to": "patient_reported.history"
+      "maps_to": "patient_reported.history",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "known_thyroid",
@@ -484,7 +506,9 @@
           "record_text": "No known thyroid disease"
         }
       ],
-      "maps_to": "patient_reported.history"
+      "maps_to": "patient_reported.history",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "known_anemia",
@@ -503,7 +527,9 @@
           "record_text": "No known anemia"
         }
       ],
-      "maps_to": "patient_reported.history"
+      "maps_to": "patient_reported.history",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "family_history",
@@ -522,7 +548,10 @@
           "record_text": "Family history of thyroid disease"
         }
       ],
-      "maps_to": "patient_reported.history"
+      "maps_to": "patient_reported.history",
+      "none_option": "None of these",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "recent_illness",
@@ -536,7 +565,8 @@
           "record_text": "Recent illness with fever"
         }
       ],
-      "maps_to": "patient_reported.history"
+      "maps_to": "patient_reported.history",
+      "required": true
     },
     {
       "question_id": "hormone_therapy",
@@ -555,7 +585,9 @@
           "record_text": "No hormone therapy"
         }
       ],
-      "maps_to": "patient_reported.history"
+      "maps_to": "patient_reported.history",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "hysterectomy_history",
@@ -569,7 +601,8 @@
           "record_text": "Hysterectomy"
         }
       ],
-      "maps_to": "patient_reported.history"
+      "maps_to": "patient_reported.history",
+      "required": true
     },
     {
       "question_id": "medication",
@@ -588,7 +621,9 @@
           "record_text": "No medication reported"
         }
       ],
-      "maps_to": "patient_reported.history"
+      "maps_to": "patient_reported.history",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "provider_visit",
@@ -607,7 +642,9 @@
           "record_text": "No provider visit"
         }
       ],
-      "maps_to": "patient_reported.prior_care"
+      "maps_to": "patient_reported.prior_care",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "blood_tests",
@@ -627,7 +664,9 @@
           "maps_to": "patient_reported.history"
         }
       ],
-      "maps_to": "patient_reported.prior_care"
+      "maps_to": "patient_reported.prior_care",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "lab_results",
@@ -651,7 +690,10 @@
           "record_text": "Lab report has ambiguous unit"
         }
       ],
-      "maps_to": "patient_reported.prior_care"
+      "maps_to": "patient_reported.prior_care",
+      "none_option": "None of these",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "scalp_exam",
@@ -670,7 +712,9 @@
           "record_text": "no scalp exam"
         }
       ],
-      "maps_to": "patient_reported.prior_care"
+      "maps_to": "patient_reported.prior_care",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "referral",
@@ -689,7 +733,9 @@
           "record_text": "No referral"
         }
       ],
-      "maps_to": "patient_reported.referral_status"
+      "maps_to": "patient_reported.referral_status",
+      "allow_other": true,
+      "required": true
     },
     {
       "question_id": "rf_hair_rapid_thin_temples",
@@ -703,7 +749,8 @@
           "record_text": "Rapid thinning with receding temples"
         }
       ],
-      "maps_to": "concepts"
+      "maps_to": "concepts",
+      "required": true
     },
     {
       "question_id": "rf_hair_patchy_inflamed",
@@ -717,7 +764,8 @@
           "record_text": "Patchy hair loss with scalp redness and pain"
         }
       ],
-      "maps_to": "concepts"
+      "maps_to": "concepts",
+      "required": true
     },
     {
       "question_id": "rf_sym_very_heavy_bleeding",
@@ -731,7 +779,8 @@
           "record_text": "Very heavy bleeding (pad per hour)"
         }
       ],
-      "maps_to": "concepts"
+      "maps_to": "concepts",
+      "required": true
     },
     {
       "question_id": "rf_sym_postmeno_bleeding",
@@ -745,7 +794,8 @@
           "record_text": "Vaginal bleeding after menopause"
         }
       ],
-      "maps_to": "concepts"
+      "maps_to": "concepts",
+      "required": true
     },
     {
       "question_id": "rf_sym_fainting",
@@ -759,7 +809,8 @@
           "record_text": "Fainting"
         }
       ],
-      "maps_to": "concepts"
+      "maps_to": "concepts",
+      "required": true
     },
     {
       "question_id": "rf_sym_sob_exertion",
@@ -773,7 +824,8 @@
           "record_text": "Short of breath on exertion"
         }
       ],
-      "maps_to": "concepts"
+      "maps_to": "concepts",
+      "required": true
     },
     {
       "question_id": "rf_sym_hirsutism",
@@ -787,7 +839,8 @@
           "record_text": "New coarse facial and body hair"
         }
       ],
-      "maps_to": "concepts"
+      "maps_to": "concepts",
+      "required": true
     },
     {
       "question_id": "rf_sym_voice_deepening",
@@ -801,7 +854,163 @@
           "record_text": "deepening voice"
         }
       ],
-      "maps_to": "concepts"
+      "maps_to": "concepts",
+      "required": true
+    }
+  ],
+  "follow_ups": [
+    {
+      "follow_up_id": "fu_shedding_pillow",
+      "section": "hair",
+      "trigger": {
+        "question_id": "hair_pattern",
+        "any_of": [
+          "Diffuse shedding",
+          "Sudden diffuse shedding"
+        ]
+      },
+      "text": "Do you notice more hair on your pillow or in the shower than before?",
+      "answer_type": "yes_no"
+    },
+    {
+      "follow_up_id": "fu_patches_changing",
+      "section": "hair",
+      "trigger": {
+        "question_id": "hair_pattern",
+        "any_of": [
+          "Patchy hair loss"
+        ]
+      },
+      "text": "Have the patches changed in size recently?",
+      "answer_type": "yes_no"
+    },
+    {
+      "follow_up_id": "fu_period_days",
+      "section": "symptoms",
+      "trigger": {
+        "question_id": "symptoms",
+        "any_of": [
+          "Heavy periods"
+        ]
+      },
+      "text": "About how many days does your period last?",
+      "answer_type": "number",
+      "units": [
+        "days"
+      ]
+    },
+    {
+      "follow_up_id": "fu_fatigue_daily",
+      "section": "symptoms",
+      "trigger": {
+        "question_id": "symptoms",
+        "any_of": [
+          "Fatigue"
+        ]
+      },
+      "text": "Does the tiredness get in the way of your usual day?",
+      "answer_type": "yes_no"
+    },
+    {
+      "follow_up_id": "fu_cycle_gap",
+      "section": "cycle",
+      "trigger": {
+        "question_id": "life_stage",
+        "any_of": [
+          "My periods have become irregular"
+        ]
+      },
+      "text": "About how many weeks are there usually between your periods?",
+      "answer_type": "number",
+      "units": [
+        "weeks"
+      ]
+    },
+    {
+      "follow_up_id": "fu_supplements_which",
+      "section": "history",
+      "trigger": {
+        "question_id": "supplements",
+        "any_of": [
+          "Yes"
+        ]
+      },
+      "text": "Which vitamins or supplements do you take?",
+      "answer_type": "free_text"
+    },
+    {
+      "follow_up_id": "fu_medication_which",
+      "section": "history",
+      "trigger": {
+        "question_id": "medication",
+        "any_of": [
+          "Yes"
+        ]
+      },
+      "text": "Which medicines do you take regularly?",
+      "answer_type": "free_text"
+    },
+    {
+      "follow_up_id": "fu_provider_kind",
+      "section": "care",
+      "trigger": {
+        "question_id": "provider_visit",
+        "any_of": [
+          "Yes"
+        ]
+      },
+      "text": "What kind of provider did you see?",
+      "answer_type": "free_text"
+    }
+  ],
+  "labs": [
+    {
+      "test": "TSH",
+      "label": "TSH (thyroid-stimulating hormone)",
+      "units": [
+        "uIU/mL",
+        "mIU/L",
+        "Not sure"
+      ],
+      "concept_id": "LAB_TSH"
+    },
+    {
+      "test": "Free T4",
+      "label": "Free T4 (free thyroxine)",
+      "units": [
+        "pmol/L",
+        "ng/dL",
+        "Not sure"
+      ],
+      "concept_id": "LAB_FREE_T4"
+    },
+    {
+      "test": "TPO antibodies",
+      "label": "TPO antibodies (thyroid peroxidase)",
+      "units": [
+        "IU/mL",
+        "Not sure"
+      ],
+      "concept_id": "LAB_TPO_AB"
+    },
+    {
+      "test": "Tg antibodies",
+      "label": "Tg antibodies (thyroglobulin antibodies)",
+      "units": [
+        "IU/mL",
+        "Not sure"
+      ],
+      "concept_id": "LAB_TG_AB"
+    },
+    {
+      "test": "Ferritin",
+      "label": "Ferritin",
+      "units": [
+        "ug/L",
+        "ng/mL",
+        "Not sure"
+      ],
+      "concept_id": "LAB_FERRITIN"
     }
   ]
 }

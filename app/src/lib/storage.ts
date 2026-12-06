@@ -22,6 +22,9 @@ export interface Assessment {
   created_at: string;
   answers: Answers;
   accepted_suggestions: string[];
+  /** Names of lab report files saved on "My lab results" when she finished (the files stay on the device). */
+  lab_files?: string[];
+  labs_entered?: number;
 }
 
 const USER_KEY = 'hairhealth.user';

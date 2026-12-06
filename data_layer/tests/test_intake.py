@@ -55,7 +55,7 @@ class TestQuestionnaire(unittest.TestCase):
 
     def test_question_fields(self):
         sections = {s["section"] for s in QUESTIONNAIRE["sections"]}
-        self.assertEqual(sections, {"about", "hair", "symptoms", "cycle", "history", "care", "red_flags"})
+        self.assertEqual(sections, {"about", "hair", "symptoms", "cycle", "history", "care", "labs", "red_flags"})
         self.assertEqual(len(BY_QID), len(QUESTIONS), "question_ids must be unique")
         for q in QUESTIONS:
             with self.subTest(q["question_id"]):
@@ -89,7 +89,8 @@ class TestQuestionnaire(unittest.TestCase):
     def test_symptom_checklist_has_every_symptom_concept(self):
         listed = [o["concept_id"] for o in BY_QID["symptoms"]["options"]]
         self.assertEqual(sorted(listed), sorted(CONCEPTS.loc[CONCEPTS.type == "symptom", "concept_id"]))
-        self.assertEqual(BY_QID["symptoms_other"]["answer_type"], "free_text")
+        self.assertTrue(BY_QID["symptoms"]["allow_other"])  # replaces the old symptoms_other question
+        self.assertNotIn("symptoms_other", BY_QID)
 
     def test_cycle_questions_use_codebook_wording(self):
         s = (DATA_LAYER.parent / "inputs" / "RHQ_J.html").read_text()
@@ -131,13 +132,21 @@ class TestConverter(unittest.TestCase):
     def test_san005_example_matches_record(self):
         got = A.convert(EXAMPLE)
         want = RECORDS["SAN-005"]
-        self.assertEqual(got["patient_reported"], want["patient_reported"])
-        self.assertEqual(got["concepts"], [c for c in want["concepts"] if not c.startswith("LAB_")])
+        intake_only = {"symptom_details", "follow_ups"}
+        self.assertEqual({k: v for k, v in got["patient_reported"].items() if k not in intake_only},
+                         want["patient_reported"])
+        self.assertEqual(got["patient_reported"]["symptom_details"], [])
+        self.assertEqual(got["patient_reported"]["follow_ups"], [])
+        # Intake adds LAB_ concepts by the CDC rule (status present only), so the unit_unclear
+        # Free T4 has no concept; the synthetic case lists one from case_concepts.csv.
+        self.assertEqual(got["concepts"], [c for c in want["concepts"] if c != "LAB_FREE_T4"])
         self.assertEqual(got["reproductive"], want["reproductive"])
         self.assertEqual(got["patient"], want["patient"])
         self.assertEqual(list(got), list(want))  # same record structure
         self.assertEqual(got["record_type"], "intake")
-        self.assertEqual(got["biological"], [])
+        key = lambda b: (b["test"], b["value"], b["unit"], b["status"], b["loinc"], b["reference"])  # noqa: E731
+        self.assertEqual([key(b) for b in got["biological"]], [key(b) for b in want["biological"]])
+        self.assertEqual(got["data_completeness"], want["data_completeness"])
 
     def test_example_answers_cover_all_red_flags(self):
         red = [q["question_id"] for q in QUESTIONS if q["section"] == "red_flags"]
@@ -172,8 +181,9 @@ class TestConverter(unittest.TestCase):
         self.assertEqual(r["patient_reported"]["symptoms"], [])
 
     def test_option_maps_to_override_and_lists(self):
-        r = convert({"blood_tests": "No", "provider_visit": "Yes", "diet": ["Vegan"],
-                     "symptoms_other": "brittle nails", "symptoms": ["Fainting"]})
+        r = A.convert({"record_id": "TEST", "other": {"symptoms": "brittle nails"},
+                       "answers": {"blood_tests": "No", "provider_visit": "Yes", "diet": ["Vegan"],
+                                   "symptoms": ["Fainting", "Other"]}})
         self.assertEqual(r["patient_reported"]["history"], ["Vegan diet", "No labs done"])
         self.assertEqual(r["patient_reported"]["prior_care"], "Provider visit completed")
         self.assertEqual(r["patient_reported"]["symptoms"], ["Fainting", "brittle nails"])
@@ -197,6 +207,154 @@ class TestConverter(unittest.TestCase):
                 durs = [c for c in rec["concepts"] if c.startswith("DUR_")]
                 self.assertEqual(durs, [S.duration_concept(rec["patient_reported"]["duration"])], rid)
                 self.assertIn(durs[0], BUNDLE_A[rid]["concepts"])
+
+
+FOLLOW_UPS = QUESTIONNAIRE["follow_ups"]
+RULES = pd.read_csv(DATA_LAYER / "standardization_rules.csv", dtype=str, keep_default_na=False)
+SYNONYMS = pd.read_csv(DATA_LAYER / "concepts" / "synonyms.csv", dtype=str, keep_default_na=False)
+
+
+def doc(answers=None, **extra) -> dict:
+    return {"record_id": "TEST", "answers": answers or {}, **extra}
+
+
+class TestQuestionnaireV2(unittest.TestCase):
+    def test_every_follow_up_trigger_is_a_real_option(self):
+        self.assertTrue(FOLLOW_UPS)
+        for f in FOLLOW_UPS:
+            with self.subTest(f["follow_up_id"]):
+                q = BY_QID[f["trigger"]["question_id"]]
+                labels = {o["label"] for o in q["options"]}
+                self.assertTrue(f["trigger"]["any_of"])
+                self.assertLessEqual(set(f["trigger"]["any_of"]), labels)
+                self.assertEqual(f["section"], q["section"])
+                self.assertIn(f["answer_type"], {"yes_no", "number", "free_text"})
+                self.assertTrue(f["text"].endswith("?"))
+                self.assertIsNone(re.search(r"\d", f["text"]))
+        self.assertEqual(len({f["follow_up_id"] for f in FOLLOW_UPS}), len(FOLLOW_UPS))
+
+    def test_at_most_two_follow_ups_per_section_and_none_for_red_flags(self):
+        counts = pd.Series([f["section"] for f in FOLLOW_UPS]).value_counts()
+        self.assertLessEqual(counts.max(), 2)
+        self.assertNotIn("red_flags", counts)
+
+    def test_other_option_everywhere_except_cycle(self):
+        for q in QUESTIONS:
+            choice = q["answer_type"] in ("single_choice", "multi_choice")
+            self.assertEqual(q.get("allow_other", False), choice and q["section"] != "cycle", q["question_id"])
+            self.assertNotIn("Other", [o["label"] for o in q["options"]] if q["section"] != "cycle" else [])
+
+    def test_multi_select_where_several_can_be_true(self):
+        for qid in ("hair_pattern", "symptoms", "diet", "family_history", "lab_results"):
+            self.assertEqual(BY_QID[qid]["answer_type"], "multi_choice", qid)
+        self.assertEqual(BY_QID["symptoms"]["severity"], ["Mild", "Moderate", "Severe"])
+        self.assertEqual(BY_QID["symptoms"]["rank_top"], 3)
+
+    def test_required_flags(self):
+        for q in QUESTIONS:
+            self.assertEqual(q["required"], "(optional)" not in q["text"], q["question_id"])
+        self.assertFalse(BY_QID["hair_own_words"]["required"])
+
+    def test_lab_units_come_from_standardization_rules(self):
+        self.assertEqual([lab["test"] for lab in QUESTIONNAIRE["labs"]],
+                         ["TSH", "Free T4", "TPO antibodies", "Tg antibodies", "Ferritin"])
+        for lab in QUESTIONNAIRE["labs"]:
+            rules = RULES[(RULES.rule_type == "unit_conversion") & (RULES.analyte == lab["test"])]
+            self.assertEqual(lab["units"], list(rules.from_value) + ["Not sure"], lab["test"])
+            self.assertIn(lab["concept_id"], KNOWN)
+        labs = next(s for s in QUESTIONNAIRE["sections"] if s["section"] == "labs")
+        self.assertEqual(labs["note"], "This demo stores files on your device only. "
+                                       "Don't upload real medical records during the demo.")
+
+    def test_synonyms(self):
+        self.assertEqual(list(SYNONYMS.columns), ["term", "concept_id", "note"])
+        self.assertLessEqual(set(SYNONYMS.concept_id), KNOWN)
+        self.assertFalse(SYNONYMS.term.str.lower().duplicated().any())
+        for want in [("always cold", "SYM_COLD_INTOL"), ("passed out", "SYM_FAINTING"), ("exhausted", "SYM_FATIGUE")]:
+            self.assertIn(want, set(zip(SYNONYMS.term, SYNONYMS.concept_id)))
+
+
+class TestConverterV2(unittest.TestCase):
+    def test_lab_not_sure_becomes_unit_unclear(self):
+        r = A.convert(doc({"age": 40}, labs={"Ferritin": {"value": 12, "unit": "Not sure", "date": "2026-10-01"}}))
+        ferritin = next(b for b in r["biological"] if b["test"] == "Ferritin")
+        self.assertEqual((ferritin["status"], ferritin["value"], ferritin["unit"]), ("unit_unclear", 12, None))
+        self.assertEqual(r["data_completeness"]["iron"][0],
+                         {"item": "Ferritin", "status": "unit_unclear",
+                          "line": "Ferritin unit unclear; confirm with the lab report"})
+        self.assertNotIn("LAB_FERRITIN", r["concepts"])
+        self.assertEqual(r["timeline"], [{"month": None, "date": "2026-10-01", "category": "Lab",
+                                          "measure": "Ferritin", "value": 12, "unit": None,
+                                          "unit_reported": "unclear (not sure)", "status": "unit_unclear",
+                                          "source": "entered by patient"}])
+
+    def test_lab_known_unit_is_converted_and_others_missing(self):
+        r = A.convert(doc({"age": 40}, labs={"Free T4": {"value": 12.9, "unit": "pmol/L", "date": None},
+                                             "TSH": None}, lab_files=["report.pdf"]))
+        by = {b["test"]: b for b in r["biological"]}
+        self.assertEqual((by["Free T4"]["value"], by["Free T4"]["unit"], by["Free T4"]["status"]),
+                         (1.0, "ng/dL", "present"))
+        self.assertEqual(by["TSH"]["status"], "missing")
+        self.assertEqual(r["concepts"], ["LAB_FREE_T4"])
+        self.assertEqual(r["provenance"]["lab_files"], ["report.pdf"])
+        self.assertEqual(A.convert(doc())["provenance"]["lab_files"], [])
+        with self.assertRaises(ValueError):
+            A.convert(doc(lab_files="report.pdf"))
+        self.assertEqual(list(r["provenance"]["biological"]), ["Free T4"])
+
+    def test_bad_labs_rejected(self):
+        for labs in [{"Vitamin D": {"value": 1, "unit": "ng/mL"}}, {"TSH": {"value": 1, "unit": "mg"}},
+                     {"TSH": {"value": "high", "unit": "mIU/L"}}, {"TSH": {"value": 1, "unit": "mIU/L", "date": "May"}}]:
+            with self.assertRaises(ValueError, msg=labs):
+                A.convert(doc(labs=labs))
+
+    def test_other_text_is_recorded_as_written_without_concept(self):
+        r = A.convert(doc({"hair_pattern": ["Diffuse shedding", "Other"], "referral": "Other"},
+                          other={"hair_pattern": "my parting looks wider", "referral": "Waiting to hear back"}))
+        self.assertEqual(r["patient_reported"]["hair_concern"], "Diffuse shedding; my parting looks wider")
+        self.assertEqual(r["patient_reported"]["referral_status"], "Waiting to hear back")
+        self.assertEqual(r["concepts"], ["HAIR_DIFFUSE_SHED"])
+        for bad in [doc({"referral": "Other"}), doc({"referral": "No"}, other={"referral": "x"}),
+                    doc({"life_stage": "Other"}, other={"life_stage": "x"})]:
+            with self.assertRaises(ValueError, msg=bad):
+                A.convert(bad)
+
+    def test_none_option(self):
+        r = A.convert(doc({"diet": ["None of these"], "symptoms": ["No other symptoms reported"]}))
+        self.assertEqual(r["patient_reported"]["history"], [])
+        self.assertEqual(r["concepts"], ["SYM_NONE"])
+        with self.assertRaises(ValueError):
+            A.convert(doc({"diet": ["None of these", "Vegan"]}))
+
+    def test_severity_and_rank(self):
+        r = A.convert(doc({"symptoms": ["Fatigue", "Cold intolerance", "Dry skin", "Other"]},
+                          other={"symptoms": "brittle nails"},
+                          severity={"Fatigue": "Severe", "Other": "Mild"}, rank=["Other", "Fatigue"]))
+        self.assertEqual(r["patient_reported"]["symptom_details"], [
+            {"symptom": "Fatigue", "severity": "Severe", "rank": 2},
+            {"symptom": "brittle nails", "severity": "Mild", "rank": 1}])
+        for bad in [{"severity": {"Acne": "Mild"}}, {"severity": {"Fatigue": "Awful"}},
+                    {"rank": ["Fatigue", "Dry skin", "Cold intolerance", "Other"]}, {"rank": ["Fatigue", "Fatigue"]}]:
+            with self.assertRaises(ValueError, msg=bad):
+                A.convert(doc({"symptoms": ["Fatigue", "Cold intolerance", "Dry skin", "Other"]},
+                              other={"symptoms": "x"}, **bad))
+
+    def test_follow_ups(self):
+        r = A.convert(doc({"symptoms": ["Heavy periods"], "supplements": "Yes"},
+                          follow_ups={"fu_period_days": 7, "fu_supplements_which": " iron "}))
+        self.assertEqual(r["patient_reported"]["follow_ups"], [
+            {"follow_up_id": "fu_period_days", "question": "About how many days does your period last?",
+             "answer": 7, "unit": "days"},
+            {"follow_up_id": "fu_supplements_which", "question": "Which vitamins or supplements do you take?",
+             "answer": "iron", "unit": None}])
+        with self.assertRaises(ValueError):
+            A.convert(doc({"symptoms": ["Fatigue"]}, follow_ups={"fu_period_days": 7}))  # not triggered
+        with self.assertRaises(ValueError):
+            A.convert(doc({}, follow_ups={"fu_nope": "x"}))
+
+    def test_unknown_doc_keys_rejected(self):
+        with self.assertRaises(ValueError):
+            A.convert(doc(transcript="hello"))
 
 
 class TestDataCompleteness(unittest.TestCase):
@@ -255,8 +413,9 @@ class TestDataCompleteness(unittest.TestCase):
         eval7 = RECORDS["EVAL-007"]["data_completeness"]
         self.assertEqual(eval7["iron"], [{"item": "Ferritin", "status": "missing",
                                           "line": "No ferritin result on file"}])
-        intake = A.convert(EXAMPLE)["data_completeness"]
-        self.assertTrue(all(i["status"] == "not_collected" for d in DOMAINS[:3] for i in intake[d]))
+        no_labs = convert({})["data_completeness"]
+        self.assertTrue(all(i["status"] == "missing" for d in DOMAINS[:3] for i in no_labs[d]))
+        self.assertEqual(no_labs["iron"][0]["line"], "No ferritin result on file")
 
 
 if __name__ == "__main__":

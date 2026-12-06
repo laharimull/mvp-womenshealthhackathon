@@ -34,6 +34,8 @@ export default function ConsumerHome() {
               {new Date(a.created_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}: assessment completed,{' '}
               {Object.keys(a.answers).length} answers
               {a.accepted_suggestions.length ? `, ${a.accepted_suggestions.length} added from your own words` : ''}
+              {a.labs_entered ? `, ${a.labs_entered} lab results` : ''}
+              {a.lab_files?.length ? ` (${a.lab_files.length} lab ${a.lab_files.length === 1 ? 'file' : 'files'} saved)` : ''}
             </Body>
           ))
         )}
@@ -47,6 +49,9 @@ export default function ConsumerHome() {
         </Body>
         <Button label={labCount === 0 ? 'Upload lab results' : 'View or add lab results'} variant="secondary"
           onPress={() => router.push('/labs')} testID="open-labs" />
+        <Button label="Type in my lab values" variant="secondary" testID="enter-lab-values"
+          hint="Opens the assessment at the lab results step"
+          onPress={() => router.push({ pathname: '/assessment', params: { start: 'labs' } })} />
       </Card>
 
       <Card title="My signal profile" testID="signal-profile-card">

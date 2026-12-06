@@ -11,12 +11,14 @@ import { colors, fonts, space, TAP, type } from '@/lib/theme';
 
 type Props = {
   answers: Answers;
+  /** "Other" answers she typed; checked along with her own words. */
+  extraText?: string;
   onAccept: (s: Suggestion) => void;
   onDecided?: (s: Suggestion, accepted: boolean) => void;
   check?: typeof requestCrossCheck;
 };
 
-export function OwnWords({ answers, onAccept, onDecided, check = requestCrossCheck }: Props) {
+export function OwnWords({ answers, extraText = '', onAccept, onDecided, check = requestCrossCheck }: Props) {
   const [canSpeak] = useState(speechAvailable);
   const [listening, setListening] = useState(false);
   const [committed, setCommitted] = useState('');
@@ -62,7 +64,7 @@ export function OwnWords({ answers, onAccept, onDecided, check = requestCrossChe
     setError(null);
     setLoading(true);
     try {
-      setPending(await check(transcript, answers));
+      setPending(await check([transcript, extraText].filter((t) => t.trim()).join('\n'), answers));
       setDecided([]);
     } catch (e) {
       setError((e as Error).message);
@@ -109,7 +111,11 @@ export function OwnWords({ answers, onAccept, onDecided, check = requestCrossChe
         }}
       />
 
-      <Button label="Check my answers" onPress={runCheck} disabled={!transcript || loading} variant="secondary" testID="crosscheck-button" />
+      {extraText.trim() ? (
+        <Text style={type.small}>Your “Other” answers will be checked too.</Text>
+      ) : null}
+      <Button label="Check my answers" onPress={runCheck} disabled={(!transcript && !extraText.trim()) || loading}
+        variant="secondary" testID="crosscheck-button" />
       {loading ? <ActivityIndicator accessibilityLabel="Checking" color={colors.primary} /> : null}
       {error ? <Notice tone="alert">{error}</Notice> : null}
 
@@ -123,6 +129,9 @@ export function OwnWords({ answers, onAccept, onDecided, check = requestCrossChe
             <Text style={[type.small, { color: colors.alertText, fontFamily: fonts.bold }]}>
               Please answer this one first
             </Text>
+          ) : null}
+          {s.source === 'keyword match' ? (
+            <Text style={styles.tag} testID={`source-${s.concept_id}`}>Keyword match</Text>
           ) : null}
           <Text style={type.small}>You said: “{s.supporting_words}”</Text>
           <Text style={[type.body, { fontFamily: fonts.bold }]}>{s.confirm_question}</Text>
@@ -157,5 +166,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface, minHeight: TAP,
   },
   redFlag: { borderColor: colors.alertBorder, backgroundColor: colors.alert },
+  tag: {
+    ...type.small, alignSelf: 'flex-start', paddingHorizontal: space.sm, borderRadius: 8, borderWidth: 1,
+    borderColor: colors.border, backgroundColor: colors.background, color: colors.text,
+  },
   row: { flexDirection: 'row', gap: space.sm },
 });

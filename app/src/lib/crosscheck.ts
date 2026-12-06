@@ -10,6 +10,8 @@ export interface Suggestion {
   confirm_question: string;
   is_red_flag: boolean;
   apply: { question_id: string; answer_type: AnswerType; label: string };
+  /** "claude", or "keyword match" when the server has no API key. */
+  source: 'claude' | 'keyword match';
 }
 
 export async function requestCrossCheck(transcript: string, answers: Answers): Promise<Suggestion[]> {

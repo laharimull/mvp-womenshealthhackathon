@@ -1,11 +1,24 @@
 // Renders one questionnaire question from its definition (answer_type, options, units).
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import type { ReactNode } from 'react';
+
 import type { Answer, Duration, Question } from '@/lib/questionnaire';
-import { hasUnits } from '@/lib/questionnaire';
+import { hasUnits, OTHER, toNumber } from '@/lib/questionnaire';
 import { colors, fonts, space, TAP, type } from '@/lib/theme';
 
-type Props = { question: Question; value: Answer | undefined; onChange: (value: Answer | undefined) => void };
+type Props = {
+  question: Question;
+  value: Answer | undefined;
+  onChange: (value: Answer | undefined) => void;
+  /** Text typed for "Other" (questions with allow_other). */
+  otherText?: string;
+  onOtherChange?: (text: string) => void;
+  /** Shown under the answer: severity, ranking, follow-ups. */
+  children?: ReactNode;
+  /** Label suffix, e.g. a unit for follow-up numbers. */
+  hint?: string;
+};
 
 function Choice({ label, selected, multi, onPress, testID }: {
   label: string; selected: boolean; multi?: boolean; onPress: () => void; testID: string;
@@ -26,26 +39,31 @@ function Choice({ label, selected, multi, onPress, testID }: {
   );
 }
 
-function toNumber(text: string): number | undefined {
-  const cleaned = text.replace(',', '.').trim();
-  if (cleaned === '') return undefined;
-  const n = Number(cleaned);
-  return Number.isFinite(n) ? n : undefined;
+/** Choice labels to show: the options, the "none" answer when it isn't an option, and "Other". */
+export function choiceLabels(question: Question): string[] {
+  const labels = question.options.map((o) => o.label);
+  if (question.none_option && !labels.includes(question.none_option)) labels.push(question.none_option);
+  if (question.allow_other) labels.push(OTHER);
+  return labels;
 }
 
-export function QuestionField({ question, value, onChange }: Props) {
+export function QuestionField({ question, value, onChange, otherText, onOtherChange, children, hint }: Props) {
   const id = question.question_id;
   const labelId = `label-${id}`;
   const label = (
-    <Text nativeID={labelId} style={[type.body, { fontFamily: fonts.bold }]}>{question.text}</Text>
+    <Text nativeID={labelId} style={[type.body, { fontFamily: fonts.bold }]}>
+      {question.text}
+      {hint ? <Text style={type.small}>{` ${hint}`}</Text> : null}
+    </Text>
   );
+  const none = question.none_option;
 
   let control: React.ReactNode = null;
   switch (question.answer_type) {
     case 'single_choice':
-      control = question.options.map((o) => (
-        <Choice key={o.label} label={o.label} selected={value === o.label} testID={`option-${id}-${o.label}`}
-          onPress={() => onChange(value === o.label ? undefined : o.label)} />
+      control = choiceLabels(question).map((l) => (
+        <Choice key={l} label={l} selected={value === l} testID={`option-${id}-${l}`}
+          onPress={() => onChange(value === l ? undefined : l)} />
       ));
       break;
     case 'yes_no':
@@ -57,11 +75,13 @@ export function QuestionField({ question, value, onChange }: Props) {
       break;
     case 'multi_choice': {
       const list = Array.isArray(value) ? value : [];
-      control = question.options.map((o) => {
-        const on = list.includes(o.label);
+      control = choiceLabels(question).map((l) => {
+        const on = list.includes(l);
+        // The "none" answer clears the others, and any other answer clears it.
+        const next = on ? list.filter((x) => x !== l) : l === none ? [l] : [...list.filter((x) => x !== none), l];
         return (
-          <Choice key={o.label} multi label={o.label} selected={on} testID={`option-${id}-${o.label}`}
-            onPress={() => onChange(on ? list.filter((x) => x !== o.label) : [...list, o.label])} />
+          <Choice key={l} multi label={l} selected={on} testID={`option-${id}-${l}`}
+            onPress={() => onChange(next.length ? next : undefined)} />
         );
       });
       break;
@@ -107,12 +127,19 @@ export function QuestionField({ question, value, onChange }: Props) {
       break;
   }
 
+  const otherChosen = Array.isArray(value) ? value.includes(OTHER) : value === OTHER;
   return (
     <View style={styles.field} testID={`question-${id}`}
       accessibilityRole={question.answer_type === 'single_choice' || question.answer_type === 'yes_no' ? 'radiogroup' : undefined}
       accessibilityLabel={question.text}>
       {label}
       {control}
+      {question.allow_other && otherChosen ? (
+        <TextInput accessibilityLabel={`Other: ${question.text}`} placeholder="Please describe" multiline
+          placeholderTextColor={colors.textMuted} testID={`other-${id}`} style={[styles.input, { minHeight: 72 }]}
+          value={otherText ?? ''} onChangeText={(t) => onOtherChange?.(t)} />
+      ) : null}
+      {children}
     </View>
   );
 }
