@@ -1,5 +1,6 @@
 // Deterministic output checks shared by the engine and the evaluation:
 // citation verification (brief rule 5) and the non-diagnostic boundary filter (brief rule 3).
+import { type EvidenceDb, meetsThreshold } from "./evidence_db.ts";
 import type { EvidenceItem } from "./load.ts";
 
 export interface CitationCheck {
@@ -98,7 +99,7 @@ export function checkBoundaries(fields: { field: string; text: string }[]): Boun
 // and evidence.csv. Used on engine output (should always be clean) and on condition D (free text).
 
 export interface FabricationFinding {
-  kind: "lab_value" | "citation";
+  kind: "lab_value" | "citation" | "retrieved_evidence";
   where: string;
   detail: string;
 }
@@ -157,10 +158,14 @@ function textFields(out: Out): { where: string; text: string }[] {
  * Reports every lab value or citation in the output that isn't in the record or evidence.csv.
  * Lab values: structured lab_context entries, and any lab name followed by a number in the text.
  * Citations: every evidence ID must exist; copied evidence text must match evidence.csv exactly.
+ * Evidence database (optional `db`): every retrieved row must exist, be active and be copied exactly; every
+ * threshold match must be one her record really meets; every retrieved citation must point to a retrieved row and
+ * a signal in the output. With no db, any retrieved row or citation is a finding.
  */
 export function checkFabrication(
   out: Out, record: Rec, evidence: Map<string, EvidenceItem>,
   summaries?: Map<string, import("./load.ts").PaperSummary>,
+  db?: EvidenceDb | null,
 ): FabricationFinding[] {
   const findings: FabricationFinding[] = [];
   const known = knownValues(record);
@@ -214,6 +219,43 @@ export function checkFabrication(
       if ((c.summary_text ?? "") !== (s?.summary_text ?? "") || (c.summary_status ?? "draft") !== (s?.status ?? "draft")) {
         findings.push({ kind: "citation", where, detail: `${c.evidence_id} summary differs from paper_summaries.csv` });
       }
+    }
+  }
+
+  // Evidence database rows and citations.
+  const retrieved = out.retrieved_evidence ?? [];
+  const retrievedCitations = out.retrieved_citations ?? [];
+  if (!db) {
+    for (const [i, e] of retrieved.entries()) {
+      findings.push({ kind: "retrieved_evidence", where: `retrieved_evidence[${i}]`, detail: `${e.evidence_id}: no evidence database to check it against` });
+    }
+    for (const [i, c] of retrievedCitations.entries()) {
+      findings.push({ kind: "retrieved_evidence", where: `retrieved_citations[${i}]`, detail: `${c.evidence_id}: no evidence database to check it against` });
+    }
+    return findings;
+  }
+  for (const [i, e] of retrieved.entries()) {
+    const where = `retrieved_evidence[${i}]`;
+    const row = db.rows.get(e.evidence_id);
+    if (!row) { findings.push({ kind: "retrieved_evidence", where, detail: `${e.evidence_id} is not in the evidence database` }); continue; }
+    if (!row.active) findings.push({ kind: "retrieved_evidence", where, detail: `${e.evidence_id} is not active (${row.activation_status})` });
+    if (e.citation !== row.citation || e.link !== row.link || e.claim !== row.claim || e.type !== row.type
+      || e.output_scope !== row.output_scope || e.clinician_only !== row.clinician_only) {
+      findings.push({ kind: "retrieved_evidence", where, detail: `${e.evidence_id} text differs from the evidence database` });
+    }
+    for (const m of e.threshold_matches ?? []) {
+      const t = db.thresholds.find((x) => x.threshold_id === m.threshold_id && x.evidence_id === e.evidence_id);
+      const real = t ? meetsThreshold(t, record) : null;
+      if (!real || real.her_value !== m.her_value || real.threshold !== m.threshold || real.applies_when !== m.applies_when) {
+        findings.push({ kind: "retrieved_evidence", where, detail: `${e.evidence_id}: ${m.threshold_id} (${m.her_value} ${m.threshold}) is not met by her record` });
+      }
+    }
+  }
+  const retrievedIds = new Set(retrieved.map((e) => e.evidence_id));
+  const signalIds = new Set(out.signals.map((s) => s.rule_id));
+  for (const [i, c] of retrievedCitations.entries()) {
+    if (!retrievedIds.has(c.evidence_id) || !signalIds.has(c.cited_for)) {
+      findings.push({ kind: "retrieved_evidence", where: `retrieved_citations[${i}]`, detail: `${c.evidence_id} -> ${c.cited_for} is not a retrieved row linked to a signal in this output` });
     }
   }
   return findings;

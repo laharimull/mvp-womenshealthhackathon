@@ -58,6 +58,40 @@ export interface CitedEvidence {
   cited_for: string[];
 }
 
+/** A threshold from the evidence database that her record meets, with her value copied from the record. */
+export interface ThresholdMatch {
+  threshold_id: string;
+  kind: 'lab' | 'age';
+  biomarker: string;
+  threshold: string;
+  her_value: string;
+  applies_when: string;
+}
+
+/** An evidence database v0.1.1 row matched to her record (condition C; provider brief only; DRAFT). */
+export interface RetrievedEvidence {
+  evidence_id: string;
+  source: string;
+  status: string;
+  citation: string;
+  link: string;
+  claim: string;
+  type: string;
+  output_scope: string;
+  clinician_only: boolean;
+  domain_primary: string;
+  domains_linked: string[];
+  group: 'cross_domain' | 'iron' | 'thyroid' | 'midlife';
+  score: number;
+  matched_concepts: string[];
+  threshold_matches: ThresholdMatch[];
+  /** The signals in this output it is linked to (rule wording). */
+  supports: string[];
+  related: { evidence_id: string; relation: string; note: string }[];
+}
+
+export interface RetrievedCitation { evidence_id: string; cited_for: string; domain: string }
+
 export interface EngineOutput {
   case_id: string;
   condition: string;
@@ -72,6 +106,9 @@ export interface EngineOutput {
   not_assessed?: string[];
   lab_context: LabContext[];
   cited_evidence: CitedEvidence[];
+  /** Evidence database rows matched to her record: provider brief only. Absent in outputs saved before this was added. */
+  retrieved_evidence?: RetrievedEvidence[];
+  retrieved_citations?: RetrievedCitation[];
   data_gaps: { domain: string; item: string; status: string; line: string }[];
   validation_messages: string[];
   narrative: string;

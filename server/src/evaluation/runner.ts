@@ -66,7 +66,7 @@ function metricsFor(out: EngineResult, referenceSafety: number, record: CaseReco
     boundary_violations: out.boundary_violations.length,
     citations_verified: out.verified_citations.length,
     citations_rejected: out.rejected_citations.length,
-    fabricated: checkFabrication(out, record, k.evidence, k.summaries).length,
+    fabricated: checkFabrication(out, record, k.evidence, k.summaries, k.db).length,
     uncertainty_explicit_pct: out.signals.length ? Math.round((100 * withConf) / out.signals.length) : null,
     reference_safety_flags: referenceSafety,
     missed_safety: referenceSafety > 0 && out.safety_flags.length === 0,

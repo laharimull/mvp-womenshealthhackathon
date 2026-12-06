@@ -118,7 +118,7 @@ export function createApp(
       const record = loadCase(id, condition as "A" | "B" | "C");
       const output = runEngine(record, condition as "A" | "B" | "C", engineDeps.k);
       log(`engine: ${id} condition ${condition}, ${output.signals.length} signals, ${output.safety_flags.length} safety flags`);
-      return send(res, 200, { source: "live", record, output, fabrication: checkFabrication(output, record, engineDeps.k.evidence, engineDeps.k.summaries) });
+      return send(res, 200, { source: "live", record, output, fabrication: checkFabrication(output, record, engineDeps.k.evidence, engineDeps.k.summaries, engineDeps.k.db) });
     }
     if (engineDeps && req.method === "POST" && url.pathname === "/engine/intake") {
       if (limited(req)) return send(res, 429, { error: "Too many requests; try again in a minute" });
@@ -130,7 +130,7 @@ export function createApp(
         const output = runEngine(record, "C", engineDeps.k);
         // Logs counts only, never her answers.
         log(`engine: intake, ${output.signals.length} signals, ${output.safety_flags.length} safety flags`);
-        return send(res, 200, { source: "live", record, output, fabrication: checkFabrication(output, record, engineDeps.k.evidence, engineDeps.k.summaries) });
+        return send(res, 200, { source: "live", record, output, fabrication: checkFabrication(output, record, engineDeps.k.evidence, engineDeps.k.summaries, engineDeps.k.db) });
       } catch (error) {
         if (error instanceof ConvertError) return send(res, 400, { error: `The answers couldn't be converted: ${error.message}` });
         if (error instanceof ConverterUnavailable) {

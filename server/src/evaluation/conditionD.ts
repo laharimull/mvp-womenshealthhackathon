@@ -101,6 +101,9 @@ export function toResult(caseId: string, out: DOutputT | null, k: Knowledge, ref
     // Copied from the record (not written by the model), so every condition with record data reports it the same way.
     reproductive_context: record ? reproductiveContext(record) : [],
     cited_evidence: [],
+    // The benchmark gets no evidence-database retrieval.
+    retrieved_evidence: [],
+    retrieved_citations: [],
     data_gaps: [],
     validation_messages: refused ? ["Model declined the request (refusal)"] : [],
     boundary_violations: boundary,

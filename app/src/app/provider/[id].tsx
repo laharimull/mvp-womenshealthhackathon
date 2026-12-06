@@ -10,6 +10,7 @@ import {
   Care, EngineDisclaimer, FollowUp, Labs, Missing, SafetyFlags, Signals, Timeline,
 } from '@/components/EngineOutput';
 import { LiteratureBriefing } from '@/components/LiteratureBriefing';
+import { MatchedEvidence } from '@/components/MatchedEvidence';
 import { Body, Card, Disclaimer, Notice, Screen, Title } from '@/components/ui';
 import { type ClientView, clientView, viewerFrom } from '@/lib/access';
 import type { EngineResponse } from '@/lib/engine';
@@ -83,6 +84,7 @@ export default function PatientBrief({ load }: { load?: Load } = {}) {
               <FollowUp output={output} />
               <Care output={output} audience="clinician" />
               <LiteratureBriefing output={output} />
+              <MatchedEvidence output={output} />
               <EngineDisclaimer output={output} />
             </>
           ) : null}
@@ -96,6 +98,7 @@ export default function PatientBrief({ load }: { load?: Load } = {}) {
             <>
               <FollowUp output={output} />
               <LiteratureBriefing output={output} />
+              <MatchedEvidence output={output} />
               <EngineDisclaimer output={output} />
             </>
           ) : null}
