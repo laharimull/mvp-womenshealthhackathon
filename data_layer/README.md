@@ -160,13 +160,14 @@ the cycle ones), `none_option` (an answer that clears the others), `severity` an
 
 `intake/answers_to_record.py` converts an answers file into a record with the same structure as `records/`.
 The file is `{"record_id", "answers": {question_id: answer}}` plus optional `other` (text for "Other"),
-`severity`, `rank`, `follow_ups`, `labs` (`{test: {value, unit, date}}` or null) and `lab_file`; see
+`severity`, `rank`, `follow_ups`, `labs` (`{test: {value, unit, date}}` or null) and `lab_files` (names of the
+lab report files she saved in the app); see
 `answer_format` in the questionnaire. The record has `record_type` "intake", concepts in the same order as
 built records, and `data_completeness`. "Other" text is recorded as written, never as a concept.
 Labs go through the same standardization as built records: a known unit is converted (`present`),
 "Not sure" gives `unit_unclear`, and a lab not entered is `missing`. `LAB_` concepts follow the CDC rule
 (`present` only). Intake records also carry `patient_reported.symptom_details` (`[{symptom, severity, rank}]`)
-and `patient_reported.follow_ups` (`[{follow_up_id, question, answer, unit}]`), and `provenance.lab_file`.
+and `patient_reported.follow_ups` (`[{follow_up_id, question, answer, unit}]`), and `provenance.lab_files`.
 Unknown questions, unknown options, answers to skipped questions and untriggered follow-ups are rejected.
 `intake/examples/SAN-005_answers.json` reproduces SAN-005, labs included: its patient, patient-reported and
 reproductive fields, lab values and data completeness match `records/development/SAN-005.json` (Free T4 is

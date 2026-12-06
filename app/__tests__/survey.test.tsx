@@ -3,7 +3,9 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 
 import AssessmentScreen from '@/app/assessment';
 import { choiceLabels } from '@/components/QuestionField';
@@ -239,9 +241,12 @@ describe('answers file', () => {
     expect({ ...doc, record_id: SAN005.record_id }).toEqual(SAN005);
   });
 
-  test('severity, ranking, "Other", follow-ups, labs and the attached file go into the answers file', async () => {
-    const pick = jest.fn(async () => ({ name: 'my-labs.pdf', uri: 'file:///labs/my-labs.pdf' }));
-    await render(<AssessmentScreen pick={pick} />);
+  test('severity, ranking, "Other", follow-ups, labs and saved lab file names go into the answers file', async () => {
+    // A file saved earlier on "My lab results" (the shared lab-file screen).
+    await AsyncStorage.setItem('hairhealth.labs', JSON.stringify([
+      { id: 'lab-1', kind: 'pdf', name: 'my-labs.pdf', uri: 'file:///labs/lab-1.pdf', added_at: '2026-12-01T00:00:00Z' },
+    ]));
+    await render(<AssessmentScreen />);
     await fireEvent.press(screen.getByTestId('ring-segment-symptoms'));
     for (const l of ['Fatigue', 'Heavy periods', 'Dry skin', 'Other']) await fireEvent.press(screen.getByTestId(`option-symptoms-${l}`));
     await fireEvent.changeText(screen.getByTestId('other-symptoms'), 'brittle nails');
@@ -253,8 +258,9 @@ describe('answers file', () => {
     await fireEvent.changeText(screen.getByTestId('input-fu_period_days'), '7');
 
     await fireEvent.press(screen.getByTestId('ring-segment-labs'));
-    await fireEvent.press(screen.getByTestId('add-lab-file'));
-    expect(screen.getByText('Attached: my-labs.pdf')).toBeTruthy();
+    expect(screen.getByText('Saved lab files: my-labs.pdf')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('open-lab-files'));
+    expect(router.push).toHaveBeenCalledWith('/labs');
     await enterLab('Ferritin', 12, 'Not sure', '2026-11-02');
     await fireEvent.press(screen.getByTestId('lab-none-TSH'));
     await fireEvent.changeText(screen.getByTestId('lab-value-Free T4'), '1.1'); // no unit: left out
@@ -270,7 +276,8 @@ describe('answers file', () => {
     expect(doc.rank).toEqual(['Other', 'Dry skin', 'Heavy periods']);
     expect(doc.follow_ups).toEqual({ fu_period_days: 7 });
     expect(doc.labs).toEqual({ TSH: null, Ferritin: { value: 12, unit: 'Not sure', date: '2026-11-02' } });
-    expect(doc.lab_file).toBe('my-labs.pdf');
+    expect(doc.lab_files).toEqual(['my-labs.pdf']);
+    await AsyncStorage.clear();
   });
 
   test('"None of these" clears other answers and vice versa', async () => {

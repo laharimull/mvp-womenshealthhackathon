@@ -42,9 +42,10 @@ cd server && npm run compare     # one sentence through the keyword fallback and
 | Screen | What it does |
 | --- | --- |
 | Sign-up | Name, email, role. Mock auth: stored on the device (AsyncStorage), no backend. |
-| Consumer | "Start assessment", "My timeline" (assessments saved on the device), "My signal profile" (placeholder). |
+| Consumer (sign-up choice: "Woman tracking my hair health") | "Start assessment", "My timeline" (assessments saved on the device), "My lab results", "My signal profile" (placeholder). |
 | Assessment (modal) | Rendered from `data_layer/intake/questionnaire.json`: one step per section, skip logic from `show_if`, "Other" boxes, follow-ups when triggered, symptom severity and top-3 ranking, a labs step, red-flag section always shown. A completion ring (one segment per section plus labs; "About you" is not in it) fills as sections are answered; tap a segment to jump there. Finish needs the red flags answered. Then "Tell us in your own words", then results. |
-| Lab results | In the assessment, or "Add my lab results" on the consumer home. Attach a PDF or photo (kept on the device; on the web only for the session) and type each value, unit ("Not sure" allowed) and date. Nothing is read from the file. |
+| Labs step (in the assessment, or "Type in my lab values" on the consumer home) | Ferritin, TSH, free T4, TPO and Tg antibodies: value, unit ("Not sure" allowed, recorded as unit_unclear) and optional date. Lists the files saved on "My lab results" and links there; their names go into the answers file. Nothing is read from the files. |
+| My lab results | Take a photo (phone only), choose a photo or choose a PDF of her own lab reports. Copies are kept in the app's documents folder on the device (data: URIs in browser storage on the web) and listed with Open and Remove. The app does not read the values. Sign-out deletes them. |
 | Healthcare provider | Synthetic patients SAN-001 to SAN-005; tapping one opens a placeholder clinical brief (reported fields and data-completeness lines). |
 | Stylist / aesthetic counselor | "Coming soon: salon observation and consented care connection." Nothing else. |
 

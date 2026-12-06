@@ -74,11 +74,12 @@ export interface IntakeState {
   rank: string[];
   followUps: Record<string, Answer>;
   labs: Record<string, LabEntry>;
-  labFile: string | null;
+  /** Names of lab report files saved on "My lab results" (kept on the device, never read). */
+  labFiles: string[];
 }
 
 export const emptyState = (): IntakeState => ({
-  answers: {}, other: {}, severity: {}, rank: [], followUps: {}, labs: {}, labFile: null,
+  answers: {}, other: {}, severity: {}, rank: [], followUps: {}, labs: {}, labFiles: [],
 });
 
 export const questionnaire = raw as unknown as Questionnaire;
@@ -210,7 +211,7 @@ export interface AnswersDoc {
   rank?: string[];
   follow_ups?: Record<string, Answer>;
   labs?: Record<string, { value: number; unit: string; date: string | null } | null>;
-  lab_file?: string;
+  lab_files?: string[];
 }
 
 /**
@@ -257,7 +258,7 @@ export function buildAnswersDoc(recordId: string, state: IntakeState, q: Questio
   if (rank.length) doc.rank = rank;
   if (Object.keys(followUps).length) doc.follow_ups = followUps;
   if (Object.keys(labs).length) doc.labs = labs;
-  if (state.labFile) doc.lab_file = state.labFile;
+  if (state.labFiles.length) doc.lab_files = state.labFiles;
   return doc;
 }
 

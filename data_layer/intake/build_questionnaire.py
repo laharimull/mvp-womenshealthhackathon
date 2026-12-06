@@ -237,7 +237,7 @@ ANSWER_FORMAT = (
     "answers file: {\"record_id\": ..., \"answers\": {question_id: answer}, \"other\": {question_id: text}, "
     "\"severity\": {symptom label: Mild|Moderate|Severe}, \"rank\": [up to 3 symptom labels, most bothersome "
     "first], \"follow_ups\": {follow_up_id: answer}, \"labs\": {test: {\"value\", \"unit\", \"date\"} or null}, "
-    "\"lab_file\": file name or null}. Only record_id and answers are required. single_choice and yes_no: the "
+    "\"lab_files\": [names of lab report files she saved on her device]}. Only record_id and answers are required. single_choice and yes_no: the "
     "option label (yes_no: \"Yes\" or \"No\"); multi_choice: a list of labels; number: a number (hair_duration: "
     "{\"value\", \"unit\"}); free_text: a string. \"Other\" (allow_other) is answered with the label \"Other\" "
     "and its text in \"other\". none_option is answered like an option and clears the others. A lab unit of "

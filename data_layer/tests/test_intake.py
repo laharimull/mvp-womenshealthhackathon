@@ -290,13 +290,16 @@ class TestConverterV2(unittest.TestCase):
 
     def test_lab_known_unit_is_converted_and_others_missing(self):
         r = A.convert(doc({"age": 40}, labs={"Free T4": {"value": 12.9, "unit": "pmol/L", "date": None},
-                                             "TSH": None}, lab_file="report.pdf"))
+                                             "TSH": None}, lab_files=["report.pdf"]))
         by = {b["test"]: b for b in r["biological"]}
         self.assertEqual((by["Free T4"]["value"], by["Free T4"]["unit"], by["Free T4"]["status"]),
                          (1.0, "ng/dL", "present"))
         self.assertEqual(by["TSH"]["status"], "missing")
         self.assertEqual(r["concepts"], ["LAB_FREE_T4"])
-        self.assertEqual(r["provenance"]["lab_file"], "report.pdf")
+        self.assertEqual(r["provenance"]["lab_files"], ["report.pdf"])
+        self.assertEqual(A.convert(doc())["provenance"]["lab_files"], [])
+        with self.assertRaises(ValueError):
+            A.convert(doc(lab_files="report.pdf"))
         self.assertEqual(list(r["provenance"]["biological"]), ["Free T4"])
 
     def test_bad_labs_rejected(self):

@@ -1,7 +1,7 @@
 // Consumer assessment (modal). One step per questionnaire section (labs included), then "your own words",
 // then results. The completion ring jumps between sections; Finish needs the red-flag questions answered.
-import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { LabsStep } from '@/components/LabsStep';
@@ -11,7 +11,7 @@ import { QuestionField } from '@/components/QuestionField';
 import { SymptomDetails } from '@/components/SymptomDetails';
 import { Body, Button, Card, Disclaimer, Heading, Notice, Screen, Title } from '@/components/ui';
 import type { Suggestion } from '@/lib/crosscheck';
-import type { LabFile } from '@/lib/labFile';
+import { getLabs } from '@/lib/labs';
 import {
   type Answer, type AnswersDoc, applyAnswer, buildAnswersDoc, canFinish, crossCheckText, emptyState, type FollowUp,
   type IntakeState, isShown, LABS_SECTION, questionnaire, questionsIn, RED_FLAG_SECTION, rankableSymptoms,
@@ -20,17 +20,14 @@ import {
 import { addAssessment } from '@/lib/storage';
 import { space, type } from '@/lib/theme';
 
-type Props = {
-  check?: Parameters<typeof OwnWords>[0]['check'];
-  pick?: Parameters<typeof LabsStep>[0]['pick'];
-};
+type Props = { check?: Parameters<typeof OwnWords>[0]['check'] };
 
 function followUpQuestion(f: FollowUp) {
   return { question_id: f.follow_up_id, section: f.section, text: `${f.text} (optional)`, answer_type: f.answer_type,
     options: [], required: false };
 }
 
-export default function AssessmentScreen({ check, pick }: Props = {}) {
+export default function AssessmentScreen({ check }: Props = {}) {
   const sections = questionnaire.sections;
   const OWN_WORDS = sections.length;
   const RESULTS = sections.length + 1;
@@ -38,7 +35,6 @@ export default function AssessmentScreen({ check, pick }: Props = {}) {
   const startAt = Math.max(0, sections.findIndex((s) => s.section === params?.start));
   const [step, setStep] = useState(startAt);
   const [state, setState] = useState<IntakeState>(emptyState);
-  const [labFile, setLabFile] = useState<LabFile | null>(null);
   const [accepted, setAccepted] = useState<string[]>([]);
   const [doc, setDoc] = useState<AnswersDoc | null>(null);
   const [showFile, setShowFile] = useState(false);
@@ -59,15 +55,22 @@ export default function AssessmentScreen({ check, pick }: Props = {}) {
       return { [key]: next } as Partial<IntakeState>;
     });
 
+  // Lab report files live on "My lab results"; reload them whenever she comes back to this screen.
+  useFocusEffect(
+    useCallback(() => {
+      getLabs().then((files) => setState((s) => ({ ...s, labFiles: files.map((f) => f.name) })));
+    }, []),
+  );
+
   const segments = ringSegments(state);
   const finishable = canFinish(state);
   const section = sections[step];
 
   async function submit() {
-    const d = buildAnswersDoc(`INTAKE-${Date.now()}`, { ...state, labFile: labFile?.name ?? null });
+    const d = buildAnswersDoc(`INTAKE-${Date.now()}`, state);
     await addAssessment({
       record_id: d.record_id, created_at: new Date().toISOString(), answers: d.answers, accepted_suggestions: accepted,
-      lab_file: labFile, labs_entered: Object.values(d.labs ?? {}).filter(Boolean).length,
+      lab_files: state.labFiles, labs_entered: Object.values(d.labs ?? {}).filter(Boolean).length,
     });
     setDoc(d);
     setStep(RESULTS);
@@ -135,8 +138,8 @@ export default function AssessmentScreen({ check, pick }: Props = {}) {
             </Notice>
           ) : null}
           {section.section === LABS_SECTION ? (
-            <LabsStep labs={questionnaire.labs} note={section.note} entries={state.labs} file={labFile} onFile={setLabFile}
-              pick={pick}
+            <LabsStep labs={questionnaire.labs} note={section.note} entries={state.labs} files={state.labFiles}
+              onOpenFiles={() => router.push('/labs')}
               onChange={(test, entry) =>
                 update((s) => {
                   const labs = { ...s.labs };

@@ -3,7 +3,7 @@
     python data_layer/intake/answers_to_record.py answers.json [-o record.json]
 
 Answers file: {"record_id", "answers": {question_id: answer}} plus optional "other", "severity", "rank",
-"follow_ups", "labs" and "lab_file" (see questionnaire.json "answer_format"). The record gets
+"follow_ups", "labs" and "lab_files" (see questionnaire.json "answer_format"). The record gets
 record_type "intake", concepts in the same order as built records, and a data_completeness summary.
 Labs the patient typed in go through the same standardization as built records ("Not sure" unit ->
 unit_unclear); labs not entered are missing. "Other" text is recorded as written, never as a concept.
@@ -36,7 +36,7 @@ CONCEPT_ORDER = ["patient.life_stage", "patient_reported.hair_concern", "patient
 LIST_FIELDS = {"patient_reported.hair_concern", "patient_reported.symptoms", "patient_reported.history",
                "patient_reported.prior_care"}
 AGE_BANDS = [(25, 34, "25-34"), (35, 44, "35-44"), (45, 54, "45-54"), (55, 60, "55-60")]
-DOC_KEYS = {"record_id", "answers", "other", "severity", "rank", "follow_ups", "labs", "lab_file"}
+DOC_KEYS = {"record_id", "answers", "other", "severity", "rank", "follow_ups", "labs", "lab_files"}
 OTHER = "Other"
 NOT_SURE = "Not sure"
 SEVERITY = {"Mild", "Moderate", "Severe"}
@@ -245,9 +245,18 @@ def convert(doc: dict) -> dict:
         "biological": {t: {**INTAKE_SOURCE, "source": "intake questionnaire (typed in by the patient)"}
                        for t in entered},
         "timeline": INTAKE_SOURCE if timeline else None,
-        "lab_file": doc.get("lab_file"),
+        "lab_files": _lab_files(doc.get("lab_files")),
     }
     return record
+
+
+def _lab_files(names) -> list[str]:
+    """Names of lab report files she keeps on her device (for reference only; nothing is read from them)."""
+    if names is None:
+        return []
+    if not isinstance(names, list) or not all(isinstance(n, str) and n.strip() for n in names):
+        raise ValueError("lab_files must be a list of file names")
+    return [n.strip() for n in names]
 
 
 def _symptom_details(doc: dict, answers: dict, q: dict, symptom_text: dict) -> list[dict]:

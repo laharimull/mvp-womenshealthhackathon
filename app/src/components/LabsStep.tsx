@@ -1,10 +1,8 @@
-// Lab results: attach a file for reference (kept on the device), then type in each value, unit and date.
-// Values are never read from the file.
-import { useState } from 'react';
+// Lab results: type in each value, unit and date. Lab report files live on "My lab results" (one place for
+// photos and PDFs, kept on the device); this step lists them for reference. Values are never read from files.
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Body, Button, Notice } from '@/components/ui';
-import { type LabFile, pickLabFile } from '@/lib/labFile';
 import { isValidDate, type Lab, type LabEntry, NOT_SURE, toNumber } from '@/lib/questionnaire';
 import { colors, fonts, space, TAP, type } from '@/lib/theme';
 
@@ -13,41 +11,29 @@ type Props = {
   note?: string;
   entries: Record<string, LabEntry>;
   onChange: (test: string, entry: LabEntry | undefined) => void;
-  file: LabFile | null;
-  onFile: (file: LabFile | null) => void;
-  pick?: typeof pickLabFile;
+  /** Names of the lab report files saved on "My lab results". */
+  files: string[];
+  onOpenFiles: () => void;
 };
 
-export function LabsStep({ labs, note, entries, onChange, file, onFile, pick = pickLabFile }: Props) {
-  const [error, setError] = useState<string | null>(null);
-
-  async function attach() {
-    setError(null);
-    try {
-      const f = await pick();
-      if (f) onFile(f);
-    } catch {
-      setError("We couldn't add that file. You can still type your results below.");
-    }
-  }
-
+export function LabsStep({ labs, note, entries, onChange, files, onOpenFiles }: Props) {
   return (
     <View style={{ gap: space.md }} testID="labs-step">
       {note ? <Notice tone="alert" testID="labs-note">{note}</Notice> : null}
       <Body>
-        If you have lab results, you can attach the report for your own reference and type in the numbers below.
-        We don&apos;t read anything from the file. Skip any test you don&apos;t have.
+        If you have lab results, type the numbers below. You can keep photos or PDFs of the report in “My lab
+        results” for your own reference; we don&apos;t read anything from them. Skip any test you don&apos;t have.
       </Body>
-      {file ? (
-        <View style={styles.file} testID="lab-file">
-          <Text style={[type.body, { flex: 1 }]} numberOfLines={2}>Attached: {file.name}</Text>
-          <Button label="Remove" variant="secondary" onPress={() => onFile(null)} testID="remove-lab-file" />
-        </View>
-      ) : (
-        <Button label="Add my lab results" variant="secondary" onPress={attach} testID="add-lab-file"
-          hint="Choose a PDF or photo of your lab report. It stays on this device." />
-      )}
-      {error ? <Notice tone="alert">{error}</Notice> : null}
+      <View style={styles.file} testID="lab-files">
+        <Text style={[type.body, { flex: 1 }]}>
+          {files.length
+            ? `Saved lab files: ${files.join(', ')}`
+            : 'No lab files saved yet.'}
+        </Text>
+      </View>
+      <Button label={files.length ? 'View or add lab files' : 'Add my lab results'} variant="secondary"
+        onPress={onOpenFiles} testID="open-lab-files"
+        hint="Opens My lab results, where photos and PDFs are kept on this device" />
 
       {labs.map((lab) => {
         const e = entries[lab.test];
