@@ -71,7 +71,7 @@ cd server && npm run compare     # one sentence through the keyword fallback and
 | Screen | What it does |
 | --- | --- |
 | Sign-up | Name, email, role. Mock auth: stored on the device (AsyncStorage), no backend. |
-| Consumer (sign-up choice: "Woman tracking my hair health") | "Start assessment", "My timeline" (assessments saved on the device), "Sharing", "My signal profile". Lab files and lab values are reached from the assessment's labs step. |
+| Consumer (sign-up choice: "Woman tracking my health") | "Start assessment", "My timeline" (assessments saved on the device), "Sharing", "My signal profile". Lab files and lab values are reached from the assessment's labs step. |
 | Assessment (modal) | Rendered from `data_layer/intake/questionnaire.json`: one step per section, skip logic from `show_if`, "Other" boxes, follow-ups when triggered, symptom severity and top-3 ranking, a labs step, red-flag section always shown. A completion ring (one segment per section plus labs; "About you" is not in it) fills as sections are answered; tap a segment to jump there. Finish needs the red flags answered. Then "Tell us in your own words", then results. |
 | Labs step (in the assessment) | Ferritin, TSH, free T4, TPO and Tg antibodies: value, unit ("Not sure" allowed, recorded as unit_unclear) and optional date. Lists the files saved on "My lab results" and links there; their names go into the answers file. Nothing is read from the files. |
 | My lab results (opened from the labs step) | Take a photo (phone only), choose a photo or choose a PDF of her own lab reports. Copies are kept in the app's documents folder on the device (data: URIs in browser storage on the web) and listed with Open and Remove. The app does not read the values. Sign-out deletes them. |
@@ -117,7 +117,7 @@ cd server && npm start              # terminal 1: http://localhost:8787
 cd app && npm run web               # terminal 2: opens the app in the browser
 ```
 
-1. **Woman:** sign up as "Woman tracking my hair health" → "Start assessment" → answer (at least the red-flag
+1. **Woman:** sign up as "Woman tracking my health" → "Start assessment" → answer (at least the red-flag
    questions) → "Finish". Her answers are saved on the device and sent to `POST /engine/intake`, which converts
    them to a standardized record and runs the engine. "See my signal profile" opens the result; it is also on the
    home screen under "My signal profile".
