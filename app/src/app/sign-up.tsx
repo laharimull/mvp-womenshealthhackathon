@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Body, Button, Notice, Screen, Title } from '@/components/ui';
-import { homeFor, isValidEmail, ROLES, type Role, saveUser } from '@/lib/storage';
+import { homeFor, isValidEmail, ROLES, type Role, saveUser, signUpProblem } from '@/lib/storage';
 import { colors, fonts, space, TAP, type } from '@/lib/theme';
 
 export default function SignUp() {
@@ -17,7 +17,10 @@ export default function SignUp() {
     if (!name.trim()) return setError('Please enter your name.');
     if (!isValidEmail(email)) return setError('Please enter a valid email address.');
     if (!role) return setError('Please choose how you will use the app.');
-    await saveUser({ name: name.trim(), email: email.trim(), role });
+    const user = { name: name.trim(), email: email.trim(), role };
+    const problem = await signUpProblem(user);
+    if (problem) return setError(problem);
+    await saveUser(user);
     router.replace(homeFor(role));
   }
 

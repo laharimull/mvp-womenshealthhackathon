@@ -167,6 +167,14 @@ engine cites it (title, journal, year and link come from the citation). Its summ
    per paper is saved to `server/summary_runs/` (gitignored). Then repeat step 1's commands.
 4. A clinician reads the paper and the draft, then sets `status=verified` and `verified_by`.
 
+## Sharing, consent and the stylist side
+
+- **She decides who sees what.** On *Sharing* she connects with a stylist or provider (after a plain-language consent step), then turns each item on separately: survey answers, lab results, signal profile, timeline, stylist observations, photos. Nothing is shared by default. Withdrawing hides everything at once, even on a screen the other person already has open. Every decision goes into a consent log she can read.
+- **One door.** Every stylist and provider screen reads client data only through `src/lib/access.ts` (`clientsFor`, `clientView`, and the actions). A test fails if one of those screens imports a store directly.
+- **Stylists are not medical.** They record what they see (area × finding checklist, a note) and chat with her. Messages and notes go through `src/lib/boundary.ts` and get a warning before sending if they sound like a diagnosis, a reading of lab results, or a medicine or supplement suggestion. The engine's patterns there are an exact copy of `server/src/engine/checks.ts` (between the BEGIN/END markers; a test checks that they match). To add areas or findings, edit `AREAS` and `FINDINGS` in `src/lib/salon.ts`.
+- **Photos** need *photos* shared, plus her yes on the stylist's phone each time (logged, including a no). They use `expo-image-picker`, already installed.
+- **Demo on one device.** Sign out keeps her data; *Delete my data* on Sharing erases it. To see the other side, sign up as `rosa.stylist@example.com` (stylist) or `dr.lee@example.com` (provider). SAN-001…005 are synthetic patients with labelled demo consents.
+
 ## Still drafts
 
 - Rules and evidence are DRAFT (`drafts/rules_evidence/REVIEW_NOTES.md`); the app marks evidence "DRAFT".

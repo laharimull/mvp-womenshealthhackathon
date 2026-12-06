@@ -33,7 +33,10 @@ export default function RootLayout() {
         <Stack.Screen name="provider/index" options={{ title: 'Patients', headerBackVisible: false }} />
         <Stack.Screen name="provider/[id]" options={{ title: 'Clinical brief' }} />
         <Stack.Screen name="research" options={{ title: 'Research evaluation' }} />
-        <Stack.Screen name="stylist" options={{ title: 'Stylist', headerBackVisible: false }} />
+        <Stack.Screen name="stylist/index" options={{ title: 'Stylist', headerBackVisible: false }} />
+        <Stack.Screen name="stylist/[client]" options={{ title: 'Client' }} />
+        <Stack.Screen name="sharing" options={{ title: 'Sharing' }} />
+        <Stack.Screen name="salon/[pro]" options={{ title: 'Messages and visits' }} />
         <Stack.Screen name="labs" options={{ title: 'My lab results' }} />
         <Stack.Screen name="profile" options={{ title: 'My signal profile' }} />
         <Stack.Screen name="assessment" options={{ presentation: 'modal', title: 'Assessment' }} />

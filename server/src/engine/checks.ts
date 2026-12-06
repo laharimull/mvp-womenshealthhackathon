@@ -61,6 +61,7 @@ export interface BoundaryViolation {
   kind: "diagnosis" | "medication" | "dose" | "treatment";
 }
 
+// BEGIN shared boundary patterns (copied verbatim to app/src/lib/boundary.ts; a test checks they match)
 // Conditions the output must not tell her she has (or treat as already established).
 const CONDS = String.raw`(?:iron[- ]deficiency(?: anaemi?a| anemi?a)?|anaemi?a|anemi?a|hypothyroidism|hyperthyroidism|hashimoto'?s?(?: disease)?|thyroid disease|telogen effluvium|alopecia|pcos|perimenopause|menopause)`;
 
@@ -72,6 +73,7 @@ const PATTERNS: [BoundaryViolation["kind"], RegExp][] = [
   ["dose", /\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|ug|iu)\b(?!\/(?:l|ml|dl))|\b(?:dose|dosage|twice daily|once daily)\b/gi],
   ["treatment", /\b(?:you should (?:take|start|stop)|should i take|take (?:iron|biotin|thyroid hormone)|start(?:ing)? (?:taking|treatment)|stop taking|begin treatment|treat(?:ed|ing)? with|plan to treat|treatment plan|prescribe\w*|recommended treatment|target (?:ferritin|tsh|level))\b/gi],
 ];
+// END shared boundary patterns
 
 /** Scans text fields for diagnosis, medication, dose and treatment wording. Never edits the text. */
 export function checkBoundaries(fields: { field: string; text: string }[]): BoundaryViolation[] {
