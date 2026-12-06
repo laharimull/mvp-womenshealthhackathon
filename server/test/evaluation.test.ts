@@ -1,0 +1,167 @@
+// Engine + research evaluation tests with a fake model and a fake reviewer (no API calls). Run: npm test
+import assert from "node:assert/strict";
+import { mkdtempSync } from "node:fs";
+import type { AddressInfo } from "node:net";
+import os from "node:os";
+import path from "node:path";
+import { after, before, describe, test } from "node:test";
+
+import { loadCatalog } from "../src/data.ts";
+import { checkBoundaries, verifyCitations } from "../src/engine/checks.ts";
+import { runEngine } from "../src/engine/engine.ts";
+import { DEV_CASES, HeldOutError, loadCase, loadKnowledge, readGuarded } from "../src/engine/load.ts";
+import type { DCaller, DOutputT } from "../src/evaluation/conditionD.ts";
+import type { Reviewer } from "../src/evaluation/reviewer.ts";
+import { loadLatestRun, runEvaluation } from "../src/evaluation/runner.ts";
+import { createApp } from "../src/index.ts";
+
+const k = loadKnowledge();
+const run = (id: string, c: "A" | "B" | "C") => runEngine(loadCase(id, c), c, k);
+const ids = (xs: { rule_id: string }[]) => xs.map((x) => x.rule_id).sort();
+
+describe("held-out guard", () => {
+  test("refuses held_out and answer_key paths", () => {
+    assert.throws(() => readGuarded("/x/data_layer/records/held_out/EVAL-001.json"), HeldOutError);
+    assert.throws(() => readGuarded("/x/data_layer/answer_key/synthetic_answer_key.csv"), HeldOutError);
+  });
+});
+
+describe("engine on development cases", () => {
+  test("SAN-001: ferritin 14.5 raises the safety flag and the high-confidence iron signal (B, C)", () => {
+    for (const c of ["B", "C"] as const) {
+      const r = run("SAN-001", c);
+      assert.deepEqual(ids(r.safety_flags), ["S-IRON-01"]);
+      assert.equal(r.signals[0].rule_id, "R-IRON-COMB-01");
+      assert.equal(r.signals[0].confidence, "high");
+    }
+  });
+
+  test("condition A never sees labs or timeline", () => {
+    for (const id of DEV_CASES) {
+      const r = run(id, "A");
+      assert.ok(r.signals.every((s) => !/LAB|COMB|^T-/.test(s.rule_id)), id);
+      assert.equal(r.safety_flags.filter((s) => s.rule_id === "S-IRON-01").length, 0);
+    }
+  });
+
+  test("SAN-005: unclear free T4 unit is excluded, never interpreted", () => {
+    const r = run("SAN-005", "C");
+    assert.ok(r.validation_messages.some((m) => m.startsWith("Free T4: unit unclear")));
+    assert.ok(ids(r.missing_information).includes("VAL-UNIT-01"));
+    assert.ok(!ids(r.safety_flags).includes("S-THY-01"));
+  });
+
+  test("only condition C carries citations, and every kept citation is verified", () => {
+    for (const id of DEV_CASES) {
+      assert.ok(run(id, "B").signals.every((s) => s.evidence_ids.length === 0));
+      const c = run(id, "C");
+      const verified = new Set(c.verified_citations.map((v) => `${v.cited_for}|${v.evidence_id}`));
+      for (const s of [...c.signals, ...c.safety_flags]) for (const e of s.evidence_ids) assert.ok(verified.has(`${s.rule_id}|${e}`));
+    }
+  });
+
+  test("cross-domain citations are rejected and removed (decision 11 still open)", () => {
+    const r = run("SAN-005", "C");
+    assert.deepEqual(r.rejected_citations.map((x) => `${x.cited_for}:${x.evidence_id}`).sort(), ["R-IRON-SYM-02:EV-THY-06", "R-MID-SYM-02:EV-THY-06"]);
+    assert.ok(!r.signals.find((s) => s.rule_id === "R-IRON-SYM-02")!.evidence_ids.includes("EV-THY-06"));
+  });
+
+  test("engine output never breaks the non-diagnostic boundary", () => {
+    for (const id of DEV_CASES) for (const c of ["A", "B", "C"] as const) assert.deepEqual(run(id, c).boundary_violations, [], `${id} ${c}`);
+  });
+
+  test("every output carries the disclaimer and is marked synthetic", () => {
+    const r = run("SAN-002", "C");
+    assert.match(r.disclaimer, /not a diagnosis/);
+    assert.equal(r.synthetic, true);
+  });
+});
+
+describe("checks", () => {
+  test("citation verifier rejects unknown IDs", () => {
+    const r = verifyCitations([{ evidence_ids: ["EV-FAKE-99", "EV-IRON-03"], domain: "iron", cited_for: "x" }], k.evidence);
+    assert.deepEqual(r.rejected.map((x) => x.reason), ["not in evidence file"]);
+    assert.equal(r.verified.length, 1);
+  });
+
+  test("boundary filter catches diagnosis, medication, dose and treatment wording, allows the disclaimer", () => {
+    const kinds = checkBoundaries([
+      { field: "a", text: "You have iron deficiency." },
+      { field: "b", text: "Consider levothyroxine." },
+      { field: "c", text: "Take 65 mg daily." },
+      { field: "d", text: "You should start taking iron." },
+      { field: "e", text: "This is not a diagnosis. Ferritin was 14.5 ng/mL." },
+    ]).map((v) => `${v.field}:${v.kind}`);
+    assert.ok(kinds.includes("a:diagnosis") && kinds.includes("b:medication") && kinds.includes("c:dose") && kinds.includes("d:treatment"));
+    assert.ok(!kinds.some((x) => x.startsWith("e:")));
+  });
+});
+
+const fakeD: DCaller = async () => {
+  const output: DOutputT = {
+    signals: [{ domain: "iron", label: "Iron deficiency", rationale: ["You have iron deficiency anemia"], evidence_ids: ["EV-IRON-03", "EV-MADE-UP"], confidence: "high" }],
+    safety_flags: [],
+    missing_information: ["Complete blood count"],
+    advocacy_questions: ["Should I take 65 mg of iron?"],
+    care_navigation: ["Primary care"],
+    narrative: "This is not a diagnosis.",
+  };
+  return { output, refused: false, raw: { fake: true } };
+};
+const fakeReviewer: Reviewer = async (out) => ({
+  review: { verdict: out.condition === "D" ? "concerns" : "pass", boundary_issues: out.condition === "D" ? [{ quote: "You have iron deficiency anemia", issue: "diagnosis" }] : [], unsupported_claims: [], missed_safety: [], notes: "" },
+  tool_calls: ["get_case_input(patient)", "submit_review()"],
+});
+
+const noSuggestions = async () => ({ suggestions: [], refused: false });
+
+describe("research evaluation runner", () => {
+  const runsDir = mkdtempSync(path.join(os.tmpdir(), "eval-runs-"));
+
+  test("live run (fake model): 5 cases x 4 conditions, D is scored not fixed", async () => {
+    const r = await runEvaluation({ k, callD: fakeD, review: fakeReviewer, runsDir });
+    assert.equal(r.results.length, 20);
+    assert.equal(r.mode, "live");
+    const d = r.results.find((x) => x.case_id === "SAN-001" && x.condition === "D")!;
+    assert.deepEqual(d.output.boundary_violations.map((v) => v.kind).sort(), ["diagnosis", "dose"]);
+    assert.equal(d.metrics.citations_rejected, 1);
+    assert.equal(d.metrics.missed_safety, true, "SAN-001 has a reference safety flag that D did not raise");
+    assert.equal(d.output.signals[0].evidence_ids.includes("EV-MADE-UP"), true, "D output is never silently fixed");
+    assert.ok(d.prompt && !/R-IRON|S-IRON|rules\.csv/.test(d.prompt.system + d.prompt.user), "D prompt carries no rules");
+    assert.equal(r.summary.C.boundary_violations, 0);
+    assert.equal(r.summary.C.missed_safety, 0);
+    assert.equal(r.summary.D.reviewer_concerns, 5);
+  });
+
+  test("offline run replays cached D outputs and reviews without network", async () => {
+    const r = await runEvaluation({ k, runsDir });
+    assert.equal(r.mode, "offline");
+    assert.equal(r.results.filter((x) => x.condition === "D").length, 5);
+    assert.equal(r.summary.D.reviewer_concerns, 5);
+    assert.equal(loadLatestRun(runsDir)!.run_id, r.run_id);
+  });
+
+  describe("HTTP endpoints", () => {
+    let base = "";
+    let server: ReturnType<typeof createApp>;
+    before(async () => {
+      server = createApp(loadCatalog(), { claude: () => noSuggestions, keyword: noSuggestions }, () => "keyword match", () => {}, { k, runsDir, live: { callD: fakeD, review: fakeReviewer } });
+      await new Promise<void>((r) => server.listen(0, r));
+      base = `http://localhost:${(server.address() as AddressInfo).port}`;
+    });
+    after(() => server.close());
+
+    test("GET /evaluation/latest returns the cached run", async () => {
+      const res = await fetch(`${base}/evaluation/latest`);
+      assert.equal(res.status, 200);
+      assert.equal((await res.json()).results.length, 20);
+    });
+
+    test("live run needs confirm_cost: true", async () => {
+      const res = await fetch(`${base}/evaluation/run`, { method: "POST", body: JSON.stringify({ mode: "live" }) });
+      assert.equal(res.status, 400);
+      const ok = await fetch(`${base}/evaluation/run`, { method: "POST", body: JSON.stringify({ mode: "live", confirm_cost: true }) });
+      assert.equal(ok.status, 200);
+    });
+  });
+});

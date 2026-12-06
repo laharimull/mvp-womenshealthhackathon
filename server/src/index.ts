@@ -8,6 +8,17 @@ import Anthropic from "@anthropic-ai/sdk";
 import { claudeProposer, crossCheck, parseInput, type Proposer, type SuggestionSource } from "./crosscheck.ts";
 import { type Catalog, loadCatalog } from "./data.ts";
 import { keywordProposer } from "./keywords.ts";
+import { loadKnowledge } from "./engine/load.ts";
+import { claudeD } from "./evaluation/conditionD.ts";
+import { claudeReviewer } from "./evaluation/reviewer.ts";
+import { loadLatestRun, type RunOptions, runEvaluation } from "./evaluation/runner.ts";
+
+/** Evaluation dependencies; live pieces (Claude calls) are optional so tests can inject fakes. */
+export interface EvalDeps {
+  k: RunOptions["k"];
+  live?: Pick<RunOptions, "callD" | "review">;
+  runsDir?: string;
+}
 
 const MAX_BODY_BYTES = 64 * 1024;
 const RATE_LIMIT_PER_MINUTE = 20;
@@ -59,11 +70,41 @@ export function createApp(
   engines: Engines,
   mode: () => SuggestionSource = () => chooseMode(),
   log: (line: string) => void = (line) => console.log(line),
+  evalDeps?: EvalDeps,
 ): Server {
   const hits = new Map<string, number[]>();
+  let evalRunning = false;
   return createServer(async (req, res) => {
     if (req.method === "OPTIONS") return send(res, 204, null);
     if (req.method === "GET" && req.url === "/health") return send(res, 200, { ok: true, mode: mode() });
+
+    // ---- research evaluation (development cases only) ----
+    if (evalDeps && req.method === "GET" && req.url === "/evaluation/latest") {
+      const run = loadLatestRun(evalDeps.runsDir);
+      return run ? send(res, 200, run) : send(res, 404, { error: "No evaluation run yet" });
+    }
+    if (evalDeps && req.method === "POST" && req.url === "/evaluation/run") {
+      let body: Record<string, unknown> = {};
+      try { body = ((await readJson(req)) ?? {}) as Record<string, unknown>; } catch { return send(res, 400, { error: "Body must be JSON" }); }
+      const live = body.mode === "live";
+      if (live && body.confirm_cost !== true) {
+        return send(res, 400, { error: "A live run calls Claude ~25 times and costs money: send confirm_cost: true" });
+      }
+      if (live && !evalDeps.live) return send(res, 500, { error: "Live evaluation is not configured on the server" });
+      if (evalRunning) return send(res, 409, { error: "An evaluation is already running" });
+      evalRunning = true;
+      try {
+        return send(res, 200, await runEvaluation({ k: evalDeps.k, runsDir: evalDeps.runsDir, ...(live ? evalDeps.live : {}) }));
+      } catch (error) {
+        console.error(error);
+        if (error instanceof Anthropic.AuthenticationError) return send(res, 500, { error: "Claude credentials missing or invalid" });
+        if (error instanceof Anthropic.APIError) return send(res, 502, { error: `Claude API error ${error.status}` });
+        return send(res, 500, { error: "Evaluation failed" });
+      } finally {
+        evalRunning = false;
+      }
+    }
+
     if (req.method !== "POST" || req.url !== "/cross-check") return send(res, 404, { error: "Not found" });
 
     const ip = req.socket.remoteAddress ?? "?";
@@ -108,8 +149,11 @@ export function createApp(
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const port = Number(process.env.PORT ?? 8787);
   const catalog = loadCatalog();
-  createApp(catalog, defaultEngines(catalog)).listen(port, () => {
-    console.log(`Cross-check server on http://localhost:${port}  (POST /cross-check, GET /health)`);
+  const k = loadKnowledge();
+  const redFlags = [...catalog.concepts.values()].filter((c) => c.red_flag).map(({ concept_id, name }) => ({ concept_id, name }));
+  const evalDeps: EvalDeps = { k, live: { callD: claudeD(), review: claudeReviewer(k, redFlags) } };
+  createApp(catalog, defaultEngines(catalog), undefined, undefined, evalDeps).listen(port, () => {
+    console.log(`Server on http://localhost:${port}  (POST /cross-check, GET /evaluation/latest, POST /evaluation/run, GET /health)`);
     console.log(`Mode: ${chooseMode() === "claude" ? "Claude" : "keyword fallback (no ANTHROPIC_API_KEY)"}`);
   });
 }
