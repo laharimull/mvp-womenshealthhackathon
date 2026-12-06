@@ -3,16 +3,19 @@ import { useCallback, useState } from 'react';
 
 import { SignOut } from '@/components/SignOut';
 import { Body, Button, Card, Notice, Screen, Title } from '@/components/ui';
+import { getLabs } from '@/lib/labs';
 import { type Assessment, getAssessments, getUser } from '@/lib/storage';
 
 export default function ConsumerHome() {
   const [name, setName] = useState('');
   const [assessments, setAssessments] = useState<Assessment[]>([]);
+  const [labCount, setLabCount] = useState(0);
 
   useFocusEffect(
     useCallback(() => {
       getUser().then((u) => setName(u?.name ?? ''));
       getAssessments().then(setAssessments);
+      getLabs().then((l) => setLabCount(l.length));
     }, []),
   );
 
@@ -34,6 +37,16 @@ export default function ConsumerHome() {
             </Body>
           ))
         )}
+      </Card>
+
+      <Card title="My lab results" testID="labs-card">
+        <Body muted>
+          {labCount === 0
+            ? 'Add photos or PDFs of your blood tests to keep them in one place.'
+            : `${labCount} ${labCount === 1 ? 'file' : 'files'} saved on this phone.`}
+        </Body>
+        <Button label={labCount === 0 ? 'Upload lab results' : 'View or add lab results'} variant="secondary"
+          onPress={() => router.push('/labs')} testID="open-labs" />
       </Card>
 
       <Card title="My signal profile" testID="signal-profile-card">

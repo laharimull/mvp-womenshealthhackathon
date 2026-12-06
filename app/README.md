@@ -42,8 +42,9 @@ cd server && npm run test:live   # real Claude calls (2 requests, a few cents); 
 | Screen | What it does |
 | --- | --- |
 | Sign-up | Name, email, role. Mock auth: stored on the device (AsyncStorage), no backend. |
-| Consumer (sign-up choice: "Woman tracking my hair health") | "Start assessment", "My timeline" (assessments saved on the device), "My signal profile" (placeholder). |
+| Consumer (sign-up choice: "Woman tracking my hair health") | "Start assessment", "My timeline" (assessments saved on the device), "My lab results", "My signal profile" (placeholder). |
 | Assessment (modal) | Rendered from `data_layer/intake/questionnaire.json`: one step per section, skip logic from `show_if`, red-flag section always shown. Then "Tell us in your own words", then results. |
+| My lab results | Take a photo (phone only), choose a photo or choose a PDF of her own lab reports. Copies are kept in the app's documents folder on the device (data: URIs in browser storage on the web) and listed with Open and Remove. The app does not read the values. Sign-out deletes them. |
 | Healthcare provider | Synthetic patients SAN-001 to SAN-005; tapping one opens a placeholder clinical brief (reported fields and data-completeness lines). |
 | Stylist / aesthetic counselor | "Coming soon: salon observation and consented care connection." Nothing else. |
 

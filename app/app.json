@@ -39,7 +39,16 @@
           "microphonePermission": "Allow $(PRODUCT_NAME) to use the microphone so you can describe your symptoms in your own words.",
           "speechRecognitionPermission": "Allow $(PRODUCT_NAME) to turn your spoken description into text."
         }
-      ]
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to use your photos so you can add pictures of your lab results.",
+          "cameraPermission": "Allow $(PRODUCT_NAME) to use the camera so you can take a photo of your lab results.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-document-picker"
     ],
     "experiments": {
       "typedRoutes": true,
