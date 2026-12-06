@@ -19,5 +19,6 @@
   - `cd server && npm run compare`: test sentence through the keyword fallback and Claude, side by side
   - `cd app && npm run web`: run the app in the browser; `npm test`: app tests
   - `cd app && npm run sync-data`: re-copy questionnaire, synthetic records and saved engine outputs
-  - `cd server && npm run save-outputs`: re-save the engine's output for SAN-001…005 after changing the engine, rules or evidence
+  - `cd server && npm run save-outputs`: re-save the engine's output for SAN-001…005 after changing the engine, rules or evidence (first runs `data_layer/evidence/sync_summaries.py`, which adds a summary row for each new evidence row)
+  - `cd server && npm run draft-summaries`: dry run, lists papers without a summary and whether their full text is open (no Claude calls). `-- --run [--limit N]` drafts them with Claude: paid calls, needs the key, run only with the user's OK
 - Held-out safeguards: the engine never reads `answer_key/` (no setting unlocks it); `ENGINE_HELD_OUT=1` lets the engine load `held_out/` records (final evaluation only); never set `SCORING_ANSWER_KEY` for the engine

@@ -146,11 +146,28 @@ files outside `app/`). Tests fail if the copies drift. CDC records are real surv
 the app. After changing the engine, rules or evidence: `cd server && npm run save-outputs`, then
 `cd app && npm run sync-data`.
 
+## Paper summaries for new papers
+
+Any paper added to `drafts/rules_evidence/evidence.csv` gets a card in the literature briefing as soon as the
+engine cites it (title, journal, year and link come from the citation). Its summary:
+
+1. `cd server && npm run save-outputs` adds the new evidence rows to `paper_summaries.csv` (empty draft, or the
+   paper's existing summary if another row already cites the same paper), then `cd app && npm run sync-data`.
+2. `cd server && npm run draft-summaries` (dry run, free): lists papers without a summary and whether their full
+   text is open (Europe PMC / PubMed Central). Papers without open full text are never summarised from the abstract.
+3. `npm run draft-summaries -- --run` (paid Claude calls, needs the key in `server/.env`; drafts one paper unless
+   `--limit N`): Claude drafts from the full text and quotes the paper for each statement; code checks every quote
+   is word-for-word in the paper, every number is quoted, nothing is copied (6+ words) and there's no treatment or
+   dose wording; a second Claude call checks every statement against the paper. Failures go back to the writer
+   (2 rounds); a draft is written only if all checks pass, as `draft`. Token counts are printed and an audit file
+   per paper is saved to `server/summary_runs/` (gitignored). Then repeat step 1's commands.
+4. A clinician reads the paper and the draft, then sets `status=verified` and `verified_by`.
+
 ## Still drafts
 
 - Rules and evidence are DRAFT (`drafts/rules_evidence/REVIEW_NOTES.md`); the app marks evidence "DRAFT".
-- Paper summaries (`data_layer/evidence/paper_summaries.csv`) are drafts: 8 of 18 papers have one, each checked
-  statement by statement against the full text by a second reader; the other 10 couldn't be opened in full and
+- Paper summaries (`data_layer/evidence/paper_summaries.csv`) are drafts: 10 of 18 papers have one, each checked
+  statement by statement against the full text by a second reader; the other 8 have no open-access full text and
   show "Summary not written yet". A clinician should verify each before setting `status` to `verified`.
 - Red-flag wording is the questionnaire's DRAFT, pending clinician confirmation.
 - Stylist screen: "Coming soon" only.

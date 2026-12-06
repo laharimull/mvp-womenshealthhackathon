@@ -8,6 +8,8 @@ import re
 import unittest
 from pathlib import Path
 
+import sys
+
 import pandas as pd
 
 DATA_LAYER = Path(__file__).resolve().parents[1]
@@ -15,6 +17,9 @@ REPO = DATA_LAYER.parent
 SUMMARIES = DATA_LAYER / "evidence" / "paper_summaries.csv"
 EVIDENCE = REPO / "drafts" / "rules_evidence" / "evidence.csv"
 MAX_WORDS = 180
+
+sys.path.insert(0, str(DATA_LAYER / "evidence"))
+from sync_summaries import main as sync_main, sync  # noqa: E402
 
 
 def words(text: str) -> int:
@@ -31,8 +36,14 @@ class TestPaperSummaries(unittest.TestCase):
         self.assertEqual(list(self.s.columns), ["evidence_id", "summary_text", "status", "verified_by"])
 
     def test_every_evidence_id_exists_in_evidence_csv_and_has_one_row(self):
-        self.assertEqual(sorted(self.s.evidence_id), sorted(self.e.evidence_id))
+        # New evidence rows may not have a summary row yet (the engine treats them as an empty draft);
+        # sync_summaries.py adds them, and `npm run save-outputs` runs it.
+        self.assertTrue(set(self.s.evidence_id) <= set(self.e.evidence_id),
+                        set(self.s.evidence_id) - set(self.e.evidence_id))
         self.assertFalse(self.s.evidence_id.duplicated().any())
+
+    def test_committed_file_is_in_step_with_evidence_csv(self):
+        self.assertEqual(sync_main(["--check"]), 0)
 
     def test_no_summary_over_180_words(self):
         for _, r in self.s.iterrows():
@@ -66,6 +77,41 @@ class TestPaperSummaries(unittest.TestCase):
         for _, r in self.s.iterrows():
             self.assertNotIn("\n", r.summary_text, r.evidence_id)
             self.assertEqual(r.summary_text, r.summary_text.strip(), r.evidence_id)
+
+
+def frame(rows, cols):
+    return pd.DataFrame(rows, columns=cols, dtype=str)
+
+
+EV_COLS = ["evidence_id", "identifier"]
+S_COLS = ["evidence_id", "summary_text", "status", "verified_by"]
+
+
+class TestSync(unittest.TestCase):
+    def test_new_row_of_a_summarised_paper_gets_its_text_as_a_draft(self):
+        ev = frame([["A-1", "DOI:10.1/x; PMID:1"], ["A-2", "DOI:10.1/x; PMID:1"], ["B-1", "PMID:2"]], EV_COLS)
+        s = frame([["A-1", "Summary of x.", "verified", "Dr V"]], S_COLS)
+        out, rep = sync(ev, s)
+        self.assertEqual(out.values.tolist(), [["A-1", "Summary of x.", "verified", "Dr V"],
+                                               ["A-2", "Summary of x.", "draft", ""],
+                                               ["B-1", "", "draft", ""]])
+        self.assertEqual(rep["added"], ["A-2", "B-1"])
+        self.assertEqual(rep["copied"], ["A-2"])
+        self.assertEqual(rep["papers_without_summary"], ["PMID:2"])
+
+    def test_rows_no_longer_in_evidence_are_removed_and_order_follows_evidence(self):
+        ev = frame([["B-1", "PMID:2"], ["A-1", "PMID:1"]], EV_COLS)
+        s = frame([["A-1", "a", "draft", ""], ["GONE", "g", "draft", ""], ["B-1", "b", "draft", ""]], S_COLS)
+        out, rep = sync(ev, s)
+        self.assertEqual(out.evidence_id.tolist(), ["B-1", "A-1"])
+        self.assertEqual(rep["removed"], ["GONE"])
+        self.assertEqual(rep["added"], [])
+
+    def test_existing_rows_are_never_changed(self):
+        ev = frame([["A-1", "PMID:1"], ["A-2", "PMID:1"]], EV_COLS)
+        s = frame([["A-1", "first", "draft", ""], ["A-2", "", "draft", ""]], S_COLS)
+        out, _ = sync(ev, s)
+        self.assertEqual(out.summary_text.tolist(), ["first", ""])  # an existing empty row is not filled silently
 
 
 if __name__ == "__main__":
