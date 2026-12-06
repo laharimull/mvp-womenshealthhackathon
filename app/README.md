@@ -77,7 +77,7 @@ cd server && npm run compare     # one sentence through the keyword fallback and
 | My lab results (opened from the labs step) | Take a photo (phone only), choose a photo or choose a PDF of her own lab reports. Copies are kept in the app's documents folder on the device (data: URIs in browser storage on the web) and listed with Open and Remove. The app does not read the values. Sign-out deletes them. |
 | My signal profile | The engine's output for her latest assessment: safety flags first, signals with confidence, rationale and "how sure" notes, her labs compared with women her age (NHANES), questions to ask, where to seek care, what's missing or unclear, and the cited evidence marked **DRAFT**, plus the disclaimer. Without a result it offers an example (synthetic SAN-005, labelled as an example). |
 | Healthcare provider | Synthetic patients SAN-001 to SAN-005; tapping one opens the clinical brief: presenting concern, safety flags, findings with basis and tests to consider, labs against the age-matched reference, missing data, considerations for follow-up, routing, a literature briefing (one swipeable card per paper cited for this patient: title, journal, year, link, what it was cited for, a 1-minute summary read aloud on the device with `expo-speech`, and a "Draft – not yet verified" badge until a clinician verifies it) and the record's timeline. Live from the engine, or the saved output (labelled) when the server is down. "Research evaluation" compares conditions A–D. |
-| Stylist / aesthetic counselor | "Coming soon: salon observation and consented care connection." Nothing else. |
+| Stylist / aesthetic counselor | Clients who connected and consented; per client: check-in chat, today's visit (area × finding checklist and a note), photos with her consent each time, past visits. See "Sharing, consent and the stylist side" below. |
 
 **Answers file.** On finish, the app builds `{"record_id", "answers"}` in exactly the format
 `data_layer/intake/answers_to_record.py` expects (results screen → "Show answers file"). Questions hidden by
@@ -189,7 +189,7 @@ engine cites it (title, journal, year and link come from the citation). Its summ
   statement by statement against the full text by a second reader; the other 8 have no open-access full text and
   show "Summary not written yet". A clinician should verify each before setting `status` to `verified`.
 - Red-flag wording is the questionnaire's DRAFT, pending clinician confirmation.
-- Stylist screen: "Coming soon" only.
+- Stylist wording warnings (`src/lib/boundary.ts`) are regex-based and only warn; consent wording is not yet reviewed by a clinician or privacy lead.
 
 ## Demo limits
 
