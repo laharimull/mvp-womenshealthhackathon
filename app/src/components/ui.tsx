@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, type ViewStyle, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { colors, space, TAP, type } from '@/lib/theme';
+import { colors, space, TAP, type, fonts } from '@/lib/theme';
 
 export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   return (
@@ -95,6 +95,14 @@ export function Disclaimer() {
 }
 
 const styles = StyleSheet.create({
+  toggle: {
+    flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: TAP, padding: space.md,
+    borderWidth: 2, borderColor: colors.border, borderRadius: 12, backgroundColor: colors.surface,
+  },
+  field: {
+    minHeight: 96, padding: space.md, borderWidth: 2, borderColor: colors.border, borderRadius: 12,
+    backgroundColor: colors.surface, color: colors.text, fontFamily: fonts.regular, fontSize: 18, textAlignVertical: 'top',
+  },
   safe: { flex: 1, backgroundColor: colors.background },
   content: { padding: space.lg, gap: space.md, maxWidth: 720, width: '100%', alignSelf: 'center' },
   footer: {
@@ -117,3 +125,34 @@ const styles = StyleSheet.create({
     borderRadius: 12, padding: space.md,
   },
 });
+
+/** An on/off row (accessible switch): a label, an explanation, and its state in words. */
+export function Toggle({ label, explain, on, onChange, testID, disabled }: {
+  label: string; explain?: string; on: boolean; onChange: (on: boolean) => void; testID?: string; disabled?: boolean;
+}) {
+  return (
+    <Pressable accessibilityRole="switch" accessibilityLabel={label} accessibilityHint={explain}
+      accessibilityState={{ checked: on, disabled: !!disabled }} disabled={disabled} testID={testID}
+      onPress={() => onChange(!on)}
+      style={({ pressed }) => [styles.toggle, on && { borderColor: colors.primary, backgroundColor: colors.selected }, pressed && { opacity: 0.8 }, disabled && { opacity: 0.5 }]}>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={[type.body, { fontFamily: fonts.bold }]}>{label}</Text>
+        {explain ? <Text style={type.small}>{explain}</Text> : null}
+      </View>
+      <Text style={[type.body, { fontFamily: fonts.bold, color: on ? colors.primary : colors.textMuted }]}>{on ? 'Shared' : 'Off'}</Text>
+    </Pressable>
+  );
+}
+
+/** A labelled multi-line text box. */
+export function Field({ label, value, onChangeText, placeholder, testID }: {
+  label: string; value: string; onChangeText: (t: string) => void; placeholder?: string; testID?: string;
+}) {
+  return (
+    <View style={{ gap: space.xs }}>
+      <Text style={[type.body, { fontFamily: fonts.bold }]}>{label}</Text>
+      <TextInput accessibilityLabel={label} value={value} onChangeText={onChangeText} placeholder={placeholder}
+        placeholderTextColor={colors.textMuted} multiline testID={testID} style={styles.field} />
+    </View>
+  );
+}

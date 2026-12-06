@@ -57,12 +57,28 @@ async function toDataUri(uri: string): Promise<string> {
 }
 
 /** Phone: picker results sit in a cache the system may clear, so copy them into the app's documents. */
-async function copyIntoApp(uri: string, id: string, kind: LabKind): Promise<string> {
-  const folder = new Directory(Paths.document, FOLDER);
+async function copyIntoApp(uri: string, id: string, kind: LabKind, folderName = FOLDER): Promise<string> {
+  const folder = new Directory(Paths.document, folderName);
   folder.create({ idempotent: true });
   const dest = new File(folder, `${id}.${kind === 'pdf' ? 'pdf' : 'jpg'}`);
   await new File(uri).copy(dest);
   return dest.uri;
+}
+
+/** Keeps a picked image on this device (data: URI on the web, a copy in the app's documents on a phone). */
+export async function keepImage(uri: string, id: string, folderName: string): Promise<string> {
+  return Platform.OS === 'web' ? toDataUri(uri) : copyIntoApp(uri, id, 'image', folderName);
+}
+
+/** Deletes a kept file (phone only; on the web the data lives in storage). */
+export function deleteKeptFile(uri: string): void {
+  if (Platform.OS === 'web') return;
+  try {
+    const f = new File(uri);
+    if (f.exists) f.delete();
+  } catch {
+    // Already gone.
+  }
 }
 
 /** Saves a picked photo or PDF and returns the updated list, newest first. */

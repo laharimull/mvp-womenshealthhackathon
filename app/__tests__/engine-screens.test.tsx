@@ -12,6 +12,7 @@ import { getAssessments } from '@/lib/storage';
 
 const SERVER_OUTPUTS = path.join(__dirname, '../../server/engine_outputs');
 const IDS = ['SAN-001', 'SAN-002', 'SAN-003', 'SAN-004', 'SAN-005'];
+const signInProvider = () => AsyncStorage.setItem('hairhealth.user', JSON.stringify({ name: 'Dr Test', email: 'dr.test@example.com', role: 'provider' }));
 const params = useLocalSearchParams as jest.Mock;
 
 afterEach(async () => {
@@ -92,6 +93,7 @@ describe('My signal profile', () => {
 describe('clinical brief', () => {
   test('SAN-005: findings, labs vs reference, missing data, follow-up, literature and the timeline', async () => {
     params.mockReturnValue({ id: 'SAN-005' });
+    await signInProvider();
     const record = JSON.parse(readFileSync(path.join(__dirname, '../assets/data/records/SAN-005.json'), 'utf8'));
     const load = jest.fn(async () => ({ ...SAVED['SAN-005'], source: 'live' as const, record }));
     await render(<PatientBrief load={load} />);
@@ -110,6 +112,7 @@ describe('clinical brief', () => {
 
   test('labels the saved output when the server is unreachable', async () => {
     params.mockReturnValue({ id: 'SAN-001' });
+    await signInProvider();
     await render(<PatientBrief />);
     await waitFor(() => expect(screen.getByTestId('brief-source')).toBeTruthy());
     expect(screen.getByText(/^Saved engine output/)).toBeTruthy();

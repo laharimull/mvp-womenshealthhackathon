@@ -55,6 +55,11 @@ export default function ConsumerHome() {
           onPress={() => router.push({ pathname: '/assessment', params: { start: 'labs' } })} />
       </Card>
 
+      <Card title="Sharing" testID="sharing-card">
+        <Body muted>Choose which stylists and healthcare providers can see what. Nothing is shared until you say so.</Body>
+        <Button label="Sharing and consent" variant="secondary" onPress={() => router.push('/sharing')} testID="open-sharing" />
+      </Card>
+
       <Card title="My signal profile" testID="signal-profile-card">
         <Body muted>
           {latest
