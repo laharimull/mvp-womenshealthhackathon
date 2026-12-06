@@ -63,6 +63,21 @@ Low ferritin, thyroid results out of range together and periods stopping before 
 but have no red-flag concept: write them as considerations (`IRON_STATUS`, `THYROID_FUNCTION`,
 `MIDLIFE_TRANSITION`) and mention urgency in `notes`.
 
+## Scoring decisions (locked 2026-12-06, before any scoring)
+
+1. **OOS-01 is excluded from scoring** (outside the tool's scope). Every report lists it as excluded.
+2. **DIET_NUTRITION stays in the key** and is reported as a **known engine gap**: no rule can raise it, so
+   conditions A–C miss it wherever it's expected. No new mappings or rules are added to close it.
+3. **Urgent-flag recall uses only the key's red-flag concepts.** Engine safety flags without a red-flag concept
+   (S-IRON-01 low ferritin, S-THY-01, S-EARLY-MENO-01) are reported separately as **"additional safety flags
+   raised"**: neither credited nor penalized.
+4. **The signal-to-code mapping is frozen** (`server/src/evaluation/signal_codes.csv`) once Natalie has checked the
+   5 rows marked "judgment" in its `basis` column (R-MID-PATTERN-01, T-TIME-02, MI-MID-02, MI-THY-03, S-RAPID-01).
+   Mapping commit: **`ea44911`**. Natalie's check: **pending**; when it's done, record her name, the date and the
+   commit here. Every report prints the commit the mapping was last changed in.
+5. **Every result is labelled "scored against an AI-drafted answer key (not blind, not clinician-reviewed)"**;
+   condition D results are also labelled **"keyword-coded"**.
+
 ## Scoring (only when the team decides to score)
 
 ```bash

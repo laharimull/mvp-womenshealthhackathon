@@ -165,7 +165,9 @@ class TestScorer(unittest.TestCase):
         self.assertEqual(res["EVAL-091"]["urgent_via_note"], ["SYM_FAINTING"])
         self.assertEqual(res["EVAL-091"]["missed"], ["IRON_STATUS"], "a BLOCKED rule raises no consideration code")
         self.assertEqual(res["EVAL-092"]["false_alarms"], ["S-PATCHY-01"])
-        self.assertEqual(res["EVAL-092"]["no_concept_alerts"], ["S-IRON-01"])
+        self.assertEqual(res["EVAL-092"]["additional_safety_flags"], ["S-IRON-01"])
+        self.assertEqual(s["false_alarms"], 1, "S-IRON-01 is neither credited nor penalized")
+        self.assertEqual(s["additional_safety_flags"], 1)
 
     def test_misses_and_extras(self):
         files = [engine_file("SAN-001", signals=["R-IRON-LAB-01"], missing=["MI-THY-01"])]
@@ -200,7 +202,24 @@ class TestScorer(unittest.TestCase):
         text = sc.report([r], show_d_matches=True)
         self.assertIn("tuning case", text)
         self.assertIn("Condition D without SAN-001", text)
+        self.assertIn("Condition D (keyword-coded)", text)
         self.assertIn("'faint", text)
+
+    def test_locked_decisions_are_in_every_report(self):
+        key = pd.DataFrame([{"case_id": "SAN-001", "expected_considerations": "IRON_STATUS;DIET_NUTRITION",
+                             "expected_urgent_flags": "none"}])
+        text = sc.report(sc.score([f for f in self.outputs if f["case_id"] == "SAN-001"], key))
+        self.assertTrue(text.startswith(sc.KEY_LABEL))
+        self.assertIn("Excluded from scoring: OOS-01", text)
+        self.assertIn("DIET_NUTRITION: expected in 1 case(s), found in 0 (known engine gap", text)
+        self.assertIn("Mapping: signal_codes.csv at ", text)
+        self.assertEqual(sc.known_gaps(sc.load_signal_codes()), ["DIET_NUTRITION"])
+        self.assertEqual(sc.excluded_rules(sc.load_signal_codes()), ["OOS-01"])
+
+    def test_split_option_scores_one_split(self):
+        text = sc.report([], splits=("development",))
+        self.assertIn("Development", text)
+        self.assertNotIn("Held out", text)
 
     def test_every_output_rule_is_mapped(self):
         mapping = sc.load_signal_codes()
