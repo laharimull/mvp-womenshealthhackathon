@@ -1,0 +1,125 @@
+{
+ "record_id": "DEMO-04",
+ "record_type": "synthetic",
+ "split": "Demo",
+ "demo_label": "RESEARCH PROTOTYPE, SYNTHETIC DATA, NOT CLINICALLY APPROVED. Functional demonstration case, not a clinical validation case.",
+ "demo_purpose": "Thyroid biomarkers and hair symptoms",
+ "patient": {
+  "age": 41,
+  "age_band": "35-44",
+  "life_stage": "Menstruating",
+  "pregnancy_status": null
+ },
+ "patient_reported": {
+  "hair_concern": "Diffuse thinning",
+  "duration": "7 months",
+  "symptoms": [
+   "cold intolerance",
+   "dry skin"
+  ],
+  "history": [
+   "Mother has thyroid disease",
+   "Taking supplements: biotin hair vitamins"
+  ],
+  "prior_care": "Lab results available",
+  "referral_status": "No referral"
+ },
+ "reproductive": {
+  "period_past_12mo": {
+   "value": "Yes",
+   "code": null,
+   "status": "present"
+  },
+  "reason_no_regular_period": {
+   "value": null,
+   "code": null,
+   "status": "not_applicable"
+  },
+  "age_at_last_period": {
+   "value": null,
+   "code": null,
+   "status": "not_applicable"
+  },
+  "ever_used_female_hormones": {
+   "value": "No",
+   "code": null,
+   "status": "present"
+  },
+  "hysterectomy": {
+   "value": "No",
+   "code": null,
+   "status": "present"
+  }
+ },
+ "biological": [
+  {
+   "test": "TSH",
+   "value": 7.2,
+   "unit": "mIU/L",
+   "unit_reported": "mIU/L",
+   "status": "present",
+   "loinc": null,
+   "reference": {
+    "age_band": "35-44",
+    "p2.5": 0.46,
+    "median": 1.54,
+    "p97.5": 5.91,
+    "n": null,
+    "source": "NHANES (copied from the repo's reference table for this age band)"
+   }
+  },
+  {
+   "test": "Free T4",
+   "value": 0.9,
+   "unit": "ng/dL",
+   "unit_reported": "ng/dL",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "TPO antibodies",
+   "value": 410,
+   "unit": "IU/mL",
+   "unit_reported": "IU/mL",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "Ferritin",
+   "value": 48,
+   "unit": "ng/mL",
+   "unit_reported": "ng/mL",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  }
+ ],
+ "timeline": [
+  {
+   "month": 0,
+   "date": "2026-01-01",
+   "category": "Lab",
+   "measure": "TSH",
+   "value": 3.1,
+   "unit": "mIU/L",
+   "unit_reported": "mIU/L",
+   "status": "present",
+   "source": "synthetic demo trajectory"
+  },
+  {
+   "month": 10,
+   "date": "2026-11-01",
+   "category": "Lab",
+   "measure": "TSH",
+   "value": 7.2,
+   "unit": "mIU/L",
+   "unit_reported": "mIU/L",
+   "status": "present",
+   "source": "synthetic demo trajectory"
+  }
+ ],
+ "concepts": [],
+ "data_completeness": {}
+}

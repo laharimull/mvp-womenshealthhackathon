@@ -1,0 +1,126 @@
+{
+ "record_id": "DEMO-06",
+ "record_type": "synthetic",
+ "split": "Demo",
+ "demo_label": "RESEARCH PROTOTYPE, SYNTHETIC DATA, NOT CLINICALLY APPROVED. Functional demonstration case, not a clinical validation case.",
+ "demo_purpose": "Postmenopause, iron and thyroid context",
+ "patient": {
+  "age": 56,
+  "age_band": "55-64",
+  "life_stage": "Postmenopausal",
+  "pregnancy_status": null
+ },
+ "patient_reported": {
+  "hair_concern": "Gradual crown thinning",
+  "duration": "14 months",
+  "symptoms": [
+   "No other symptoms reported"
+  ],
+  "history": [
+   "No hormone therapy",
+   "No known thyroid disease"
+  ],
+  "prior_care": "Lab results available",
+  "referral_status": "No referral"
+ },
+ "reproductive": {
+  "period_past_12mo": {
+   "value": "No",
+   "code": null,
+   "status": "present"
+  },
+  "reason_no_regular_period": {
+   "value": "Menopause",
+   "code": null,
+   "status": "present"
+  },
+  "age_at_last_period": {
+   "value": 51,
+   "code": null,
+   "status": "present"
+  },
+  "ever_used_female_hormones": {
+   "value": "No",
+   "code": null,
+   "status": "present"
+  },
+  "hysterectomy": {
+   "value": "No",
+   "code": null,
+   "status": "present"
+  }
+ },
+ "biological": [
+  {
+   "test": "Ferritin",
+   "value": 132,
+   "unit": "ng/mL",
+   "unit_reported": "ng/mL",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "Transferrin saturation",
+   "value": 28,
+   "unit": "%",
+   "unit_reported": "%",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "Hemoglobin",
+   "value": 13.6,
+   "unit": "g/dL",
+   "unit_reported": "g/dL",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "TSH",
+   "value": 3.4,
+   "unit": "mIU/L",
+   "unit_reported": "mIU/L",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "Free T4",
+   "value": 1.1,
+   "unit": "ng/dL",
+   "unit_reported": "ng/dL",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  }
+ ],
+ "timeline": [
+  {
+   "month": 0,
+   "date": "2026-01-01",
+   "category": "Lab",
+   "measure": "Ferritin",
+   "value": 96,
+   "unit": "ng/mL",
+   "unit_reported": "ng/mL",
+   "status": "present",
+   "source": "synthetic demo trajectory"
+  },
+  {
+   "month": 12,
+   "date": "2027-01-01",
+   "category": "Lab",
+   "measure": "Ferritin",
+   "value": 132,
+   "unit": "ng/mL",
+   "unit_reported": "ng/mL",
+   "status": "present",
+   "source": "synthetic demo trajectory"
+  }
+ ],
+ "concepts": [],
+ "data_completeness": {}
+}

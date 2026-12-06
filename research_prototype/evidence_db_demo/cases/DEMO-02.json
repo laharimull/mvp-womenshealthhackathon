@@ -1,0 +1,109 @@
+{
+ "record_id": "DEMO-02",
+ "record_type": "synthetic",
+ "split": "Demo",
+ "demo_label": "RESEARCH PROTOTYPE, SYNTHETIC DATA, NOT CLINICALLY APPROVED. Functional demonstration case, not a clinical validation case.",
+ "demo_purpose": "Menstrual history and iron status",
+ "patient": {
+  "age": 38,
+  "age_band": "35-44",
+  "life_stage": "Menstruating",
+  "pregnancy_status": null
+ },
+ "patient_reported": {
+  "hair_concern": "Diffuse thinning",
+  "duration": "8 months",
+  "symptoms": [
+   "heavy periods",
+   "Fatigue"
+  ],
+  "history": [
+   "No known anemia",
+   "No medication reported"
+  ],
+  "prior_care": "Lab results available",
+  "referral_status": "No referral"
+ },
+ "reproductive": {
+  "period_past_12mo": {
+   "value": "Yes",
+   "code": null,
+   "status": "present"
+  },
+  "reason_no_regular_period": {
+   "value": null,
+   "code": null,
+   "status": "not_applicable"
+  },
+  "age_at_last_period": {
+   "value": null,
+   "code": null,
+   "status": "not_applicable"
+  },
+  "ever_used_female_hormones": {
+   "value": "No",
+   "code": null,
+   "status": "present"
+  },
+  "hysterectomy": {
+   "value": "No",
+   "code": null,
+   "status": "present"
+  }
+ },
+ "biological": [
+  {
+   "test": "Ferritin",
+   "value": 21,
+   "unit": "ng/mL",
+   "unit_reported": "ng/mL",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "Hemoglobin",
+   "value": 12.6,
+   "unit": "g/dL",
+   "unit_reported": "g/dL",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "CRP",
+   "value": 0.8,
+   "unit": "mg/L",
+   "unit_reported": "mg/L",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  }
+ ],
+ "timeline": [
+  {
+   "month": 0,
+   "date": "2026-01-01",
+   "category": "Lab",
+   "measure": "Ferritin",
+   "value": 34,
+   "unit": "ng/mL",
+   "unit_reported": "ng/mL",
+   "status": "present",
+   "source": "synthetic demo trajectory"
+  },
+  {
+   "month": 9,
+   "date": "2026-10-01",
+   "category": "Lab",
+   "measure": "Ferritin",
+   "value": 21,
+   "unit": "ng/mL",
+   "unit_reported": "ng/mL",
+   "status": "present",
+   "source": "synthetic demo trajectory"
+  }
+ ],
+ "concepts": [],
+ "data_completeness": {}
+}

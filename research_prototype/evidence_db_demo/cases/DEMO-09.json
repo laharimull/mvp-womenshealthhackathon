@@ -1,0 +1,103 @@
+{
+ "record_id": "DEMO-09",
+ "record_type": "synthetic",
+ "split": "Demo",
+ "demo_label": "RESEARCH PROTOTYPE, SYNTHETIC DATA, NOT CLINICALLY APPROVED. Functional demonstration case, not a clinical validation case.",
+ "demo_purpose": "Negative control: replete iron, normal thyroid, no risk factors",
+ "patient": {
+  "age": 30,
+  "age_band": "25-34",
+  "life_stage": "Menstruating",
+  "pregnancy_status": null
+ },
+ "patient_reported": {
+  "hair_concern": "Diffuse shedding",
+  "duration": "3 months",
+  "symptoms": [
+   "No other symptoms reported"
+  ],
+  "history": [
+   "No known anemia",
+   "No known thyroid disease"
+  ],
+  "prior_care": "Lab results available",
+  "referral_status": "No referral"
+ },
+ "reproductive": {
+  "period_past_12mo": {
+   "value": "Yes",
+   "code": null,
+   "status": "present"
+  },
+  "reason_no_regular_period": {
+   "value": null,
+   "code": null,
+   "status": "not_applicable"
+  },
+  "age_at_last_period": {
+   "value": null,
+   "code": null,
+   "status": "not_applicable"
+  },
+  "ever_used_female_hormones": {
+   "value": "No",
+   "code": null,
+   "status": "present"
+  },
+  "hysterectomy": {
+   "value": "No",
+   "code": null,
+   "status": "present"
+  }
+ },
+ "biological": [
+  {
+   "test": "Ferritin",
+   "value": 88,
+   "unit": "ng/mL",
+   "unit_reported": "ng/mL",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "Hemoglobin",
+   "value": 13.8,
+   "unit": "g/dL",
+   "unit_reported": "g/dL",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "CRP",
+   "value": 0.5,
+   "unit": "mg/L",
+   "unit_reported": "mg/L",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "TSH",
+   "value": 1.5,
+   "unit": "mIU/L",
+   "unit_reported": "mIU/L",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  },
+  {
+   "test": "Free T4",
+   "value": 1.2,
+   "unit": "ng/dL",
+   "unit_reported": "ng/dL",
+   "status": "present",
+   "loinc": null,
+   "reference": null
+  }
+ ],
+ "timeline": [],
+ "concepts": [],
+ "data_completeness": {}
+}
