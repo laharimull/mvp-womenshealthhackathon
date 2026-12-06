@@ -293,7 +293,7 @@ class TestScorer(unittest.TestCase):
         self.assertIn("How to read these results:", text)
         self.assertIn("n = 3 expected codes across 2 cases", text)
         self.assertIn("Extra codes (raised but not in the key) are reported, not penalized", text)
-        self.assertIn("C equals B by design", text)
+        self.assertIn("C = B + evidence that adjusts conclusions", text)
         self.assertIn("R-THY-LAB-03", text)
 
     def test_thyroid_antibody_note_matches_the_rule_and_san_005(self):

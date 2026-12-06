@@ -1,0 +1,283 @@
+{
+ "case_id": "EVAL-011",
+ "condition": "C",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-011",
+  "condition": "C",
+  "synthetic": true,
+  "signals": [],
+  "safety_flags": [
+   {
+    "rule_id": "S-SCAR-01",
+    "message": "SAFETY: possible scarring-type hair loss - see a dermatologist soon",
+    "evidence_ids": [
+     "EV-SAFE-01",
+     "EV-SAFE-02"
+    ],
+    "specialty": "Dermatology",
+    "rationale": [
+     "Reported: receding temples"
+    ]
+   },
+   {
+    "rule_id": "S-RAPID-01",
+    "message": "SAFETY: rapid or severe hair loss - see a clinician soon",
+    "evidence_ids": [
+     "EV-MID-04"
+    ],
+    "specialty": "Primary care or dermatology",
+    "rationale": [
+     "Reported rapid or severe hair loss"
+    ]
+   },
+   {
+    "rule_id": "S-VIRIL-01",
+    "message": "SAFETY: signs of high male hormones - seek care promptly",
+    "evidence_ids": [
+     "EV-SAFE-03",
+     "EV-MID-04"
+    ],
+    "specialty": "Primary care, then endocrinology",
+    "rationale": [
+     "Reported: deepening voice and new coarse facial"
+    ]
+   }
+  ],
+  "missing_information": [],
+  "advocacy_questions": [
+   "My hair loss started suddenly and is severe. Can I be seen soon?",
+   "I've noticed deepening voice and new coarse facial along with hair loss. Can I be assessed promptly?"
+  ],
+  "care_navigation": [
+   "Dermatology",
+   "Primary care or dermatology",
+   "Primary care, then endocrinology"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [
+   {
+    "evidence_id": "EV-SAFE-01",
+    "cited_for": "S-SCAR-01",
+    "domain": "safety"
+   },
+   {
+    "evidence_id": "EV-SAFE-02",
+    "cited_for": "S-SCAR-01",
+    "domain": "safety"
+   },
+   {
+    "evidence_id": "EV-MID-04",
+    "cited_for": "S-RAPID-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-SAFE-03",
+    "cited_for": "S-VIRIL-01",
+    "domain": "safety"
+   },
+   {
+    "evidence_id": "EV-MID-04",
+    "cited_for": "S-VIRIL-01",
+    "domain": "midlife"
+   }
+  ],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.38,
+    "p97_5": 7.54,
+    "value": 1.05,
+    "position": "within",
+    "text": "TSH: 1.05 mIU/L. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.38 to 7.54 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.65,
+    "p97_5": 1.1,
+    "value": 0.78,
+    "position": "within",
+    "text": "Free T4: 0.78 ng/dL. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.65 to 1.1 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.18,
+    "p97_5": 673.67,
+    "value": 0.18,
+    "position": "within",
+    "text": "TPO antibodies: 0.18 IU/mL. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 673.67 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 0.6,
+    "p97_5": 6.08,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 6.08 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "25-34",
+    "p2_5": 6.98,
+    "p97_5": 240.35,
+    "value": 60.5,
+    "position": "within",
+    "text": "Ferritin: 60.5 ng/mL. Among women aged 25-34 in a US health survey (NHANES), the middle 95% ranged from 6.98 to 240.35 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [
+   {
+    "evidence_id": "EV-SAFE-01",
+    "citation": "Fechine COC, Valente NYS, Romiti R. Lichen planopilaris and frontal fibrosing alopecia: review and update of diagnostic and therapeutic features. An Bras Dermatol. 2022;97(3):348-357.",
+    "identifier": "DOI:10.1016/j.abd.2021.08.008; PMID:35379508",
+    "claim": "Scarring hair loss (lichen planopilaris, frontal fibrosing alopecia): symptoms include itch, pain and burning of the scalp, with redness and scaling around follicles; frontal fibrosing alopecia shows a receding front/temple hairline, often with eyebrow loss. Scalp biopsy is needed in doubtful cases.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Lichen planopilaris and frontal fibrosing alopecia: review and update of diagnostic and therapeutic features",
+    "journal": "An Bras Dermatol",
+    "year": 2022,
+    "url": "https://doi.org/10.1016/j.abd.2021.08.008",
+    "summary_text": "This narrative literature review, which does not describe a formal search method, gathers published work on recognising, monitoring and managing frontal fibrosing alopecia and lichen planopilaris, two forms of primary scarring hair loss. The frontal form is regarded as a variant of lichen planopilaris because the tissue findings look alike. It typically causes slow loss along the front and temple hairline, often with eyebrow loss, whereas classic lichen planopilaris more often forms irregular bald areas at the crown. One published activity index scores itching, pain and burning, plus redness and scaling around hair follicles. Clinical and trichoscopic clues can suggest the diagnosis, but confirmation rests on scalp biopsy, which, the authors say, everyone agrees is needed in doubtful cases. A limitation the authors state is that evidence behind current therapies is weak, drawn largely from case reports, case series and expert opinion, with no specific guidelines. In this app it is cited for the possible scarring-type hair loss flag and the absence of a recorded scalp examination.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "SAFETY: possible scarring-type hair loss - see a dermatologist soon"
+    ]
+   },
+   {
+    "evidence_id": "EV-SAFE-02",
+    "citation": "Kamp E, Ashraf M, Musbahi E, DeGiovanni C. Menopause, skin and common dermatoses. Part 1: hair disorders. Clin Exp Dermatol. 2022;47(12):2110-2116.",
+    "identifier": "DOI:10.1111/ced.15327; PMID:35796569",
+    "claim": "Frontal fibrosing alopecia is a scarring condition of the front and temple hairline, often with eyebrow loss, and has been associated with the perimenopausal state.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Menopause, skin and common dermatoses. Part 1: hair disorders",
+    "journal": "Clin Exp Dermatol",
+    "year": 2022,
+    "url": "https://doi.org/10.1111/ced.15327",
+    "summary_text": "This literature review examines how menopause affects hair; three evidence databases searched from 2001 to 2021 yielded 13 hair-related research articles. Menopause can be diagnosed clinically in women over 45 with no period for 12 months or more (hormonal contraception users and women without a uterus excepted); menopause before 40 is confirmed with blood tests. Perimenopause brings irregular cycles with hot flushes or night sweats. Female pattern hair loss thins the front and top of the scalp but spares the front hairline, often appears around menopause, and usually comes with normal androgen levels; tests are usually not needed unless loss is severe or fast, or androgen-excess signs exist. Postmenopausal women have a lower proportion of growing-phase hairs. Frontal fibrosing alopecia, scarring loss of the front and temple hairline, has been linked to perimenopause. A caveat: the search found only 13 hair-specific articles, and the authors say the exact mechanism needs more research. In this app it is cited for menopause staging, midlife thinning, testing and scarring flags.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "SAFETY: possible scarring-type hair loss - see a dermatologist soon"
+    ]
+   },
+   {
+    "evidence_id": "EV-MID-04",
+    "citation": "Kamp E, Ashraf M, Musbahi E, DeGiovanni C. Menopause, skin and common dermatoses. Part 1: hair disorders. Clin Exp Dermatol. 2022;47(12):2110-2116.",
+    "identifier": "DOI:10.1111/ced.15327; PMID:35796569",
+    "claim": "Unless hair loss is severe or of rapid onset, investigations are usually not required; androgen tests are sometimes warranted when there are signs of androgen excess (excess hair growth, severe acne, irregular periods).",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Menopause, skin and common dermatoses. Part 1: hair disorders",
+    "journal": "Clin Exp Dermatol",
+    "year": 2022,
+    "url": "https://doi.org/10.1111/ced.15327",
+    "summary_text": "This literature review examines how menopause affects hair; three evidence databases searched from 2001 to 2021 yielded 13 hair-related research articles. Menopause can be diagnosed clinically in women over 45 with no period for 12 months or more (hormonal contraception users and women without a uterus excepted); menopause before 40 is confirmed with blood tests. Perimenopause brings irregular cycles with hot flushes or night sweats. Female pattern hair loss thins the front and top of the scalp but spares the front hairline, often appears around menopause, and usually comes with normal androgen levels; tests are usually not needed unless loss is severe or fast, or androgen-excess signs exist. Postmenopausal women have a lower proportion of growing-phase hairs. Frontal fibrosing alopecia, scarring loss of the front and temple hairline, has been linked to perimenopause. A caveat: the search found only 13 hair-specific articles, and the authors say the exact mechanism needs more research. In this app it is cited for menopause staging, midlife thinning, testing and scarring flags.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "SAFETY: rapid or severe hair loss - see a clinician soon",
+     "SAFETY: signs of high male hormones - seek care promptly"
+    ]
+   },
+   {
+    "evidence_id": "EV-SAFE-03",
+    "citation": "Martin KA, Anderson RR, Chang RJ, et al. Evaluation and Treatment of Hirsutism in Premenopausal Women: An Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab. 2018;103(4):1233-1257.",
+    "identifier": "DOI:10.1210/jc.2018-00241; PMID:29522147",
+    "claim": "Signs of virilization (clitoral enlargement, deepening voice, increasing muscularity) point to a greater likelihood of an androgen-secreting tumour; sudden-onset or rapidly progressive excess hair growth suggests a hormonal (hyperandrogenic) disorder.",
+    "read_status": "full_text_fetch",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Evaluation and Treatment of Hirsutism in Premenopausal Women: An Endocrine Society Clinical Practice Guideline",
+    "journal": "J Clin Endocrinol Metab",
+    "year": 2018,
+    "url": "https://doi.org/10.1210/jc.2018-00241",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "SAFETY: signs of high male hormones - seek care promptly"
+    ]
+   }
+  ],
+  "retrieved_evidence": [],
+  "retrieved_citations": [],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Please talk to a clinician soon about: possible scarring-type hair loss - see a dermatologist soon; rapid or severe hair loss - see a clinician soon; signs of high male hormones - seek care promptly. No signals in the current scope were found from the information available.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: S-SCAR-01, S-RAPID-01, S-VIRIL-01"
+   },
+   {
+    "step": "citations",
+    "detail": "5 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "0 rows (cross-domain 0, iron 0, thyroid 0, midlife 0) from 0 candidates; 0 citations verified, 0 rejected"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

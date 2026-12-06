@@ -4,7 +4,8 @@
 which had helped design the cases and had seen the engine's rules. These results measure agreement with that draft,
 not clinical accuracy.
 
-- **Commit run on:** `9b18745`, tagged `final-results-2026-12-06`. This is the main result.
+- **Commit run on:** `9b18745`, tagged `final-results-2026-12-06`.
+- **Superseded:** condition C was redesigned (B + evidence that adjusts conclusions); the main result is now `../final_c_adjusts_2026-12-06/` (`a889079`, tag `final-results-2026-12-06-v2`). This folder keeps this run's logs and its 39 held-out output files (`scoring_outputs/`).
 - **What changed since the previous held-out run** (`7a99600`, tag `submission-results-2026-12-06`, logs in
   `../held_out_2026-12-06_fixed/`):
   - **Safety sources fixed (#51):** S-ANEMIA-01 fires on fainting only; breathlessness on exertion shows a

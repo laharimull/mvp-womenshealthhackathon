@@ -1,0 +1,249 @@
+{
+ "case_id": "EVAL-003",
+ "condition": "B",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-003",
+  "condition": "B",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-THY-COMB-01",
+    "domain": "thyroid",
+    "label": "worth discussing",
+    "output_signal": "thyroid_function_strongly_worth_discussing",
+    "confidence": "high",
+    "rationale": [
+     "Reported cold intolerance, with TSH 8.83 outside the population range"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Free T4; repeat TSH; TPO antibodies",
+    "specialty": "Primary care (endocrinology if persistent)",
+    "advocacy_question": "I have cold intolerance and my TSH was 8.83. Could we review my thyroid results together and decide on next steps?",
+    "uncertainty_note": "'High' means a strong reason to discuss, not a diagnosis."
+   },
+   {
+    "rule_id": "R-IRON-COMB-01",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_strongly_worth_discussing",
+    "confidence": "moderate",
+    "rationale": [
+     "Ferritin 24.9 ng/mL together with reported fatigue"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Complete blood count; transferrin saturation",
+    "specialty": "Primary care (gynecology if heavy periods)",
+    "advocacy_question": "My ferritin is 24.9 ng/mL and I have fatigue. Could we talk about why my iron may be low and what follow-up makes sense?",
+    "uncertainty_note": "Rated moderate, not high, until Auerbach 2025 and Munro 2023 are read in full (only their abstracts were read). A strong reason to discuss with a clinician, not a diagnosis. The cause of low ferritin needs a clinician's assessment."
+   },
+   {
+    "rule_id": "R-IRON-LAB-01",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "low_iron_stores_signal",
+    "confidence": "moderate",
+    "rationale": [
+     "Ferritin 24.9 ng/mL is in the 15–25 range"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Complete blood count; transferrin saturation",
+    "specialty": "Primary care",
+    "advocacy_question": "My ferritin was 24.9 ng/mL. Some research uses about 25 as the cut-off for low iron stores in women. Could we talk about what this means for me?",
+    "uncertainty_note": "Threshold derived for women aged 15-49 without inflammation; ferritin can read higher during inflammation. If age >= 50 add UNC-AGE-01."
+   },
+   {
+    "rule_id": "R-THY-LAB-01",
+    "domain": "thyroid",
+    "label": "worth discussing",
+    "output_signal": "tsh_above_population_range",
+    "confidence": "moderate",
+    "rationale": [
+     "TSH 8.83 is above the NHANES 35-44 p97.5 (5.91)"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Free T4; TPO antibodies; repeat TSH",
+    "specialty": "Primary care (endocrinology if persistent)",
+    "advocacy_question": "My TSH was 8.83, above the range seen in most women my age. Should it be repeated, and should free T4 be checked?",
+    "uncertainty_note": "NHANES percentiles are a population comparison, not the patient's lab range. TSH varies by time of day and season (EV-THY-05)."
+   },
+   {
+    "rule_id": "R-IRON-SYM-02",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_possible_nonspecific",
+    "confidence": "low",
+    "rationale": [
+     "Reported: fatigue (non-specific)"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "Ferritin; complete blood count",
+    "specialty": "Primary care",
+    "advocacy_question": "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms."
+   },
+   {
+    "rule_id": "R-THY-SYM-01",
+    "domain": "thyroid",
+    "label": "worth discussing",
+    "output_signal": "thyroid_function_worth_discussing",
+    "confidence": "low",
+    "rationale": [
+     "Reported: cold intolerance"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "TSH",
+    "specialty": "Primary care",
+    "advocacy_question": "Along with hair loss I've noticed cold intolerance. Could my thyroid be checked with a TSH test?",
+    "uncertainty_note": "Thyroid symptoms are non-specific (about 70% of people with normal thyroid report some)."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-02",
+    "item": "No complete blood count in the record",
+    "question": "Has a complete blood count been done alongside my ferritin?"
+   }
+  ],
+  "advocacy_questions": [
+   "I have cold intolerance and my TSH was 8.83. Could we review my thyroid results together and decide on next steps?",
+   "My ferritin is 24.9 ng/mL and I have fatigue. Could we talk about why my iron may be low and what follow-up makes sense?",
+   "My ferritin was 24.9 ng/mL. Some research uses about 25 as the cut-off for low iron stores in women. Could we talk about what this means for me?",
+   "My TSH was 8.83, above the range seen in most women my age. Should it be repeated, and should free T4 be checked?",
+   "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+   "Along with hair loss I've noticed cold intolerance. Could my thyroid be checked with a TSH test?",
+   "Has a complete blood count been done alongside my ferritin?"
+  ],
+  "care_navigation": [
+   "Primary care (endocrinology if persistent)",
+   "Primary care (gynecology if heavy periods)",
+   "Primary care"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.46,
+    "p97_5": 5.91,
+    "value": 8.83,
+    "position": "above",
+    "text": "TSH: 8.83 mIU/L. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.46 to 5.91 mIU/L; this result is above that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.59,
+    "p97_5": 1.06,
+    "value": 0.89,
+    "position": "within",
+    "text": "Free T4: 0.89 ng/dL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.59 to 1.06 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.18,
+    "p97_5": 68.12,
+    "value": 26.6,
+    "position": "within",
+    "text": "TPO antibodies: 26.6 IU/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 68.12 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.6,
+    "p97_5": 12.43,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 12.43 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 6.69,
+    "p97_5": 246.85,
+    "value": 24.9,
+    "position": "within",
+    "text": "Ferritin: 24.9 ng/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 6.69 to 246.85 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [],
+  "retrieved_evidence": [],
+  "retrieved_citations": [],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: thyroid function strongly worth discussing (high confidence); iron status strongly worth discussing (moderate confidence); low iron stores signal (moderate confidence); tsh above population range (moderate confidence); iron status possible nonspecific (low confidence); thyroid function worth discussing (low confidence). Information that would help: No complete blood count in the record.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-IRON-SYM-02, R-IRON-LAB-01, R-IRON-COMB-01, MI-IRON-02, R-THY-SYM-01, R-THY-LAB-01, R-THY-COMB-01"
+   },
+   {
+    "step": "citations",
+    "detail": "condition B: evidence withheld, no citations"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "condition B: evidence database not used"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

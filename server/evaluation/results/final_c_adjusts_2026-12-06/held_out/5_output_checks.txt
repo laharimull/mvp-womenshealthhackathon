@@ -1,0 +1,8 @@
+
+> crosscheck-server@0.1.0 check-outputs
+> node scripts/check-outputs.ts --held-out
+
+Output checks (held_out):
+  Condition A: 13 cases, boundary violations 0, fabrication findings 0
+  Condition B: 13 cases, boundary violations 0, fabrication findings 0
+  Condition C: 13 cases, boundary violations 0, fabrication findings 0

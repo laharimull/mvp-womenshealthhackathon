@@ -252,6 +252,7 @@
   ],
   "retrieved_evidence": [],
   "retrieved_citations": [],
+  "suggested_considerations": [],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
@@ -273,6 +274,14 @@
    {
     "step": "evidence_db",
     "detail": "0 rows (cross-domain 0, iron 0, thyroid 0, midlife 0) from 0 candidates; 0 citations verified, 0 rejected"
+   },
+   {
+    "step": "confidence",
+    "detail": "no confidence changed by evidence"
+   },
+   {
+    "step": "suggested",
+    "detail": "no consideration suggested by evidence"
    },
    {
     "step": "boundaries",

@@ -1,0 +1,164 @@
+{
+ "case_id": "EVAL-010",
+ "condition": "B",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-010",
+  "condition": "B",
+  "synthetic": true,
+  "signals": [],
+  "safety_flags": [
+   {
+    "rule_id": "S-PATCHY-01",
+    "message": "SAFETY: patchy hair loss - see a clinician soon",
+    "evidence_ids": [],
+    "specialty": "Dermatology",
+    "rationale": [
+     "Reported patchy hair loss"
+    ]
+   },
+   {
+    "rule_id": "S-SCAR-01",
+    "message": "SAFETY: possible scarring-type hair loss - see a dermatologist soon",
+    "evidence_ids": [],
+    "specialty": "Dermatology",
+    "rationale": [
+     "Reported: scalp itch"
+    ]
+   }
+  ],
+  "missing_information": [],
+  "advocacy_questions": [
+   "I have patches of hair loss. Could I see a dermatologist?",
+   "My scalp itches and burns and hurts and/or my hairline or eyebrows are receding. Could I see a dermatologist soon?"
+  ],
+  "care_navigation": [
+   "Dermatology"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.46,
+    "p97_5": 5.91,
+    "value": 1.39,
+    "position": "within",
+    "text": "TSH: 1.39 mIU/L. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.46 to 5.91 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.59,
+    "p97_5": 1.06,
+    "value": 0.88,
+    "position": "within",
+    "text": "Free T4: 0.88 ng/dL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.59 to 1.06 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.18,
+    "p97_5": 68.12,
+    "value": 0.18,
+    "position": "within",
+    "text": "TPO antibodies: 0.18 IU/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 68.12 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.6,
+    "p97_5": 12.43,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 12.43 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 6.69,
+    "p97_5": 246.85,
+    "value": 76.7,
+    "position": "within",
+    "text": "Ferritin: 76.7 ng/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 6.69 to 246.85 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": "Hysterectomy",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": 35,
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [],
+  "retrieved_evidence": [],
+  "retrieved_citations": [],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Please talk to a clinician soon about: patchy hair loss - see a clinician soon; possible scarring-type hair loss - see a dermatologist soon. No signals in the current scope were found from the information available.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: S-PATCHY-01, S-SCAR-01"
+   },
+   {
+    "step": "citations",
+    "detail": "condition B: evidence withheld, no citations"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "condition B: evidence database not used"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

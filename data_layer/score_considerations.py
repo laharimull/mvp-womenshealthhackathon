@@ -92,7 +92,7 @@ def reading_note(results: list[dict]) -> list[str]:
     cases = {r["case_id"]: len(r["expected"]) for r in results if r["considerations_filled"]}
     return ["How to read these results:",
             "  - Extra codes (raised but not in the key) are reported, not penalized: the % is recall of the key's codes.",
-            "  - C equals B by design: evidence supports and cites signals, it doesn't add them, so C raises the same codes as B.",
+            "  - C = B + evidence that adjusts conclusions: confidence steps don't change codes; considerations suggested by evidence add codes (evidence_codes.csv).",
             f"  - n = {sum(cases.values())} expected codes across {len(cases)} cases: one case moves a score by several points.",
             "  - Scored against an AI-drafted answer key (not blind, not clinician-reviewed); condition D is keyword-coded.",
             f"  - MISSING_DATA counts only items missing from the record: condition A's \"{WITHHELD_BY_CONDITION}\" items "

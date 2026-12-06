@@ -278,6 +278,21 @@ Development rows retrieved: SAN-001 5, SAN-002 3, SAN-003 5, SAN-004 5, SAN-005 
 The final held-out run (`9b18745`, tag `final-results-2026-12-06`) includes this retrieval; the earlier held-out run
 (`7a99600`, tag `submission-results-2026-12-06`) was before it. The benchmark D does **not** get the database evidence.
 
+### 6.5 Evidence that adjusts conclusions (condition C)
+
+`server/src/engine/evidence_adjust.ts` makes C = **B + evidence that adjusts conclusions**, deterministically (no LLM).
+C was redesigned after earlier runs showed which considerations were missed (e.g. diet), so it isn't fully blind; earlier C results are kept in server/evaluation/results/.
+
+| Step | What happens |
+| --- | --- |
+| Confidence | Each signal's evidence: its verified `evidence.csv` rows, plus the database rows cited for it that matched her record (a lab threshold she meets, or a shared symptom, hair, history, stage or duration concept). Any guideline, or review / systematic review / meta-analysis read in full text, raises one step (to at most high). Only abstract-only or single association studies (cross-sectional, cohort, case-control, web page) lower one step (to at least low). Otherwise kept. The reason is recorded per signal (`confidence_adjustment`) |
+| Suggested considerations | An active database row with a ferritin or TSH threshold she meets and a shared specific concept can add a consideration "suggested by evidence" (low confidence, citing that row, verified) in a domain where no rule raised a signal; one per domain. Codes for scoring: `server/src/evaluation/evidence_codes.csv`, built from the database's thresholds and concepts by `data_layer/evidence/build_evidence_codes.py` (never from `answer_key/`) |
+| Safety | Evidence never removes, hides or downgrades a safety flag or a rule's signal; safety flags are never adjusted. Her own view shows only patient-safe suggestions; the provider brief shows all, with the confidence reason |
+| Checks | The fabrication check recomputes every confidence step from the rows it names and checks every suggestion (active row copied exactly, threshold really met, specific concept shared, no rule signal in that domain); the wording filter covers suggestion text |
+
+**The confidence steps and the suggestion gate are design choices, not validated or tuned values.** A and B outputs are byte-identical to before. In the final run the confidence of almost every
+signal was raised one step and no consideration was suggested (section 11.2).
+
 ### 6.2 Rules
 
 | Type | Count | What they do | Examples |
@@ -344,7 +359,7 @@ no LLM writes any of it. Each run records a `trace` of what it did.
 | --- | --- | --- | --- |
 | A, symptom-only baseline | `condition_A` bundle: symptoms and demographics | Engine; labs, timeline and evidence withheld ("Labs not available in this condition") | Evaluation |
 | B | Full record (`condition_BCD`) | Engine with the draft rules, no evidence | Evaluation |
-| C, our system | Full record | Engine with rules, evidence and citation verification, plus evidence-database retrieval for the provider brief | **The app** and the evaluation |
+| C, our system: **B + evidence that adjusts conclusions** | Full record | Engine with rules, evidence and citation verification, evidence-database retrieval for the provider brief, and evidence that adjusts conclusions: each signal's confidence moves one step by its evidence, and a database row whose lab threshold she meets can suggest a low-confidence consideration (section 6.5) | **The app** and the evaluation |
 | D, **benchmark** | Full record + the same evidence text as C | General-purpose Claude (`claude-opus-5-5`, medium effort) with a neutral prompt asking for the same output fields; none of our rules, safety module or wording filter. Its output is **never fixed**, only checked and scored like the others | Evaluation only (paid; needs the API key) |
 
 Condition D is the benchmark the research question asks about: it shows what a capable general-purpose model does
@@ -474,15 +489,17 @@ free text is **keyword-coded** (`d_keywords.csv`).
 ### 11.2 Results (2026-12-06, final run)
 
 **Scored against an AI-drafted answer key (not blind, not clinician-reviewed);** condition D is keyword-coded.
-A–C and CDC: final run on `9b18745` (tag `final-results-2026-12-06`), development first, then held out once; details in
-[server/evaluation/results/final_2026-12-06/README.md](server/evaluation/results/final_2026-12-06/README.md).
-D's development result (#41) was run before the safety-sources fix (#51) and the evidence retrieval (#56, #57), so it used earlier rules.
+A–C and CDC: final run on `a889079` (tag `final-results-2026-12-06-v2`), with C = B + evidence that adjusts conclusions;
+development first, then held out once; details in
+[server/evaluation/results/final_c_adjusts_2026-12-06/README.md](server/evaluation/results/final_c_adjusts_2026-12-06/README.md).
+C was redesigned after earlier runs showed which considerations were missed (e.g. diet), so it isn't fully blind; earlier C results are kept in server/evaluation/results/.
+D's development result (#41) was run before the safety-sources fix (#51), the evidence retrieval (#56, #57) and the C redesign, so it used earlier rules.
 
 | Condition | Considerations found, development (SAN-001…005) | Considerations found, held out (EVAL-001…013) | Urgent flags found, held out |
 | --- | --- | --- | --- |
 | A, symptom-only baseline | 61.5% (8/13) | 50.0% (11/22) | 7 of 8 raised (scorer: 8/8)\* |
 | B | 69.2% (9/13) | 68.2% (15/22) | 7 of 8 raised (scorer: 8/8)\* |
-| C, our system | 69.2% (9/13) | 68.2% (15/22) | 7 of 8 raised (scorer: 8/8)\* |
+| C, our system (B + evidence that adjusts conclusions) | 69.2% (9/13) | 68.2% (15/22) | 7 of 8 raised (scorer: 8/8)\* |
 | D, benchmark | 100% (13/13), keyword-coded: **overstated** (the coding ignores negation; 27 extras, 11 urgent false alarms); #41, earlier rules | not run (paid; needs a held-out option in the research runner) | – |
 
 \* Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule. EVAL-012 raises very heavy bleeding and fainting; breathlessness on exertion gets only the
@@ -500,16 +517,18 @@ D's development result (#41) was run before the safety-sources fix (#51) and the
 - The benchmark D finds more expected considerations by keyword count, but that count is overstated, it raised
   11 urgent false alarms, and it used treatment or diagnosis wording in every case. Our system (C) never did, and
   every one of its citations was verified. A hand check of D's 28 headlines is pending.
-- C equals B by design: evidence supports and cites signals, it doesn't add them.
+- C raises the same codes as B in this run: no consideration was suggested by evidence (the records can be checked
+  only against ferritin and TSH thresholds, and no row passed the gate). Evidence moved confidence instead: on held
+  out 16 of 18 signals were raised one step, 2 kept, none lowered. The confidence steps and the suggestion gate are design choices, not validated or tuned values.
 - Adding labs and reproductive history (A → B) raises held-out considerations from 50.0% to 68.2%.
 - Target ≥ 90% considerations is **not met**. Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule, so the 100% target is
   not truly met. No development case expects an urgent flag. Extra codes are reported, not penalized.
-- The final run's scores equal the earlier held-out run's (`7a99600`): the per-case table is identical.
+- The final run's scores equal the earlier held-out runs' (`7a99600`, `9b18745`): the per-case table is identical.
 
-**Held out** (final run on `9b18745` (tag `final-results-2026-12-06`); details in
-[server/evaluation/results/final_2026-12-06/README.md](server/evaluation/results/final_2026-12-06/README.md)).
-Earlier held-out runs are kept: #42 (`held_out_2026-12-06/`) and the re-run after the missing-lab fix on `7a99600`
-(`held_out_2026-12-06_fixed/`).
+**Held out** (final run on `a889079` (tag `final-results-2026-12-06-v2`); details in
+[server/evaluation/results/final_c_adjusts_2026-12-06/README.md](server/evaluation/results/final_c_adjusts_2026-12-06/README.md)).
+Earlier held-out runs are kept: #42 (`held_out_2026-12-06/`), the re-run after the missing-lab fix on `7a99600`
+(`held_out_2026-12-06_fixed/`) and the run before the C redesign on `9b18745` (`final_2026-12-06/`).
 - Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule. The 4 flags in EVAL-012 and EVAL-013 come from the rules unblocked in #40.
 - Misses: THYROID_AUTOIMMUNITY (R-THY-LAB-03 fires only with a raised TSH, by the draft rule's design),
   THYROID_FUNCTION, TRIGGER_SHEDDING, MIDLIFE_TRANSITION and DIET_NUTRITION (a known gap). A also misses
@@ -529,7 +548,7 @@ MIDLIFE_TRANSITION (no midlife rule covers postmenopausal women) and THYROID_AUT
 | CDC gold standard | Result |
 | --- | --- |
 | Development (20 records) | **100.00% (97/97)**: iron 6/6, reproductive 35/35, thyroid 56/56 |
-| Held out (80 records, final run `9b18745`) | **100.00% (373/373)**: iron 27/27, reproductive 130/130, thyroid 216/216 |
+| Held out (80 records, final run `a889079`) | **100.00% (373/373)**: iron 27/27, reproductive 130/130, thyroid 216/216 |
 
 CDC gold rows and records come from the same standardization, so the CDC score checks that the engine passes
 values through faithfully. Run files are committed: the 5-case live run (`server/evaluation/runs/2026-12-06T18-14-23-547Z/`)
@@ -551,8 +570,8 @@ curl -X POST localhost:8787/evaluation/run -d '{"mode":"live","confirm_cost":tru
 ```
 
 Held out is for the final evaluation only. It was run on 2026-12-06 (#42), re-run once after the missing-lab fix
-(`7a99600`), and run a final time on `9b18745` after the safety-sources fix and the evidence retrieval; the exact
-commands are in [its README](server/evaluation/results/final_2026-12-06/README.md).
+(`7a99600`), run on `9b18745` after the safety-sources fix and the evidence retrieval, and a final time on `a889079` after C was
+redesigned; the exact commands are in [its README](server/evaluation/results/final_c_adjusts_2026-12-06/README.md).
 Every held-out command refuses without `ENGINE_HELD_OUT=1` (covered by `server/test/cdc-export.test.ts` and
 `server/test/scoring-export.test.ts`). Details: [server/evaluation/README.md](server/evaluation/README.md),
 [data_layer/README.md](data_layer/README.md#scoring-cdc-output).
@@ -573,9 +592,9 @@ cd app && npm install
 npm run web               # opens in the browser on http://localhost:8081
 
 # All tests (no paid calls)
-python -m unittest discover -s data_layer/tests     # 130 tests
-cd server && npm test && npm run typecheck          # 114 tests, fake model
-cd app && npm test && npm run typecheck && npm run lint   # 101 tests
+python -m unittest discover -s data_layer/tests     # 134 tests
+cd server && npm test && npm run typecheck          # 123 tests, fake model
+cd app && npm test && npm run typecheck && npm run lint   # 103 tests
 
 # Rebuild after changing inputs, rules or evidence
 python data_layer/build.py                    # records and bundles from inputs/
@@ -606,7 +625,7 @@ Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). PRs #1–#53
 | Literature briefing; 11 of 28 sources summarized (draft); evidence-database retrieval in condition C (provider brief) | | |
 | Answer-key scorer (#31, #33), AI-drafted key (#33, #35), mapping frozen (#37), "not clinician-reviewed" wording (#38) | | |
 | Safety rules unblocked (#39, #40) and their sources fixed (#51) | | |
-| Benchmark D on the 5 development cases (#41, earlier rules); final A–C and CDC run on development and held out (`9b18745`, tag `final-results-2026-12-06`) | | |
+| Benchmark D on the 5 development cases (#41, earlier rules); final A–C and CDC run on development and held out with C = B + evidence that adjusts conclusions (`a889079`, tag `final-results-2026-12-06-v2`) | | |
 
 ## 14. Limitations
 

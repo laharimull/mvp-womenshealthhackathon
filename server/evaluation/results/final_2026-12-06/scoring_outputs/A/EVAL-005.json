@@ -1,0 +1,86 @@
+{
+ "case_id": "EVAL-005",
+ "condition": "A",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-005",
+  "condition": "A",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-MID-PATTERN-01",
+    "domain": "midlife",
+    "label": "worth discussing",
+    "output_signal": "midlife_pattern_thinning_worth_discussing",
+    "confidence": "moderate",
+    "rationale": [
+     "Postmenopausal, gradual crown thinning for 2 years"
+    ],
+    "evidence_ids": [],
+    "tests_to_ask": "",
+    "specialty": "Dermatology or primary care",
+    "advocacy_question": "My hair has been thinning gradually at the crown for 2 years. Could I have a scalp examination, and are any tests needed in my case?",
+    "uncertainty_note": "Describes a pattern often seen around menopause; only a clinician's examination can say what type of hair loss it is."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-01",
+    "item": "Labs not available in this condition",
+    "question": "Has my ferritin (iron stores) been checked?"
+   },
+   {
+    "rule_id": "MI-THY-01",
+    "item": "Labs not available in this condition",
+    "question": "Has my thyroid (TSH) been checked recently?"
+   }
+  ],
+  "advocacy_questions": [
+   "My hair has been thinning gradually at the crown for 2 years. Could I have a scalp examination, and are any tests needed in my case?",
+   "Has my ferritin (iron stores) been checked?",
+   "Has my thyroid (TSH) been checked recently?"
+  ],
+  "care_navigation": [
+   "Dermatology or primary care"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [],
+  "rejected_citations": [],
+  "lab_context": [],
+  "reproductive_context": [],
+  "cited_evidence": [],
+  "retrieved_evidence": [],
+  "retrieved_citations": [],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: midlife pattern thinning worth discussing (moderate confidence). Information that would help: Labs not available in this condition.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: MI-IRON-01, MI-THY-01, R-MID-PATTERN-01"
+   },
+   {
+    "step": "citations",
+    "detail": "condition A: evidence withheld, no citations"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "condition A: evidence database not used"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+Overall: 100.00% (97/97)
+  Iron status: 100.00% (6/6)
+  Reproductive history: 100.00% (35/35)
+  Thyroid (hormone + autoimmune): 100.00% (56/56)
+
+Misses: 0

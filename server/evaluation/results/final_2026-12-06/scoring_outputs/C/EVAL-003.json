@@ -1,0 +1,1221 @@
+{
+ "case_id": "EVAL-003",
+ "condition": "C",
+ "split": "held_out",
+ "source": "engine",
+ "blocked_safety_rules": [],
+ "output": {
+  "case_id": "EVAL-003",
+  "condition": "C",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-THY-COMB-01",
+    "domain": "thyroid",
+    "label": "worth discussing",
+    "output_signal": "thyroid_function_strongly_worth_discussing",
+    "confidence": "high",
+    "rationale": [
+     "Reported cold intolerance, with TSH 8.83 outside the population range"
+    ],
+    "evidence_ids": [
+     "EV-THY-01",
+     "EV-THY-03",
+     "EV-THY-07"
+    ],
+    "tests_to_ask": "Free T4; repeat TSH; TPO antibodies",
+    "specialty": "Primary care (endocrinology if persistent)",
+    "advocacy_question": "I have cold intolerance and my TSH was 8.83. Could we review my thyroid results together and decide on next steps?",
+    "uncertainty_note": "'High' means a strong reason to discuss, not a diagnosis."
+   },
+   {
+    "rule_id": "R-IRON-COMB-01",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_strongly_worth_discussing",
+    "confidence": "moderate",
+    "rationale": [
+     "Ferritin 24.9 ng/mL together with reported fatigue"
+    ],
+    "evidence_ids": [
+     "EV-IRON-03",
+     "EV-IRON-04",
+     "EV-IRON-05",
+     "EV-IRON-07"
+    ],
+    "tests_to_ask": "Complete blood count; transferrin saturation",
+    "specialty": "Primary care (gynecology if heavy periods)",
+    "advocacy_question": "My ferritin is 24.9 ng/mL and I have fatigue. Could we talk about why my iron may be low and what follow-up makes sense?",
+    "uncertainty_note": "Rated moderate, not high, until Auerbach 2025 and Munro 2023 are read in full (only their abstracts were read). A strong reason to discuss with a clinician, not a diagnosis. The cause of low ferritin needs a clinician's assessment."
+   },
+   {
+    "rule_id": "R-IRON-LAB-01",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "low_iron_stores_signal",
+    "confidence": "moderate",
+    "rationale": [
+     "Ferritin 24.9 ng/mL is in the 15–25 range"
+    ],
+    "evidence_ids": [
+     "EV-IRON-03",
+     "EV-IRON-04"
+    ],
+    "tests_to_ask": "Complete blood count; transferrin saturation",
+    "specialty": "Primary care",
+    "advocacy_question": "My ferritin was 24.9 ng/mL. Some research uses about 25 as the cut-off for low iron stores in women. Could we talk about what this means for me?",
+    "uncertainty_note": "Threshold derived for women aged 15-49 without inflammation; ferritin can read higher during inflammation. If age >= 50 add UNC-AGE-01."
+   },
+   {
+    "rule_id": "R-THY-LAB-01",
+    "domain": "thyroid",
+    "label": "worth discussing",
+    "output_signal": "tsh_above_population_range",
+    "confidence": "moderate",
+    "rationale": [
+     "TSH 8.83 is above the NHANES 35-44 p97.5 (5.91)"
+    ],
+    "evidence_ids": [
+     "EV-THY-03",
+     "EV-THY-08"
+    ],
+    "tests_to_ask": "Free T4; TPO antibodies; repeat TSH",
+    "specialty": "Primary care (endocrinology if persistent)",
+    "advocacy_question": "My TSH was 8.83, above the range seen in most women my age. Should it be repeated, and should free T4 be checked?",
+    "uncertainty_note": "NHANES percentiles are a population comparison, not the patient's lab range. TSH varies by time of day and season (EV-THY-05)."
+   },
+   {
+    "rule_id": "R-IRON-SYM-02",
+    "domain": "iron",
+    "label": "worth discussing",
+    "output_signal": "iron_status_possible_nonspecific",
+    "confidence": "low",
+    "rationale": [
+     "Reported: fatigue (non-specific)"
+    ],
+    "evidence_ids": [
+     "EV-IRON-04",
+     "EV-IRON-09"
+    ],
+    "tests_to_ask": "Ferritin; complete blood count",
+    "specialty": "Primary care",
+    "advocacy_question": "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms."
+   },
+   {
+    "rule_id": "R-THY-SYM-01",
+    "domain": "thyroid",
+    "label": "worth discussing",
+    "output_signal": "thyroid_function_worth_discussing",
+    "confidence": "low",
+    "rationale": [
+     "Reported: cold intolerance"
+    ],
+    "evidence_ids": [
+     "EV-THY-01",
+     "EV-THY-02",
+     "EV-THY-07"
+    ],
+    "tests_to_ask": "TSH",
+    "specialty": "Primary care",
+    "advocacy_question": "Along with hair loss I've noticed cold intolerance. Could my thyroid be checked with a TSH test?",
+    "uncertainty_note": "Thyroid symptoms are non-specific (about 70% of people with normal thyroid report some)."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-IRON-02",
+    "item": "No complete blood count in the record",
+    "question": "Has a complete blood count been done alongside my ferritin?"
+   }
+  ],
+  "advocacy_questions": [
+   "I have cold intolerance and my TSH was 8.83. Could we review my thyroid results together and decide on next steps?",
+   "My ferritin is 24.9 ng/mL and I have fatigue. Could we talk about why my iron may be low and what follow-up makes sense?",
+   "My ferritin was 24.9 ng/mL. Some research uses about 25 as the cut-off for low iron stores in women. Could we talk about what this means for me?",
+   "My TSH was 8.83, above the range seen in most women my age. Should it be repeated, and should free T4 be checked?",
+   "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
+   "Along with hair loss I've noticed cold intolerance. Could my thyroid be checked with a TSH test?",
+   "Has a complete blood count been done alongside my ferritin?"
+  ],
+  "care_navigation": [
+   "Primary care (endocrinology if persistent)",
+   "Primary care (gynecology if heavy periods)",
+   "Primary care"
+  ],
+  "out_of_scope": [],
+  "not_assessed": [],
+  "verified_citations": [
+   {
+    "evidence_id": "EV-THY-01",
+    "cited_for": "R-THY-COMB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-03",
+    "cited_for": "R-THY-COMB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-07",
+    "cited_for": "R-THY-COMB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-IRON-03",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-04",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-05",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-07",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-03",
+    "cited_for": "R-IRON-LAB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-04",
+    "cited_for": "R-IRON-LAB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-THY-03",
+    "cited_for": "R-THY-LAB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-08",
+    "cited_for": "R-THY-LAB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-IRON-04",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-THY-01",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-02",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-07",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   }
+  ],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.46,
+    "p97_5": 5.91,
+    "value": 8.83,
+    "position": "above",
+    "text": "TSH: 8.83 mIU/L. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.46 to 5.91 mIU/L; this result is above that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.59,
+    "p97_5": 1.06,
+    "value": 0.89,
+    "position": "within",
+    "text": "Free T4: 0.89 ng/dL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.59 to 1.06 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.18,
+    "p97_5": 68.12,
+    "value": 26.6,
+    "position": "within",
+    "text": "TPO antibodies: 26.6 IU/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 68.12 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 0.6,
+    "p97_5": 12.43,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 12.43 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "35-44",
+    "p2_5": 6.69,
+    "p97_5": 246.85,
+    "value": 24.9,
+    "position": "within",
+    "text": "Ferritin: 24.9 ng/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 6.69 to 246.85 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
+  "cited_evidence": [
+   {
+    "evidence_id": "EV-THY-01",
+    "citation": "Chaker L, Bianco AC, Jonklaas J, Peeters RP. Hypothyroidism. Lancet. 2017;390(10101):1550-1562.",
+    "identifier": "DOI:10.1016/S0140-6736(17)30703-1; PMID:28336049",
+    "claim": "The most common symptoms of hypothyroidism in adults are fatigue, lethargy, cold intolerance, weight gain, constipation, voice change and dry skin; hair loss is listed under skin and hair.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Hypothyroidism",
+    "journal": "Lancet",
+    "year": 2017,
+    "url": "https://doi.org/10.1016/S0140-6736(17)30703-1",
+    "summary_text": "This Lancet Seminar is an expert narrative review of adult hypothyroidism; it presents no new patient data. The authors explain that the condition is defined mainly by blood tests: TSH above its reference range with free thyroxine low (overt) or normal (subclinical). Those ranges are statistical cut-offs from apparently healthy people, differ by age, sex and ethnicity, and ignore symptoms. Tiredness and feeling cold are among the commonest complaints; hair loss appears under skin and hair in the symptom table. Symptoms are non-specific: in one case-control study, 15% of people with autoimmune hypothyroidism had at most one symptom, while 70% of euthyroid controls reported thyroid-type complaints. About 11% of people in the general population have raised TPO antibodies. TSH runs higher in the evening and in winter and spring; high biotin intake can distort results; perimenopause may explain lingering complaints in well-controlled treated patients. Limitation: the authors searched three databases but picked studies by their own judgement, without pooling results. In this app it is cited for these symptom, test-definition, antibody, timing and interference points.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "thyroid_function_strongly_worth_discussing",
+     "thyroid_function_worth_discussing"
+    ]
+   },
+   {
+    "evidence_id": "EV-THY-03",
+    "citation": "Chaker L, Bianco AC, Jonklaas J, Peeters RP. Hypothyroidism. Lancet. 2017;390(10101):1550-1562.",
+    "identifier": "DOI:10.1016/S0140-6736(17)30703-1; PMID:28336049",
+    "claim": "Primary hypothyroidism is defined biochemically: TSH above the reference range with free T4 below it (overt), or TSH above range with free T4 within range (subclinical). Reference ranges are statistical (2.5th-97.5th percentile of a healthy population), vary with age, sex and ethnicity, and do not reflect symptoms.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Hypothyroidism",
+    "journal": "Lancet",
+    "year": 2017,
+    "url": "https://doi.org/10.1016/S0140-6736(17)30703-1",
+    "summary_text": "This Lancet Seminar is an expert narrative review of adult hypothyroidism; it presents no new patient data. The authors explain that the condition is defined mainly by blood tests: TSH above its reference range with free thyroxine low (overt) or normal (subclinical). Those ranges are statistical cut-offs from apparently healthy people, differ by age, sex and ethnicity, and ignore symptoms. Tiredness and feeling cold are among the commonest complaints; hair loss appears under skin and hair in the symptom table. Symptoms are non-specific: in one case-control study, 15% of people with autoimmune hypothyroidism had at most one symptom, while 70% of euthyroid controls reported thyroid-type complaints. About 11% of people in the general population have raised TPO antibodies. TSH runs higher in the evening and in winter and spring; high biotin intake can distort results; perimenopause may explain lingering complaints in well-controlled treated patients. Limitation: the authors searched three databases but picked studies by their own judgement, without pooling results. In this app it is cited for these symptom, test-definition, antibody, timing and interference points.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "thyroid_function_strongly_worth_discussing",
+     "tsh_above_population_range"
+    ]
+   },
+   {
+    "evidence_id": "EV-THY-07",
+    "citation": "Owecka B, Tomaszewska A, Dobrzeniecki K, Owecki M. The Hormonal Background of Hair Loss in Non-Scarring Alopecias. Biomedicines. 2024;12(3):513.",
+    "identifier": "DOI:10.3390/biomedicines12030513; PMID:38540126",
+    "claim": "Thyroid hormones are needed for normal hair follicle growth; hair loss is seen in both hypothyroidism and hyperthyroidism. Autoimmune thyroid disease is more common in people with alopecia areata.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "The Hormonal Background of Hair Loss in Non-Scarring Alopecias",
+    "journal": "Biomedicines",
+    "year": 2024,
+    "url": "https://doi.org/10.3390/biomedicines12030513",
+    "summary_text": "This narrative review gathers published research on how hormones shape the hair growth cycle and contribute to non-scarring hair loss; it reports no new patient data and describes no search method. It covers androgens, oestrogens, stress hormones, growth hormone and thyroid hormones. For the thyroid, the authors describe thyroid hormones as necessary for normal follicle growth, acting on both the growth (anagen) and resting (telogen) phases. Hair loss occurs with both underactive and overactive thyroid function, through different mechanisms. People with alopecia areata more often have autoimmune thyroid conditions, such as Hashimoto's or Graves' disease, and more often carry anti-thyroid antibodies, than controls. Telogen effluvium, by contrast, is tied to circulating thyroid hormone levels rather than autoimmunity. A gap in the evidence the authors themselves note: in female pattern hair loss, it remains unclear whether the frequent thyroid disease is incidental or part of the cause, and more evidence is needed. In this app it is cited for the link between thyroid function, autoimmune thyroid disease and hair loss, including alopecia areata.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "thyroid_function_strongly_worth_discussing",
+     "thyroid_function_worth_discussing"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-03",
+    "citation": "Mei Z, Addo OY, Jefferds ME, Sharma AJ, Flores-Ayala RC, Brittenham GM. Physiologically based serum ferritin thresholds for iron deficiency in children and non-pregnant women: a US NHANES serial cross-sectional study. Lancet Haematol. 2021;8(8):e572-e582.",
+    "identifier": "DOI:10.1016/S2352-3026(21)00168-X; PMID:34329578",
+    "claim": "Using NHANES data, a physiologically based serum ferritin threshold for iron deficiency in non-pregnant women aged 15-49 is about 25 ug/L (= ng/mL), higher than the WHO expert-opinion threshold of <15 ug/L.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Physiologically based serum ferritin thresholds for iron deficiency in children and non-pregnant women: a US NHANES serial cross-sectional study",
+    "journal": "Lancet Haematol",
+    "year": 2021,
+    "url": "https://doi.org/10.1016/S2352-3026(21)00168-X",
+    "summary_text": "This study asked at what serum ferritin level the body starts running short of iron for making red blood cells, instead of relying on the WHO cut-offs, which rest on expert opinion. The authors used a serial cross-sectional design drawing on US NHANES data from 2003–06, 2007–10 and 2015–18. After removing people with signs of infection, very high ferritin, or (in women) inflammation or possible liver disease, they analysed 7498 non-pregnant women aged 15–49 and 2569 young children. For each ferritin level they followed haemoglobin and soluble transferrin receptor, two separate markers of iron-limited red cell production. In women, both markers turned at roughly 25 μg/L, above the WHO cut-off of under 15 μg/L. The transferrin-receptor turning point was lower in women aged 15–19 than in those aged 20–49. The authors state a limitation: only US data were examined, so the thresholds need checking in other healthy populations. In this app it is cited for the ferritin ranges behind its iron signals, including the very-low-ferritin safety prompt and age-related threshold uncertainty.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing",
+     "low_iron_stores_signal"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-04",
+    "citation": "Auerbach M, DeLoughery TG, Tirnauer JS. Iron Deficiency in Adults: A Review. JAMA. 2025;333(20):1813-1823.",
+    "identifier": "DOI:10.1001/jama.2025.0452; PMID:40159291",
+    "claim": "Iron deficiency is typically identified by ferritin <30 ng/mL in people without inflammatory conditions, or transferrin saturation <20%. Common causes include menstrual bleeding and low dietary iron. Testing should be considered with risk factors such as heavy menstrual bleeding; fatigue is a recognized symptom.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Iron Deficiency in Adults: A Review",
+    "journal": "JAMA",
+    "year": 2025,
+    "url": "https://doi.org/10.1001/jama.2025.0452",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing",
+     "low_iron_stores_signal",
+     "iron_status_possible_nonspecific"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-05",
+    "citation": "Munro MG, Mast AE, Powers JM, et al. The relationship between heavy menstrual bleeding, iron deficiency, and iron deficiency anemia. Am J Obstet Gynecol. 2023;229(1):1-9.",
+    "identifier": "DOI:10.1016/j.ajog.2023.01.017; PMID:36706856",
+    "claim": "Heavy menstrual bleeding is highly prevalent in reproductive-aged women and is a major contributor to iron deficiency and iron-deficiency anemia; both are often normalized and under-recognized.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "The relationship between heavy menstrual bleeding, iron deficiency, and iron deficiency anemia",
+    "journal": "Am J Obstet Gynecol",
+    "year": 2023,
+    "url": "https://doi.org/10.1016/j.ajog.2023.01.017",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-07",
+    "citation": "Karakoyun O, Ayhan E, Yildiz I. Retrospective Review of 2851 Female Patients With Telogen Effluvium: A Single-Center Experience. J Cosmet Dermatol. 2025;24(2):e70037.",
+    "identifier": "DOI:10.1111/jocd.70037; PMID:39950230",
+    "claim": "Among women diagnosed with telogen effluvium who had ferritin tested (n=2,413), 46.5% had ferritin below the lab's reference range; ferritin deficiency was concentrated in ages 18-45. TSH was outside range in only about 3.5% of those tested.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Retrospective Review of 2851 Female Patients With Telogen Effluvium: A Single-Center Experience",
+    "journal": "J Cosmet Dermatol",
+    "year": 2025,
+    "url": "https://doi.org/10.1111/jocd.70037",
+    "summary_text": "This single-centre study looked at routine blood test results in women diagnosed with telogen effluvium, a common type of diffuse, non-scarring hair shedding. Researchers at Dicle University looked back through the records of 2851 female patients seen at one university dermatology clinic between 2010 and 2024; most (83.5%) were aged 18 to 45. Of the 2413 women who had ferritin measured, 1123 (46.5%) were below the laboratory reference range, most of them (961) in women aged 18 to 45, the age group that made up most of the sample. Low haemoglobin was less frequent, seen in 317 of 2496 tested. TSH was below range in 29 and above range in 63 of the 2606 women tested. A key limitation, evident from the design, is that there was no comparison group of women without hair loss, so the study shows how often results were abnormal but cannot show that they caused the shedding. In this app it is cited for the signal that iron status is strongly worth discussing.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_strongly_worth_discussing"
+    ]
+   },
+   {
+    "evidence_id": "EV-THY-08",
+    "citation": "Garber JR, Cobin RH, Gharib H, et al. Clinical practice guidelines for hypothyroidism in adults: cosponsored by AACE and ATA. Endocr Pract. 2012;18(6):988-1028.",
+    "identifier": "DOI:10.4158/EP12280.GL; PMID:23246686",
+    "claim": "Joint AACE/ATA guideline: serum TSH is the single best screening test for primary thyroid dysfunction.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Clinical practice guidelines for hypothyroidism in adults: cosponsored by AACE and ATA",
+    "journal": "Endocr Pract",
+    "year": 2012,
+    "url": "https://doi.org/10.4158/EP12280.GL",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "tsh_above_population_range"
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-09",
+    "citation": "Shamiya S, Robb C, Gupta SD, Matelski J, Walsh C, Murji A. Symptoms of Non-anemic Iron Deficiency Among Women of Reproductive Age: A Systematic Review and Meta-Analysis. J Obstet Gynaecol Can. 2026:103568.",
+    "identifier": "DOI:10.1016/j.jogc.2026.103568; PMID:43098267",
+    "claim": "Non-anemic iron deficiency in women of reproductive age may be linked to symptoms such as fatigue, reduced exercise capacity and hair loss, but the evidence is limited and definitions of iron deficiency vary (ferritin cut-offs from <12 to <50 ug/L).",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Symptoms of Non-anemic Iron Deficiency Among Women of Reproductive Age: A Systematic Review and Meta-Analysis",
+    "journal": "J Obstet Gynaecol Can",
+    "year": 2026,
+    "url": "https://doi.org/10.1016/j.jogc.2026.103568",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "iron_status_possible_nonspecific"
+    ]
+   },
+   {
+    "evidence_id": "EV-THY-02",
+    "citation": "Chaker L, Bianco AC, Jonklaas J, Peeters RP. Hypothyroidism. Lancet. 2017;390(10101):1550-1562.",
+    "identifier": "DOI:10.1016/S0140-6736(17)30703-1; PMID:28336049",
+    "claim": "Hypothyroid symptoms are non-specific: about 15% of people with autoimmune hypothyroidism report no or one symptom, while about 70% of people with normal thyroid function report one or more thyroid-type complaints.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Hypothyroidism",
+    "journal": "Lancet",
+    "year": 2017,
+    "url": "https://doi.org/10.1016/S0140-6736(17)30703-1",
+    "summary_text": "This Lancet Seminar is an expert narrative review of adult hypothyroidism; it presents no new patient data. The authors explain that the condition is defined mainly by blood tests: TSH above its reference range with free thyroxine low (overt) or normal (subclinical). Those ranges are statistical cut-offs from apparently healthy people, differ by age, sex and ethnicity, and ignore symptoms. Tiredness and feeling cold are among the commonest complaints; hair loss appears under skin and hair in the symptom table. Symptoms are non-specific: in one case-control study, 15% of people with autoimmune hypothyroidism had at most one symptom, while 70% of euthyroid controls reported thyroid-type complaints. About 11% of people in the general population have raised TPO antibodies. TSH runs higher in the evening and in winter and spring; high biotin intake can distort results; perimenopause may explain lingering complaints in well-controlled treated patients. Limitation: the authors searched three databases but picked studies by their own judgement, without pooling results. In this app it is cited for these symptom, test-definition, antibody, timing and interference points.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "thyroid_function_worth_discussing"
+    ]
+   }
+  ],
+  "retrieved_evidence": [
+   {
+    "evidence_id": "EV-XD-07",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Maldonado-Araque C, Valdés S, Lago-Sampedro A, et al. Iron deficiency is associated with Hypothyroxinemia and Hypotriiodothyroninemia in the Spanish general adult population: Di@bet.es study. Sci Rep. 2018;8:6571. PMID: 29700318; DOI: 10.1038/s41598-018-24352-9",
+    "link": "https://doi.org/10.1038/s41598-018-24352-9",
+    "claim": "In 3,846 adults without thyroid disease, ferritin below 30 ug/L was linked to lower free T4 and T3 levels, but not to TSH.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "cross_domain",
+    "domains_linked": [
+     "iron",
+     "thyroid",
+     "midlife"
+    ],
+    "group": "cross_domain",
+    "score": 7,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "LAB_FREE_T4",
+     "LAB_TSH (outside her NHANES range)"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-015",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "< 30 ug/L",
+      "her_value": "Ferritin 24.9 ng/mL",
+      "applies_when": "Adults without thyroid disease (association with low FT4/FT3)"
+     }
+    ],
+    "supports": [
+     "thyroid_function_strongly_worth_discussing",
+     "iron_status_strongly_worth_discussing",
+     "low_iron_stores_signal",
+     "tsh_above_population_range",
+     "iron_status_possible_nonspecific",
+     "thyroid_function_worth_discussing"
+    ],
+    "related": [
+     {
+      "evidence_id": "EV-THY-12",
+      "relation": "cross_domain_link",
+      "note": "Low ferritin associated with low FT4/FT3, not TSH"
+     }
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-46",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Bilik L, Kokcam I, Esen M. Evaluation of the relationship of digital phototrichogram findings of patients with diffuse hair loss with blood TSH, ferritin and vitamin B12 levels. North Clin Istanb. 2024. PMID: 38357319; DOI: 10.14744/nci.2023.33269",
+    "link": "https://doi.org/10.14744/nci.2023.33269",
+    "claim": "In 108 women with diffuse hair loss, ferritin below 40 ng/mL was linked to a higher proportion of hairs in the shedding phase (23% vs 20%).",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp",
+     "thyroid"
+    ],
+    "group": "cross_domain",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_THIN"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-014",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "< 40 ug/L",
+      "her_value": "Ferritin 24.9 ng/mL",
+      "applies_when": "Women with diffuse hair loss"
+     }
+    ],
+    "supports": [
+     "thyroid_function_strongly_worth_discussing",
+     "iron_status_strongly_worth_discussing",
+     "low_iron_stores_signal",
+     "tsh_above_population_range",
+     "iron_status_possible_nonspecific",
+     "thyroid_function_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-XD-10",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Güngör Semiz G, Hekimsoy Z. Menstrual Cycle Characteristics in Women With and Without Thyroid Disease. Cureus. 2024;16(6):e62724. PMID: 39036195; DOI: 10.7759/cureus.62724",
+    "link": "https://doi.org/10.7759/cureus.62724",
+    "claim": "In women of reproductive age, overt hypothyroidism was linked to heavier periods (33% vs 6% of controls); iron levels were not measured.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "cross_domain",
+    "domains_linked": [
+     "thyroid",
+     "iron",
+     "midlife"
+    ],
+    "group": "cross_domain",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_TSH (outside her NHANES range)"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "thyroid_function_strongly_worth_discussing",
+     "iron_status_strongly_worth_discussing",
+     "low_iron_stores_signal",
+     "tsh_above_population_range",
+     "iron_status_possible_nonspecific",
+     "thyroid_function_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 suggests a serum ferritin of 30 ng/mL or less, rather than 15, to diagnose iron deficiency in adults, including menstruating women (conditional, low certainty).",
+    "type": "diagnostic_threshold",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron"
+    ],
+    "group": "iron",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "STAGE_MENSTRUATING"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-001",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "<= 30 ug/L",
+      "her_value": "Ferritin 24.9 ng/mL",
+      "applies_when": "Adults incl. menstruating; no inflammation"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "low_iron_stores_signal",
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 notes that ferritin up to 50 ng/mL can indicate iron deficiency in people with symptoms or ongoing risk factors, and lists diffuse non-scarring hair loss as a sign.",
+    "type": "diagnostic_threshold",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_THIN"
+    ],
+    "threshold_matches": [
+     {
+      "threshold_id": "TH-002",
+      "kind": "lab",
+      "biomarker": "Ferritin",
+      "threshold": "<= 50 ug/L",
+      "her_value": "Ferritin 24.9 ng/mL",
+      "applies_when": "Symptoms of iron deficiency or ongoing risk factors"
+     }
+    ],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "low_iron_stores_signal",
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-01",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Treister-Goltzman Y, Peleg R. Iron Deficiency and Nonscarring Alopecia in Women: Systematic Review and Meta-Analysis. Skin Appendage Disord. 2022. PMID: 35415182; DOI: 10.1159/000519952",
+    "link": "https://doi.org/10.1159/000519952",
+    "claim": "A meta-analysis of 18 case-control studies found lower average ferritin in women with non-scarring hair loss than in controls, with very high variation between studies.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron",
+     "hair_scalp"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "LAB_FERRITIN",
+     "HAIR_DIFFUSE_THIN"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "low_iron_stores_signal",
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-IRON-13",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Powers JM, et al. American Society of Hematology 2026 guidelines for diagnosis of iron deficiency. Blood Adv. 2026. PMID: 42747316; DOI: 10.1182/bloodadvances.2025015950",
+    "link": "https://doi.org/10.1182/bloodadvances.2025015950",
+    "claim": "ASH 2026 recommends taking a detailed menstrual history when assessing iron deficiency in people who menstruate (good practice statement).",
+    "type": "guideline_recommendation",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "STAGE_MENSTRUATING",
+     "LAB_FERRITIN"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "low_iron_stores_signal",
+     "iron_status_possible_nonspecific"
+    ],
+    "related": [
+     {
+      "evidence_id": "EV-MID-34",
+      "relation": "cross_domain_link",
+      "note": "Transition bleeding relevant to iron assessment (synthesis note, not measured in H-010)"
+     }
+    ]
+   },
+   {
+    "evidence_id": "EV-IRON-31",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Beatrix J, Piales C, Berland P, et al. Non-anemic iron deficiency: correlations between symptoms and iron status parameters. Eur J Clin Nutr. 2022. PMID: 34811510; DOI: 10.1038/s41430-021-01047-5",
+    "link": "https://doi.org/10.1038/s41430-021-01047-5",
+    "claim": "In 554 non-anaemic menstruating women, fatigue was not linked to ferritin at any cut-off studied.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "iron",
+    "domains_linked": [
+     "iron"
+    ],
+    "group": "iron",
+    "score": 2,
+    "matched_concepts": [
+     "SYM_FATIGUE",
+     "LAB_FERRITIN"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "iron_status_strongly_worth_discussing",
+     "low_iron_stores_signal",
+     "iron_status_possible_nonspecific"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-02",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Carlé A, Karmisholt JS, Knudsen N, et al. Does Subclinical Hypothyroidism Add Any Symptoms? Evidence from a Danish Population-Based Study. Am J Med. 2021. PMID: 33872585; DOI: 10.1016/j.amjmed.2021.03.009",
+    "link": "https://doi.org/10.1016/j.amjmed.2021.03.009",
+    "claim": "Hypothyroid-type symptoms are non-specific: people with subclinical hypothyroidism report no more of them than people with normal thyroid tests.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid"
+    ],
+    "group": "thyroid",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_TSH (outside her NHANES range)",
+     "SYM_FATIGUE",
+     "SYM_DRY_SKIN",
+     "SYM_COLD_INTOL"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "thyroid_function_strongly_worth_discussing",
+     "tsh_above_population_range",
+     "thyroid_function_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-21",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Garber JR, Cobin RH, Gharib H, et al. Clinical practice guidelines for hypothyroidism in adults: cosponsored by the American Association of Clinical Endocrinologists and the American Thyroid Association. Endocr Pract. 2012. PMID: 23246686; DOI: 10.4158/EP12280.GL",
+    "link": "https://doi.org/10.4158/EP12280.GL",
+    "claim": "AACE/ATA 2012 advises against diagnosing hypothyroidism from symptom scores alone.",
+    "type": "guideline_recommendation",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid"
+    ],
+    "group": "thyroid",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_TSH (outside her NHANES range)",
+     "SYM_FATIGUE",
+     "SYM_COLD_INTOL",
+     "SYM_DRY_SKIN"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "thyroid_function_strongly_worth_discussing",
+     "tsh_above_population_range",
+     "thyroid_function_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-33",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Carlé A, Pedersen IB, Knudsen N, et al. Hypothyroid symptoms and the likelihood of overt thyroid failure: a population-based case-control study. Eur J Endocrinol. 2014. PMID: 25305308; DOI: 10.1530/EJE-14-0481",
+    "link": "https://doi.org/10.1530/EJE-14-0481",
+    "claim": "In newly diagnosed overt hypothyroidism, hair loss was reported more often than by controls (30% vs 9%), alongside tiredness and dry skin.",
+    "type": "association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid",
+     "hair_scalp"
+    ],
+    "group": "thyroid",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_TSH (outside her NHANES range)",
+     "HAIR_DIFFUSE_THIN",
+     "SYM_FATIGUE",
+     "SYM_DRY_SKIN"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "thyroid_function_strongly_worth_discussing",
+     "tsh_above_population_range",
+     "thyroid_function_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-34",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Carlé A, Pedersen IB, Knudsen N, et al. Hypothyroid symptoms and the likelihood of overt thyroid failure: a population-based case-control study. Eur J Endocrinol. 2014. PMID: 25305308; DOI: 10.1530/EJE-14-0481",
+    "link": "https://doi.org/10.1530/EJE-14-0481",
+    "claim": "In a Danish case-control study, the more hypothyroid symptoms a person had, the more likely overt hypothyroidism was; single symptoms were weak signals.",
+    "type": "diagnostic_accuracy",
+    "output_scope": "clinician_only",
+    "clinician_only": true,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid"
+    ],
+    "group": "thyroid",
+    "score": 5,
+    "matched_concepts": [
+     "LAB_TSH (outside her NHANES range)",
+     "SYM_FATIGUE",
+     "SYM_COLD_INTOL",
+     "SYM_DRY_SKIN"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "thyroid_function_strongly_worth_discussing",
+     "tsh_above_population_range",
+     "thyroid_function_worth_discussing"
+    ],
+    "related": []
+   },
+   {
+    "evidence_id": "EV-THY-37",
+    "source": "Evidence DB v0.1.1",
+    "status": "DRAFT: awaiting human and clinical approval",
+    "citation": "Bilik L, Kokcam I, Esen M. Evaluation of the relationship of digital phototrichogram findings of patients with diffuse hair loss with blood TSH, ferritin and vitamin B12 levels. North Clin Istanb. 2024. PMID: 38357319; DOI: 10.14744/nci.2023.33269",
+    "link": "https://doi.org/10.14744/nci.2023.33269",
+    "claim": "In 108 women with diffuse hair loss and mostly normal thyroid tests, TSH and thyroid hormone levels did not track shedding or hair density.",
+    "type": "null_association",
+    "output_scope": "patient_and_clinician",
+    "clinician_only": false,
+    "domain_primary": "thyroid",
+    "domains_linked": [
+     "thyroid",
+     "hair_scalp"
+    ],
+    "group": "thyroid",
+    "score": 4,
+    "matched_concepts": [
+     "LAB_TSH (outside her NHANES range)",
+     "LAB_FREE_T4",
+     "HAIR_DIFFUSE_THIN"
+    ],
+    "threshold_matches": [],
+    "supports": [
+     "thyroid_function_strongly_worth_discussing",
+     "tsh_above_population_range",
+     "thyroid_function_worth_discussing"
+    ],
+    "related": []
+   }
+  ],
+  "retrieved_citations": [
+   {
+    "evidence_id": "EV-XD-07",
+    "cited_for": "R-THY-COMB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-XD-07",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-XD-07",
+    "cited_for": "R-IRON-LAB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-XD-07",
+    "cited_for": "R-THY-LAB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-XD-07",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-XD-07",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-IRON-46",
+    "cited_for": "R-THY-COMB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-IRON-46",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-46",
+    "cited_for": "R-IRON-LAB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-46",
+    "cited_for": "R-THY-LAB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-IRON-46",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-46",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-XD-10",
+    "cited_for": "R-THY-COMB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-XD-10",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-XD-10",
+    "cited_for": "R-IRON-LAB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-XD-10",
+    "cited_for": "R-THY-LAB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-XD-10",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-XD-10",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "cited_for": "R-IRON-LAB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-10",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "cited_for": "R-IRON-LAB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-11",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-01",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-01",
+    "cited_for": "R-IRON-LAB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-01",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-13",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-13",
+    "cited_for": "R-IRON-LAB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-13",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-31",
+    "cited_for": "R-IRON-COMB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-31",
+    "cited_for": "R-IRON-LAB-01",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-IRON-31",
+    "cited_for": "R-IRON-SYM-02",
+    "domain": "iron"
+   },
+   {
+    "evidence_id": "EV-THY-02",
+    "cited_for": "R-THY-COMB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-02",
+    "cited_for": "R-THY-LAB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-02",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-21",
+    "cited_for": "R-THY-COMB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-21",
+    "cited_for": "R-THY-LAB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-21",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-33",
+    "cited_for": "R-THY-COMB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-33",
+    "cited_for": "R-THY-LAB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-33",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-34",
+    "cited_for": "R-THY-COMB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-34",
+    "cited_for": "R-THY-LAB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-34",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-37",
+    "cited_for": "R-THY-COMB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-37",
+    "cited_for": "R-THY-LAB-01",
+    "domain": "thyroid"
+   },
+   {
+    "evidence_id": "EV-THY-37",
+    "cited_for": "R-THY-SYM-01",
+    "domain": "thyroid"
+   }
+  ],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: thyroid function strongly worth discussing (high confidence); iron status strongly worth discussing (moderate confidence); low iron stores signal (moderate confidence); tsh above population range (moderate confidence); iron status possible nonspecific (low confidence); thyroid function worth discussing (low confidence). Information that would help: No complete blood count in the record.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-IRON-SYM-02, R-IRON-LAB-01, R-IRON-COMB-01, MI-IRON-02, R-THY-SYM-01, R-THY-LAB-01, R-THY-COMB-01"
+   },
+   {
+    "step": "citations",
+    "detail": "16 verified, 0 rejected"
+   },
+   {
+    "step": "evidence_db",
+    "detail": "13 rows (cross-domain 3, iron 5, thyroid 5, midlife 0) from 22 candidates; 48 citations verified, 0 rejected"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ }
+}

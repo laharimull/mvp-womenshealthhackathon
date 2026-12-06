@@ -14,7 +14,7 @@
     "domain": "iron",
     "label": "worth discussing",
     "output_signal": "iron_status_possible_nonspecific",
-    "confidence": "low",
+    "confidence": "moderate",
     "rationale": [
      "Reported: fatigue (non-specific)"
     ],
@@ -25,7 +25,59 @@
     "tests_to_ask": "Ferritin; complete blood count",
     "specialty": "Primary care",
     "advocacy_question": "I've had fatigue along with hair shedding. Would checking ferritin help rule iron in or out?",
-    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms."
+    "uncertainty_note": "Fatigue is non-specific: it also fits thyroid and midlife signals. A thyroid review (Chaker 2017, EV-THY-06) notes that perimenopause can mimic hypothyroid symptoms.",
+    "confidence_adjustment": {
+     "before": "low",
+     "adjustment": "raised",
+     "reason": "supported by a guideline or full-text review (EV-IRON-09, EV-IRON-01, EV-IRON-10)",
+     "evidence": [
+      {
+       "evidence_id": "EV-IRON-04",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-09",
+       "source": "evidence.csv",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-XD-23",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-46",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-09",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-29",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-30",
+       "source": "Evidence DB v0.1.1",
+       "strength": "weak"
+      },
+      {
+       "evidence_id": "EV-IRON-01",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      },
+      {
+       "evidence_id": "EV-IRON-10",
+       "source": "Evidence DB v0.1.1",
+       "strength": "strong"
+      }
+     ]
+    }
    }
   ],
   "safety_flags": [],
@@ -539,10 +591,11 @@
     "domain": "iron"
    }
   ],
+  "suggested_considerations": [],
   "data_gaps": [],
   "validation_messages": [],
   "boundary_violations": [],
-  "narrative": "Possible areas worth discussing with a clinician: iron status possible nonspecific (low confidence).",
+  "narrative": "Possible areas worth discussing with a clinician: iron status possible nonspecific (moderate confidence).",
   "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
   "trace": [
    {
@@ -560,6 +613,14 @@
    {
     "step": "evidence_db",
     "detail": "12 rows (cross-domain 2, iron 5, thyroid 5, midlife 0) from 23 candidates; 7 citations verified, 0 rejected"
+   },
+   {
+    "step": "confidence",
+    "detail": "adjusted by evidence: R-IRON-SYM-02 low -> moderate"
+   },
+   {
+    "step": "suggested",
+    "detail": "no consideration suggested by evidence"
    },
    {
     "step": "boundaries",

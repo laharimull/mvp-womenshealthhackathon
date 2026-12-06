@@ -6,7 +6,7 @@ export type Condition = 'A' | 'B' | 'C' | 'D';
 export const CONDITION_INFO: Record<Condition, { name: string; detail: string }> = {
   A: { name: 'A · Symptoms only', detail: 'Symptoms and demographics; labs and evidence withheld' },
   B: { name: 'B · Data + rules', detail: 'Integrated patient data and clinical rules; no evidence' },
-  C: { name: 'C · Data + rules + evidence', detail: 'Full engine with curated, verified evidence' },
+  C: { name: 'C · B + evidence that adjusts conclusions', detail: 'Full engine; evidence moves each signal\'s confidence one step and can suggest low-confidence considerations (design choices, not tuned)' },
   D: { name: 'D · General-purpose Claude', detail: 'Same data and evidence text, no rules, safety module or boundaries' },
 };
 
