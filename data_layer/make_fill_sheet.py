@@ -1,4 +1,4 @@
-"""Make the answer-key fill sheet for the clinician reviewers.
+"""Make the answer-key fill sheet, filled blind by a team member (clinician review is the next step).
 
     python data_layer/make_fill_sheet.py           writes answer_key/fill_sheet.csv (and fill_sheet.xlsx if openpyxl
                                                    is installed); refuses if either already exists

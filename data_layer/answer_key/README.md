@@ -9,11 +9,11 @@ read it, and only with `SCORING_ANSWER_KEY=1`: `score_cdc.py` (CDC gold standard
 | `cdc_gold_standard.csv` | `build.py` (regenerated on every rebuild) | Expected value, unit and status for each CDC record |
 | `synthetic_answer_key.csv` | `build.py` (regenerated on every rebuild) | Design intent, urgent flag and NHANES donor details per synthetic case. Its empty `expected_considerations` / `expected_urgent_flags` columns are **not used**: fill in `fill_sheet` instead. |
 | `ai_draft_answer_key.csv` | Added by hand 2026-12-06, **unchanged** from the file delivered (SHA-256 `197c76ca…0986126`) | **An AI-drafted key** for the 18 synthetic cases: not blind, not clinician-reviewed. Scored with `--key ai_draft`. Checked by the scorer (`--check`): 18 rows, every code in `consideration_codes.csv`, every urgent flag a red-flag concept or `none`. Never edit it to fix a problem: report it. |
-| `fill_sheet.csv`, `fill_sheet.xlsx` | `make_fill_sheet.py` (once; never overwritten without `--force`) | **The clinicians' answer key.** One row per synthetic case (5 development, 13 held out), built only from the condition B-D bundle: age, life stage, her own words, labs (value, unit, status) and reproductive answers. |
+| `fill_sheet.csv`, `fill_sheet.xlsx` | `make_fill_sheet.py` (once; never overwritten without `--force`) | **The blind answer key**, filled by a team member (not clinician-reviewed; clinician review is the next step). One row per synthetic case (5 development, 13 held out), built only from the condition B-D bundle: age, life stage, her own words, labs (value, unit, status) and reproductive answers. |
 
 `build.py` replaces only its two files here; the fill sheet and this README survive a rebuild.
 
-## How to fill in the sheet (Natalie and the clinician)
+## How to fill in the sheet (a team member, filling blind)
 
 **Fill it blind, from the case only.** Read each row as if she had just told you this and handed you these results.
 **Never look at engine output, the app's signal profile or brief, `rules.csv`, `signal_codes.csv` or the evidence
@@ -46,8 +46,8 @@ A row with both columns blank is skipped by the scorer and counted as "key still
 | `SCALP_REVIEW` | The scalp should be examined by a clinician (patchy loss, redness, pain, scaling, receding hairline, or no scalp exam on record) |
 | `MISSING_DATA` | Information needed to assess her is missing or unclear (a lab not done, a unit unclear, contraception or pregnancy status unknown) |
 
-**Urgent flags** (red-flag concepts in `data_layer/concepts/concepts.csv`; the list itself is a DRAFT that needs
-clinician confirmation):
+**Urgent flags** (red-flag concepts in `data_layer/concepts/concepts.csv`; the list itself is a DRAFT, not
+clinician-reviewed; clinician review is the next step):
 
 | Concept ID | Meaning |
 | --- | --- |

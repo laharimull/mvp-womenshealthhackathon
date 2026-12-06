@@ -59,7 +59,7 @@ export function claudeReviewer(k: Knowledge, catalogRedFlags: { concept_id: stri
       }),
       betaZodTool({
         name: "list_red_flag_concepts",
-        description: "Lists the concepts the team marked as red-flag candidates (draft, pending clinician confirmation).",
+        description: "Lists the concepts the team marked as red-flag candidates (draft, not reviewed by a clinician).",
         inputSchema: z.object({}),
         run: async () => {
           calls.push("list_red_flag_concepts()");

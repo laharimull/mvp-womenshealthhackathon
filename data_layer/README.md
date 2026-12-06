@@ -24,7 +24,7 @@ Python 3.10+ and pandas only.
 | `bundles/condition_A/{development,held_out}/` | 18 synthetic cases, **patient + patient_reported only** (no labs, reproductive history or timeline), with concepts of those types only |
 | `bundles/condition_BCD/{development,held_out}/` | 18 synthetic cases, full record (same JSON as `records/`, including `data_completeness`) |
 | `answer_key/synthetic_answer_key.csv` | Per synthetic case: the design intent, urgent flag, NHANES source people and selection criteria, moved **out** of the records. Its empty `expected_considerations` and `expected_urgent_flags` columns are not used: clinicians fill `fill_sheet` instead. |
-| `answer_key/fill_sheet.csv`, `fill_sheet.xlsx`, `README.md` | **The clinicians' answer key** for the synthetic cases, made once by `make_fill_sheet.py` from the condition B-D bundles, with empty `expected_considerations`, `expected_urgent_flags`, `reviewer`, `notes`. Fill instructions are in `answer_key/README.md`. `build.py` never deletes these. |
+| `answer_key/fill_sheet.csv`, `fill_sheet.xlsx`, `README.md` | **The blind answer key** for the synthetic cases (filled by a team member; not clinician-reviewed), made once by `make_fill_sheet.py` from the condition B-D bundles, with empty `expected_considerations`, `expected_urgent_flags`, `reviewer`, `notes`. Fill instructions are in `answer_key/README.md`. `build.py` never deletes these. |
 | `answer_key/cdc_gold_standard.csv` | 470 rows, one per expected value per CDC record: `record_id, split, domain, field, expected_value, expected_unit, expected_status` |
 | `concepts/concepts.csv`, `concepts/case_concepts.csv` | Concept dictionary and the concepts of each synthetic case (see Concepts below) |
 | `standardization_rules.csv` | Every unit conversion, NHANES code decoding and field mapping, each with the codebook sentence it comes from |
@@ -49,7 +49,7 @@ The roles below are placeholders: add each teammate's name in the last column.
 |---|---|---|
 | Engine builder (AI) | `records/development/`, `bundles/*/development/` | `answer_key/`, anything in `held_out/` while tuning |
 | Evaluation run | `bundles/condition_A/held_out/` and `bundles/condition_BCD/held_out/` as engine input; `records/held_out/` CDC records | `answer_key/` (until scoring) |
-| Clinician reviewers | `answer_key/synthetic_answer_key.csv` (fill `expected_considerations`, `expected_urgent_flags`) and the matching `condition_BCD` bundle | — |
+| Answer-key writers (team) | `answer_key/synthetic_answer_key.csv` (fill `expected_considerations`, `expected_urgent_flags`) and the matching `condition_BCD` bundle | — |
 | Scoring | `answer_key/cdc_gold_standard.csv` + `score_cdc.py`; `synthetic_answer_key.csv` | — |
 | Data prep (this folder) | `inputs/`, `standardization_rules.csv`, `build.py` | — |
 
@@ -124,7 +124,7 @@ matched from; `case_concepts.csv` lists the concepts of each synthetic case. The
 * `condition_A` bundles keep only hair_pattern, duration, symptom, history, life_stage and care concepts (no `LAB_` or
   `REPRO_`); `condition_BCD` bundles keep all.
 * `evidence_ids` is empty for every concept: **the evidence team fills it in**.
-* `red_flag_candidate` values are **drafts that need clinician confirmation** (see `needs_clinician_review`).
+* `red_flag_candidate` values are **drafts, not reviewed by a clinician** (see `needs_clinician_review`).
   These columns, and `domain_draft`, stay in `concepts.csv` and are never copied into records or bundles.
 
 ## Data completeness
@@ -159,7 +159,7 @@ the cycle ones), `none_option` (an answer that clears the others), `severity` an
   tests, lab results, scalp exam, referral).
 * **Labs:** ferritin, TSH, free T4, TPO and Tg antibodies, typed in by the patient: value, a unit from
   `standardization_rules.csv` or "Not sure", and an optional date. Nothing is read from an attached file.
-* **Red flags: DRAFT, needs clinician confirmation.** One yes/no question per concept with
+* **Red flags: DRAFT, not reviewed by a clinician.** One yes/no question per concept with
   `red_flag_candidate = Yes`. "Yes" adds the concept ID only.
 * **Follow-ups** (`follow_ups`): optional guiding questions shown when an answer triggers them
   (`trigger: {question_id, any_of}`), at most 2 per section, none for red flags. Plain language, no

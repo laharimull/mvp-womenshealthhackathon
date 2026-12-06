@@ -188,7 +188,7 @@ RULE_COLS = [
 
 def rule(**kw):
     row = {c: "" for c in RULE_COLS}
-    row["review_status"] = "DRAFT - needs team lead and clinician sign-off"
+    row["review_status"] = "DRAFT - not reviewed by a clinician"
     row.update(kw)
     return row
 

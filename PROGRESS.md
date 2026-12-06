@@ -15,7 +15,8 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
   - stylists get a check-in chat and a visit checklist, with a wording filter.
 - **Lab requests (#27):** she can ask a connected provider about labs when one is missing or unclear; providers have an inbox (accept or decline, replies checked for treatment wording); "Which specialist might help" puts the engine's specialty values in plain words.
 - **CDC test (#26):** the engine's output on the 20 development CDC records scores **100% (97/97)** against the gold standard.
-- **Rules:** the team's decision-sheet answers are applied (#22). The rules are still DRAFT: no clinician has signed off.
+- **Rules:** the team's decision-sheet answers are applied (#22). The rules are still DRAFT: the team has no clinician, so no rule has been clinically reviewed.
+- **Not clinician-reviewed (team decision, 2026-12-06):** the team has no clinician, so nothing waits on a clinician sign-off today. Clinician review is the next step after the hackathon. Rules, red flags, evidence and summaries stay labelled DRAFT and "not reviewed by a clinician", and the pitch states it as a limitation.
 - **Can't be measured yet:**
   - the answer key is still empty;
   - there's no answer-key scorer and no held-out evaluation run;
@@ -29,7 +30,7 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 |---|---|---|---|---|
 | 1 | Patient intelligence | **Done** | `data_layer/intake/` (questionnaire v0.2, 33 questions, red-flag section, `answers_to_record.py`); `app/src/app/assessment.tsx`; voice; "your own words" cross-check (`server/src/crosscheck.ts`, keyword fallback); lab entry and lab file uploads (#8, #9). `POST /engine/intake` runs the converter on her answers (#16). | Voice on phones needs a development build, untested. Claude cross-check not run live. MyChart lab-import demo is on an unmerged branch (see section 3). |
 | 2 | Biological intelligence | **Done** | 118 records: 25 development (5 SAN, 20 CDC) and 93 held out (13 EVAL, 80 CDC). `standardization_rules.csv`, NHANES age-band reference ranges, per-lab `status`, `data_completeness`; PRs #1, #3 | Record `loinc` fields are still null. 124 present labs (Free T3, Total T3, Total T4, Thyroglobulin) and ferritin for ages 55–60 have no reference range. |
-| 3 | Scientific intelligence | **Partial, DRAFT** | `drafts/rules_evidence/evidence.csv`: 28 items from 18 papers (#6), used by the engine. `evidence_db/v0.1.1/`: 129 exported rows with patient and clinician-only files (#20). 1-minute paper summaries: `data_layer/evidence/paper_summaries.csv`, 10 of 18 papers so far (#17, #18, #21, #23). | Not approved by the team lead or a clinician. v0.1.1 isn't connected to the engine. It finds no verified source for EV-IRON-06 (still cited when a diet is reported) or EV-IRON-07. The 3 BLOCKED safety rules still have no evidence. |
+| 3 | Scientific intelligence | **Partial, DRAFT** | `drafts/rules_evidence/evidence.csv`: 28 items from 18 papers (#6), used by the engine. `evidence_db/v0.1.1/`: 129 exported rows with patient and clinician-only files (#20). 1-minute paper summaries: `data_layer/evidence/paper_summaries.csv`, 10 of 18 papers so far (#17, #18, #21, #23). | Not reviewed by a clinician (the team has none). v0.1.1 isn't connected to the engine. It finds no verified source for EV-IRON-06 (still cited when a diet is reported) or EV-IRON-07. The 3 BLOCKED safety rules still have no evidence. |
 | 4 | AI intelligence engine | **Done for development cases, DRAFT rules** | `server/src/engine/`: 37 rules (34 DRAFT, 3 BLOCKED); citation verifier; boundary filter; fabrication check (#16); uncertainty and missing-information notes; "not assessed by this tool" note when a BLOCKED rule matches (#22); template narrative (no LLM). Runs on SAN-001…005 and on intake records. | Can load held-out records (`ENGINE_HELD_OUT=1`), but nothing runs them yet. CDC export done (#26): `reproductive_context` added to the output. |
 | 5 | Patient interface | **Done** | "My signal profile" (`app/src/app/profile.tsx`, `EngineOutput.tsx`): safety flags and the not-assessed note first, then signals with confidence and "how sure" notes, labs vs women her age, questions to ask, where to seek care, missing info, DRAFT evidence, disclaimer. Saved SAN-005 example when the server is down. | Her own lab history isn't shown as a timeline on her profile (the clinician brief has one). Lab requests and "Which specialist might help" added (#27). |
 | 6 | Clinician interface | **Done** | `app/src/app/provider/[id].tsx`: findings with basis, tests to consider, labs vs reference, missing data, follow-up, routing, the record's timeline, and a literature briefing (one card per cited paper, 1-minute summary read aloud, "Draft – not yet verified") (#16, #17) | 8 of 18 papers have no summary yet. No clinician has verified any summary. Lab-request inbox added (#27); "Book a time" is a placeholder. |
@@ -139,8 +140,8 @@ Angel's account ran condition D and the reviewer agent live on **SAN-001 only**:
 
 | Blocker | Unblocks | Who |
 |---|---|---|
-| `expected_considerations` / `expected_urgent_flags` for 18 cases, written blind to engine output | ≥90% and 100% targets | Natalie + clinician |
-| Clinician sign-off on the rules (team answers are in, #22) and the red-flag list and wording | Using rules as more than DRAFT | Natalie + clinician |
+| `expected_considerations` / `expected_urgent_flags` for 18 cases, written blind to engine output (optional: the AI-drafted key is scored now) | A blind human key next to the AI-drafted one | Natalie (optional) |
+| Clinician review of the rules, red flags and wording: not clinician-reviewed today (no clinician on the team) | Using rules as more than DRAFT | Next step: a clinician reviewer |
 | Evidence for the 3 BLOCKED safety rules (v0.1.1 has NICE NG88 on heavy menstrual bleeding: a candidate for very heavy bleeding) | Very heavy bleeding, postmenopausal bleeding, fainting/anemia flags | Xiaoyang |
 | Read Auerbach 2025 and Munro 2023 in full | R-IRON-COMB-01 back to high confidence | Xiaoyang |
 | A source for EV-IRON-06, or drop it | Diet citation for SAN-003 | Evidence team |
@@ -154,7 +155,7 @@ Angel's account ran condition D and the reviewer agent live on **SAN-001 only**:
    - open the PR for the health-record import demo;
    - do the 5-case live run (D + reviewer) and commit the run file;
    - report SAN-001 separately as the tuning case.
-2. **Natalie (+ clinician):** fill the answer key without seeing engine output, before step 3. Decide the held-out count.
+2. **Natalie (optional):** fill the answer key without seeing engine output, before step 3. Decide the held-out count.
 
 **B. Midday**
 

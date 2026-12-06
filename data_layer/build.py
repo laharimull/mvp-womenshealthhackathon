@@ -3,7 +3,7 @@
     python data_layer/build.py
 
 Writes records/, bundles/ and the two generated answer-key files (records/ and bundles/ are wiped and rebuilt;
-in answer_key/ only GENERATED_KEY_FILES are replaced, so the clinicians' fill sheet and README survive a rebuild).
+in answer_key/ only GENERATED_KEY_FILES are replaced, so the blind fill sheet and README survive a rebuild).
 Reads inputs/ and concepts/ (never writes to either).
 """
 from __future__ import annotations
