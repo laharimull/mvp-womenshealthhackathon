@@ -8,7 +8,8 @@ import { describe, test } from "node:test";
 
 import { papersWithoutSummary, writeSummary } from "../scripts/draft-summaries.ts";
 import { parseCsv } from "../src/data.ts";
-import { loadKnowledge, SUMMARIES_FILE } from "../src/engine/load.ts";
+import { SUMMARIES_FILE } from "../src/engine/load.ts";
+import { identifierFor, loadRows, loadSummaryTexts, paperKey, SOURCES } from "../src/summaries/sources.ts";
 import {
   type Check, CLOSING, copiedRuns, type Draft, draftSummary, localProblems, type Model,
 } from "../src/summaries/draft.ts";
@@ -183,13 +184,34 @@ describe("write → check loop (fake model)", () => {
 });
 
 describe("knowledge base", () => {
-  test("lists only papers with no summary on any row, grouped by paper", () => {
-    const k = loadKnowledge();
-    const todo = papersWithoutSummary(k.evidence, k.summaries);
-    for (const p of todo) for (const id of p.evidence_ids) assert.equal(k.summaries.get(id)?.summary_text ?? "", "");
-    const keys = new Set([...k.evidence.values()].map((e) => e.identifier.split(";")[0].trim()));
-    const summarised = new Set([...k.evidence.values()].filter((e) => k.summaries.get(e.evidence_id)?.summary_text).map((e) => e.identifier.split(";")[0].trim()));
-    assert.equal(todo.length, keys.size - summarised.size);
+  for (const source of Object.values(SOURCES)) {
+    test(`${source.name}: lists only papers with no summary on any row, grouped by paper`, () => {
+      const rows = loadRows(source);
+      const texts = loadSummaryTexts(source.summaries);
+      const todo = papersWithoutSummary(rows, texts);
+      for (const p of todo) for (const id of p.evidence_ids) assert.equal(texts.get(id) ?? "", "");
+      const keys = new Set(rows.map((e) => e.key));
+      const summarised = new Set(rows.filter((e) => texts.get(e.evidence_id)).map((e) => e.key));
+      assert.equal(todo.length, keys.size - summarised.size);
+      assert.ok(rows.every((e) => !e.key.startsWith("unknown:")), "every row resolves to a paper");
+    });
+  }
+
+  test("paper keys match the Python sync (DOI, else PMID, else link); web pages aren't fetched", () => {
+    assert.equal(paperKey("DOI:10.1159/000519952; PMID:35415182"), "doi:10.1159/000519952");
+    assert.equal(paperKey("https://doi.org/10.1016/S0140-6736(17)30703-1"), "doi:10.1016/s0140-6736(17)30703-1");
+    assert.equal(paperKey("https://pubmed.ncbi.nlm.nih.gov/12345/", "x"), "pmid:12345");
+    assert.equal(paperKey("https://www.nice.org.uk/guidance/ng88", "NICE NG88."), "url:https://www.nice.org.uk/guidance/ng88");
+    assert.equal(identifierFor("doi:10.1/x"), "DOI:10.1/x");
+    assert.equal(identifierFor("pmid:5"), "PMID:5");
+    assert.equal(identifierFor("url:https://www.nice.org.uk/guidance/ng88"), null);
+  });
+
+  test("an evidence ID reused for a different paper in v0.1.1 resolves to different papers", () => {
+    const cur = new Map(loadRows(SOURCES.current).map((r) => [r.evidence_id, r.key]));
+    const v011 = new Map(loadRows(SOURCES["v0.1.1"]).map((r) => [r.evidence_id, r.key]));
+    assert.equal(cur.get("EV-THY-03"), "doi:10.1016/s0140-6736(17)30703-1"); // Chaker 2017
+    assert.notEqual(v011.get("EV-THY-03"), cur.get("EV-THY-03"));
   });
 
   test("writeSummary fills only that paper's empty rows, as draft, and keeps the CSV readable", () => {
