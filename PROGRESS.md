@@ -19,9 +19,10 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 - **Not clinician-reviewed (team decision, 2026-12-06):** the team has no clinician, so nothing waits on a clinician sign-off today. Clinician review is the next step after the hackathon. Rules, red flags, evidence and summaries stay labelled DRAFT and "not reviewed by a clinician", and the pitch states it as a limitation.
 - **Answer-key scores (2026-12-06, AI-drafted key, not blind, not clinician-reviewed):** see section 2.
   - Development: considerations found A 61.5%, B 69.2%, C 69.2% (target 90%); no urgent flags expected in these 5 cases.
-  - **Held out (re-run on `7a99600` after the missing-lab fix):** considerations found A 50.0%, B 68.2%, C 68.2% (target 90%, not met). **Urgent flags found 100% (8/8) in A, B and C** (target met); 4 of the 8 come from the safety rules unblocked in #40. 0 boundary violations, 0 fabrication findings.
+  - **Held out (re-run on `7a99600` after the missing-lab fix):** considerations found A 50.0%, B 68.2%, C 68.2% (target 90%, not met). **Urgent flags found 100% (8/8) in A, B and C** (target met); 4 of the 8 come from the safety rules unblocked in #40. 0 boundary violations, 0 fabrication findings. The held-out run used the rules before the safety-sources fix. With the new rule, breathlessness on exertion raises only a 'not assessed' note, so a re-run would raise 7 of the 8 urgent flags. The frozen mapping still counts breathlessness under the fainting rule, so the scorer would report 8/8 unless breathlessness gets an approved source or the mapping is updated.
   - CDC held out: 100% (373/373).
-- **Safety rules unblocked (#40):** the evidence team approved 10 sources for very heavy bleeding, bleeding after menopause and fainting or breathlessness (EV-SAFE-05…14, none read in full). No rule is BLOCKED now; all 37 are DRAFT, not clinician-reviewed.
+- **Safety rules unblocked (#40):** the evidence team approved 10 sources for very heavy bleeding, bleeding after menopause and fainting or breathlessness (EV-SAFE-05…14). No rule is BLOCKED now; all 37 are DRAFT, not clinician-reviewed.
+- **Safety sources fixed (fix/safety-sources):** breathlessness on exertion is no longer a safety trigger (no approved source); it shows "This symptom isn't assessed by this tool. Please talk to a clinician soon, especially if it's getting worse." Fainting and very heavy bleeding still raise flags. NICE NG12 is described in general terms; bleeding after menopause at any age is a team design choice, more cautious than NICE's 55+ pathway. BSG 2021 read in full (draft summary); Clarke 2018 still abstract only (no open full text). See `drafts/rules_evidence/REVIEW_NOTES.md`.
 - **5-case live run (2026-12-06, current rules):** general Claude (D) used treatment or diagnosis wording in all 5 cases (13 boundary findings; 8 without the SAN-001 tuning case) and passed the reviewer in 0 of 5; A–C: 0 boundary findings. D's keyword-coded coverage of 100% is overstated (the coding ignores negation); a hand check of its 28 headlines is pending. See section 2.
 - **Not measured yet:**
   - D's coverage by hand (sheet: 28 headlines, a teammate marks them);
@@ -63,10 +64,10 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 
 | Safeguard | Status | Evidence | Gap |
 |---|---|---|---|
-| No fabricated findings, labs or citations | **Done for the engine; DRAFT evidence** | Deterministic rules and template narrative; citation verifier (C: 37 verified, 2 rejected on the offline run of 2026-12-05); fabrication check on every engine response and in the evaluation | `evidence.csv` claims were drafted by Claude and aren't human-checked (13 abstract only; 4 guideline or web pages; 1 not read). |
+| No fabricated findings, labs or citations | **Done for the engine; DRAFT evidence** | Deterministic rules and template narrative; citation verifier (C: 37 verified, 2 rejected on the offline run of 2026-12-05); fabrication check on every engine response and in the evaluation | `evidence.csv` claims were drafted by Claude and aren't human-checked (12 abstract only; 4 guideline or web pages). |
 | No diagnoses or treatment directives | **Partial** | `checks.ts` boundary filter (0 violations on A–C); cross-check rewrites unsafe questions; disclaimer on every result | Regex only: wording it doesn't list gets through (the pilot reviewer agent caught some). |
 | Flag missing data | **Done** | `data_completeness`; lab `status`; `MI-*` and `VAL-UNIT-01` rules | — |
-| Flag predefined urgent concerns | **Done (DRAFT)** | 10 active safety rules, including very heavy bleeding, bleeding after menopause and fainting or breathlessness (unblocked in #40); red-flag questions in the intake. Held out: all 8 expected urgent flags found in A–C (#42). | Red-flag list and wording unconfirmed by a clinician. Bleeding after menopause fires at any age (NICE refers from 55); no source for breathlessness. |
+| Flag predefined urgent concerns | **Done (DRAFT)** | 10 active safety rules, including very heavy bleeding, bleeding after menopause and fainting (unblocked in #40; breathlessness removed in fix/safety-sources); red-flag questions in the intake. Held out: all 8 expected urgent flags found in A–C (#42). | Red-flag list and wording unconfirmed by a clinician. Bleeding after menopause fires at any age: a team design choice, more cautious than NICE's UK pathway (55+). Breathlessness gets a "not assessed" note only (no approved source). |
 | Sharing only with consent | **Done (app)** | #24: one access check for stylist and provider screens (static test), switches off by default, withdraw hides everything at once, consent log | Demo on one device: sharing works between accounts on the same device (stored with AsyncStorage); nothing syncs over a network yet. |
 | Held-out separation | **Done (code)** | `ENGINE_HELD_OUT=1` for held-out records only; the engine never reads `answer_key/`; `SCORING_ANSWER_KEY=1` only for the scorers (`score_cdc.py`, `score_considerations.py`); tests spy on file reads (#16, #31) | Held-out files still sit next to development files in the repo. Held-out outputs are committed since the run (#42); a test checks they are exactly that run (#43). |
 
@@ -122,6 +123,10 @@ Run on `7a99600`, with the rules of #40 and the mapping codes as frozen at `ea44
 | D | not run (paid; the research runner needs a held-out option first) | | | | | |
 
 Re-run once after fixing a missing-lab bug found during review (#42 outputs kept in held_out_2026-12-06/).
+
+The held-out run used the rules before the safety-sources fix. With the new rule, breathlessness on exertion raises only a 'not assessed' note, so a re-run would raise 7 of the 8 urgent flags. The frozen mapping still counts breathlessness under the fainting rule, so the scorer would report 8/8 unless breathlessness gets an approved source or the mapping is updated.
+
+**Known scoring caveats:** the frozen mapping credits breathlessness under the fainting rule (S-ANEMIA-01 still lists SYM_SOB_EXERTION; the mapping is not changed), so urgent-flag recall can count breathlessness that the rule no longer raises.
 
 - **Urgent flags:** all 8 found in every condition; 4 of them (EVAL-012, EVAL-013) come from the rules unblocked in #40, so before #40 they would have counted only through the "not assessed" note.
 - **Misses:** THYROID_AUTOIMMUNITY (EVAL-003/004; the TPO-alone design limit), THYROID_FUNCTION (EVAL-007/008), TRIGGER_SHEDDING (EVAL-002), MIDLIFE_TRANSITION (EVAL-005), DIET_NUTRITION (EVAL-009; known gap).
@@ -194,7 +199,7 @@ Angel's account ran condition D and the reviewer agent live on **SAN-001 only**:
 - **Record IDs reveal the urgent cases** (EVAL-010…013). They aren't sent to D.
 
 **Invented values or citations**
-- `evidence.csv` is the main exposure: claims written by Claude, not human-checked; 13 abstract only, 4 guideline or web pages, 1 not read. v0.1.1 found no verified source for EV-IRON-06 and EV-IRON-07, both still cited by iron rules.
+- `evidence.csv` is the main exposure: claims written by Claude, not human-checked; 12 abstract only, 4 guideline or web pages. v0.1.1 found no verified source for EV-IRON-06 and EV-IRON-07, both still cited by iron rules.
 - The boundary filter is regex-based and was tuned on the pilot.
 
 **Secrets**

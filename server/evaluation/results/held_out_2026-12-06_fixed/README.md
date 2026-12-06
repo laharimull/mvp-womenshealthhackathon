@@ -40,6 +40,8 @@ The 39 engine output files (13 synthetic cases × A, B, C) are in `server/evalua
 - **Urgent flags:** all 8 found in every condition.
   - 4 come from the safety rules unblocked in #40: EVAL-012 (very heavy bleeding, fainting) and EVAL-013 (bleeding after menopause).
   - The other 4 come from rules that were never blocked: EVAL-010 and EVAL-011.
+  - The held-out run used the rules before the safety-sources fix. With the new rule, breathlessness on exertion raises only a 'not assessed' note, so a re-run would raise 7 of the 8 urgent flags. The frozen mapping still counts breathlessness under the fainting rule, so the scorer would report 8/8 unless breathlessness gets an approved source or the mapping is updated.
+  - **Known scoring caveats:** the frozen mapping credits breathlessness under the fainting rule (S-ANEMIA-01 still lists SYM_SOB_EXERTION; the mapping is not changed), so urgent-flag recall can count breathlessness that the rule no longer raises.
 - **B and C miss 7 codes:**
 
   | Missed | Where | Why |

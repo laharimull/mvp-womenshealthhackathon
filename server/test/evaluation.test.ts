@@ -8,7 +8,7 @@ import { after, before, describe, test } from "node:test";
 
 import { loadCatalog } from "../src/data.ts";
 import { checkBoundaries, normalizeDomains, verifyCitations } from "../src/engine/checks.ts";
-import { fillTemplate, NOT_ASSESSED_NOTE, runEngine } from "../src/engine/engine.ts";
+import { BREATHLESSNESS_NOTE, fillTemplate, NOT_ASSESSED_NOTE, runEngine } from "../src/engine/engine.ts";
 import { DEV_CASES, HeldOutError, loadCase, loadKnowledge, readGuarded } from "../src/engine/load.ts";
 import type { DCaller, DOutputT } from "../src/evaluation/conditionD.ts";
 import type { Reviewer } from "../src/evaluation/reviewer.ts";
@@ -100,7 +100,7 @@ describe("engine on development cases", () => {
     const cases: [string, string, string, string][] = [
       ["SAN-001", "soaking a pad every hour", "S-BLEED-01-PENDING", "SAFETY: very heavy bleeding - contact a clinician promptly"],
       ["SAN-004", "vaginal bleeding", "S-PMB-01-PENDING", "SAFETY: bleeding after menopause - see a clinician soon"],
-      ["SAN-001", "fainted twice", "S-ANEMIA-01-PENDING", "SAFETY: fainting or breathlessness on exertion - contact a clinician promptly"],
+      ["SAN-001", "fainted twice", "S-ANEMIA-01-PENDING", "SAFETY: fainting - contact a clinician promptly"],
     ];
     for (const [id, words, rule, message] of cases) {
       const r = withSaid(id, words);
@@ -118,6 +118,20 @@ describe("engine on development cases", () => {
     for (const id of DEV_CASES) for (const c of ["A", "B", "C"] as const) {
       assert.ok(!run(id, c).safety_flags.some((f) => f.rule_id.endsWith("PENDING")), `${id} ${c}`);
     }
+  });
+
+  test("breathlessness raises no safety flag: she sees the not-assessed note (fix/safety-sources)", () => {
+    for (const words of ["short of breath on stairs", "breathless when walking", "shortness of breath"]) {
+      const r = withSaid("SAN-001", words);
+      assert.ok(!r.safety_flags.some((f) => f.rule_id === "S-ANEMIA-01-PENDING"), words);
+      assert.deepEqual(r.not_assessed, [BREATHLESSNESS_NOTE], words);
+      assert.ok(r.narrative.startsWith(BREATHLESSNESS_NOTE));
+      assert.ok(ids(r.signals).includes("R-IRON-COMB-01"), "the iron signal is kept");
+    }
+    // Fainting still fires on its own, alongside the breathlessness note.
+    const both = withSaid("SAN-001", "fainted twice; short of breath on stairs");
+    assert.ok(both.safety_flags.some((f) => f.rule_id === "S-ANEMIA-01-PENDING"));
+    assert.deepEqual(both.not_assessed, [BREATHLESSNESS_NOTE]);
   });
 
   test("a BLOCKED safety rule still never fires: she sees the not-assessed note instead (item 6)", () => {
