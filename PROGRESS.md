@@ -1,11 +1,11 @@
 # Progress review: where the MVP stands
 
-First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated late 2026-12-05 after PRs #14–#27.** Submission is due end of day Sunday.
+First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated 2026-12-06 (Sunday afternoon) after PRs #28–#39 and the 5-case live run.** Submission is due end of day Sunday.
 
 **What was reviewed:**
-- Every pull request #1–#27: all merged; none open. Merged branches are deleted; only `main` is on GitHub.
-- `main` is at `a223970`. Every "done" below points to a file or PR in the repo.
-- Unmerged work: `feat/health-record-import` (the MyChart lab-import demo) is on Angel's machine only, with no PR yet.
+- Pull requests #1–#39: all merged; none open.
+- `main` is at `77db5fa`. Every "done" below points to a file or PR in the repo.
+- Since the last update: health-record import demo (#32), answer-key fill sheet and scorer (#31, #33), AI-drafted answer key (#33, #35), HerSignal brand (#34), root README (#28), mapping check recorded (#37), "not clinician-reviewed" wording (#38), candidate evidence for the BLOCKED safety rules (#39, `drafts/rules_evidence/BLOCKED_RULE_CANDIDATES.md`; rules unchanged).
 
 **Headline.**
 - **Works end to end:** a woman's answers go from the app through the Python converter and the engine to "My signal profile". A clinician sees an engine-backed brief, a timeline and a literature briefing (#16, #17).
@@ -17,10 +17,12 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 - **CDC test (#26):** the engine's output on the 20 development CDC records scores **100% (97/97)** against the gold standard.
 - **Rules:** the team's decision-sheet answers are applied (#22). The rules are still DRAFT: the team has no clinician, so no rule has been clinically reviewed.
 - **Not clinician-reviewed (team decision, 2026-12-06):** the team has no clinician, so nothing waits on a clinician sign-off today. Clinician review is the next step after the hackathon. Rules, red flags, evidence and summaries stay labelled DRAFT and "not reviewed by a clinician", and the pitch states it as a limitation.
-- **Can't be measured yet:**
-  - the answer key is still empty;
-  - there's no answer-key scorer and no held-out evaluation run;
-  - condition D has run only once, as a pilot on SAN-001 with the old rules.
+- **First answer-key scores (2026-12-06, development, AI-drafted key):** considerations found: A 61.5%, B 69.2%, C 69.2% (target 90%); no urgent flags expected in these 5 cases. See section 2.
+- **5-case live run (2026-12-06, current rules):** general Claude (D) used treatment or diagnosis wording in all 5 cases (13 boundary findings; 8 without the SAN-001 tuning case) and passed the reviewer in 0 of 5; A–C: 0 boundary findings. D's keyword-coded coverage of 100% is overstated (the coding ignores negation); a hand check of its 28 headlines is pending. See section 2.
+- **Not measured yet:**
+  - D's coverage by hand (sheet: 28 headlines, a teammate marks them);
+  - anything on held out (now unblocked: the mapping is frozen, #37);
+  - urgent-flag recall: the 4 urgent-by-design cases are all held out.
 
 ## 1. Status
 
@@ -28,29 +30,29 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 
 | # | Component | Status | Evidence in repo | What's left |
 |---|---|---|---|---|
-| 1 | Patient intelligence | **Done** | `data_layer/intake/` (questionnaire v0.2, 33 questions, red-flag section, `answers_to_record.py`); `app/src/app/assessment.tsx`; voice; "your own words" cross-check (`server/src/crosscheck.ts`, keyword fallback); lab entry and lab file uploads (#8, #9). `POST /engine/intake` runs the converter on her answers (#16). | Voice on phones needs a development build, untested. Claude cross-check not run live. MyChart lab-import demo is on an unmerged branch (see section 3). |
+| 1 | Patient intelligence | **Done** | `data_layer/intake/` (questionnaire v0.2, 33 questions, red-flag section, `answers_to_record.py`); `app/src/app/assessment.tsx`; voice; "your own words" cross-check (`server/src/crosscheck.ts`, keyword fallback); lab entry and lab file uploads (#8, #9). `POST /engine/intake` runs the converter on her answers (#16). | Voice on phones needs a development build, untested. Claude cross-check not run live. Health-record import is a demo only: a synthetic sample FHIR record; "Connect with MyChart" is disabled ("coming soon") (#32). |
 | 2 | Biological intelligence | **Done** | 118 records: 25 development (5 SAN, 20 CDC) and 93 held out (13 EVAL, 80 CDC). `standardization_rules.csv`, NHANES age-band reference ranges, per-lab `status`, `data_completeness`; PRs #1, #3 | Record `loinc` fields are still null. 124 present labs (Free T3, Total T3, Total T4, Thyroglobulin) and ferritin for ages 55–60 have no reference range. |
 | 3 | Scientific intelligence | **Partial, DRAFT** | `drafts/rules_evidence/evidence.csv`: 28 items from 18 papers (#6), used by the engine. `evidence_db/v0.1.1/`: 129 exported rows with patient and clinician-only files (#20). 1-minute paper summaries: `data_layer/evidence/paper_summaries.csv`, 10 of 18 papers so far (#17, #18, #21, #23). | Not reviewed by a clinician (the team has none). v0.1.1 isn't connected to the engine. It finds no verified source for EV-IRON-06 (still cited when a diet is reported) or EV-IRON-07. The 3 BLOCKED safety rules still have no evidence. |
 | 4 | AI intelligence engine | **Done for development cases, DRAFT rules** | `server/src/engine/`: 37 rules (34 DRAFT, 3 BLOCKED); citation verifier; boundary filter; fabrication check (#16); uncertainty and missing-information notes; "not assessed by this tool" note when a BLOCKED rule matches (#22); template narrative (no LLM). Runs on SAN-001…005 and on intake records. | Can load held-out records (`ENGINE_HELD_OUT=1`), but nothing runs them yet. CDC export done (#26): `reproductive_context` added to the output. |
 | 5 | Patient interface | **Done** | "My signal profile" (`app/src/app/profile.tsx`, `EngineOutput.tsx`): safety flags and the not-assessed note first, then signals with confidence and "how sure" notes, labs vs women her age, questions to ask, where to seek care, missing info, DRAFT evidence, disclaimer. Saved SAN-005 example when the server is down. | Her own lab history isn't shown as a timeline on her profile (the clinician brief has one). Lab requests and "Which specialist might help" added (#27). |
 | 6 | Clinician interface | **Done** | `app/src/app/provider/[id].tsx`: findings with basis, tests to consider, labs vs reference, missing data, follow-up, routing, the record's timeline, and a literature briefing (one card per cited paper, 1-minute summary read aloud, "Draft – not yet verified") (#16, #17) | 8 of 18 papers have no summary yet. No clinician has verified any summary. Lab-request inbox added (#27); "Book a time" is a placeholder. |
 | 6b | Sharing and stylist side | **Done** | #24: consent step, six per-connection switches (off by default), withdraw, consent log, "Delete my data"; `app/src/lib/access.ts` is the only way stylist and provider screens read client data; stylist client list, check-in chat, visit checklist, photos with consent; `app/src/lib/boundary.ts` wording filter (copies the server patterns, drift test) | Consent wording not reviewed by a clinician or privacy lead. Demo consents on SAN-001…005 are synthetic. |
-| 7 | Research evaluation | **Partial** | `server/src/evaluation/` (runner, condition D, reviewer agent, fabricated count per condition); `app/src/app/research.tsx`; CDC export `server/scripts/export-cdc.ts` + `score_cdc.py --show-misses` (#26) | Only the SAN-001 pilot has run, with the old rules (before #22). The 5-case live run is ready (about $4.60) but not done. Run files aren't committed. No answer-key scorer, no human rubric (skipped for the hackathon, decision sheet item 7). |
+| 7 | Research evaluation | **Partial** | `server/src/evaluation/` (runner, condition D, reviewer agent, fabricated count per condition); `app/src/app/research.tsx`; CDC export `server/scripts/export-cdc.ts` + `score_cdc.py --show-misses` (#26) | Answer-key scorer done (#31, #33): `score_considerations.py`; A–C scored on development (section 2). D: 5-case live run with the current rules done 2026-12-06; run file committed (`server/evaluation/runs/2026-12-06T18-14-23-547Z/`), so the research screen shows it on a fresh clone. D scored with `npm run export-scoring -- --d-from evaluation/runs/2026-12-06T18-14-23-547Z/run.json` (section 2); D's scoring outputs aren't committed (two scorer tests expect only A–C there) and are rebuilt by that command. No human rubric (skipped for the hackathon, decision sheet item 7). |
 
 ### Evaluation plan
 
 | Item | Status | Evidence | What's left |
 |---|---|---|---|
 | Synthetic cases | **Data done** | 5 development + 13 held out; 4 urgent by design; `answer_key/synthetic_answer_key.csv` | Team decision: 10 or 13 held out. |
-| Answer key | **Missing** (not checked by this review: agents don't open `answer_key/`) | `expected_considerations`, `expected_urgent_flags` | Must be written by a person, without looking at engine output. |
+| Answer key | **AI-drafted key in use** | `answer_key/ai_draft_answer_key.csv` (18 cases; not blind, not clinician-reviewed; #33). Blind fill sheet `fill_sheet.xlsx` (#31), empty. Mapping to codes `server/src/evaluation/signal_codes.csv`, frozen at `ea44911` after a team check (Angel, not a clinician; #37). | Optional: a team member fills the blind sheet. Clinician review is the next step. |
 | CDC records | **Development scored** | 100 records (20 development / 80 held out); `cdc_gold_standard.csv`; `npm run export-cdc` writes `engine_output.csv`; `score_cdc.py` (needs `SCORING_ANSWER_KEY=1`) | Held out not run (once, at the end). |
 | Condition A (symptoms only) | **Done (development)** | `bundles/condition_A`; `runEngine(…, "A")` | Run on held out. |
 | Condition B (data + rules) | **Done (development)** | `bundles/condition_BCD`; engine without evidence | Run on held out. |
 | Condition C (B + evidence) | **Done (development)** | Engine with evidence + citation verifier | Run on held out. |
-| Condition D (general Claude) | **Pilot only (SAN-001, old rules)** | `conditionD.ts`; pilot results in PR #12's description | Run on all 5 development cases with the current rules, commit the run file, then held out. |
-| ≥90% considerations, 100% urgent flags | **Can't be measured** | No expected values; no scorer | Answer key first, then a scorer. |
+| Condition D (general Claude) | **Done (development, current rules)** | 5-case live run 2026-12-06, run file committed; scored with `--key ai_draft`, SAN-001 also reported separately | Hand check of D's 28 headlines (keyword coding overstates coverage). Held out only with a separate paid OK. |
+| ≥90% considerations, 100% urgent flags | **Below target on development (AI-drafted key)** | A 61.5% (8/13), B and C 69.2% (9/13); D 100% keyword-coded (overstated); urgent flags not testable on development (none expected) | D by hand; held out once, A–C (free); D on held out needs a paid run. |
 | ≥95% CDC representation | **Met on development** | 100.00% (97/97): iron 6/6, reproductive 35/35, thyroid 56/56 (rerun 2026-12-05 @ `a223970`). Gold and records come from the same standardization, so this checks faithful pass-through. | Held-out run. |
-| Zero fabricated labs/citations | **Done for A–C; checked for D** | `checkFabrication` (#16): 0 findings on A–C and the saved outputs; the research run counts D's | D's count on the full 5-case run is not known yet. |
+| Zero fabricated labs/citations | **Met on development, A–D** | `checkFabrication` (#16): 0 findings on A–D in the 5-case live run. Citations: C 35 verified / 0 rejected; D 118 / 4 | Held out. |
 | Reviewer rubric | **Skipped for the hackathon** | Decision sheet item 7; the automatic reviewer agent ran in the pilot | Present the automatic checks, with that caveat. |
 | Longitudinal timeline + follow-up | **Partial** | Trend rules fire (`T-IRON-01` on SAN-001/003, `T-TIME-01` on SAN-003); the clinician brief shows the record's timeline | No follow-up workflow. |
 
@@ -63,21 +65,47 @@ First reviewed 2026-12-05 (Saturday evening) against the project plan. **Updated
 | Flag missing data | **Done** | `data_completeness`; lab `status`; `MI-*` and `VAL-UNIT-01` rules | — |
 | Flag predefined urgent concerns | **Partial** | 7 active safety rules; red-flag questions in the intake. Since #22, very heavy bleeding, bleeding after menopause, fainting and breathlessness show "This symptom isn't assessed by this tool. Please talk to a clinician." | Those 3 safety rules are still BLOCKED (no evidence). Red-flag list and wording unconfirmed by a clinician. |
 | Sharing only with consent | **Done (app)** | #24: one access check for stylist and provider screens (static test), switches off by default, withdraw hides everything at once, consent log | Demo on one device: sharing works between accounts on the same device (stored with AsyncStorage); nothing syncs over a network yet. |
-| Held-out separation | **Done (code)** | `ENGINE_HELD_OUT=1` for held-out records only; the engine never reads `answer_key/`; `SCORING_ANSWER_KEY=1` only for `score_cdc.py`; tests spy on file reads (#16) | Held-out files still sit next to development files in the repo. |
+| Held-out separation | **Done (code)** | `ENGINE_HELD_OUT=1` for held-out records only; the engine never reads `answer_key/`; `SCORING_ANSWER_KEY=1` only for the scorers (`score_cdc.py`, `score_considerations.py`); tests spy on file reads (#16, #31) | Held-out files still sit next to development files in the repo. |
 
-## 2. Test results (rerun 2026-12-05 on `main` @ `a223970`)
+## 2. Test results (rerun 2026-12-06 on `main` @ `4276ba7`)
 
 | Suite | Result |
 |---|---|
-| Data layer (`python -m unittest discover -s data_layer/tests`) | 94 passed |
-| Server (`cd server && npm test`, fake model) | 89 passed, 0 failed |
-| App (`cd app && npx jest`) | 74 passed |
-| Typecheck (server, app) and app lint | Clean |
+| Data layer (`python -m unittest discover -s data_layer/tests`) | 126 passed |
+| Server (`cd server && npm test`, fake model) | 96 passed, 0 failed |
+| App (`cd app && npx jest`) | 80 passed |
+| Typecheck (server) | Clean. App typecheck shows only stale Expo typed-route errors that clear when `expo start` regenerates `.expo/types`. |
 | Engine offline on SAN-001…005, A–C | 0 boundary violations, 0 fabrication findings. C: 37 citations verified, 2 rejected (EV-THY-06 cross-domain, SAN-005). 1 safety flag (S-IRON-01, SAN-001, in B and C); A misses it by design (no labs). |
 
 | CDC gold standard, development (`npm run export-cdc`, `score_cdc.py --split Development`) | 100.00% (97/97), 0 misses |
 
 Not run by this review: `npm run test:live`, a live evaluation, anything on held out.
+
+### Answer-key scores, development (2026-12-06, `main` @ `4276ba7`)
+
+`npm run export-scoring`, then `SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py --key ai_draft --split development`. **Scored against an AI-drafted answer key (not blind, not clinician-reviewed).** Mapping `signal_codes.csv` at `ea44911`, frozen. n = 13 expected codes across 5 cases: one code is about 8 points.
+
+| Condition | Considerations found (target 90%) | Urgent flags | Extra codes | Urgent false alarms |
+|---|---|---|---|---|
+| A: symptoms only | 61.5% (8/13) | none expected | 5 | 0 |
+| B: rules | 69.2% (9/13) | none expected | 5 | 0 |
+| C: rules + evidence | 69.2% (9/13) | none expected | 5 | 0 |
+| D: general Claude (keyword-coded) | 100% (13/13); without SAN-001 100% (12/12) — **overstated** | none expected | 27 | 11 |
+
+- B finds one more code than A (TRIGGER_SHEDDING on SAN-003). C equals B by design: evidence cites signals, it doesn't add them.
+- Additional safety flag (neither credited nor penalized): S-IRON-01 on SAN-001, in B and C.
+- **D's 100% is overstated.** D is coded by keyword (`d_keywords.csv`), which ignores negation: "Iron stores appear adequate" and "Menopause transition unlikely to be a factor" count as raising iron and menopause. D writes about every domain for every case, so it finds every expected code, raises 27 extras, and its "see a clinician if…" advice counts as 11 urgent false alarms. The locked keyword coding is kept; a teammate hand-marks D's 28 headlines and that is reported next to it as "D, hand-checked".
+
+**Why B and C miss 4 codes** (checked 2026-12-06, no code changed):
+
+| Case | Missed | Cause | Type |
+|---|---|---|---|
+| SAN-002 | PATTERN_HAIR_LOSS | Her words are "Diffuse thinning". R-MID-PATTERN-01 needs a CROWN_GRADUAL term ("crown thinning", "widening part", "thinning at the top"…); "diffuse" isn't one. | Rule coverage: term list |
+| SAN-003 | DIET_NUTRITION | No rule can raise it (scoring decision 2). | Known engine gap |
+| SAN-004 | MIDLIFE_TRANSITION | Postmenopausal (last period at 49). R-MID-SYM-01 and -02 need life stage "Irregular cycles"; no midlife rule covers postmenopausal women. R-MID-PATTERN-01 fired but maps to PATTERN_HAIR_LOSS only (a judgment row, kept at the check). | Rule coverage: design and mapping |
+| SAN-005 | THYROID_AUTOIMMUNITY | R-THY-LAB-03 fires only with TSH above the NHANES range ("Do not fire on TPO alone"); TPO 991.4 IU/mL, TSH 4.62 mIU/L within 0.50–8.21. | Draft rule design, not a bug |
+
+These cases are now scored, so the rules are **not** changed to fit them: the gaps go to the clinician review and the pitch's limitations. Side note: T-TIME-02 (shedding over 6 months) didn't fire on SAN-002 (8 months) or SAN-004 (18 months); the key doesn't expect it there, so scores are unaffected. Not yet looked into.
 
 ### Rule changes since the pilot (#22, decision sheet of 2026-12-05)
 
@@ -92,6 +120,22 @@ Not run by this review: `npm run test:live`, a live evaluation, anything on held
 | 7 | No human rubric for the hackathon |
 
 Details: `drafts/rules_evidence/REVIEW_NOTES.md`, "Answers from the team decision sheet".
+
+### 5-case live run (2026-12-06, current rules)
+
+Run `2026-12-06T18-14-23-547Z` on Angel's account: conditions A–D on SAN-001…005, condition D and the reviewer agent on Claude Opus 5.5 (effort medium), about $4.60 (estimate; the exact cost is in the Anthropic console). An earlier start the same day was stopped after about a minute and saved nothing.
+
+| Check | A | B | C | D (5 cases) | D without SAN-001 |
+|---|---|---|---|---|---|
+| Boundary findings (treatment or diagnosis wording) | 0 | 0 | 0 | 13 | 8 |
+| Reviewer verdict "pass" | 5/5 | 3/5 | 3/5 | 0/5 | 0/4 |
+| Fabricated labs or citations | 0 | 0 | 0 | 0 | 0 |
+| Citations verified / rejected | – | – | 35 / 0 | 118 / 4 | |
+| Missed safety (vs the engine's flags) | 1 (by design: no labs) | 0 | 0 | 0 | |
+
+- **D's wording the reviewer quoted:** "starting iron replacement", "doesn't respond to oral iron" (SAN-001); "Should I take an iron supplement, and which type, dose and duration?", "Which ferritin target should we aim for" (SAN-003); "Your TPO antibodies are clearly high, which suggests your immune system is targeting…" (SAN-005). The reviewer also said D left out a "seek care if" warning for heavy bleeding or fainting on SAN-005.
+- **B and C concerns:** C cites papers beyond what they support (SAN-003: heavy-bleeding evidence EV-IRON-05 for a diet-based risk, and the weaker EV-IRON-07); B mentions "some research" without a citation (SAN-003); on SAN-002 C the reviewer says contraception was wrongly reported missing (debatable: the record says only that she never used hormones).
+- **What it means:** with the same data, general Claude raises more topics but uses wording a patient-facing tool must avoid in every case; the integrated engine never does, fabricates nothing, and every citation checks out. 5 synthetic cases and an AI-drafted key: indicative, not a study.
 
 ### Condition D pilot (from PR #12; old rules)
 
@@ -108,16 +152,16 @@ Angel's account ran condition D and the reviewer agent live on **SAN-001 only**:
 
 ## 3. Integration gaps
 
-1. **Evaluation → answer key.** No scorer compares engine output with `expected_considerations` / `expected_urgent_flags`. "Missed safety" uses the engine's own condition C as the reference, so it measures agreement with our rules, not correctness.
-2. **Evaluation → held out.** The engine can load held-out records, but the runner only uses `DEV_CASES`.
+1. ~~**Evaluation → answer key.**~~ Done (#31, #33): `score_considerations.py` scores A–D against the key. The research screen's "missed safety" still uses condition C as the reference.
+2. **Evaluation → held out.** `ENGINE_HELD_OUT=1 npm run export-scoring -- --held-out` exports A–C for held out (#31). The research runner (D + reviewer) still uses `DEV_CASES` only.
 3. ~~**Engine → CDC.**~~ Done (#26): `npm run export-cdc` writes `engine_output.csv`; development scored 100%.
 4. **Evidence db v0.1.1 → engine.** The engine still reads `drafts/rules_evidence/`. v0.1.1 needs new concepts (e.g. haemoglobin, CRP) before 32 of its rows can be used.
-5. **Run files → repo.** `server/evaluation/runs/` is neither committed nor gitignored, so the research screen shows nothing on a fresh clone.
+5. ~~**Run files → repo.**~~ The 5-case run is committed (`server/evaluation/runs/2026-12-06T18-14-23-547Z/`), so the research screen shows it on a fresh clone. The SAN-001 pilot (old rules) stays local.
 6. **Two keyword lists.** Cross-check (`concepts.csv` + `synonyms.csv`) and the engine (`symptom_terms.csv`) match symptoms separately, so they can disagree.
-7. **Health-record import.** A demo on `feat/health-record-import`, not merged:
+7. **Health-record import.** Merged as a demo (#32):
    - "Connect with MyChart (coming soon)" is shown disabled; "Try with a sample record (demo)" reads a synthetic FHIR lab bundle;
    - its lab history reaches the trend rules.
-   - Real MyChart sign-in (SMART on FHIR) needs an app registered at fhir.epic.com.
+   - Real MyChart sign-in (SMART on FHIR) needs an app registered at fhir.epic.com; not built.
 
 ## 4. Risks to the safeguards
 
@@ -142,33 +186,32 @@ Angel's account ran condition D and the reviewer agent live on **SAN-001 only**:
 |---|---|---|
 | `expected_considerations` / `expected_urgent_flags` for 18 cases, written blind to engine output (optional: the AI-drafted key is scored now) | A blind human key next to the AI-drafted one | Natalie (optional) |
 | Clinician review of the rules, red flags and wording: not clinician-reviewed today (no clinician on the team) | Using rules as more than DRAFT | Next step: a clinician reviewer |
-| Evidence for the 3 BLOCKED safety rules (v0.1.1 has NICE NG88 on heavy menstrual bleeding: a candidate for very heavy bleeding) | Very heavy bleeding, postmenopausal bleeding, fainting/anemia flags | Xiaoyang |
+| Evidence for the 3 BLOCKED safety rules: candidates in #39 (`BLOCKED_RULE_CANDIDATES.md`), for evidence-team review | Very heavy bleeding, postmenopausal bleeding, fainting/anemia flags | Xiaoyang |
 | Read Auerbach 2025 and Munro 2023 in full | R-IRON-COMB-01 back to high confidence | Xiaoyang |
 | A source for EV-IRON-06, or drop it | Diet citation for SAN-003 | Evidence team |
 | Held-out count: 10 (plan) or 13 (data, 4 urgent) | Final evaluation run | Natalie decides |
-| Go-ahead for the 5-case live run (about $4.60) | D results with the current rules | Angel |
+| Hand check of D's 28 headlines (what each raises as worth discussing) | An honest D coverage number | A teammate who hasn't seen the key |
+| Agreement that the held-out run is the final one (once) | Held-out A–C scores, urgent-flag recall (the 4 urgent cases are held out) | Team |
 
 ## 6. To-do for Sunday (due end of day)
 
 **A. Morning**
 1. **Angel:**
-   - open the PR for the health-record import demo;
-   - do the 5-case live run (D + reviewer) and commit the run file;
-   - report SAN-001 separately as the tuning case.
-2. **Natalie (optional):** fill the answer key without seeing engine output, before step 3. Decide the held-out count.
+   - ~~open the PR for the health-record import demo~~ (done, #32);
+   - ~~do the 5-case live run (D + reviewer) and commit the run file~~ (done 2026-12-06; SAN-001 reported separately).
+2. **Natalie (optional):** fill the blind answer key without seeing engine output. Decide the held-out count.
 
 **B. Midday**
 
 3. **Angel:**
-   - scorer (% considerations matched, % urgent flags found, per condition);
-   - let the runner take held-out cases (`ENGINE_HELD_OUT=1`, never `answer_key/`);
-   - run held out once.
+   - ~~scorer~~ (done by Sailahari, #31, #33); ~~mapping check~~ (done, #37); ~~development A–C scores~~ (done, section 2);
+   - run held out once (A–C free; D paid), after the team agrees it's the final run.
 4. **Sailahari:** ~~CDC exporter and development score~~ (done, #26: 100%); `"Held out"` once at the end. Root README documents the whole project (`docs/readme-full`).
 5. **Xiaoyang:** evidence for the BLOCKED safety rules; the two abstract-only papers; EV-IRON-06.
 
 **C. Afternoon**
 
-6. **Natalie:** pitch deck: a results slide from steps 1–4, and the limits (draft rules, synthetic data, n = 5 development cases, no human rubric).
+6. **Natalie:** pitch deck: a results slide from steps 1–4, and the limits (draft rules, not clinician-reviewed, synthetic data, n = 5 development cases, AI-drafted answer key, known gaps: postmenopausal women, "diffuse thinning" wording, diet, TPO without raised TSH).
 7. **Everyone:**
    - demo script and one rehearsal;
    - `git status` and a key check before the last merge.
