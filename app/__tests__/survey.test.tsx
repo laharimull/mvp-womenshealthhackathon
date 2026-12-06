@@ -11,7 +11,7 @@ import AssessmentScreen from '@/app/assessment';
 import { choiceLabels } from '@/components/QuestionField';
 import type { Suggestion } from '@/lib/crosscheck';
 import {
-  type Answers, buildAnswersDoc, canFinish, crossCheckText, type Duration, emptyState, type IntakeState, isShown,
+  type Answers, buildAnswersDoc, canFinish, crossCheckText, currentAnswers, type Duration, emptyState, type IntakeState, isShown,
   questionnaire, type Question, ringProgress, ringSegments,
 } from '@/lib/questionnaire';
 
@@ -94,8 +94,10 @@ describe('questionnaire data', () => {
     }
   });
 
-  test('questionnaire v0.2: 33 questions, 8 sections, labs before red flags', () => {
-    expect(allIds).toHaveLength(33);
+  test('questionnaire v0.2: 31 questions (each asked once), 8 sections, labs before red flags', () => {
+    expect(allIds).toHaveLength(31);
+    expect(allIds).not.toContain('hysterectomy_history');
+    expect(allIds).not.toContain('hormone_therapy');
     expect(sectionIds).toEqual(['about', 'hair', 'symptoms', 'cycle', 'history', 'care', 'labs', 'red_flags']);
     expect(questionnaire.labs.map((l) => l.test)).toEqual(['TSH', 'Free T4', 'TPO antibodies', 'Tg antibodies', 'Ferritin']);
   });
@@ -188,7 +190,7 @@ describe('completion ring', () => {
     expect(ringSegments({ ...full, answers: { ...full.answers, referral: 'Other' } }).find((s) => s.section === 'care')!.complete).toBe(false);
     expect(ringSegments({ ...full, answers: { ...full.answers, referral: 'Other' }, other: { referral: 'waiting' } })
       .find((s) => s.section === 'care')!.complete).toBe(true);
-    const answers: Answers = { ...full.answers, period_past_12mo: 'No' };
+    const answers: Answers = { ...full.answers, life_stage: 'My periods have become irregular', period_past_12mo: 'No' };
     delete answers.reason_no_regular_period;
     delete answers.age_at_last_period;
     const periodNo = { ...full, answers };
@@ -301,6 +303,30 @@ describe('answers file', () => {
     expect(doc).toEqual({ record_id: 'X', answers: { age: 40, period_past_12mo: 'Yes', diet: ['Vegan'] } });
     const visible = questionnaire.questions.filter((q) => isShown(q, { period_past_12mo: 'No' })).map((q) => q.question_id);
     expect(visible).toContain('age_at_last_period');
+  });
+
+  test('questions adapt to her periods, never to her age alone', () => {
+    const shown = (answers: Answers) => questionnaire.questions.filter((q) => isShown(q, answers)).map((q) => q.question_id);
+    const periods = shown({ age: 28, life_stage: 'I have periods' });
+    for (const id of ['period_past_12mo', 'reason_no_regular_period', 'age_at_last_period', 'rf_sym_postmeno_bleeding']) {
+      expect(periods).not.toContain(id);
+    }
+    // A hidden answer from before she changed her mind is not sent, and her periods answer settles the past year.
+    const doc = buildAnswersDoc('X', { ...emptyState(), answers: { life_stage: 'I have periods', period_past_12mo: 'No', age_at_last_period: 30 } });
+    expect(doc.answers).toEqual({ life_stage: 'I have periods' });
+    // Periods stopped at 34: every menopause question stays (periods stopping before 40 is a safety flag).
+    const stopped = shown({ age: 34, life_stage: 'My periods have stopped (menopause)', period_past_12mo: 'No' });
+    for (const id of ['period_past_12mo', 'reason_no_regular_period', 'age_at_last_period', 'rf_sym_postmeno_bleeding']) {
+      expect(stopped).toContain(id);
+    }
+    expect(shown({ life_stage: 'I have had a hysterectomy' })).not.toContain('hysterectomy');
+    // The finish button only needs the red flags she can see.
+    const reds = questionnaire.questions.filter((q) => q.section === 'red_flags' && q.question_id !== 'rf_sym_postmeno_bleeding');
+    const state = { ...emptyState(), answers: { life_stage: 'I have periods', ...Object.fromEntries(reds.map((q) => [q.question_id, 'No'])) } };
+    expect(canFinish(state)).toBe(true);
+    // A check-in saved by an older app version: removed and now-hidden questions are dropped before analysis.
+    expect(currentAnswers({ life_stage: 'I have periods', period_past_12mo: 'Yes', hormone_therapy: 'No', age: 30 }))
+      .toEqual({ age: 30, life_stage: 'I have periods' });
   });
 });
 

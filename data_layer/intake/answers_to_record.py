@@ -54,8 +54,27 @@ def age_band(age: int | None) -> str | None:
 
 
 def _shown(question: dict, answers: dict) -> bool:
+    """Pass effective_answers(): a condition on a question that is itself skipped is then unmet."""
     cond = question.get("show_if")
-    return cond is None or answers.get(cond["question_id"]) == cond["equals"]
+    if cond is None:
+        return True
+    a = answers.get(cond["question_id"])
+    return a == cond["equals"] if "equals" in cond else a != cond["not_equals"]
+
+
+def effective_answers(answers: dict) -> dict:
+    """Her answers as the questionnaire reads them, in question order: answers to skipped questions are left
+    out, and a skipped question with "when_hidden" gets that answer (e.g. "I have periods" means a period in
+    the past 12 months)."""
+    eff: dict = {}
+    for q in QUESTIONNAIRE["questions"]:
+        qid = q["question_id"]
+        if _shown(q, eff):
+            if qid in answers:
+                eff[qid] = answers[qid]
+        elif "when_hidden" in q:
+            eff[qid] = q["when_hidden"]
+    return eff
 
 
 def _option(question: dict, label: str) -> dict:
@@ -176,6 +195,12 @@ def convert(doc: dict) -> dict:
     if unknown:
         raise ValueError(f"Unknown question_ids: {sorted(unknown)}")
 
+    eff = effective_answers(answers)
+    for qid, a in answers.items():
+        if a not in (None, "", []) and not _shown(questions[qid], eff):
+            raise ValueError(f"{qid} was answered but is skipped by {questions[qid]['show_if']}")
+    answers = eff
+
     values: dict[str, object] = {}            # maps_to -> value (str, int) or list of str
     concepts: dict[str, list[str]] = {k: [] for k in CONCEPT_ORDER}
     symptom_text: dict[str, str] = {}         # symptom label -> text written in the record
@@ -196,8 +221,6 @@ def convert(doc: dict) -> dict:
             if qid in other:
                 raise ValueError(f"{qid}: \"other\" text given but 'Other' was not chosen")
             continue
-        if not _shown(q, answers):
-            raise ValueError(f"{qid} was answered but is skipped by {q['show_if']}")
         a = answers[qid]
         if kind in ("single_choice", "multi_choice"):
             labels = [a] if kind == "single_choice" else a

@@ -23,7 +23,10 @@ export interface Question {
   severity?: string[];
   rank_top?: number;
   units?: string[];
-  show_if?: { question_id: string; equals: string };
+  /** "equals": shown only for that answer. "not_equals": hidden once she gives that answer. */
+  show_if?: { question_id: string; equals?: string; not_equals?: string };
+  /** The answer recorded when the question is hidden (e.g. "I have periods" means a period in the past year). */
+  when_hidden?: string;
   note?: string;
 }
 
@@ -103,10 +106,43 @@ export function questionById(id: string, q: Questionnaire = questionnaire): Ques
   return q.questions.find((x) => x.question_id === id);
 }
 
-/** A question is shown unless its show_if condition is unmet. */
-export function isShown(question: Question, answers: Answers): boolean {
+function conditionMet(question: Question, eff: Answers): boolean {
   const cond = question.show_if;
-  return !cond || answers[cond.question_id] === cond.equals;
+  if (!cond) return true;
+  const a = eff[cond.question_id];
+  return cond.equals !== undefined ? a === cond.equals : a !== cond.not_equals;
+}
+
+/**
+ * Her answers as the questionnaire reads them, in question order (as answers_to_record.py does): answers to
+ * hidden questions are left out, and a hidden question with when_hidden gets that answer.
+ */
+export function effectiveAnswers(answers: Answers, q: Questionnaire = questionnaire): Answers {
+  const eff: Answers = {};
+  for (const question of q.questions) {
+    const id = question.question_id;
+    if (conditionMet(question, eff)) {
+      if (answers[id] !== undefined) eff[id] = answers[id];
+    } else if (question.when_hidden !== undefined) {
+      eff[id] = question.when_hidden;
+    }
+  }
+  return eff;
+}
+
+/**
+ * Answers the current questionnaire still asks for: drops questions that no longer exist or are now hidden.
+ * Check-ins saved by an older version of the app can then still be analysed.
+ */
+export function currentAnswers(answers: Answers, q: Questionnaire = questionnaire): Answers {
+  return Object.fromEntries(q.questions
+    .filter((x) => answers[x.question_id] !== undefined && isShown(x, answers, q))
+    .map((x) => [x.question_id, answers[x.question_id]]));
+}
+
+/** A question is shown unless its show_if condition is unmet (a condition on a hidden question is unmet). */
+export function isShown(question: Question, answers: Answers, q: Questionnaire = questionnaire): boolean {
+  return conditionMet(question, effectiveAnswers(answers, q));
 }
 
 export function hasUnits(question: Question): boolean {
@@ -174,7 +210,7 @@ function isAnswered(question: Question, state: IntakeState): boolean {
 export function sectionComplete(section: string, state: IntakeState, q: Questionnaire = questionnaire): boolean {
   if (section === LABS_SECTION) return q.labs.every((lab) => labComplete(state.labs[lab.test]));
   return questionsIn(section, q)
-    .filter((x) => x.required && isShown(x, state.answers))
+    .filter((x) => x.required && isShown(x, state.answers, q))
     .every((x) => isAnswered(x, state));
 }
 
@@ -231,7 +267,7 @@ export function buildAnswersDoc(recordId: string, state: IntakeState, q: Questio
   const followUps: Record<string, Answer> = {};
   for (const question of q.questions) {
     const a = state.answers[question.question_id];
-    if (isEmpty(a) || !isShown(question, state.answers)) continue;
+    if (isEmpty(a) || !isShown(question, state.answers, q)) continue;
     answers[question.question_id] = typeof a === 'string' ? a.trim() : a;
     if (picked(state.answers, question.question_id).includes(OTHER)) {
       const text = state.other[question.question_id]?.trim();

@@ -106,6 +106,12 @@ def yes_no(question_id, section, text, concept_id, maps_to, **extra) -> dict:
 def build() -> dict:
     symptoms = CONCEPTS[CONCEPTS.type == "symptom"].concept_id
     period_no = {"question_id": "period_past_12mo", "equals": "No"}
+    # Questions her own answers already settle. "show_if" with "not_equals" hides a question once she gives that
+    # answer; "when_hidden" is the answer the record then gets. Based on her periods, never on age alone: periods
+    # that stopped before 40 are a safety flag (S-EARLY-MENO-01), so the menopause questions stay for anyone
+    # whose periods have stopped, whatever her age.
+    has_periods = {"question_id": "life_stage", "not_equals": "I have periods"}
+    had_hysterectomy = {"question_id": "life_stage", "not_equals": "I have had a hysterectomy"}
     questions = [
         # about
         q("age", "about", "How old are you?", "number", "patient.age"),
@@ -139,13 +145,15 @@ def build() -> dict:
            opt("STAGE_IRREGULAR", label="My periods have become irregular"),
            opt("STAGE_POSTMENO", label="My periods have stopped (menopause)"),
            opt("STAGE_POST_HYST", label="I have had a hysterectomy")]),
-        nhanes_q("period_past_12mo", "RHQ031", NHANES_ANSWERS, "REPRO_PERIOD_12MO"),
+        nhanes_q("period_past_12mo", "RHQ031", NHANES_ANSWERS, "REPRO_PERIOD_12MO", show_if=has_periods,
+                 when_hidden="Yes"),
         nhanes_q("reason_no_regular_period", "RHD043", RHD043_ANSWERS, "REPRO_REASON_NO_PERIOD",
                  show_if=period_no),
         q("age_at_last_period", "cycle", codebook_text("RHQ060"), "number", "reproductive.age_at_last_period",
           concept_id="REPRO_AGE_LAST_PERIOD", source="NHANES RHQ_J RHQ060", show_if=period_no),
         nhanes_q("ever_used_female_hormones", "RHQ540", NHANES_ANSWERS, "REPRO_FEMALE_HORMONES"),
-        nhanes_q("hysterectomy", "RHD280", NHANES_ANSWERS, "REPRO_HYSTERECTOMY"),
+        nhanes_q("hysterectomy", "RHD280", NHANES_ANSWERS, "REPRO_HYSTERECTOMY", show_if=had_hysterectomy,
+                 when_hidden="Yes"),
         # history
         q("diet", "history", "Do any of these describe how you eat? Select all that apply.", "multi_choice",
           "patient_reported.history",
@@ -167,11 +175,6 @@ def build() -> dict:
         yes_no("recent_illness", "history",
                "In the past few months, have you had a severe illness with a high fever (for example flu)?",
                "HX_RECENT_ILLNESS", "patient_reported.history"),
-        q("hormone_therapy", "history", "Have you ever used hormone therapy for menopause?", "single_choice",
-          "patient_reported.history",
-          [opt("HX_HRT_PAST", label="Yes, in the past"), opt("HX_NO_HRT", label="No")]),
-        yes_no("hysterectomy_history", "history", "Have you had surgery to remove your uterus (a hysterectomy)?",
-               "HX_HYSTERECTOMY", "patient_reported.history"),
         q("medication", "history", "Do you take any medication regularly?", "single_choice",
           "patient_reported.history", [opt("HX_MEDICATION", label="Yes"), opt("HX_NO_MEDICATION", label="No")]),
         # care
@@ -210,11 +213,21 @@ def build() -> dict:
     missing_text = set(flagged) - set(red_flag_text)
     if missing_text:
         raise ValueError(f"Red-flag concepts without a question: {sorted(missing_text)}")
+    # Bleeding after periods stopped for good can't apply while she still has periods.
+    red_flag_show_if = {"SYM_POSTMENO_BLEEDING": has_periods}
     for cid in flagged:
-        questions.append(yes_no(f"rf_{cid.lower()}", "red_flags", red_flag_text[cid], cid, "concepts"))
+        extra = {"show_if": red_flag_show_if[cid]} if cid in red_flag_show_if else {}
+        questions.append(yes_no(f"rf_{cid.lower()}", "red_flags", red_flag_text[cid], cid, "concepts", **extra))
 
+    order = [x["question_id"] for x in questions]
     for question in questions:
         assert question["answer_type"] in ANSWER_TYPES and question["section"] in SECTIONS, question
+        cond = question.get("show_if")
+        if cond:
+            # The condition is on an earlier question; "when_hidden" only with "not_equals" (hidden = answered).
+            assert order.index(cond["question_id"]) < order.index(question["question_id"]), question
+            assert ("equals" in cond) != ("not_equals" in cond), question
+            assert "when_hidden" not in question or "not_equals" in cond, question
         choice = question["answer_type"] in ("single_choice", "multi_choice")
         if choice and question["section"] not in NO_OTHER_SECTIONS:
             question["allow_other"] = True
@@ -241,7 +254,9 @@ ANSWER_FORMAT = (
     "\"lab_files\": [names of lab report files she saved on her device]}. Only record_id and answers are required. single_choice and yes_no: the "
     "option label (yes_no: \"Yes\" or \"No\"); multi_choice: a list of labels; number: a number (hair_duration: "
     "{\"value\", \"unit\"}); free_text: a string. \"Other\" (allow_other) is answered with the label \"Other\" "
-    "and its text in \"other\". none_option is answered like an option and clears the others. A lab unit of "
+    "and its text in \"other\". A question whose show_if is unmet is skipped (show_if \"equals\": shown only for "
+    "that answer; \"not_equals\": hidden once that answer is given) and must not be answered; if it has "
+    "\"when_hidden\", the record gets that answer instead. none_option is answered like an option and clears the others. A lab unit of "
     "\"Not sure\" is recorded as unit_unclear; a lab that is null or left out is missing. A lab or earlier result "
     "imported from her health record carries \"source\": \"health_record\".")
 
