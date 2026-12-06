@@ -373,6 +373,29 @@ class TestStandardization(unittest.TestCase):
 
 
 class TestScorer(unittest.TestCase):
+    def test_answer_key_needs_scoring_setting(self):
+        gold_path = DATA_LAYER / "answer_key" / "cdc_gold_standard.csv"
+        for env in ({}, {"ENGINE_HELD_OUT": "1"}, {"EVAL_MODE": "1"}, {"SCORING_ANSWER_KEY": "0"}):
+            with self.assertRaises(score_cdc.AnswerKeyLocked, msg=str(env)):
+                score_cdc.load_gold(gold_path, env)
+        self.assertEqual(len(score_cdc.load_gold(gold_path, {"SCORING_ANSWER_KEY": "1"})), len(GOLD))
+
+    def test_cli_refuses_without_the_setting(self):
+        import os
+        import subprocess
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as f:
+            self.engine_copy().to_csv(f, index=False)
+        env = {k: v for k, v in os.environ.items() if k != "SCORING_ANSWER_KEY"}
+        cmd = [sys.executable, str(DATA_LAYER / "score_cdc.py"), f.name, "--split", "Development"]
+        locked = subprocess.run(cmd, env=env, capture_output=True, text=True)
+        self.assertNotEqual(locked.returncode, 0)
+        self.assertIn("SCORING_ANSWER_KEY=1", locked.stderr)
+        ok = subprocess.run(cmd, env={**env, "SCORING_ANSWER_KEY": "1"}, capture_output=True, text=True)
+        self.assertEqual(ok.returncode, 0, ok.stderr)
+        self.assertIn("Overall: 100.00%", ok.stdout)
+        os.unlink(f.name)
+
     def engine_copy(self):
         return GOLD[["record_id", "field", "expected_value", "expected_unit", "expected_status"]].copy()
 

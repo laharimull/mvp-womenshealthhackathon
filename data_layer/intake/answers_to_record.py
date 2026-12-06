@@ -1,6 +1,7 @@
 """Turn a filled intake questionnaire into a record with the same structure as data_layer/records/.
 
     python data_layer/intake/answers_to_record.py answers.json [-o record.json]
+    python data_layer/intake/answers_to_record.py - < answers.json     (answers from standard input)
 
 Answers file: {"record_id", "answers": {question_id: answer}} plus optional "other", "severity", "rank",
 "follow_ups", "labs" and "lab_files" (see questionnaire.json "answer_format"). The record gets
@@ -303,10 +304,11 @@ def _follow_ups(given: dict, answers: dict) -> list[dict]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("answers", help="answers JSON file")
+    ap.add_argument("answers", help="answers JSON file, or - to read it from standard input")
     ap.add_argument("-o", "--output", help="write the record here instead of printing it")
     args = ap.parse_args(argv)
-    record = convert(json.loads(Path(args.answers).read_text()))
+    text_in = sys.stdin.read() if args.answers == "-" else Path(args.answers).read_text()
+    record = convert(json.loads(text_in))
     text = json.dumps(record, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         Path(args.output).write_text(text)

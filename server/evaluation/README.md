@@ -1,7 +1,10 @@
 # Research evaluation
 
 Compares four conditions on the **development cases only** (SAN-001…005, synthetic demonstration data).
-Held-out cases and the answer key are never read: `readGuarded` refuses them unless `EVAL_MODE=1`.
+Held-out cases and the answer key are never read: `readGuarded` always refuses `answer_key/` (only the scoring
+script reads it, with `SCORING_ANSWER_KEY=1`) and refuses `held_out/` unless `ENGINE_HELD_OUT=1`.
+The **Fabricated** metric counts lab values or citations in an output that aren't in its input record or
+`evidence.csv` (`checkFabrication` in `src/engine/checks.ts`); for condition D it checks lab numbers in its text.
 
 | Condition | Input | Reasoning |
 |---|---|---|

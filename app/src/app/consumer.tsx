@@ -2,7 +2,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 
 import { SignOut } from '@/components/SignOut';
-import { Body, Button, Card, Notice, Screen, Title } from '@/components/ui';
+import { Body, Button, Card, Screen, Title } from '@/components/ui';
 import { getLabs } from '@/lib/labs';
 import { type Assessment, getAssessments, getUser } from '@/lib/storage';
 
@@ -10,6 +10,7 @@ export default function ConsumerHome() {
   const [name, setName] = useState('');
   const [assessments, setAssessments] = useState<Assessment[]>([]);
   const [labCount, setLabCount] = useState(0);
+  const latest = assessments.find((a) => a.engine)?.engine ?? null;
 
   useFocusEffect(
     useCallback(() => {
@@ -55,7 +56,14 @@ export default function ConsumerHome() {
       </Card>
 
       <Card title="My signal profile" testID="signal-profile-card">
-        <Notice>Coming soon. Your signal profile will appear here once the analysis engine is connected.</Notice>
+        <Body muted>
+          {latest
+            ? `Signals worth discussing with a clinician, from your assessment on ${new Date(latest.received_at).toLocaleDateString(undefined, { dateStyle: 'medium' })}.`
+            : 'Finish an assessment to see signals worth discussing, your lab results compared with women your age, and questions to ask.'}
+        </Body>
+        <Button label={latest ? 'Open my signal profile' : 'See an example profile'} variant="secondary"
+          testID="open-profile"
+          onPress={() => router.push(latest ? '/profile' : { pathname: '/profile', params: { example: 'SAN-005' } })} />
       </Card>
     </Screen>
   );

@@ -7,8 +7,8 @@ Standardized patient records for the hair/scalp engine: 18 synthetic cases and 1
 ```bash
 python data_layer/build.py                              # rebuild records/, bundles/, answer_key/
 python -m unittest discover -s data_layer/tests -v      # run the tests
-python data_layer/score_cdc.py engine_output.csv        # score engine output on CDC records
-python data_layer/score_cdc.py engine_output.csv --split Development   # dev rows only
+SCORING_ANSWER_KEY=1 python data_layer/score_cdc.py engine_output.csv        # score engine output on CDC records
+SCORING_ANSWER_KEY=1 python data_layer/score_cdc.py engine_output.csv --split Development   # dev rows only
 python data_layer/intake/build_questionnaire.py         # regenerate intake/questionnaire.json
 python data_layer/intake/answers_to_record.py data_layer/intake/examples/SAN-005_answers.json   # answers -> record
 ```
@@ -32,7 +32,8 @@ Python 3.10+ and pandas only.
 | `score_cdc.py` | Scores engine output against the CDC gold standard |
 | `completeness.py` | Builds the `data_completeness` summary (shared by `build.py` and the intake converter) |
 | `intake/` | Intake questionnaire, its generator, the answers-to-record converter and an example (see Intake below) |
-| `tests/test_data_layer.py`, `tests/test_intake.py` | Tests (structure, leaks, CDC values, conversions, scorer, concepts, intake, completeness) |
+| `evidence/paper_summaries.csv` | 1-minute plain-language summary of each cited paper for the clinician brief's literature briefing: `evidence_id, summary_text, status (draft\|verified), verified_by`. One row per `evidence.csv` row; rows from the same paper share one summary. Written only from the paper's full text (in our own words, no claim not in the paper); `summary_text` stays empty when the full text couldn't be opened. All are `draft` until a clinician sets `verified` and `verified_by`. |
+| `tests/test_data_layer.py`, `tests/test_intake.py`, `tests/test_paper_summaries.py` | Tests (structure, leaks, CDC values, conversions, scorer, concepts, intake, completeness, paper summaries: ids, ≤ 180 words, status, same-paper rows identical, no dose or drug wording) |
 
 ## Who uses what
 
@@ -234,6 +235,10 @@ dev = [json.loads(p.read_text()) for p in Path("data_layer/records/development")
 ```
 
 ## Scoring CDC output
+
+Only scoring reads `answer_key/`. `score_cdc.py` refuses to open the gold standard unless `SCORING_ANSWER_KEY=1`
+is set; the engine (server) can never read `answer_key/`, and loads `held_out/` records only with the separate
+`ENGINE_HELD_OUT=1`. Tests check both, and that `answers_to_record.py` never opens either folder.
 
 The engine writes a CSV with the gold-standard columns (`record_id, field, expected_value,
 expected_unit, expected_status`), one row per value it extracted. `field` is the lab test name

@@ -1,6 +1,8 @@
 // Loads development cases, the draft rules and the evidence file. Deterministic, no LLM.
-// Held-out guard (brief rule 6): anything under held_out/ or answer_key/ is refused unless EVAL_MODE=1.
-import { readFileSync } from "node:fs";
+// Held-out guard (brief rule 6):
+//  - answer_key/ is ALWAYS refused here. Only the scoring script reads it (SCORING_ANSWER_KEY=1, in Python).
+//  - held_out/ records are refused unless ENGINE_HELD_OUT=1 (for the final evaluation run only).
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -48,20 +50,27 @@ export interface CaseRecord {
   timeline?: TimelineRow[];
   reproductive?: Record<string, { value: unknown; status: string }>;
   concepts?: string[];
+  data_completeness?: Record<string, { item: string; status: string; line: string | null }[]>;
 }
 
-export function readGuarded(file: string): string {
+export type Split = "development" | "held_out";
+
+export function readGuarded(file: string, env: NodeJS.ProcessEnv = process.env): string {
   const parts = path.resolve(file).split(path.sep);
-  if ((parts.includes("held_out") || parts.includes("answer_key")) && process.env.EVAL_MODE !== "1") {
-    throw new HeldOutError(`Refusing to read ${file}: held-out data needs EVAL_MODE=1 (brief rule 6)`);
+  if (parts.includes("answer_key")) {
+    throw new HeldOutError(`Refusing to read ${file}: the engine never reads the answer key (only the scoring script does)`);
+  }
+  if (parts.includes("held_out") && env.ENGINE_HELD_OUT !== "1") {
+    throw new HeldOutError(`Refusing to read ${file}: held-out records need ENGINE_HELD_OUT=1 (final evaluation only)`);
   }
   return readFileSync(file, "utf8");
 }
 
 /** Condition A gets the symptoms-and-demographics bundle; B, C and D get the full bundle (same data). */
-export function loadCase(id: string, condition: "A" | "B" | "C" | "D"): CaseRecord {
+export function loadCase(id: string, condition: "A" | "B" | "C" | "D", split: Split = "development"): CaseRecord {
+  if (!/^[A-Z]+-\d+$/.test(id)) throw new Error(`Not a record ID: ${id}`);
   const bundle = condition === "A" ? "condition_A" : "condition_BCD";
-  return JSON.parse(readGuarded(path.join(DATA_LAYER, "bundles", bundle, "development", `${id}.json`)));
+  return JSON.parse(readGuarded(path.join(DATA_LAYER, "bundles", bundle, split, `${id}.json`)));
 }
 
 export interface Rule {
@@ -94,15 +103,54 @@ export interface EvidenceItem {
   read_status: string;
 }
 
+/** A 1-minute plain-language summary of an evidence row's paper (data_layer/evidence/paper_summaries.csv). */
+export interface PaperSummary {
+  evidence_id: string;
+  summary_text: string;
+  status: "draft" | "verified";
+  verified_by: string;
+}
+
 export interface Knowledge {
   rules: Map<string, Rule>;
   evidence: Map<string, EvidenceItem>;
   terms: Map<string, string[]>;
+  summaries: Map<string, PaperSummary>;
 }
+
+export const SUMMARIES_FILE = path.join(DATA_LAYER, "evidence", "paper_summaries.csv");
 
 const split = (s: string) => s.split(";").map((x) => x.trim()).filter(Boolean);
 
-export function loadKnowledge(dir = RULES_DIR): Knowledge {
+export function loadSummaries(file = SUMMARIES_FILE): Map<string, PaperSummary> {
+  const out = new Map<string, PaperSummary>();
+  if (!existsSync(file)) return out;
+  for (const r of parseCsv(readFileSync(file, "utf8"))) {
+    out.set(r.evidence_id, {
+      evidence_id: r.evidence_id, summary_text: (r.summary_text ?? "").trim(),
+      status: r.status === "verified" ? "verified" : "draft", verified_by: (r.verified_by ?? "").trim(),
+    });
+  }
+  return out;
+}
+
+/** "Authors. Title. Journal. 2021;8(8):e572." -> title, journal and year (null when the citation doesn't parse). */
+export function parseCitation(citation: string): { title: string | null; journal: string | null; year: number | null } {
+  // Title ends with "." (dropped) or "?" (kept); the journal is the last segment before the year.
+  const m = citation.match(/^(.+?\.)\s+(.+?[.?])\s+([^.?]+?)\.\s+((?:19|20)\d{2})\b/);
+  if (!m) return { title: null, journal: null, year: null };
+  return { title: m[2].trim().replace(/\.$/, ""), journal: m[3].trim(), year: Number(m[4]) };
+}
+
+/** "DOI:10.1016/x; PMID:123" -> https://doi.org/10.1016/x (or PubMed when there is no DOI). */
+export function paperUrl(identifier: string): string | null {
+  const doi = identifier.match(/DOI:\s*([^;\s]+)/i)?.[1];
+  if (doi) return `https://doi.org/${doi}`;
+  const pmid = identifier.match(/PMID:\s*(\d+)/i)?.[1];
+  return pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : null;
+}
+
+export function loadKnowledge(dir = RULES_DIR, summariesFile = SUMMARIES_FILE): Knowledge {
   const read = (f: string) => parseCsv(readFileSync(path.join(dir, f), "utf8"));
   const rules = new Map<string, Rule>();
   for (const r of read("rules.csv")) {
@@ -116,5 +164,5 @@ export function loadKnowledge(dir = RULES_DIR): Knowledge {
   for (const e of read("evidence.csv")) evidence.set(e.evidence_id, e as unknown as EvidenceItem);
   const terms = new Map<string, string[]>();
   for (const t of read("symptom_terms.csv")) terms.set(t.term_group, [...(terms.get(t.term_group) ?? []), t.term.toLowerCase()]);
-  return { rules, evidence, terms };
+  return { rules, evidence, terms, summaries: loadSummaries(summariesFile) };
 }

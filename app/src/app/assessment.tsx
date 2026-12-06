@@ -17,17 +17,22 @@ import {
   type IntakeState, isShown, LABS_SECTION, questionnaire, questionsIn, RED_FLAG_SECTION, rankableSymptoms,
   ringSegments, triggeredFollowUps,
 } from '@/lib/questionnaire';
-import { addAssessment } from '@/lib/storage';
+import { analyseAnswers, type EngineResponse } from '@/lib/engine';
+import { addAssessment, setAssessmentEngine } from '@/lib/storage';
 import { space, type } from '@/lib/theme';
 
-type Props = { check?: Parameters<typeof OwnWords>[0]['check'] };
+type Props = {
+  check?: Parameters<typeof OwnWords>[0]['check'];
+  /** Sends the answers to the engine; injectable for tests. */
+  analyse?: (doc: AnswersDoc) => Promise<EngineResponse>;
+};
 
 function followUpQuestion(f: FollowUp) {
   return { question_id: f.follow_up_id, section: f.section, text: `${f.text} (optional)`, answer_type: f.answer_type,
     options: [], required: false };
 }
 
-export default function AssessmentScreen({ check }: Props = {}) {
+export default function AssessmentScreen({ check, analyse = analyseAnswers }: Props = {}) {
   const sections = questionnaire.sections;
   const OWN_WORDS = sections.length;
   const RESULTS = sections.length + 1;
@@ -37,6 +42,7 @@ export default function AssessmentScreen({ check }: Props = {}) {
   const [state, setState] = useState<IntakeState>(emptyState);
   const [accepted, setAccepted] = useState<string[]>([]);
   const [doc, setDoc] = useState<AnswersDoc | null>(null);
+  const [analysis, setAnalysis] = useState<{ state: 'running' | 'ready' | 'failed'; message?: string }>({ state: 'running' });
   const [showFile, setShowFile] = useState(false);
 
   const update = (patch: (s: IntakeState) => Partial<IntakeState>) => setState((s) => ({ ...s, ...patch(s) }));
@@ -74,6 +80,15 @@ export default function AssessmentScreen({ check }: Props = {}) {
     });
     setDoc(d);
     setStep(RESULTS);
+    // The answers are already saved; the engine result is added when the server answers.
+    setAnalysis({ state: 'running' });
+    try {
+      const res = await analyse(d);
+      await setAssessmentEngine(d.record_id, { output: res.output, received_at: new Date().toISOString() });
+      setAnalysis({ state: 'ready' });
+    } catch (e) {
+      setAnalysis({ state: 'failed', message: (e as Error).message });
+    }
   }
 
   const footer =
@@ -177,9 +192,22 @@ export default function AssessmentScreen({ check }: Props = {}) {
         <View style={{ gap: space.md }} testID="results">
           <Title>Thank you</Title>
           <Disclaimer />
-          <Card title="What happens next">
+          <Card title="Your signal profile" testID="analysis">
             <Body>Your answers are saved on this device and appear in “My timeline”.</Body>
-            <Body muted>Your signal profile will appear once the analysis engine is connected.</Body>
+            {analysis.state === 'running' ? <Body muted>Preparing your signal profile…</Body> : null}
+            {analysis.state === 'ready' ? (
+              <Button label="See my signal profile" testID="see-profile"
+                onPress={() => { router.back(); router.push('/profile'); }} />
+            ) : null}
+            {analysis.state === 'failed' ? (
+              <>
+                <Notice testID="analysis-failed">
+                  {analysis.message} Your answers are saved; your profile will need the analysis service to be running.
+                </Notice>
+                <Button label="See an example profile (synthetic)" variant="secondary" testID="see-example"
+                  onPress={() => { router.back(); router.push({ pathname: '/profile', params: { example: 'SAN-005' } }); }} />
+              </>
+            ) : null}
           </Card>
           <Card title="Your answers">
             <Body>

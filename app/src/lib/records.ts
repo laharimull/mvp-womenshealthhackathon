@@ -1,5 +1,6 @@
 // Synthetic development patients (SAN-*) for the provider demo. Never real patient data.
 import { RECORDS } from '@/assets/data/records';
+import type { TimelineRow } from '@/lib/engine';
 
 export interface CompletenessItem {
   item: string;
@@ -19,6 +20,7 @@ export interface PatientRecord {
     referral_status?: string | null;
   };
   data_completeness?: Record<string, CompletenessItem[]>;
+  timeline?: TimelineRow[];
 }
 
 export const patients = (RECORDS as PatientRecord[]).filter((r) => r.record_id.startsWith('SAN-'));

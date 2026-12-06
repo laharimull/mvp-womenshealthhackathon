@@ -13,7 +13,7 @@ You need Node 22.18 or newer.
 cd server
 npm install
 cp .env.example .env        # then put ANTHROPIC_API_KEY=... in server/.env (gitignored)
-npm start                   # http://localhost:8787  (POST /cross-check, GET /health)
+npm start                   # http://localhost:8787  (cross-check, engine, evaluation; see below)
 ```
 
 **2. The app**
@@ -71,11 +71,12 @@ cd server && npm run compare     # one sentence through the keyword fallback and
 | Screen | What it does |
 | --- | --- |
 | Sign-up | Name, email, role. Mock auth: stored on the device (AsyncStorage), no backend. |
-| Consumer (sign-up choice: "Woman tracking my hair health") | "Start assessment", "My timeline" (assessments saved on the device), "My lab results", "My signal profile" (placeholder). |
+| Consumer (sign-up choice: "Woman tracking my hair health") | "Start assessment", "My timeline" (assessments saved on the device), "My lab results", "My signal profile". |
 | Assessment (modal) | Rendered from `data_layer/intake/questionnaire.json`: one step per section, skip logic from `show_if`, "Other" boxes, follow-ups when triggered, symptom severity and top-3 ranking, a labs step, red-flag section always shown. A completion ring (one segment per section plus labs; "About you" is not in it) fills as sections are answered; tap a segment to jump there. Finish needs the red flags answered. Then "Tell us in your own words", then results. |
 | Labs step (in the assessment, or "Type in my lab values" on the consumer home) | Ferritin, TSH, free T4, TPO and Tg antibodies: value, unit ("Not sure" allowed, recorded as unit_unclear) and optional date. Lists the files saved on "My lab results" and links there; their names go into the answers file. Nothing is read from the files. |
 | My lab results | Take a photo (phone only), choose a photo or choose a PDF of her own lab reports. Copies are kept in the app's documents folder on the device (data: URIs in browser storage on the web) and listed with Open and Remove. The app does not read the values. Sign-out deletes them. |
-| Healthcare provider | Synthetic patients SAN-001 to SAN-005; tapping one opens a placeholder clinical brief (reported fields and data-completeness lines). |
+| My signal profile | The engine's output for her latest assessment: safety flags first, signals with confidence, rationale and "how sure" notes, her labs compared with women her age (NHANES), questions to ask, where to seek care, what's missing or unclear, and the cited evidence marked **DRAFT**, plus the disclaimer. Without a result it offers an example (synthetic SAN-005, labelled as an example). |
+| Healthcare provider | Synthetic patients SAN-001 to SAN-005; tapping one opens the clinical brief: presenting concern, safety flags, findings with basis and tests to consider, labs against the age-matched reference, missing data, considerations for follow-up, routing, a literature briefing (one swipeable card per paper cited for this patient: title, journal, year, link, what it was cited for, a 1-minute summary read aloud on the device with `expo-speech`, and a "Draft – not yet verified" badge until a clinician verifies it) and the record's timeline. Live from the engine, or the saved output (labelled) when the server is down. "Research evaluation" compares conditions A–D. |
 | Stylist / aesthetic counselor | "Coming soon: salon observation and consented care connection." Nothing else. |
 
 **Answers file.** On finish, the app builds `{"record_id", "answers"}` in exactly the format
@@ -106,20 +107,53 @@ Each suggestion shows "Yes, add it" / "No, leave it out"; nothing is added unles
 turns on Claude's server-side fallback (if the model declines a request on safety grounds, the API retries it
 on another model).
 
+## How to run the integrated demo
+
+No API key is needed: the engine is rule-based. The server needs **python3 with pandas** (it runs
+`data_layer/intake/answers_to_record.py` on her answers).
+
+```bash
+cd server && npm start              # terminal 1: http://localhost:8787
+cd app && npm run web               # terminal 2: opens the app in the browser
+```
+
+1. **Woman:** sign up as "Woman tracking my hair health" → "Start assessment" → answer (at least the red-flag
+   questions) → "Finish". Her answers are saved on the device and sent to `POST /engine/intake`, which converts
+   them to a standardized record and runs the engine. "See my signal profile" opens the result; it is also on the
+   home screen under "My signal profile".
+2. **Clinician:** sign out, sign up as "Healthcare provider" → tap **SAN-005** → the clinical brief
+   (`GET /engine/case/SAN-005`) with the timeline.
+3. **Without the server:** the brief shows the saved engine output for SAN-001…005 (labelled "Saved engine
+   output"); after an assessment, the app says it couldn't reach the analysis service, keeps her answers, and
+   offers the example profile.
+
+Server routes:
+
+| Route | What it does |
+| --- | --- |
+| `POST /engine/intake` | Body: the answers JSON (results → "Show answers file"). Returns `{record, output, fabrication}`. Converter errors → 400; no python3/pandas → 503. |
+| `GET /engine/case/SAN-005` | Engine output for a development patient (`?condition=A`, `B` or `C`, default C). Held-out and unknown IDs → 404. `?condition=D` without a key → 503 `{"error": "engine needs API key"}`. |
+| `POST /cross-check`, `GET /evaluation/latest`, `POST /evaluation/run`, `GET /health` | As described above and in `server/evaluation/README.md`. |
+
+`fabrication` lists any lab value or citation in the output that isn't in the record or `evidence.csv`; it is
+always empty for the engine (tested).
+
 ## Data
 
-`npm run sync-data` copies `questionnaire.json`, the SAN-005 example answers and the synthetic SAN-* records
-from `data_layer/` into `assets/data/` (Metro can't import files outside `app/`). A test fails if the copies
-drift. CDC records are real survey data and are not copied into the app.
+`npm run sync-data` copies `questionnaire.json`, the SAN-005 example answers, the synthetic SAN-* records from
+`data_layer/` and the saved engine outputs from `server/engine_outputs/` into `assets/data/` (Metro can't import
+files outside `app/`). Tests fail if the copies drift. CDC records are real survey data and are not copied into
+the app. After changing the engine, rules or evidence: `cd server && npm run save-outputs`, then
+`cd app && npm run sync-data`.
 
-## Placeholders waiting for the engine
+## Still drafts
 
-- **My signal profile** (consumer home): "Coming soon" card.
-- **Clinical brief** (provider): shows the record's reported fields and data-completeness lines, labelled as a
-  placeholder.
-- **Results** after an assessment: thanks and the answers file only; no analysis.
-- Assessments are stored only on the device; nothing calls `answers_to_record.py` or the engine yet.
+- Rules and evidence are DRAFT (`drafts/rules_evidence/REVIEW_NOTES.md`); the app marks evidence "DRAFT".
+- Paper summaries (`data_layer/evidence/paper_summaries.csv`) are drafts: 8 of 18 papers have one, each checked
+  statement by statement against the full text by a second reader; the other 10 couldn't be opened in full and
+  show "Summary not written yet". A clinician should verify each before setting `status` to `verified`.
 - Red-flag wording is the questionnaire's DRAFT, pending clinician confirmation.
+- Stylist screen: "Coming soon" only.
 
 ## Demo limits
 

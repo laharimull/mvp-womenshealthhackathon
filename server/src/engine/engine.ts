@@ -3,7 +3,7 @@
 // drafts/rules_evidence/rules.csv; this file implements each rule's `logic` column in code.
 // BLOCKED rules are never used: a match is only recorded in the trace.
 import { checkBoundaries, type BoundaryViolation, type CitationCheck, verifyCitations } from "./checks.ts";
-import type { CaseRecord, Knowledge, Lab, Rule } from "./load.ts";
+import { type CaseRecord, type EvidenceItem, type Knowledge, type Lab, type PaperSummary, paperUrl, parseCitation, type Rule } from "./load.ts";
 
 export type Condition = "A" | "B" | "C" | "D";
 
@@ -29,6 +29,42 @@ export interface SafetyFlag {
   rationale: string[];
 }
 
+/** A lab from her record, copied as-is, with the age-matched NHANES comparison spelled out. Never interpreted. */
+export interface LabContext {
+  test: string;
+  value: number | null;
+  unit: string | null;
+  status: string;
+  age_band: string | null;
+  p2_5: number | null;
+  p97_5: number | null;
+  position: "below" | "within" | "above" | null;
+  text: string;
+}
+
+/** An evidence item the output cites, copied from evidence.csv. */
+export interface CitedEvidence {
+  evidence_id: string;
+  citation: string;
+  identifier: string;
+  claim: string;
+  read_status: string;
+  review_status: string;
+  /** Paper details parsed from the citation, and a link (DOI, else PubMed). */
+  title: string | null;
+  journal: string | null;
+  year: number | null;
+  url: string | null;
+  /** 1-minute summary from paper_summaries.csv ("" when not written yet), its status and reviewer. */
+  summary_text: string;
+  summary_status: "draft" | "verified";
+  verified_by: string;
+  /** The signals or safety flags in this output that cite it (rule output wording). */
+  cited_for: string[];
+}
+
+export const EVIDENCE_STATUS = "DRAFT: not yet verified by the team";
+
 export interface EngineResult {
   case_id: string;
   condition: Condition;
@@ -41,6 +77,12 @@ export interface EngineResult {
   out_of_scope: string[];
   verified_citations: CitationCheck["verified"];
   rejected_citations: CitationCheck["rejected"];
+  /** Labs with the age-matched reference (empty in condition A, which has no labs). */
+  lab_context: LabContext[];
+  /** Evidence behind the verified citations (condition C only). */
+  cited_evidence: CitedEvidence[];
+  /** Gaps from the record's data_completeness: what's missing or unclear, in plain words. */
+  data_gaps: { domain: string; item: string; status: string; line: string }[];
   validation_messages: string[];
   boundary_violations: BoundaryViolation[];
   narrative: string;
@@ -311,8 +353,67 @@ export function runEngine(record: CaseRecord, condition: Exclude<Condition, "D">
     case_id: record.record_id, condition, synthetic: record.record_id.startsWith("SAN-") || record.record_id.startsWith("EVAL-"),
     signals, safety_flags: safety, missing_information: missing, advocacy_questions: advocacy, care_navigation: care,
     out_of_scope: oos, verified_citations: citations.verified, rejected_citations: citations.rejected,
+    lab_context: condition === "A" ? [] : labContext(record.biological ?? []),
+    cited_evidence: citedEvidence(citations.verified.map((c) => c.evidence_id), k.evidence, k.summaries,
+      [...signals.map((s) => ({ ids: s.evidence_ids, what: s.output_signal })), ...safety.map((s) => ({ ids: s.evidence_ids, what: s.message }))]),
+    data_gaps: dataGaps(record),
     validation_messages: validation, boundary_violations: boundary, narrative, disclaimer: DISCLAIMER, trace,
   };
+}
+
+const fmt = (n: number) => String(n);
+
+/** Copies each lab and states where it sits against the age-matched NHANES range. A comparison, not an interpretation. */
+export function labContext(labs: Lab[]): LabContext[] {
+  return labs.map((b) => {
+    const value = typeof b.value === "number" && Number.isFinite(b.value) ? b.value : null;
+    const ref = b.reference;
+    const base = { test: b.test, unit: b.unit, status: b.status, age_band: ref?.age_band ?? null,
+      p2_5: ref?.["p2.5"] ?? null, p97_5: ref?.["p97.5"] ?? null };
+    if (b.status === "unit_unclear") {
+      return { ...base, value: null, position: null,
+        text: `The unit for ${b.test} wasn't clear, so it isn't compared with anything. Your clinician can confirm the unit on the report.` };
+    }
+    if (b.status !== "present" || value === null) {
+      return { ...base, value: null, position: null, text: `No ${b.test} result on file.` };
+    }
+    const unit = b.unit ? ` ${b.unit}` : "";
+    if (!ref) {
+      return { ...base, value, position: null,
+        text: `${b.test}: ${fmt(value)}${unit}. There is no age-matched reference for this test in our data, so it isn't compared.` };
+    }
+    const position = value < ref["p2.5"] ? "below" : value > ref["p97.5"] ? "above" : "within";
+    return { ...base, value, position,
+      text: `${b.test}: ${fmt(value)}${unit}. Among women aged ${ref.age_band} in a US health survey (NHANES), the middle 95% ` +
+        `ranged from ${fmt(ref["p2.5"])} to ${fmt(ref["p97.5"])}${unit}; this result is ${position} that range. ` +
+        `This is a comparison with other women, not with the lab's own range, and not a diagnosis.` };
+  });
+}
+
+/** Evidence items for the verified citation IDs, copied word for word from evidence.csv, marked draft. */
+export function citedEvidence(
+  ids: string[],
+  evidence: Map<string, EvidenceItem>,
+  summaries: Map<string, PaperSummary> = new Map(),
+  citers: { ids: string[]; what: string }[] = [],
+): CitedEvidence[] {
+  return [...new Set(ids)].flatMap((id) => {
+    const e = evidence.get(id);
+    if (!e) return [];
+    const s = summaries.get(id);
+    return [{
+      evidence_id: id, citation: e.citation, identifier: e.identifier, claim: e.claim_supported,
+      read_status: e.read_status, review_status: EVIDENCE_STATUS,
+      ...parseCitation(e.citation), url: paperUrl(e.identifier),
+      summary_text: s?.summary_text ?? "", summary_status: s?.status ?? "draft", verified_by: s?.verified_by ?? "",
+      cited_for: [...new Set(citers.filter((c) => c.ids.includes(id)).map((c) => c.what))],
+    }];
+  });
+}
+
+export function dataGaps(record: CaseRecord): EngineResult["data_gaps"] {
+  return Object.entries(record.data_completeness ?? {}).flatMap(([domain, items]) =>
+    items.filter((i) => i.line).map((i) => ({ domain, item: i.item, status: i.status, line: i.line! })));
 }
 
 /** Template narrator (no LLM): restates the engine's facts in plain language. */

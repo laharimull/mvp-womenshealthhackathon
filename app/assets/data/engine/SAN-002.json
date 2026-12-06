@@ -1,0 +1,202 @@
+{
+ "source": "saved",
+ "condition": "C",
+ "record_id": "SAN-002",
+ "output": {
+  "case_id": "SAN-002",
+  "condition": "C",
+  "synthetic": true,
+  "signals": [
+   {
+    "rule_id": "R-MID-SYM-01",
+    "domain": "midlife",
+    "label": "worth discussing",
+    "output_signal": "menopause_transition_may_be_relevant",
+    "confidence": "moderate",
+    "rationale": [
+     "Age 49, irregular cycles and hot flashes"
+    ],
+    "evidence_ids": [
+     "EV-MID-01",
+     "EV-MID-02",
+     "EV-MID-05"
+    ],
+    "tests_to_ask": "",
+    "specialty": "Primary care or gynecology (menopause care)",
+    "advocacy_question": "I'm 49, my cycles have become irregular and I have hot flashes. Could the menopause transition be part of my hair changes, and what else should we rule out?",
+    "uncertainty_note": "Our data has no FSH or estradiol, so staging rests on cycles and symptoms only. Hormonal contraception can mask cycle changes."
+   }
+  ],
+  "safety_flags": [],
+  "missing_information": [
+   {
+    "rule_id": "MI-MID-01",
+    "item": "Current hormonal contraception and pregnancy status not recorded",
+    "question": "Could my contraception affect how my cycle changes are interpreted?"
+   }
+  ],
+  "advocacy_questions": [
+   "I'm 49, my cycles have become irregular and I have hot flashes. Could the menopause transition be part of my hair changes, and what else should we rule out?",
+   "Could my contraception affect how my cycle changes are interpreted?"
+  ],
+  "care_navigation": [
+   "Primary care or gynecology (menopause care)"
+  ],
+  "out_of_scope": [],
+  "verified_citations": [
+   {
+    "evidence_id": "EV-MID-01",
+    "cited_for": "R-MID-SYM-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-02",
+    "cited_for": "R-MID-SYM-01",
+    "domain": "midlife"
+   },
+   {
+    "evidence_id": "EV-MID-05",
+    "cited_for": "R-MID-SYM-01",
+    "domain": "midlife"
+   }
+  ],
+  "rejected_citations": [],
+  "lab_context": [
+   {
+    "test": "TSH",
+    "unit": "mIU/L",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.5,
+    "p97_5": 8.21,
+    "value": 1.12,
+    "position": "within",
+    "text": "TSH: 1.12 mIU/L. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.5 to 8.21 mIU/L; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Free T4",
+    "unit": "ng/dL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.55,
+    "p97_5": 1.1,
+    "value": 0.69,
+    "position": "within",
+    "text": "Free T4: 0.69 ng/dL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.55 to 1.1 ng/dL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "TPO antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.18,
+    "p97_5": 364.7,
+    "value": 0.18,
+    "position": "within",
+    "text": "TPO antibodies: 0.18 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.18 to 364.7 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Tg antibodies",
+    "unit": "IU/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 0.6,
+    "p97_5": 19.46,
+    "value": 0.6,
+    "position": "within",
+    "text": "Tg antibodies: 0.6 IU/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 0.6 to 19.46 IU/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   },
+   {
+    "test": "Ferritin",
+    "unit": "ng/mL",
+    "status": "present",
+    "age_band": "45-54",
+    "p2_5": 6.02,
+    "p97_5": 401.92,
+    "value": 55.3,
+    "position": "within",
+    "text": "Ferritin: 55.3 ng/mL. Among women aged 45-54 in a US health survey (NHANES), the middle 95% ranged from 6.02 to 401.92 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
+   }
+  ],
+  "cited_evidence": [
+   {
+    "evidence_id": "EV-MID-01",
+    "citation": "Harlow SD, Gass M, Hall JE, et al. Executive summary of the Stages of Reproductive Aging Workshop + 10: addressing the unfinished agenda of staging reproductive aging. Menopause. 2012;19(4):387-395.",
+    "identifier": "DOI:10.1097/gme.0b013e31824d8f40; PMID:22343510",
+    "claim": "STRAW+10 staging: early menopausal transition = persistent difference of 7 days or more in length of consecutive cycles; late transition = 60 days or more without a period. Vasomotor symptoms are likely in the late transition.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Executive summary of the Stages of Reproductive Aging Workshop + 10: addressing the unfinished agenda of staging reproductive aging",
+    "journal": "Menopause",
+    "year": 2012,
+    "url": "https://doi.org/10.1097/gme.0b013e31824d8f40",
+    "summary_text": "This executive summary reports the 2011 STRAW+10 workshop, where 41 scientists from five countries reviewed cohort data on midlife women and updated the 2001 staging system for reproductive ageing by consensus. It is a consensus report, not a new study. Menstrual bleeding patterns stay the main staging criteria, with hormone and ovarian markers used only as supportive evidence. In the early menopausal transition, consecutive cycle lengths differ persistently by 7 days or more; the late transition is signalled by a gap of 60 days or longer without bleeding, a stage thought to last 1 to 3 years on average, with vasomotor symptoms likely. The panel judged the system usable for most women, whatever their age, ethnic background, body size or lifestyle. A limitation the authors state: assays for markers such as AMH are not standardised, and women with PCOS, hysterectomy or chronic illness are hard to stage. In this app it is cited for how the menopause transition stages are defined.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "menopause_transition_may_be_relevant"
+    ]
+   },
+   {
+    "evidence_id": "EV-MID-02",
+    "citation": "Kamp E, Ashraf M, Musbahi E, DeGiovanni C. Menopause, skin and common dermatoses. Part 1: hair disorders. Clin Exp Dermatol. 2022;47(12):2110-2116.",
+    "identifier": "DOI:10.1111/ced.15327; PMID:35796569",
+    "claim": "Perimenopause is marked by irregular cycles with vasomotor symptoms; menopause can be diagnosed without labs in women over 45 with no period for 12 months (excluding hormonal contraception or no uterus). Premature menopause (<40) needs lab confirmation.",
+    "read_status": "full_text",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Menopause, skin and common dermatoses. Part 1: hair disorders",
+    "journal": "Clin Exp Dermatol",
+    "year": 2022,
+    "url": "https://doi.org/10.1111/ced.15327",
+    "summary_text": "This literature review examines how menopause affects hair; three evidence databases searched from 2001 to 2021 yielded 13 hair-related research articles. Menopause can be diagnosed clinically in women over 45 with no period for 12 months or more (hormonal contraception users and women without a uterus excepted); menopause before 40 is confirmed with blood tests. Perimenopause brings irregular cycles with hot flushes or night sweats. Female pattern hair loss thins the front and top of the scalp but spares the front hairline, often appears around menopause, and usually comes with normal androgen levels; tests are usually not needed unless loss is severe or fast, or androgen-excess signs exist. Postmenopausal women have a lower proportion of growing-phase hairs. Frontal fibrosing alopecia, scarring loss of the front and temple hairline, has been linked to perimenopause. A caveat: the search found only 13 hair-specific articles, and the authors say the exact mechanism needs more research. In this app it is cited for menopause staging, midlife thinning, testing and scarring flags.",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "menopause_transition_may_be_relevant"
+    ]
+   },
+   {
+    "evidence_id": "EV-MID-05",
+    "citation": "Gupta AK, Economopoulos V, Mann A, Wang T, Mirmirani P. Menopause and hair loss in women: Exploring the hormonal transition. Maturitas. 2025;198:108378.",
+    "identifier": "DOI:10.1016/j.maturitas.2025.108378; PMID:40318238",
+    "claim": "Hormonal changes across the menopause transition can reduce hair density and caliber and change texture; female pattern hair loss, telogen effluvium and frontal fibrosing alopecia are noted more often after menopause.",
+    "read_status": "abstract_only",
+    "review_status": "DRAFT: not yet verified by the team",
+    "title": "Menopause and hair loss in women: Exploring the hormonal transition",
+    "journal": "Maturitas",
+    "year": 2025,
+    "url": "https://doi.org/10.1016/j.maturitas.2025.108378",
+    "summary_text": "",
+    "summary_status": "draft",
+    "verified_by": "",
+    "cited_for": [
+     "menopause_transition_may_be_relevant"
+    ]
+   }
+  ],
+  "data_gaps": [],
+  "validation_messages": [],
+  "boundary_violations": [],
+  "narrative": "Possible areas worth discussing with a clinician: menopause transition may be relevant (moderate confidence). Information that would help: Current hormonal contraception and pregnancy status not recorded.",
+  "disclaimer": "These are signals worth discussing with a clinician, not a diagnosis. Please discuss these results with a healthcare professional.",
+  "trace": [
+   {
+    "step": "validate",
+    "detail": "all inputs valid"
+   },
+   {
+    "step": "rules",
+    "detail": "fired: R-MID-SYM-01, MI-MID-01"
+   },
+   {
+    "step": "citations",
+    "detail": "3 verified, 0 rejected"
+   },
+   {
+    "step": "boundaries",
+    "detail": "no diagnosis, medication, dose or treatment wording"
+   }
+  ]
+ },
+ "fabrication": []
+}

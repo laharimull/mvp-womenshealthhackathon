@@ -420,3 +420,29 @@ class TestDataCompleteness(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestConverterNeverReadsAnswerKey(unittest.TestCase):
+    """The server runs answers_to_record.py for every intake: it must never open answer_key/ (or held-out data)."""
+
+    def test_no_answer_key_or_held_out_file_is_opened(self):
+        import subprocess
+        probe = (
+            "import sys, json\n"
+            "opened = []\n"
+            "sys.addaudithook(lambda e, a: opened.append(str(a[0])) if e == 'open' and a and isinstance(a[0], (str, bytes)) else None)\n"
+            f"sys.argv = ['answers_to_record.py', {str(INTAKE / 'examples' / 'SAN-005_answers.json')!r}]\n"
+            f"sys.path.insert(0, {str(DATA_LAYER / 'intake')!r})\n"
+            "import io, contextlib\n"
+            "buf = io.StringIO()\n"
+            "with contextlib.redirect_stdout(buf):\n"
+            "    import answers_to_record\n"
+            "    answers_to_record.main()\n"
+            "print(json.dumps(opened))\n"
+        )
+        out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        opened = json.loads(out.stdout.strip().splitlines()[-1])
+        self.assertTrue(any("questionnaire.json" in p for p in opened), "the hook saw the converter's reads")
+        bad = [p for p in opened if "answer_key" in p or "held_out" in p]
+        self.assertEqual(bad, [])
