@@ -1,5 +1,9 @@
 # Candidate evidence for the 3 BLOCKED safety rules (for review)
 
+> **Outcome (2026-12-06):** Xiaoyang (evidence team) approved all 10 candidates. They are in `evidence.csv` as
+> EV-SAFE-05…14, and the three rules are DRAFT, no longer BLOCKED (#40). Still not clinician-reviewed. The text
+> below is the review as it was written.
+
 **Status: candidates only, found by Claude Code on 2026-12-06 for the evidence team (Xiaoyang) to check.**
 Nothing here is approved. `rules.csv` and `evidence.csv` are unchanged, and the three rules stay BLOCKED until an
 evidence item is added and approved by the team lead and a clinician (REVIEW_NOTES.md, decision sheet item 6).
