@@ -10,3 +10,6 @@ venv/
 
 # Audit files from npm run draft-summaries (contain quotes from papers)
 summary_runs/
+
+# CDC gold-standard export (npm run export-cdc)
+engine_output.csv

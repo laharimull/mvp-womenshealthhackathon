@@ -1,0 +1,124 @@
+{
+  "record_id": "CDC-083",
+  "record_type": "cdc",
+  "split": "Development",
+  "patient": {
+    "age": 35,
+    "age_band": "35-44",
+    "life_stage": null,
+    "pregnancy_status": "Not pregnant"
+  },
+  "patient_reported": {},
+  "reproductive": {
+    "period_past_12mo": {
+      "value": "Yes",
+      "code": 1,
+      "status": "present"
+    },
+    "reason_no_regular_period": {
+      "value": null,
+      "code": null,
+      "status": "not_applicable"
+    },
+    "age_at_last_period": {
+      "value": null,
+      "code": null,
+      "status": "not_applicable"
+    },
+    "ever_used_female_hormones": {
+      "value": "No",
+      "code": 2,
+      "status": "present"
+    },
+    "hysterectomy": {
+      "value": "No",
+      "code": 2,
+      "status": "present"
+    }
+  },
+  "biological": [],
+  "timeline": [],
+  "concepts": [
+    "REPRO_PERIOD_12MO",
+    "REPRO_FEMALE_HORMONES",
+    "REPRO_HYSTERECTOMY"
+  ],
+  "data_completeness": {
+    "iron": [
+      {
+        "item": "Ferritin",
+        "status": "not_collected",
+        "line": null
+      }
+    ],
+    "thyroid": [
+      {
+        "item": "TSH",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "Free T4",
+        "status": "not_collected",
+        "line": null
+      }
+    ],
+    "autoimmune_thyroid": [
+      {
+        "item": "TPO antibodies",
+        "status": "not_collected",
+        "line": null
+      },
+      {
+        "item": "Tg antibodies",
+        "status": "not_collected",
+        "line": null
+      }
+    ],
+    "reproductive": [
+      {
+        "item": "period_past_12mo",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "reason_no_regular_period",
+        "status": "not_applicable",
+        "line": null
+      },
+      {
+        "item": "age_at_last_period",
+        "status": "not_applicable",
+        "line": null
+      },
+      {
+        "item": "ever_used_female_hormones",
+        "status": "present",
+        "line": null
+      },
+      {
+        "item": "hysterectomy",
+        "status": "present",
+        "line": null
+      }
+    ]
+  },
+  "provenance": {
+    "record": "Real NHANES (CDC) participant, 2017-2018, files DEMO_J + RHQ_J. Domain: Reproductive history.",
+    "patient": {
+      "source": "NHANES",
+      "nhanes_cycle": "2017-2018",
+      "seqn": 100025,
+      "files": "DEMO_J + RHQ_J"
+    },
+    "patient_reported": null,
+    "reproductive": {
+      "source": "NHANES",
+      "nhanes_cycle": "2017-2018",
+      "seqn": 100025,
+      "files": "DEMO_J + RHQ_J"
+    },
+    "biological": {},
+    "timeline": null
+  }
+}

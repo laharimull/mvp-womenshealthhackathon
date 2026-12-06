@@ -111,7 +111,7 @@ export async function runEvaluation(opts: RunOptions): Promise<Run> {
     if (opts.callD) {
       const prompt = buildDPrompt(record, k);
       const { output, refused, raw } = await opts.callD(prompt.system, prompt.user);
-      const out = toResult(id, output, k, refused);
+      const out = toResult(id, output, k, refused, record);
       results.push({ case_id: id, condition: "D", output: out, prompt, raw_response: raw, metrics: { ...metricsFor(out, reference, record, k), reviewer_verdict: "not run", reviewer_issues: 0 } });
     } else {
       const prev = cached?.results.find((r) => r.case_id === id && r.condition === "D");

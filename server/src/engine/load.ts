@@ -48,7 +48,7 @@ export interface CaseRecord {
   };
   biological?: Lab[];
   timeline?: TimelineRow[];
-  reproductive?: Record<string, { value: unknown; status: string }>;
+  reproductive?: Record<string, { value: string | number | null; code?: number | null; status: string }>;
   concepts?: string[];
   data_completeness?: Record<string, { item: string; status: string; line: string | null }[]>;
 }
@@ -67,10 +67,10 @@ export function readGuarded(file: string, env: NodeJS.ProcessEnv = process.env):
 }
 
 /** Condition A gets the symptoms-and-demographics bundle; B, C and D get the full bundle (same data). */
-export function loadCase(id: string, condition: "A" | "B" | "C" | "D", split: Split = "development"): CaseRecord {
+export function loadCase(id: string, condition: "A" | "B" | "C" | "D", split: Split = "development", env: NodeJS.ProcessEnv = process.env): CaseRecord {
   if (!/^[A-Z]+-\d+$/.test(id)) throw new Error(`Not a record ID: ${id}`);
   const bundle = condition === "A" ? "condition_A" : "condition_BCD";
-  return JSON.parse(readGuarded(path.join(DATA_LAYER, "bundles", bundle, split, `${id}.json`)));
+  return JSON.parse(readGuarded(path.join(DATA_LAYER, "bundles", bundle, split, `${id}.json`), env));
 }
 
 export interface Rule {

@@ -364,7 +364,10 @@ def main() -> None:
     for _, r in cdc.iterrows():
         rec, rows = cdc_record(r)
         rec = with_concepts(rec, structured_concepts(rec, lab_map, repro_map))
-        write_json(RECORDS / split_folder(rec["split"]) / f"{rec['record_id']}.json", rec)
+        folder = split_folder(rec["split"])
+        write_json(RECORDS / folder / f"{rec['record_id']}.json", rec)
+        # Conditions B-D see the full record (no condition A bundle: CDC records have no patient-reported data).
+        write_json(BUNDLES / "condition_BCD" / folder / f"{rec['record_id']}.json", rec)
         gold.extend(rows)
 
     key = patients[["case_id", "split"] + answer_key_columns(patients.columns)].rename(

@@ -202,6 +202,38 @@
     "text": "Ferritin: 14.5 ng/mL. Among women aged 35-44 in a US health survey (NHANES), the middle 95% ranged from 6.69 to 246.85 ng/mL; this result is within that range. This is a comparison with other women, not with the lab's own range, and not a diagnosis."
    }
   ],
+  "reproductive_context": [
+   {
+    "field": "period_past_12mo",
+    "value": "Yes",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "reason_no_regular_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "age_at_last_period",
+    "value": null,
+    "code": null,
+    "status": "not_applicable"
+   },
+   {
+    "field": "ever_used_female_hormones",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   },
+   {
+    "field": "hysterectomy",
+    "value": "No",
+    "code": null,
+    "status": "present"
+   }
+  ],
   "cited_evidence": [
    {
     "evidence_id": "EV-IRON-03",
