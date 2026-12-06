@@ -1,5 +1,86 @@
 # Women's Health Hackathon MVP
+
+**AI-Enabled Women's Health Intelligence: connecting hair and scalp changes to broader health insights.**
+
+Research question: does integrating symptoms, biomarkers and scientific evidence improve the relevance, safety and
+actionability of health insights, compared with symptom-only assessment and general-purpose AI?
+
+- **Who it's for:** women aged 25–60 with hair or scalp changes (initial focus on midlife hormonal transitions),
+  and their healthcare providers.
+- **Scope:** iron status, thyroid function (including thyroid autoimmunity), and midlife hormonal transitions /
+  reproductive history. Stylist/salon features, computer vision, EHR connections and booking are future work
+  (placeholders only).
+- **Not a medical device.** Nothing here diagnoses, interprets labs for treatment, or gives treatment advice. All
+  patient data in the app is synthetic; CDC/NHANES records are public survey data.
+
 Collaborative repository built with Claude Code.
+
+## What's in the repo
+
+One engine, two interfaces:
+
+| Folder | What it holds | Details |
+| --- | --- | --- |
+| `inputs/` | Source files: synthetic patients and timelines, CDC/NHANES test records, NHANES reference ranges and codebooks. **Never edit.** | |
+| `data_layer/` | Patient and biological intelligence: standardized records, condition bundles, concepts, the intake questionnaire and converter, answer key and CDC scorer (Python + pandas) | [data_layer/README.md](data_layer/README.md) |
+| `drafts/rules_evidence/` | Scientific intelligence (DRAFT, pending team-lead and clinician review): `evidence.csv`, `rules.csv`, `symptom_terms.csv`, and `build_drafts.py`, which regenerates and checks them | [REVIEW_NOTES.md](drafts/rules_evidence/REVIEW_NOTES.md) |
+| `server/` | Node server: the "own words" cross-check (`src/crosscheck.ts`, keyword fallback `src/keywords.ts`), the deterministic engine (`src/engine/`) and the research evaluation (`src/evaluation/`) | [server/evaluation/README.md](server/evaluation/README.md) |
+| `app/` | Expo app (web, iOS, Android) for three roles: woman tracking her hair health, healthcare provider, stylist (placeholder) | [app/README.md](app/README.md) |
+
+## Quick start
+
+You need Python 3 with pandas, and Node 22.18 or newer.
+
+```bash
+# Data layer
+python data_layer/build.py                        # rebuild records/, bundles/, answer_key/ from inputs/
+python -m unittest discover -s data_layer/tests -v
+
+# Server (cross-check, engine, evaluation) on http://localhost:8787
+cd server && npm install
+cp .env.example .env                              # optional: ANTHROPIC_API_KEY=... (gitignored); without it the
+npm start                                         # cross-check uses the keyword fallback
+npm test                                          # fake model, no API calls
+
+# App
+cd app && npm install
+npm run web                                       # opens in the browser
+npm test
+```
+
+All commands are also listed in [CLAUDE.md](CLAUDE.md).
+
+## How the pieces fit
+
+1. **Patient intelligence (intake).** `data_layer/intake/build_questionnaire.py` generates `questionnaire.json`
+   (symptoms, history, cycles, care, labs and a red-flag section). The app renders it, with voice input and a
+   completion ring. "Tell us in your own words" is cross-checked by the server: Claude when a key is set, keyword
+   matching otherwise, and nothing is added without her confirming. `answers_to_record.py` turns an answers file
+   into a standardized record.
+2. **Biological intelligence.** Labs are standardized to one unit per test, compared with NHANES age-band
+   reference ranges, and marked `present`, `missing` or `unit_unclear`; every record carries `data_completeness`.
+3. **Scientific intelligence.** Evidence items with verified DOIs, linked to rules by `evidence_id`. The engine may
+   cite only these, and a citation verifier checks every ID.
+4. **Engine.** `server/src/engine/` applies the rules deterministically: signals with confidence and rationale,
+   safety flags, missing information, advocacy questions, care navigation and a template narrative, followed by
+   citation verification and a non-diagnostic wording filter. No LLM writes engine output.
+5. **Interfaces.** Consumer home (assessment, timeline, lab results, signal profile) and provider home (synthetic
+   patients, clinical brief, research evaluation). See [app/README.md](app/README.md) for which screens are
+   placeholders.
+6. **Research evaluation.** Conditions A (symptoms only), B (integrated data + rules), C (B + evidence) and
+   D (general-purpose Claude with the same data and evidence), run on development cases, with automatic checks and
+   an output-reviewer agent. See [server/evaluation/README.md](server/evaluation/README.md).
+
+## Safeguards
+
+- No fabricated findings, labs or citations: values come only from records or what she types; citations must exist
+  in `evidence.csv`.
+- No diagnoses or treatment directives: wording filter on outputs; disclaimer on every result.
+- Missing data is flagged, never filled in.
+- Red-flag questions are always asked; red-flag wording is a draft pending clinician confirmation.
+- Held-out records and the answer key are for final evaluation only (the server refuses them unless `EVAL_MODE=1`).
+- The Claude API key lives only in `server/.env` (gitignored), never in the app, `.env.example` or a commit. To
+  share one key with the team, see "Sharing one key with the team" in [app/README.md](app/README.md).
 
 ## Working with Claude Code
 
