@@ -1,0 +1,8 @@
+field,value
+urgency_tier,emergency_assessment
+urgency_tier,same_day_urgent_assessment
+urgency_tier,prompt_outpatient_or_expedited_referral
+urgency_tier,routine_follow_up
+urgency_tier,context_only
+activation_status,blocked_pending_clinical_safety_signoff
+claim_relations.relation,(no new values)

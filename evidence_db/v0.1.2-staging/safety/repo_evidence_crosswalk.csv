@@ -1,0 +1,11 @@
+repo_evidence_id,repo_source,cited_by_repo_rule,db_v011_same_id_is,staged_db_evidence_ids_same_source,match_note
+EV-SAFE-05,CDC About Heavy Menstrual Bleeding,S-BLEED-01-PENDING,(not in DB),EV-SAFE-25,Same CDC page
+EV-SAFE-06,ACOG Committee Opinion 557,S-BLEED-01-PENDING,(not in DB),EV-SAFE-17,Same publication (PMID 23635706)
+EV-SAFE-07,NICE NG88,S-BLEED-01-PENDING,(not in DB),EV-IRON-23;EV-SAFE-29;EV-SAFE-30,NG88 1.2.x already in EV-IRON-23; 1.2.4 and 1.3.10 staged
+EV-SAFE-08,NICE NG12 rec 1.5.12,S-PMB-01-PENDING,(not in DB),EV-SAFE-42,Same recommendation; UK pathway
+EV-SAFE-09,ACOG Committee Opinion 734,S-PMB-01-PENDING,(not in DB),EV-SAFE-36,Superseded in part by ACOG 2026 (EV-SAFE-34)
+EV-SAFE-10,ACOG 2026 TVUS update (PMB),S-PMB-01-PENDING,DB EV-SAFE-10 = frontal fibrosing alopecia claim (ID CLASH),EV-SAFE-34;EV-SAFE-35,Same publication (PMID 41990335)
+EV-SAFE-11,Clarke 2018 JAMA Intern Med,S-PMB-01-PENDING,DB EV-SAFE-11 = FFA definition (ID CLASH),EV-SAFE-37,Same publication (PMID 30083701)
+EV-SAFE-12,NICE CG109 transient loss of consciousness,S-ANEMIA-01-PENDING,DB EV-SAFE-12 = FFA prevalence (ID CLASH),(none),Not in Round 5A source set; US fainting evidence is EV-SAFE-52/53/54/55
+EV-SAFE-13,ESC 2018 syncope guideline,S-ANEMIA-01-PENDING,DB EV-SAFE-13 = MHT association (ID CLASH),(none),Not in Round 5A source set
+EV-SAFE-14,BSG 2021 IDA guideline,S-ANEMIA-01-PENDING,DB EV-SAFE-14 = virilisation red flag (ID CLASH),EV-SAFE-67;EV-SAFE-68;EV-SAFE-69;EV-SAFE-71,Same publication (PMID 34497146)
