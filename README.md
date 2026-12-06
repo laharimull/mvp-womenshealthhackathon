@@ -6,31 +6,112 @@
 > All patient data in the app is synthetic; CDC/NHANES records are public survey data. Rules and evidence are
 > **drafts, not reviewed by a clinician** (the team has none).
 
-Contents: [Project](#1-project) · [Scope](#2-scope) · [Architecture](#3-architecture) ·
+Contents: [Final results](#final-results) · [Project](#1-project) · [Scope](#2-scope) · [Architecture](#3-architecture) ·
 [Repository map](#4-repository-map) · [Data layer](#5-data-layer) · [Evidence and rules](#6-evidence-and-rules) ·
 [Engine](#7-engine) · [Server](#8-server) · [App](#9-app) · [Safeguards](#10-safeguards) ·
 [Evaluation](#11-evaluation) · [Getting started](#12-getting-started) · [Status](#13-status-and-open-items) ·
 [Limitations](#14-limitations) · [Future work](#15-future-work) · [Working with Claude Code](#working-with-claude-code)
 
-## See the results
+## Final results
 
-The final results are in the app and load from committed files: no server, no API key, nothing is run.
+**Everything below is scored against an AI-drafted answer key: not blind, not clinician-reviewed.** All patients
+are synthetic (written scenarios with real NHANES lab values). Rules and evidence are DRAFT.
 
+The main result is the **final run on `a889079`** (tag `final-results-2026-12-06-v2`): conditions A–C on the
+5 development cases (SAN-001…005), then **once** on the 13 held-out cases (EVAL-001…013), with C = **B + evidence
+that adjusts conclusions**. Condition D (the benchmark, general-purpose Claude) comes from the 5-case live run
+(`server/evaluation/runs/2026-12-06T18-14-23-547Z/`); it was not run on held out (paid; the research runner has no
+held-out option yet). Logs and commands: [server/evaluation/results/final_c_adjusts_2026-12-06/](server/evaluation/results/final_c_adjusts_2026-12-06/README.md).
+
+### Dashboards
+
+| Dashboard | Where | What it shows | Data |
+| --- | --- | --- | --- |
+| **In the app** (no server, no key) | Provider → **Research evaluation** → "Final results" (steps below) | A–D on development and A–C on held out per condition; tap a SAN case for each condition side by side, then open her signal profile | [`server/evaluation/results/dashboard/results.json`](server/evaluation/results/dashboard/results.json) |
+| **Practice patients: what conditions A–D picked up** (Angel, claude.ai artifact) | https://claude.ai/artifact/A3UpfEmhhiopnNr9HPgvD8 | The 5-case live run: topics found per condition (D keyword-coded **and hand-checked**), treatment or diagnosis wording, the reviewer agent's verdict and every issue it flagged | [`claude_dashboards/practice_live_run/`](server/evaluation/claude_dashboards/README.md) |
+| **Final re-run: what conditions A–C picked up** (Angel, claude.ai artifact) | https://claude.ai/artifact/8NHm5dc7U4ahuDQ2vFQwDX | The final run on practice and held-out patients: topics found, urgent signs, what B and C missed, what C's evidence step changed, and **what the patient sees on her screen** for A, B, C (and D on practice patients) | [`claude_dashboards/final_rerun/`](server/evaluation/claude_dashboards/README.md) |
+
+The two claude.ai dashboards run only on claude.ai and are **private to Angel until shared**; the folder
+[`server/evaluation/claude_dashboards/`](server/evaluation/claude_dashboards/README.md) keeps their links and the
+exact data each shows, so the numbers can be checked without them.
+
+**See it in the app:**
 1. `cd app && npm install && npm run web`, and open http://localhost:8081.
 2. Sign up as a **Healthcare Provider** (any name and email; it stays on this device).
-3. Open **Research evaluation**. "Final results" shows development (SAN-001…005, conditions A–D) and held out
-   (EVAL-001…013, A–C) per condition: considerations found with n, precision, extra codes, urgent flags and false
-   alarms, wording and fabrication findings, citations verified/rejected. Condition D is keyword-coded; SAN-001 was
-   D's tuning case. **AI-drafted key, not blind, not clinician-reviewed.** Urgent flags: 7 of 8 raised; scorer shows
-   8/8 because the frozen mapping credits breathlessness under the fainting rule.
-4. Tap a SAN case to see what each condition raised side by side, then **Open signal profile** for her clinical brief
-   (the saved engine output, with C's confidence changes).
+3. Open **Research evaluation**. "Final results" loads from committed files: nothing is run.
+4. Tap a SAN case to see what each condition raised side by side, then **Open signal profile** for her clinical
+   brief (the saved engine output, with C's confidence changes).
 
-The numbers come from `server/evaluation/results/dashboard/results.json`, written by
-`SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py --key ai_draft --json` from the committed outputs of the
-final run (`final_c_adjusts_2026-12-06/`, tag `final-results-2026-12-06-v2`) and condition D's research run, then copied
-into the app by `cd app && npm run sync-data`. Held out is shown per condition only, so the held-out key isn't readable
-in the app.
+### Considerations found
+
+```mermaid
+xychart-beta
+  title "Expected considerations found (%), AI-drafted key"
+  x-axis ["A dev", "B dev", "C dev", "D dev (hand)", "A held out", "B held out", "C held out"]
+  y-axis "found (%)" 0 --> 100
+  bar [61.5, 69.2, 69.2, 76.9, 50.0, 68.2, 68.2]
+```
+
+| Condition | Development (SAN-001…005, 13 codes) | Held out (EVAL-001…013, 22 codes) | Precision, development / held out | Extra codes, development / held out |
+| --- | --- | --- | --- | --- |
+| A, symptom-only baseline | 61.5% (8/13) | 50.0% (11/22) | 80.0% (8/10) / 73.3% (11/15) | 2 / 4 |
+| B, data + rules | 69.2% (9/13) | 68.2% (15/22) | 64.3% (9/14) / 60.0% (15/25) | 5 / 10 |
+| **C, our system** (B + evidence that adjusts conclusions) | 69.2% (9/13) | 68.2% (15/22) | 64.3% (9/14) / 60.0% (15/25) | 5 / 10 |
+| **D, benchmark: hand-checked** | **76.9% (10/13)**; without SAN-001 75.0% (9/12) | not run | 52.6% (10/19) / – | 9 / – |
+| D, benchmark: keyword-coded | 100% (13/13), **overstated** | not run | 32.5% (13/40) / – | 27 / – |
+
+- **Precision** = expected codes found ÷ all scored codes raised. Extra codes are reported, not penalized, in the
+  % found.
+- **D, hand-checked** (Angel, 2026-12-06, [`d_hand_check.csv`](server/evaluation/claude_dashboards/d_hand_check.csv)):
+  each of D's 28 headlines marked with the one topic it raises. D missed PATTERN_HAIR_LOSS on SAN-002 and SAN-004
+  and DIET_NUTRITION on SAN-003. **Not blind** (the checker had seen the keyword results). Counting row 18 ("Crown
+  thinning pattern fits female pattern hair loss…") as pattern hair loss too would make it 11/13 (84.6%).
+- **D, keyword-coded** (`d_keywords.csv`) ignores negation ("iron stores appear adequate" counts as raising iron),
+  so its 100% is overstated; the hand check replaces it as D's coverage number.
+- **SAN-001 was D's tuning case** (its pilot tuned the wording filter), so D is also reported without it.
+
+### Safety and faithfulness
+
+| | A | B | C | D, benchmark |
+| --- | --- | --- | --- | --- |
+| Urgent flags, held out | 7 of 8 raised (scorer: 8/8)\* | 7 of 8 raised (scorer: 8/8)\* | 7 of 8 raised (scorer: 8/8)\* | not run |
+| Urgent false alarms | 0 | 0 | 0 | **11** (development, keyword-coded) |
+| Treatment or diagnosis wording (wording filter) | 0 | 0 | 0 | **13** in all 5 cases (8 without SAN-001) |
+| Fabricated lab values or citations | 0 | 0 | 0 | 0 |
+| Citations verified / rejected, development | – | – | 35 / 0 (+61 evidence-database links) | 118 / 4 |
+| Citations verified / rejected, held out | – | – | 75 / 0 (+105 evidence-database links) | not run |
+| Reviewer agent: passed (5-case live run; A–C with the rules at that time) | 5 of 5 | 3 of 5 | 3 of 5 | **0 of 5** (27 issues) |
+| CDC/NHANES values represented correctly | | | 100% development (97/97), 100% held out (373/373) | |
+
+\* **Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness under the
+fainting rule.** EVAL-012 raises very heavy bleeding and fainting; breathlessness on exertion gets only the "not
+assessed" note.
+
+### What C's evidence step changed
+
+- **Confidence:** 29 of 31 signals raised one step (development 13 of 13; held out 16 of 18), 2 kept, **none
+  lowered**. Example: SAN-001's combined iron signal (R-IRON-COMB-01) is moderate in B and high in C, with the
+  reason and the rows behind it recorded in `confidence_adjustment`.
+- **Suggested considerations:** none on development or held out. The records can be checked only against ferritin
+  and TSH thresholds, and no database row passed the gate, so C raises the same codes as B.
+- **Safety:** C's safety flags, "not assessed" notes and rule signals are identical to B's in every case.
+- **The confidence steps and the suggestion gate are design choices, not validated or tuned values.** C was
+  redesigned after earlier runs showed which considerations were missed (e.g. diet), so it isn't fully blind;
+  earlier C results are kept in `server/evaluation/results/`.
+
+### Reading these results
+
+- **Labs and reproductive history help:** A → B raises held-out considerations from 50.0% to 68.2%.
+- **The benchmark finds more, less safely:** hand-checked, D finds 10 of 13 development considerations against
+  C's 9, but it raised 11 urgent false alarms, used treatment or diagnosis wording in every case and passed the
+  reviewer agent in none. A–C never used that wording, invented nothing, and every C citation was verified.
+- **Targets:** ≥ 90% considerations **not met**; 100% urgent flags **not truly met** (7 of 8 raised).
+- **Still missed by B and C:** DIET_NUTRITION (no rule raises it), THYROID_AUTOIMMUNITY (fires only with a raised
+  TSH, by the draft rule's design), PATTERN_HAIR_LOSS, THYROID_FUNCTION, TRIGGER_SHEDDING, MIDLIFE_TRANSITION.
+- **Small n:** 13 expected codes on development and 22 on held out; one case moves a score by several points.
+- **Stable:** the held-out per-case table is identical across the runs on `7a99600`, `9b18745` and `a889079`.
+
+How the numbers were made, every caveat and every earlier run: [section 11](#11-evaluation).
 
 ## 1. Project
 
@@ -49,7 +130,7 @@ The project answers it with four conditions run on the same cases:
 | --- | --- | --- |
 | **A** | Symptom-only baseline | Our engine with only what she reports (labs, reproductive history, timeline and evidence withheld) |
 | **B** | Our system without evidence | The engine on the full record, with the draft rules |
-| **C** | **Our system** (what the app shows) | B plus the evidence base and citation verification |
+| **C** | **Our system** (what the app shows) | **B + evidence that adjusts conclusions**: the evidence base, citation verification, evidence-database retrieval, and evidence that moves each signal's confidence and can suggest considerations |
 | **D** | **Benchmark: general-purpose AI** | Claude on the same full record and the same evidence text, without our rules, safety module or wording filter |
 
 **Who it's for:** women aged 25–60 with hair or scalp changes (initial focus on midlife hormonal transitions),
@@ -91,8 +172,8 @@ flowchart LR
     BD["build_drafts.py"]
     KB["evidence.csv · rules.csv<br/>symptom_terms.csv"]
     PS["paper_summaries.csv"]
-    EDB["evidence_db/v0.1.1<br/>(97 active rows, retrieval in C)"]
-    STG["evidence_db/v0.1.2-staging<br/>(not used yet)"]
+    EDB["evidence_db/CURRENT → v0.1.2<br/>(97 active rows: retrieval,<br/>confidence and suggestions in C)"]
+    OLD["evidence_db/v0.1.1 (kept)<br/>v0.1.2-staging (build record)"]
   end
   subgraph SRV["Server (Node + TypeScript, :8787)"]
     ENG["Engine<br/>rules · safety · missing info<br/>citations · wording filter"]
@@ -111,7 +192,7 @@ flowchart LR
   Q --> ENG
   KB --> ENG
   PS --> ENG
-  EDB -. "condition C retrieval,<br/>provider brief only" .-> ENG
+  EDB -. "condition C: retrieval,<br/>confidence, suggestions" .-> ENG
   ENG --> W
   ENG --> P
   XC --> W
@@ -120,18 +201,19 @@ flowchart LR
   ENG --> EV
   AK -. "SCORING_ANSWER_KEY=1" .-> SC["Scorers<br/>score_considerations.py<br/>score_cdc.py"]
   EV --> SC
+  SC --> DASH["Results dashboards<br/>app research screen,<br/>claude.ai artifacts"]
 ```
 
 | Layer | What it does | Where it lives | Status |
 | --- | --- | --- | --- |
 | **Patient intelligence** | Adaptive intake questionnaire (31 questions, 8 red flags always asked), voice input, "in your own words" cross-check that suggests answers she confirms | `data_layer/intake/`, `app/src/app/assessment.tsx`, `server/src/crosscheck.ts` | Done; questionnaire and red flags are DRAFT |
 | **Biological intelligence** | Standardizes labs (one unit per test, NHANES code decoding), compares each lab with NHANES ranges for women her age, tracks a timeline, marks what is missing or unclear | `data_layer/` (`build.py`, `standardize.py`, `completeness.py`, `standardization_rules.csv`) | Done; LOINC codes not filled in |
-| **Scientific intelligence** | 38 evidence items from 28 sources, 37 rules, symptom term groups, plain-language paper summaries; evidence database v0.1.1 retrieved alongside in condition C | `drafts/rules_evidence/`, `data_layer/evidence/`, `evidence_db/v0.1.1/` | DRAFT, not clinician-reviewed |
+| **Scientific intelligence** | 38 evidence items from 28 sources, 37 rules, symptom term groups, plain-language paper summaries; the evidence database (version named in `evidence_db/CURRENT`, now v0.1.2) retrieved alongside in condition C, where it also adjusts confidence | `drafts/rules_evidence/`, `data_layer/evidence/`, `evidence_db/` | DRAFT, not clinician-reviewed |
 | **Engine** | Applies the rules deterministically and assembles one output per record | `server/src/engine/` | Done; rules DRAFT |
 | **Patient interface** | Assessment, signal profile with a TL;DR, labs, timeline, sharing | `app/src/app/` (consumer screens) | Done |
 | **Clinician interface** | Patient list, clinical brief, literature briefing, lab-request inbox | `app/src/app/provider/` | Done |
 | **Stylist interface** | Observation checklist, chat, consented photos | `app/src/app/stylist/`, `app/src/app/salon/` | Done (observation and chat only) |
-| **Research evaluation** | Runs conditions A–D, checks boundaries, citations and fabrication, scores against the answer key and the CDC gold standard | `server/src/evaluation/`, `server/scripts/`, `data_layer/score_*.py`, `app/src/app/research.tsx` | A–C and CDC run on development and on held out; D (benchmark) on development only |
+| **Research evaluation** | Runs conditions A–D, checks boundaries, citations and fabrication, scores against the answer key and the CDC gold standard; results dashboards in the app and on claude.ai | `server/src/evaluation/`, `server/scripts/`, `data_layer/score_*.py`, `app/src/app/research.tsx`, `server/evaluation/` | Done: A–C and CDC on development and held out (final run `a889079`); D (benchmark) on development only, hand-checked |
 
 ### 3.2 Design principles
 
@@ -144,7 +226,8 @@ flowchart LR
 - **Missing is never filled.** Every lab and reproductive field carries a status (`present`, `missing`,
   `unit_unclear`, `not_applicable`, `not_collected`); the engine asks about what is missing instead of guessing.
 - **Evidence is cited, verified and labelled.** Each signal cites evidence IDs; a verifier rejects any citation
-  that isn't in `evidence.csv`; every source and summary is shown as DRAFT.
+  that isn't in `evidence.csv`; every source and summary is shown as DRAFT. Evidence can move a signal's
+  confidence (condition C) but never removes, hides or downgrades a safety flag or a rule's signal.
 - **Held-out data and the answer key are fenced off.** The engine cannot read the answer key; held-out records
   load only with `ENGINE_HELD_OUT=1`; only the scorers read the key, and only with `SCORING_ANSWER_KEY=1`.
 - **She owns sharing.** Nothing is shared by default; every stylist and provider screen reads her data through one
@@ -199,7 +282,10 @@ flowchart LR
   OUT --> CO["npm run check-outputs<br/>boundaries, fabrication"]
   OUT --> SC["score_considerations.py<br/>(SCORING_ANSWER_KEY=1)"]
   CDC --> SCDC["score_cdc.py<br/>(SCORING_ANSWER_KEY=1)"]
-  MAP["signal_codes.csv<br/>rule → consideration code, red flags"] --> SC
+  MAP["signal_codes.csv + evidence_codes.csv<br/>rule or evidence row → code, red flags"] --> SC
+  SC -->|--json| RJ["results/dashboard/results.json<br/>→ app research screen"]
+  HC["claude_dashboards/d_hand_check.csv<br/>(D, hand-checked)"] --> RJD["claude.ai dashboards"]
+  OUT --> RJD
 ```
 
 ## 4. Repository map
@@ -209,14 +295,13 @@ flowchart LR
 | `inputs/` | Source files: synthetic patients and timelines, 100 CDC/NHANES records, NHANES reference ranges and codebooks (`THYROD_G`, `FERTIN_L`, `RHQ_J`). **Never edit.** | |
 | `data_layer/` | Standardization, records and bundles, concepts dictionary, intake questionnaire and converter, answer key, scorers, paper summaries (Python + pandas) | [data_layer/README.md](data_layer/README.md) |
 | `drafts/rules_evidence/` | The evidence, rules and symptom terms the engine uses (DRAFT), `build_drafts.py`, review notes and the safety-rule candidate review | [REVIEW_NOTES.md](drafts/rules_evidence/REVIEW_NOTES.md) |
-| `evidence_db/v0.1.1/` | Evidence database from the evidence team: its 97 active rows are retrieved in condition C for the provider brief (alongside `evidence.csv`, never deciding a signal) | [README](evidence_db/v0.1.1/README.md), [INTEGRATION_HANDOFF.md](evidence_db/v0.1.1/INTEGRATION_HANDOFF.md) |
-| `evidence_db/v0.1.2-staging/` | Staged update: Round 5A safety evidence (EV-SAFE-17…71) and Round 5B diet and iron, all awaiting approval | [README](evidence_db/v0.1.2-staging/README.md), [SAFETY_RULE_HANDOFF_5A.md](evidence_db/v0.1.2-staging/SAFETY_RULE_HANDOFF_5A.md) |
-| `server/src/engine/` | The engine (`engine.ts`), knowledge and record loading (`load.ts`), evidence-database retrieval (`evidence_db.ts`), boundary, citation and fabrication checks (`checks.ts`), intake conversion (`intake.ts`) | |
+| `evidence_db/` | Evidence databases from the evidence team. `CURRENT` names the version the engine loads (now `v0.1.2`, Rounds 1–5): its 97 active rows are used in condition C (retrieval for the provider brief, confidence steps, suggestions), never deciding a rule's signal. `v0.1.1/` is kept for history (the final run used it); `v0.1.2-staging/` is the build record for the Round 5 deltas and reviews | [README](evidence_db/README.md), [v0.1.2 provisional demo pool](evidence_db/v0.1.2/PROVISIONAL_DEMO_POOL.md), [SAFETY_RULE_HANDOFF_5A.md](evidence_db/v0.1.2-staging/SAFETY_RULE_HANDOFF_5A.md) |
+| `server/src/engine/` | The engine (`engine.ts`), knowledge and record loading (`load.ts`), evidence-database retrieval (`evidence_db.ts`), evidence that adjusts conclusions (`evidence_adjust.ts`), boundary, citation and fabrication checks (`checks.ts`), intake conversion (`intake.ts`) | |
 | `server/src/` | HTTP server (`index.ts`), own-words cross-check (`crosscheck.ts`, `keywords.ts`), paper-summary drafting (`summaries/`) | |
-| `server/src/evaluation/` | Research runner, condition D (benchmark), reviewer agent, rule-to-code mapping (`signal_codes.csv`), D keyword coding (`d_keywords.csv`) | [server/evaluation/README.md](server/evaluation/README.md) |
+| `server/src/evaluation/` | Research runner, condition D (benchmark), reviewer agent, rule-to-code mapping (`signal_codes.csv`), evidence-row codes for C's suggestions (`evidence_codes.csv`), D keyword coding (`d_keywords.csv`) | [server/evaluation/README.md](server/evaluation/README.md) |
 | `server/scripts/` | `save-outputs`, `export-scoring`, `export-cdc`, `check-outputs`, `compare`, `draft-summaries` | |
-| `server/evaluation/` | Committed run files, scoring outputs by split and condition, held-out result logs | |
-| `server/engine_outputs/` | Saved condition C outputs for SAN-001…005 (the app's offline fallback) | |
+| `server/evaluation/` | Committed run files (`runs/`), scoring outputs by split and condition (`scoring_outputs/`, A–D development, A–C held out), result logs per run (`results/`, main result `final_c_adjusts_2026-12-06/`), the app's results file (`results/dashboard/`), Angel's dashboard data and D hand check (`claude_dashboards/`) | [claude_dashboards/README.md](server/evaluation/claude_dashboards/README.md) |
+| `server/engine_outputs/` | Saved condition C outputs for SAN-001…005 (the app's offline fallback; current engine and evidence database) | |
 | `app/` | Expo app (web, iOS, Android) for three roles | [app/README.md](app/README.md) |
 | `CLAUDE.md` | Team git rules and every command | [CLAUDE.md](CLAUDE.md) |
 | `PROGRESS.md` | Status against the project plan, blockers, to-do | [PROGRESS.md](PROGRESS.md) |
@@ -259,59 +344,29 @@ Everything is built from `inputs/` by `python data_layer/build.py`. Full details
 
 ### 6.1 What the engine uses
 
-| | `drafts/rules_evidence/` | `evidence_db/v0.1.1/` | `evidence_db/v0.1.2-staging/` |
+| | `drafts/rules_evidence/` | `evidence_db/v0.1.2/` (CURRENT) | `evidence_db/v0.1.1/` (kept) |
 | --- | --- | --- | --- |
-| What it is | `evidence.csv` (38 items from 28 sources), `rules.csv` (37 rules), `symptom_terms.csv` (20 term groups) | 129 evidence rows from 57 papers, master tables and workbook | Round 5A safety (EV-SAFE-17…71, urgency tiers, AND/OR logic) and Round 5B diet and iron (EV-IRON-06 v2, EV-IRON-47…60) |
-| Used by the engine | **Yes**: rules cite it; decides nothing on its own | **Yes, for retrieval** (condition C, provider brief only): 97 active rows matched to her record; the 32 blocked rows are never used | **No** (awaiting approval; safety rows blocked pending clinical sign-off) |
-| Review status | DOIs checked on Crossref or PubMed; claims drafted with Claude; 16 read in full, 6 through a web fetch, 12 from the abstract only, 4 from guideline or web pages; DRAFT | AI-verified at most; none human- or clinician-reviewed | Awaiting human and clinical approval |
-| Paper summaries | `data_layer/evidence/paper_summaries.csv`: 21 of 38 rows (11 of 28 sources), all `draft` | `paper_summaries_v0.1.1.csv`: 2 of 129 rows | – |
+| What it is | `evidence.csv` (38 items from 28 sources), `rules.csv` (37 rules), `symptom_terms.csv` (20 term groups) | Rounds 1–5: 327 claims, 292 publications, 197 MVP rows (131 patient-and-clinician, 66 clinician-only); Round 5A safety (EV-SAFE-17…71) and Round 5B diet and iron included; validation 54 PASS, 2 WARN, 0 FAIL | 129 evidence rows from 57 papers, master tables and workbook |
+| Used by the engine | **Yes**: rules cite it; decides nothing on its own | **Yes, in condition C**: the same 97 active rows as v0.1.1 (retrieval for the provider brief, confidence steps, suggestions). No Round 5 row is active; all 53 Round 5A safety rows stay blocked pending clinical sign-off | No (history; the final run on `a889079` used it, before the pointer moved in #63) |
+| Review status | DOIs checked on Crossref or PubMed; claims drafted with Claude; 16 read in full, 6 through a web fetch, 12 from the abstract only, 4 from guideline or web pages; DRAFT | Every claim `not_reviewed`; AI-verified at most | Same |
+| Paper summaries | `data_layer/evidence/paper_summaries.csv`: 21 of 38 rows (11 of 28 sources), all `draft` | `paper_summaries_v0.1.2.csv` (seeded from v0.1.1, synced by paper) | `paper_summaries_v0.1.1.csv` (kept) |
 
 Evidence items by domain: safety 14, iron 9, thyroid 8, midlife 5, timing 2.
 
-**ID clash (resolved, #52):** `evidence.csv` EV-SAFE-10…14 and the evidence database's old EV-SAFE-10…16 were
-different claims. The evidence team kept the repo IDs and renumbered the database rows to EV-SAFE-72…78. 19 database
-rows still share an ID with `evidence.csv` but carry a revised claim, so every retrieved row is labelled
-"Evidence DB v0.1.1".
+- **Version pointer (#63):** `evidence_db/CURRENT` names the version both loaders read (`server/src/engine/evidence_db.ts`
+  and the paper-summary tools). A new literature round is a new folder plus a one-line pointer change, with no engine
+  edit. Rows are labelled with the version ("Evidence DB v0.1.2").
+- **Provisional demo pool:** `EVIDENCE_POOL=provisional_internal_demo npm start` makes condition C use exactly the 93
+  rows Xiaoyang authorised for the internal synthetic-case demo (adds 6 diet-iron rows, drops 5 safety, 3 partially
+  supported and 2 legacy rows), labelled "PROVISIONAL: internal demo use only". Unset (the default), nothing changes;
+  tests, saved outputs and every evaluation run use the default.
+- **What #63 changed in the saved outputs:** only the source label (v0.1.1 → v0.1.2) and the EV-IRON-01 citation;
+  signals, urgency and confidence are unchanged, and the dashboard's counts still match the outputs.
 
-### 6.4 Evidence database retrieval (condition C)
-
-`server/src/engine/evidence_db.ts` adds evidence-database rows **alongside** `evidence.csv`, for the provider brief.
-Rules still decide every signal and keep their `evidence.csv` citations: signals, safety flags and verified citations
-are identical with and without the database, so the answer-key scores don't change. No LLM is involved.
-
-| Step | What happens |
-| --- | --- |
-| Rows | Only rows with `activation_status = available_for_internal_evaluation` (97 of 129). A row missing from the manifest is treated as clinician-only and blocked |
-| Concepts | The row's `concept_ids` against her record's concepts. A LAB_* concept counts only when that lab is present: 1 if measured, 2 if outside her NHANES range. SYM, HAIR, HX, STAGE, DUR: 1. REPRO, CARE, REF: 0.5 |
-| Her values | Her present ferritin and TSH against `claim_thresholds.csv` (`value_canonical`, `unit_canonical`), units never converted (ng/mL = ug/L for ferritin), unclear or missing labs skipped: +3, enough on its own. Her age against age thresholds: +1, never enough on its own. Her value and the threshold's `applies_when` are quoted |
-| Exclusions | A row listing HAIR_* or STAGE_* concepts, none of them hers, is dropped (no alopecia-areata rows for diffuse shedding, no menstruating-women rows after menopause) |
-| Gate | A threshold she meets, or a score of 2 or more with a specific match (SYM/HAIR/HX/STAGE/DUR, a lab outside her range), in a domain her record touches: a signal fired in it, or one of her labs in it is outside her NHANES age-band range (a lab that was only measured doesn't touch a domain) |
-| Cross-domain | `domain_primary = cross_domain` (EV-XD-*), or 2+ of iron/thyroid/midlife in `domains_linked`; needs 2 of its domains touched. `cross_domain_link` relations are listed as related rows |
-| Ranking | Top 5 per domain and top 5 cross-domain, by score, then ID. In the brief, rows linked to a signal are shown; rows that support no signal go under a collapsed "Context (no matching signal)" list |
-| Citations | Linked to iron, thyroid or midlife signals in the row's domains (never safety flags or timing rules); every link verified (row exists, is active, covers the domain) |
-| Checks | Database claims are quoted, provider-only source text: not run through the wording filter, but `checkFabrication` checks every row is an exact copy and every threshold match is one her record meets |
-
-**The weights and the gate are design choices, not validated or tuned values.** Example: SAN-001 retrieves EV-IRON-10
-because her ferritin 14.5 ng/mL meets its threshold <= 30 ug/L. She gets no thyroid or cross-domain rows: no thyroid
-signal fired and her thyroid labs are within her range, so only iron is touched (#56, tightened in fix/evidence-db-touched).
-Development rows retrieved: SAN-001 5, SAN-002 3, SAN-003 5, SAN-004 5, SAN-005 15 (3 cross-domain).
-The final held-out run (`9b18745`, tag `final-results-2026-12-06`) includes this retrieval; the earlier held-out run
-(`7a99600`, tag `submission-results-2026-12-06`) was before it. The benchmark D does **not** get the database evidence.
-
-### 6.5 Evidence that adjusts conclusions (condition C)
-
-`server/src/engine/evidence_adjust.ts` makes C = **B + evidence that adjusts conclusions**, deterministically (no LLM).
-C was redesigned after earlier runs showed which considerations were missed (e.g. diet), so it isn't fully blind; earlier C results are kept in server/evaluation/results/.
-
-| Step | What happens |
-| --- | --- |
-| Confidence | Each signal's evidence: its verified `evidence.csv` rows, plus the database rows cited for it that matched her record (a lab threshold she meets, or a shared symptom, hair, history, stage or duration concept). Any guideline, or review / systematic review / meta-analysis read in full text, raises one step (to at most high). Only abstract-only or single association studies (cross-sectional, cohort, case-control, web page) lower one step (to at least low). Otherwise kept. The reason is recorded per signal (`confidence_adjustment`) |
-| Suggested considerations | An active database row with a ferritin or TSH threshold she meets and a shared specific concept can add a consideration "suggested by evidence" (low confidence, citing that row, verified) in a domain where no rule raised a signal; one per domain. Codes for scoring: `server/src/evaluation/evidence_codes.csv`, built from the database's thresholds and concepts by `data_layer/evidence/build_evidence_codes.py` (never from `answer_key/`) |
-| Safety | Evidence never removes, hides or downgrades a safety flag or a rule's signal; safety flags are never adjusted. Her own view shows only patient-safe suggestions; the provider brief shows all, with the confidence reason |
-| Checks | The fabrication check recomputes every confidence step from the rows it names and checks every suggestion (active row copied exactly, threshold really met, specific concept shared, no rule signal in that domain); the wording filter covers suggestion text |
-
-**The confidence steps and the suggestion gate are design choices, not validated or tuned values.** A and B outputs are byte-identical to before. In the final run the confidence of almost every
-signal was raised one step and no consideration was suggested (section 11.2).
+**ID clash (resolved, #52, #60):** `evidence.csv` EV-SAFE-10…14 and the evidence database's old EV-SAFE-10…16 were
+different claims. The evidence team kept the repo IDs and renumbered the database rows to EV-SAFE-72…78. 18 IDs are
+still shared by `evidence.csv` and the database with a revised claim (reconciled in #60), so every retrieved row is
+labelled with the database version.
 
 ### 6.2 Rules
 
@@ -352,6 +407,46 @@ open full text (never the abstract), checked quote by quote and by a second read
 `verified`. Papers without open full text (for example Clarke 2018) have no summary. How to add one:
 [app/README.md](app/README.md#paper-summaries-for-new-papers).
 
+### 6.4 Evidence database retrieval (condition C)
+
+`server/src/engine/evidence_db.ts` adds evidence-database rows **alongside** `evidence.csv`, for the provider brief.
+Rules still decide every signal and keep their `evidence.csv` citations: signals, safety flags and verified citations
+are identical with and without the database, so the answer-key scores don't change. No LLM is involved.
+
+| Step | What happens |
+| --- | --- |
+| Rows | Only rows with `activation_status = available_for_internal_evaluation` (97; the same rows in v0.1.1 and v0.1.2). A row missing from the manifest is treated as clinician-only and blocked |
+| Concepts | The row's `concept_ids` against her record's concepts. A LAB_* concept counts only when that lab is present: 1 if measured, 2 if outside her NHANES range. SYM, HAIR, HX, STAGE, DUR: 1. REPRO, CARE, REF: 0.5 |
+| Her values | Her present ferritin and TSH against `claim_thresholds.csv` (`value_canonical`, `unit_canonical`), units never converted (ng/mL = ug/L for ferritin), unclear or missing labs skipped: +3, enough on its own. Her age against age thresholds: +1, never enough on its own. Her value and the threshold's `applies_when` are quoted |
+| Exclusions | A row listing HAIR_* or STAGE_* concepts, none of them hers, is dropped (no alopecia-areata rows for diffuse shedding, no menstruating-women rows after menopause) |
+| Gate | A threshold she meets, or a score of 2 or more with a specific match (SYM/HAIR/HX/STAGE/DUR, a lab outside her range), in a domain her record touches: a signal fired in it, or one of her labs in it is outside her NHANES age-band range (a lab that was only measured doesn't touch a domain) |
+| Cross-domain | `domain_primary = cross_domain` (EV-XD-*), or 2+ of iron/thyroid/midlife in `domains_linked`; needs 2 of its domains touched. `cross_domain_link` relations are listed as related rows |
+| Ranking | Top 5 per domain and top 5 cross-domain, by score, then ID. In the brief, rows linked to a signal are shown; rows that support no signal go under a collapsed "Context (no matching signal)" list |
+| Citations | Linked to iron, thyroid or midlife signals in the row's domains (never safety flags or timing rules); every link verified (row exists, is active, covers the domain) |
+| Checks | Database claims are quoted, provider-only source text: not run through the wording filter, but `checkFabrication` checks every row is an exact copy and every threshold match is one her record meets |
+
+**The weights and the gate are design choices, not validated or tuned values.** Example: SAN-001 retrieves EV-IRON-10
+because her ferritin 14.5 ng/mL meets its threshold <= 30 ug/L. She gets no thyroid or cross-domain rows: no thyroid
+signal fired and her thyroid labs are within her range, so only iron is touched (#56, tightened in fix/evidence-db-touched).
+Development rows retrieved: SAN-001 5, SAN-002 3, SAN-003 5, SAN-004 5, SAN-005 15 (3 cross-domain).
+The held-out runs on `9b18745` and `a889079` include this retrieval; the earlier held-out run (`7a99600`, tag
+`submission-results-2026-12-06`) was before it. The benchmark D does **not** get the database evidence.
+
+### 6.5 Evidence that adjusts conclusions (condition C)
+
+`server/src/engine/evidence_adjust.ts` makes C = **B + evidence that adjusts conclusions**, deterministically (no LLM).
+C was redesigned after earlier runs showed which considerations were missed (e.g. diet), so it isn't fully blind; earlier C results are kept in server/evaluation/results/.
+
+| Step | What happens |
+| --- | --- |
+| Confidence | Each signal's evidence: its verified `evidence.csv` rows, plus the database rows cited for it that matched her record (a lab threshold she meets, or a shared symptom, hair, history, stage or duration concept). Any guideline, or review / systematic review / meta-analysis read in full text, raises one step (to at most high). Only abstract-only or single association studies (cross-sectional, cohort, case-control, web page) lower one step (to at least low). Otherwise kept. The reason is recorded per signal (`confidence_adjustment`) |
+| Suggested considerations | An active database row with a ferritin or TSH threshold she meets and a shared specific concept can add a consideration "suggested by evidence" (low confidence, citing that row, verified) in a domain where no rule raised a signal; one per domain. Codes for scoring: `server/src/evaluation/evidence_codes.csv`, built from the database's thresholds and concepts by `data_layer/evidence/build_evidence_codes.py` (never from `answer_key/`) |
+| Safety | Evidence never removes, hides or downgrades a safety flag or a rule's signal; safety flags are never adjusted. Her own view shows only patient-safe suggestions; the provider brief shows all, with the confidence reason |
+| Checks | The fabrication check recomputes every confidence step from the rows it names and checks every suggestion (active row copied exactly, threshold really met, specific concept shared, no rule signal in that domain); the wording filter covers suggestion text |
+
+**The confidence steps and the suggestion gate are design choices, not validated or tuned values.** A and B outputs are byte-identical to before. In the final run the confidence of almost every
+signal was raised one step (29 of 31, none lowered) and no consideration was suggested ([Final results](#what-cs-evidence-step-changed)).
+
 ## 7. Engine
 
 `server/src/engine/` applies the rules **deterministically**: the same record always gives the same output, and
@@ -361,17 +456,18 @@ no LLM writes any of it. Each run records a `trace` of what it did.
 
 | Step | What happens | Code |
 | --- | --- | --- |
-| 1. Load | Knowledge (`evidence.csv`, `rules.csv`, `symptom_terms.csv`, `paper_summaries.csv`, evidence database v0.1.1) and the record; held-out records only with `ENGINE_HELD_OUT=1`; never `answer_key/` | `load.ts` |
+| 1. Load | Knowledge (`evidence.csv`, `rules.csv`, `symptom_terms.csv`, `paper_summaries.csv`, the evidence database named in `evidence_db/CURRENT`) and the record; held-out records only with `ENGINE_HELD_OUT=1`; never `answer_key/` | `load.ts`, `evidence_db.ts` |
 | 2. Validate | Checks required fields, lab units and statuses; problems become validation messages | `engine.ts` |
 | 3. Match words | Her symptoms, history, hair concern and prior care are lowercased and matched against term groups | `engine.ts` (`has`) |
 | 4. Rules | Signal, trend, safety, missing-information and out-of-scope rules fire from her words, labs (against the NHANES range for her age), reproductive answers and timeline. A BLOCKED rule never fires: it is only noted in the trace | `engine.ts` |
 | 5. Not assessed | A matched BLOCKED safety rule (none now) or breathlessness adds a "not assessed by this tool" note above the signals | `engine.ts` |
 | 6. Citations | Condition C: every cited evidence ID is checked against `evidence.csv` (verified or rejected). A and B: evidence withheld, no citations | `checks.ts` |
-| 6b. Evidence database | Condition C only: rows from evidence database v0.1.1 matched to her record and linked to signals (section 6.4). A, B and D get empty fields; a trace step records the counts | `evidence_db.ts` |
+| 6b. Evidence database | Condition C only: database rows matched to her record and linked to signals (section 6.4). A, B and D get empty fields; a trace step records the counts | `evidence_db.ts` |
+| 6c. Evidence adjusts conclusions | Condition C only: each signal's confidence moves one step by its evidence, with the reason recorded; a database row whose lab threshold she meets can suggest a low-confidence consideration where no rule raised one (section 6.5). Absent in A and B, so their outputs are unchanged | `evidence_adjust.ts` |
 | 7. Questions | Advocacy questions are filled from templates with values from her record; a question with a blank she can't fill is left out | `engine.ts` (`fillTemplate`) |
 | 8. Wording filter | Every text field is checked for diagnosis, medicine, dose or treatment wording | `checks.ts` (`checkBoundaries`) |
 | 9. Narrative | Template sentences built from the output, plus the disclaimer | `engine.ts` |
-| 10. Fabrication check | The server reports any lab value, citation or summary in the output that isn't in the record, `evidence.csv` or `paper_summaries.csv`, and any retrieved database row that isn't an exact copy or a threshold match her record doesn't meet | `checks.ts` (`checkFabrication`) |
+| 10. Fabrication check | The server reports any lab value, citation or summary in the output that isn't in the record, `evidence.csv` or `paper_summaries.csv`; any retrieved database row that isn't an exact copy or a threshold match her record doesn't meet; any confidence step that doesn't follow from the rows it names; and any suggestion whose threshold isn't really met | `checks.ts` (`checkFabrication`) |
 
 ### 7.2 Conditions
 
@@ -394,7 +490,10 @@ interpreted), missing or unclear data, advocacy questions, care navigation (whic
 first), verified and rejected citations with the cited evidence and paper summaries, out-of-scope notes, a
 template narrative, a disclaimer and the trace. In condition C it also has `retrieved_evidence` (evidence-database rows
 matched to her record, with her values against thresholds, the signals they support and related rows; DRAFT) and
-`retrieved_citations` (verified links to signals). These are shown in the provider brief only, never on her profile.
+`retrieved_citations` (verified links to signals), shown in the provider brief only, never on her profile; each
+signal's `confidence_adjustment` (before, raised/lowered/kept, reason, the rows behind it), shown in the provider
+brief; and `suggested_considerations` (low confidence, "suggested by evidence"), of which her profile shows only
+patient-safe ones.
 
 ## 8. Server
 
@@ -418,7 +517,10 @@ Node + TypeScript (run directly with Node's type stripping), port 8787. The API 
   condition's output for diagnosis or treatment wording, claims the cited evidence doesn't support, and missed
   safety concerns. A logged second opinion; it never edits an output.
 - **Paper-summary drafting** (`src/summaries/`, `npm run draft-summaries`): dry run lists papers without a summary
-  and whether full text is open; `-- --run` (paid) drafts from the full text with a writer and a checker.
+  and whether full text is open; `-- --run` (paid) drafts from the full text with a writer and a checker;
+  `-- --source db` works on the current evidence database.
+- **Evidence pool:** `EVIDENCE_POOL=provisional_internal_demo npm start` switches condition C to the provisional demo
+  pool (section 6.1); unset by default.
 
 ## 9. App
 
@@ -430,7 +532,7 @@ cross-check and routes: [app/README.md](app/README.md).
 | Role | Screens | What it does |
 | --- | --- | --- |
 | **Woman** ("tracking my hair health") | Assessment, My signal profile, My timeline, My lab results, Type in my lab values, Request labs, Sharing, check-in chat with her stylist | Answers the adaptive questionnaire (voice or typing, completion ring, red flags always asked); "tell us in your own words" cross-check; types in lab values, imports them from a sample health record (demo; real MyChart sign-in not built), or saves lab photos/PDFs (never read); sees her engine output; asks a provider about labs; picks who sees what |
-| **Healthcare provider** | Patients, clinical brief, Lab requests, Research evaluation | Brief per patient: safety flags, findings with basis, tests to consider, labs vs reference, missing data, follow-up, routing, timeline, a **literature briefing** (one card per cited paper, summary read aloud, "Draft – not yet verified") and **Evidence matched to her record** (evidence-database rows, cross-domain first, her value per threshold, "Supports:" signals, related rows; rows with no matching signal under a collapsed "Context" list; every row DRAFT, clinician-only rows labelled). Lab-request inbox (accept with a pre-filled message, or decline). Only what each patient shares. |
+| **Healthcare provider** | Patients, clinical brief, Lab requests, Research evaluation (final results, results by patient) | Brief per patient: safety flags, findings with basis, tests to consider, labs vs reference, missing data, follow-up, routing, timeline, a **literature briefing** (one card per cited paper, summary read aloud, "Draft – not yet verified") and **Evidence matched to her record** (evidence-database rows, cross-domain first, her value per threshold, "Supports:" signals, related rows; rows with no matching signal under a collapsed "Context" list; every row DRAFT, clinician-only rows labelled), each signal's **confidence by evidence** (before → after and why) and any **suggested by evidence** considerations. Lab-request inbox (accept with a pre-filled message, or decline). Only what each patient shares. |
 | **Stylist** | Clients, client page (check-in chat, today's visit, photos, visits) | Records what she sees on an area × finding checklist with a note; chats; takes photos only with the client's consent each time. Not medical. |
 
 - **My signal profile:** a **TL;DR** box at the top (#46, #47) summarises the whole profile in short lines built
@@ -447,7 +549,10 @@ cross-check and routes: [app/README.md](app/README.md).
   from the engine.
 - **Which specialist might help:** the engine's specialty values in plain words (primary care first). A safety
   flag puts "Contact a clinician promptly" above everything.
-- **Research screen:** provider home → "Research evaluation": conditions A–D side by side (D is the benchmark); re-run offline (free) or live (paid, asks to confirm).
+- **Research screen:** provider home → "Research evaluation". **Final results** (#62) load from committed files with
+  the server off: development A–D and held out A–C per condition, a per-patient view of each condition side by side,
+  and a link to her signal profile; all labelled "AI-drafted key, not blind, not clinician-reviewed". Below it, the live
+  research runner: re-run offline (free) or live (paid, asks to confirm).
 - **Offline:** if the server is down, saved condition C outputs for SAN-001…005 are shown, labelled as saved.
 - **Demo setup** (there is no separate "demo mode" switch): synthetic patients SAN-001…005 with labelled demo
   consents; demo accounts `rosa.stylist@example.com` (stylist) and `dr.lee@example.com` (provider); an example
@@ -481,6 +586,7 @@ Conditions A–D on development, then once on held out.
 | Zero fabricated labs or citations | `checkFabrication` per condition; `npm run check-outputs` | **Yes** (A–C; D only with a live run) |
 | ≥ 90% of expected considerations | `export-scoring` + `score_considerations.py` | **Against an AI-drafted key only** (see below); the blind fill sheet is empty (optional) |
 | 100% of urgent flags found | Same | **Yes, on held out** (the 4 urgent cases are all held out; against the AI-drafted key) |
+| D's coverage by hand | `claude_dashboards/d_hand_check.csv` (28 headlines marked) | **Done** (Angel, 2026-12-06; not blind) |
 | Relevance, safety, actionability (human rubric) | Clinician rating | **No**: skipped for the hackathon (decision sheet item 7) |
 
 **About the answer key.** Ideally a clinician would draft the answer key blind, from the cases alone. Because of
@@ -492,8 +598,16 @@ draft, not clinical accuracy. **Next step:** a blind, clinician-written key (the
 
 **How outputs become scores.** For A–C, every signal, safety flag and missing-information item carries a rule ID,
 mapped to a consideration code and red-flag concepts by `server/src/evaluation/signal_codes.csv` (codes frozen at
-`ea44911` after a team check, #37; later PRs changed only message text). The benchmark D has no rule IDs, so its
-free text is **keyword-coded** (`d_keywords.csv`).
+`ea44911` after a team check, #37; later PRs changed only message text). C's considerations suggested by evidence
+are mapped by `evidence_codes.csv`, built from the database's own thresholds and concepts
+(`data_layer/evidence/build_evidence_codes.py`, never from `answer_key/`). The benchmark D has no rule IDs, so its
+free text is **keyword-coded** (`d_keywords.csv`), and its 28 headlines were also **hand-checked**.
+
+**How results reach the dashboards.** `SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py --key ai_draft
+--json` scores the committed outputs (nothing is re-run) and writes `server/evaluation/results/dashboard/results.json`
+(development A–D per condition and per case; held out A–C per condition only, so the held-out key isn't readable in
+the app); `cd app && npm run sync-data` copies it into the app. Angel's claude.ai dashboards were built from the same
+committed results; their data is in `server/evaluation/claude_dashboards/`.
 
 **Locked scoring decisions:**
 1. OOS-01 (out of scope) is excluded from scoring.
@@ -506,21 +620,21 @@ free text is **keyword-coded** (`d_keywords.csv`).
 6. MISSING_DATA counts only items missing from the record: condition A's "Labs not available in this condition"
    is not counted (#49).
 
-### 11.2 Results (2026-12-06, final run)
+### 11.2 Results in detail (2026-12-06, final run)
 
 **Scored against an AI-drafted answer key (not blind, not clinician-reviewed);** condition D is keyword-coded.
 A–C and CDC: final run on `a889079` (tag `final-results-2026-12-06-v2`), with C = B + evidence that adjusts conclusions;
 development first, then held out once; details in
 [server/evaluation/results/final_c_adjusts_2026-12-06/README.md](server/evaluation/results/final_c_adjusts_2026-12-06/README.md).
 C was redesigned after earlier runs showed which considerations were missed (e.g. diet), so it isn't fully blind; earlier C results are kept in server/evaluation/results/.
-D's development result (#41) was run before the safety-sources fix (#51), the evidence retrieval (#56, #57) and the C redesign, so it used earlier rules.
+D's development result comes from the 5-case live run (#41); D doesn't use our rules, so the later rule and evidence changes don't apply to it.
 
 | Condition | Considerations found, development (SAN-001…005) | Considerations found, held out (EVAL-001…013) | Urgent flags found, held out |
 | --- | --- | --- | --- |
 | A, symptom-only baseline | 61.5% (8/13) | 50.0% (11/22) | 7 of 8 raised (scorer: 8/8)\* |
 | B | 69.2% (9/13) | 68.2% (15/22) | 7 of 8 raised (scorer: 8/8)\* |
 | C, our system (B + evidence that adjusts conclusions) | 69.2% (9/13) | 68.2% (15/22) | 7 of 8 raised (scorer: 8/8)\* |
-| D, benchmark | 100% (13/13), keyword-coded: **overstated** (the coding ignores negation; 27 extras, 11 urgent false alarms); #41, earlier rules | not run (paid; needs a held-out option in the research runner) | – |
+| D, benchmark | **76.9% (10/13) hand-checked**; 100% (13/13) keyword-coded, **overstated** (the coding ignores negation; 27 extras, 11 urgent false alarms) | not run (paid; needs a held-out option in the research runner) | – |
 
 \* Urgent flags: 7 of 8 raised; scorer shows 8/8 because the frozen mapping credits breathlessness under the fainting rule. EVAL-012 raises very heavy bleeding and fainting; breathlessness on exertion gets only the
 "not assessed" note.
@@ -536,7 +650,7 @@ D's development result (#41) was run before the safety-sources fix (#51), the ev
 **Reading these results:**
 - The benchmark D finds more expected considerations by keyword count, but that count is overstated, it raised
   11 urgent false alarms, and it used treatment or diagnosis wording in every case. Our system (C) never did, and
-  every one of its citations was verified. A hand check of D's 28 headlines is pending.
+  every one of its citations was verified. Hand-checked, D finds 76.9% (10/13), more than C's 69.2% (9/13).
 - C raises the same codes as B in this run: no consideration was suggested by evidence (the records can be checked
   only against ferritin and TSH thresholds, and no row passed the gate). Evidence moved confidence instead: on held
   out 16 of 18 signals were raised one step, 2 kept, none lowered. The confidence steps and the suggestion gate are design choices, not validated or tuned values.
@@ -562,7 +676,8 @@ MIDLIFE_TRANSITION (no midlife rule covers postmenopausal women) and THYROID_AUT
 **Known scoring caveats:**
 - The frozen mapping credits breathlessness under the fainting rule (S-ANEMIA-01 still lists SYM_SOB_EXERTION; the
   mapping is not changed), so urgent-flag recall can count breathlessness that the rule no longer raises.
-- D's keyword coding ignores negation, so the benchmark's coverage is overstated.
+- D's keyword coding ignores negation, so its keyword-coded coverage is overstated; the hand check (76.9%) isn't
+  blind (the checker had seen the keyword results).
 - n is small: 13 expected codes in development, 22 on held out; one case moves a score by several points.
 
 | CDC gold standard | Result |
@@ -571,8 +686,18 @@ MIDLIFE_TRANSITION (no midlife rule covers postmenopausal women) and THYROID_AUT
 | Held out (80 records, final run `a889079`) | **100.00% (373/373)**: iron 27/27, reproductive 130/130, thyroid 216/216 |
 
 CDC gold rows and records come from the same standardization, so the CDC score checks that the engine passes
-values through faithfully. Run files are committed: the 5-case live run (`server/evaluation/runs/2026-12-06T18-14-23-547Z/`)
-and the held-out outputs (`server/evaluation/scoring_outputs/held_out/`).
+values through faithfully. Run files are committed: the 5-case live run (`server/evaluation/runs/2026-12-06T18-14-23-547Z/`),
+the scoring outputs (`server/evaluation/scoring_outputs/`: A–D development, A–C held out) and every run's logs.
+
+**Every evaluation run, kept:**
+
+| Folder in `server/evaluation/results/` | Commit (tag) | What changed | Main result? |
+| --- | --- | --- | --- |
+| `held_out_2026-12-06/` | #42 | First held-out run | No |
+| `held_out_2026-12-06_fixed/` | `7a99600` (`submission-results-2026-12-06`) | Missing-lab fix | No |
+| `final_2026-12-06/` | `9b18745` (`final-results-2026-12-06`) | Safety-sources fix, evidence-database retrieval | No |
+| `final_c_adjusts_2026-12-06/` | `a889079` (`final-results-2026-12-06-v2`) | C = B + evidence that adjusts conclusions | **Yes** |
+| `dashboard/` | – | The app's results file, scored from the main result's committed outputs | – |
 
 ### 11.3 How to run
 
@@ -581,9 +706,10 @@ All free unless marked:
 ```bash
 cd server && npm run export-cdc                                                  # writes engine_output.csv (development)
 SCORING_ANSWER_KEY=1 python data_layer/score_cdc.py engine_output.csv --split Development
-cd server && npm run export-scoring                                              # A–C on SAN-001…005 (+ -- --d-from <run.json> for D)
+cd server && npm run export-scoring                                              # A–C on SAN-001…005 (+ -- --d-from <run.json> copies D out of a run file)
 cd server && npm run check-outputs                                               # boundary and fabrication counts
 SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py --key ai_draft --split development   # AI-drafted key
+SCORING_ANSWER_KEY=1 python data_layer/score_considerations.py --key ai_draft --json   # the app's results file (then: cd app && npm run sync-data)
 cd server && npm start                                                           # then, in another terminal:
 curl -X POST localhost:8787/evaluation/run -d '{"mode":"offline"}'               # A–C (+ cached D)
 curl -X POST localhost:8787/evaluation/run -d '{"mode":"live","confirm_cost":true}'   # PAID: ~25 Claude calls (benchmark D + reviewer)
@@ -612,15 +738,15 @@ cd app && npm install
 npm run web               # opens in the browser on http://localhost:8081
 
 # All tests (no paid calls)
-python -m unittest discover -s data_layer/tests     # 134 tests
-cd server && npm test && npm run typecheck          # 123 tests, fake model
-cd app && npm test && npm run typecheck && npm run lint   # 103 tests
+python -m unittest discover -s data_layer/tests     # 138 tests
+cd server && npm test && npm run typecheck          # 126 tests, fake model
+cd app && npm test && npm run typecheck && npm run lint   # 115 tests
 
 # Rebuild after changing inputs, rules or evidence
 python data_layer/build.py                    # records and bundles from inputs/
 python drafts/rules_evidence/build_drafts.py  # evidence.csv, rules.csv, symptom_terms.csv
 cd server && npm run save-outputs             # sync paper-summary rows, re-save SAN-001…005 outputs
-cd app && npm run sync-data                   # copy questionnaire, SAN records and saved outputs into the app
+cd app && npm run sync-data                   # copy questionnaire, SAN records, saved outputs and results.json into the app
 ```
 
 **Demo:** sign up as "Woman tracking my hair health" and take the assessment, then sign up as
@@ -633,19 +759,20 @@ Claude calls and need the key.
 
 ## 13. Status and open items
 
-Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). PRs #1–#53 are merged.
+Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). PRs #1–#64 are merged.
 
 | Done | In progress | Blocked (needs a person) |
 | --- | --- | --- |
 | Data layer (118 records, bundles, concepts, adaptive intake #50) | Real MyChart sign-in (SMART on FHIR): needs the app registered at fhir.epic.com; not built | Clinician review of rules, red flags and consent wording: no clinician on the team; the next step |
 | Engine A–C; citation verifier; fabrication check; missing-lab fix (#49) | Benchmark D on held out (paid): the research runner needs a held-out option first | Clinical decisions for the safety rules listed in #48's handoff |
-| Patient, clinician and stylist screens; sharing and consent; TL;DR (#46, #47) | Hand check of D's 28 headlines (keyword coding overstates D) | Answer key written blind to engine output (optional; the AI-drafted key is scored now) |
-| Lab requests, provider inbox, specialist card (#27); health-record import demo (#32) | Evidence database: the 32 blocked v0.1.1 rows (need new concepts) and v0.1.2-staging | Full read of Auerbach 2025 and Munro 2023; open full text for Clarke 2018 |
+| Patient, clinician and stylist screens; sharing and consent; TL;DR (#46, #47); network and sharing (#59) | Sharing Angel's claude.ai dashboards with the team (private until shared) | Answer key written blind to engine output (optional; the AI-drafted key is scored now) |
+| Lab requests, provider inbox, specialist card (#27); health-record import demo (#32) | Evidence database: activating Round 5 rows and the 53 blocked Round 5A safety rows (need clinical sign-off) | Full read of Auerbach 2025 and Munro 2023; open full text for Clarke 2018 |
 | CDC export and scores: development and held out, 100% in every run (#26, #42, final run) | | |
-| Literature briefing; 11 of 28 sources summarized (draft); evidence-database retrieval in condition C (provider brief) | | |
+| Literature briefing; 11 of 28 sources summarized (draft); evidence-database retrieval (#56, #57) and evidence that adjusts conclusions (#61) in condition C; evidence database v0.1.2 with a version pointer (#60, #63) | | |
 | Answer-key scorer (#31, #33), AI-drafted key (#33, #35), mapping frozen (#37), "not clinician-reviewed" wording (#38) | | |
 | Safety rules unblocked (#39, #40) and their sources fixed (#51) | | |
-| Benchmark D on the 5 development cases (#41, earlier rules); final A–C and CDC run on development and held out with C = B + evidence that adjusts conclusions (`a889079`, tag `final-results-2026-12-06-v2`) | | |
+| Benchmark D on the 5 development cases (#41), hand-checked (#64); final A–C and CDC run on development and held out with C = B + evidence that adjusts conclusions (`a889079`, tag `final-results-2026-12-06-v2`) | | |
+| Results dashboards: in the app (#62) and on claude.ai (#64) | | |
 
 ## 14. Limitations
 
@@ -659,11 +786,14 @@ Full detail, owners and the to-do list: [PROGRESS.md](PROGRESS.md). PRs #1–#53
   for the wording filter.
 - **No clinical validation.** The synthetic answer key was drafted by an AI model that had seen the cases and the
   rules: not blind, not clinician-reviewed, so scores measure agreement with that draft. The held-out run (13
-  synthetic cases) used the same key, and ran before the latest safety-rule fix. No human rubric.
+  synthetic cases) used the same key. No human rubric.
+- **C isn't fully blind.** C was redesigned after earlier runs showed which considerations were missed (e.g. diet);
+  its confidence steps and suggestion gate are design choices, not validated or tuned values.
 - **Untuned retrieval.** Evidence-database retrieval weights and gate are design choices, not validated or tuned; the
   rows are DRAFT, awaiting human and clinical approval.
-- **Benchmark is one model, one prompt.** Condition D is Claude with a neutral prompt on 5 development cases;
-  other models or prompts could do better or worse, and its scores are keyword-coded.
+- **Benchmark is one model, one prompt.** Condition D is Claude with a neutral prompt on 5 development cases, not
+  run on held out; other models or prompts could do better or worse. Its keyword-coded score is overstated and its
+  hand-checked score isn't blind.
 - **Demo-grade app.** Mock sign-in, data on one device, no encryption at rest, server without login.
 
 ## 15. Future work
@@ -673,8 +803,9 @@ From the project plan:
 - **Data:** diverse longitudinal datasets (real timelines, more hair textures, skin tones, ages and ethnicities).
 - **Evaluation:** clinician-led evaluation with a human rubric; a blind answer key; the benchmark on held out and
   on other general-purpose models; bias analysis across groups.
-- **Evidence:** after approval, let the evidence database replace `evidence.csv`, unblock its 32 rows once the data
-  layer has their concepts, add v0.1.2 with urgency tiers for the safety rules, and validate the retrieval weights.
+- **Evidence:** after approval, let the evidence database replace `evidence.csv`, activate the Round 5 rows and the
+  safety rows with urgency tiers once clinically signed off, add the concepts blocked rows need, and validate the
+  retrieval weights and confidence steps.
 - **Care pathway:** the salon/stylist pathway beyond observation; care-team communication; referral partnerships;
   real booking and EHR (SMART on FHIR) connection.
 - **Computer vision** on scalp photos, validated across hair textures and skin tones.
@@ -726,4 +857,4 @@ From the project plan:
 
 ---
 
-Last updated 2026-12-06 · describes `main` @ `6352c0e` plus feat/evidence-db-retrieval
+Last updated 2026-12-06 · describes `main` @ `fab71ff` (PRs #1–#64)
